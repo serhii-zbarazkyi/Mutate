@@ -1,0 +1,20 @@
+Przestań co godzinę odświeżać te same karty ręcznie. Mutate po cichu obserwuje wybrane strony bezpośrednio na Twoim telefonie i daje znać od razu, gdy pojawi się coś ważnego.
+
+Do czego przydaje się na co dzień:
+• Okazje i zakupy — wyłapuj spadki cen i dowiaduj się pierwszy, gdy produkt wróci do sprzedaży.
+• Ogłoszenia, praca i bilety — otrzymuj powiadomienia o nowych pozycjach na liście lub pojawieniu się słów kluczowych.
+• Wydania i pliki — reaguj natychmiast po pojawieniu się nowego pliku, firmware'u czy zmiany w tekście.
+• Kursy i dostępność — śledź przekroczenie progu liczbowego lub powrót strony online.
+
+Prywatnie, za darmo i open source:
+Mutate działa bezpośrednio na Twoim urządzeniu — bez kont, reklam, analityki, subskrypcji i serwerów twórcy. Zapytania trafiają prosto z telefonu do dodanych witryn (opcjonalne powiadomienia Telegram, Webhooki czy Wayback Machine są wyłączone, dopóki sam ich nie włączysz).
+
+Precyzyjne narzędzia, kiedy ich potrzebujesz:
+• Wybór na stronie — dotknij ceny lub wybranego fragmentu we wbudowanej przeglądarce (tryby Wyboru i Przeglądania).
+• Filtrowanie szumu — ignoruj banery, liczniki czy dynamiczne frazy i wyodrębniaj dane za pomocą Regex.
+• Strony dynamiczne — tryb Przeglądarki (renderowanie JS) z regulowanym opóźnieniem radzi sobie z wolno ładującymi się cenami.
+• Historia cen i wykresy — automatyczne wykresy zmian, statystyki min./maks./start oraz eksport CSV.
+• Oszczędność baterii i transferu — inteligentne sprawdzanie (rzadsze przy braku zmian), własne dni i godziny dla każdej strony, tryb snu, tylko Wi-Fi i pamięć podręczna HTTP ETag / 304.
+• Zaawansowana sieć — tryb komputerowy, własne nagłówki HTTP/cookies i proxy HTTP/SOCKS5 per strona.
+• Bezpieczeństwo i kopie — blokada biometryczna z ochroną ekranu, szyfrowanie Android Keystore (AES-256-GCM) i kopie zapasowe AES-256.
+• Nowoczesny interfejs — Material 3 Expressive, motywy jasny, ciemny i czysty OLED, widok dwupanelowy na tablety oraz widżet.

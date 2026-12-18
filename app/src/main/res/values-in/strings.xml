@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingQuantity,UnusedQuantity">
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_add">Tambah</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_refresh">Periksa</string>
+    <string name="action_clear">Bersihkan</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_share_changes">Bagikan perubahan</string>
+    <string name="action_share_history">Bagikan riwayat</string>
+    <string name="action_share_statistics">Bagikan statistik</string>
+    <string name="action_share_price">Bagikan harga</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_restore">Pulihkan</string>
+    <string name="action_unlock">Buka kunci</string>
+    <string name="action_select_all">Pilih semua</string>
+    <string name="action_deselect_all">Batal pilih</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="action_pause">Jeda</string>
+    <string name="action_resume">Lanjutkan</string>
+    <string name="action_check_now">Periksa</string>
+    <string name="action_mark_read">Tandai dibaca</string>
+    <string name="action_open_site">Buka</string>
+    <string name="action_add_site_cta">Tambah situs</string>
+    <string name="action_copy_link">Salin tautan</string>
+    <string name="toast_link_copied">Tautan disalin ke papan klip</string>
+    <string name="action_expand_all">Perluas semua</string>
+    <string name="action_collapse_all">Ciutkan semua</string>
+    <string name="action_search_by_text">Pencarian teks</string>
+    <string name="action_collapse_search">Sembunyikan cari</string>
+    <string name="error">Kesalahan</string>
+    <string name="advanced">Koneksi</string>
+    <string name="parameters">Parameter</string>
+    <string name="pinned">Disematkan</string>
+    <string name="just_now">Baru saja</string>
+    <string name="today">Hari ini</string>
+    <string name="yesterday">Kemarin</string>
+    <string name="general_category">Umum</string>
+    <string name="minutes_short">mnt</string>
+    <string name="hours_short">jam</string>
+    <string name="seconds_short">dtk</string>
+    <string name="ms_unit">ms</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">Sen–Jum</string>
+    <string name="days_sat_sun">Sab–Min</string>
+    <string name="schedule_daily">Setiap hari</string>
+    <string name="schedule_weekdays">Hari kerja (Sen–Jum)</string>
+    <string name="schedule_weekend">Akhir pekan (Sab–Min)</string>
+    <string name="schedule_selected_days">Hari yang dipilih</string>
+    <string name="label_schedule_days">Hari dalam seminggu</string>
+    <string name="label_schedule_hours">Jam dalam sehari</string>
+    <string name="schedule_mode_groups">Grup hari</string>
+    <string name="schedule_mode_individual">Hari terpisah</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15 mnt</string>
+    <string name="interval_30_min">30 mnt</string>
+    <string name="interval_1_hr">1 jam</string>
+    <string name="interval_2_hr">2 jam</string>
+    <string name="interval_4_hr">4 jam</string>
+    <string name="interval_12_hr">12 jam</string>
+    <string name="interval_24_hr">24 jam</string>
+    <string name="label_interval_short">Cek otomatis</string>
+    <string name="interval_custom">Kustom</string>
+    <string name="label_adaptive_short">Cek cerdas</string>
+    <string name="label_custom_schedule_short">Jadwal khusus</string>
+    <string name="interval_picker_hint">Pemilihan interval pemeriksaan</string>
+    <string name="interval_custom_minutes_hint">15 mnt atau lebih</string>
+    <string name="custom_schedule_picker_hint">Pemilihan hari dan jam untuk memeriksa situs</string>
+    <string name="custom_schedule_zero_window_warning">Jam mulai dan selesai yang sama membuat jendela pemeriksaan nol</string>
+    <string name="retention_7_days">7 hari</string>
+    <string name="retention_30_days">30 hari</string>
+    <string name="retention_90_days">90 hari</string>
+    <string name="retention_180_days">180 hari</string>
+    <string name="retention_365_days">365 hari</string>
+    <string name="retention_unlimited">Tanpa batas</string>
+    <string name="backup_interval_1_day">1 hari</string>
+    <string name="backup_interval_3_days">3 hari</string>
+    <string name="backup_interval_7_days">7 hari</string>
+    <string name="backup_interval_30_days">30 hari</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">Situs</string>
+    <string name="title_settings">Setelan</string>
+    <string name="title_new_site">Tambah</string>
+    <string name="title_edit_site">Edit</string>
+    <string name="title_change_history">Riwayat perubahan</string>
+
+    <!-- Section Headers & Help Hints -->
+    <string name="section_site">Situs</string>
+    <string name="section_organization">Organisasi</string>
+    <string name="label_group">Folder</string>
+    <string name="label_tag">Label</string>
+    <string name="label_new_group">Buat folder</string>
+    <string name="group_picker_hint">Pemilihan atau pembuatan folder</string>
+    <string name="tag_picker_hint">Pemilihan lencana prioritas</string>
+    <string name="section_schedule">Jadwal</string>
+    <string name="section_filters">Filter</string>
+    <string name="section_condition">Kondisi</string>
+    <string name="section_service">Layanan</string>
+    <string name="section_power">Baterai</string>
+    <string name="section_notifications_title">Notifikasi</string>
+    <string name="settings_device_notifications_title">Perangkat</string>
+    <string name="section_interface">Antarmuka</string>
+    <string name="section_security_title">Keamanan</string>
+    <string name="section_storage">Penyimpanan</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">Situs</string>
+    <string name="tab_add">Tambah</string>
+    <string name="tab_settings">Setelan</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">Tanpa label</string>
+    <string name="color_tag_red">Kritis</string>
+    <string name="color_tag_yellow">Tinggi</string>
+    <string name="color_tag_blue">Sedang</string>
+    <string name="color_tag_green">Rendah</string>
+    <string name="color_tag_purple">Khusus</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">Label situs di daftar Anda. Jika dikosongkan, judul halaman diambil otomatis.</string>
+    <string name="form_site_url_desc">Tautan halaman web yang akan dipantau aplikasi untuk pembaruan.</string>
+    <string name="form_group_desc">Mengelompokkan situs sejenis ke dalam folder agar halaman \"Situs\" tetap rapi.</string>
+    <string name="form_tag_desc">Lencana warna prioritas untuk mengenali situs penting dengan cepat di daftar Anda.</string>
+    <string name="form_interval_desc">Seberapa sering aplikasi memeriksa pembaruan pada situs ini secara otomatis.</string>
+    <string name="form_adaptive_desc">Hemat baterai: situs yang lama tidak berubah diperiksa lebih jarang (minimal sekali sehari) dan kembali normal setelah ada pembaruan.</string>
+    <string name="form_custom_schedule_desc">Menjalankan pemeriksaan hanya pada hari dan jam yang dipilih.</string>
+    <string name="form_filter_track_desc">Memantau hanya blok terpilih di halaman (seperti harga atau daftar) alih-alih seluruh situs.</string>
+    <string name="form_filter_ignore_desc">Melewati blok pengganggu, iklan, stempel waktu, atau frasa tertentu saat pemeriksaan.</string>
+    <string name="form_filter_regex_desc">Mengekstrak hanya bagian teks yang cocok dengan pola — seperti nomor versi, tanggal, atau kode.</string>
+    <string name="form_cond_base_desc">Peringatan untuk pembaruan teks, perubahan judul, atau situs kembali aktif. Aktif secara default jika tidak ada kondisi lain yang dipilih.</string>
+    <string name="form_cond_goods_desc">Melacak diskon, kenaikan harga, dan ketersediaan stok kembali.</string>
+    <string name="form_cond_keywords_desc">Peringatan saat kata target muncul atau hilang dari halaman.</string>
+    <string name="form_cond_numeric_desc">Melacak nilai angka (kurs, peringkat, atau jumlah stok) saat melewati ambang batas atau naik.</string>
+    <string name="form_cond_elements_desc">Peringatan untuk item daftar baru atau file unduhan baru.</string>
+    <string name="form_notify_errors_desc">Peringatan saat situs tidak bisa diakses atau berhenti merespons.</string>
+    <string name="form_js_render_desc">Memuat halaman seperti peramban asli — membantu saat halaman kosong, harga memuat lambat, atau proteksi bot aktif.</string>
+    <string name="form_desktop_desc">Memuat situs web versi desktop penuh alih-alih versi seluler.</string>
+    <string name="form_wayback_desc">Menyimpan snapshot di web.archive.org setiap kali perubahan terdeteksi.</string>
+    <string name="form_headers_desc">Header permintaan tambahan dan cookie untuk halaman yang memerlukan masuk akun.</string>
+    <string name="form_proxy_desc">Memeriksa situs melalui server proxy saat akses dibatasi oleh wilayah atau jaringan.</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">Nama situs</string>
+    <string name="label_group_name">Nama folder</string>
+    <string name="label_url">Alamat situs</string>
+    <string name="label_filter_track">Pantau</string>
+    <string name="label_filter_ignore">Abaikan</string>
+    <string name="label_filter_regex">Pola</string>
+    <string name="filter_not_selected">Belum dipilih</string>
+    <string name="filter_regex_sheet_hint">Pengaturan pola untuk ekstraksi teks yang tepat (Regex)</string>
+    <string name="label_regex_placeholder">cth. v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">Peringatan gagal</string>
+    <string name="label_js_render">Mode peramban</string>
+    <string name="label_wayback_machine">Arsip otomatis</string>
+    <string name="label_http_headers">Header HTTP</string>
+    <string name="http_headers_sheet_hint">Pengaturan header permintaan dan cookie untuk halaman terlindungi</string>
+    <string name="label_proxy_server">Proxy</string>
+    <string name="filter_track_sheet_hint">Pengaturan area halaman untuk dipantau</string>
+    <string name="track_empty_title">Belum ada area pantauan yang dipilih</string>
+    <string name="track_empty_desc">Blok yang ditambahkan di atas atau dipilih di situs akan muncul di sini sebagai kartu. Tanpa aturan, seluruh halaman dipantau</string>
+    <string name="track_full_page_card_title">Halaman penuh (selektor belum diatur)</string>
+    <string name="filter_ignore_sheet_hint">Pengaturan area halaman atau kata untuk dilewati</string>
+    <string name="action_pick_on_site">Pilih di situs</string>
+    <string name="action_test_extraction_short">Cek konten</string>
+    <string name="extraction_preview_title">Teks ditemukan</string>
+    <string name="extraction_result_empty">Tidak ada teks ditemukan di area yang dipilih</string>
+    <string name="regex_no_matches">Tidak ada kecocokan untuk pola ini</string>
+    <string name="regex_invalid_pattern">Sintaks pola Regex tidak valid</string>
+    <string name="label_css_track">Apa yang dipantau</string>
+    <string name="label_css_ignore">Area atau kata untuk dilewati</string>
+    <string name="condition_hint_base">Kondisi teks, judul, dan ketersediaan situs</string>
+    <string name="condition_hint_goods">Pilihan kondisi harga dan stok</string>
+    <string name="condition_hint_keywords">Pengaturan kata kunci untuk dipantau (dipisah koma)</string>
+    <string name="condition_hint_numeric">Pengaturan kondisi angka untuk halaman</string>
+    <string name="condition_hint_elements">Pilihan kondisi item daftar dan file baru</string>
+    <string name="threshold_less_placeholder">Kurang dari (cth. 25)</string>
+    <string name="threshold_greater_placeholder">Lebih dari (cth. 100)</string>
+    <string name="condition_group_base">Perubahan teks</string>
+    <string name="condition_group_goods">Harga &amp; stok</string>
+    <string name="condition_group_keywords">Kata kunci</string>
+    <string name="condition_group_numeric">Angka</string>
+    <string name="condition_group_elements">Daftar &amp; file</string>
+    <string name="trigger_name_page_available">Situs kembali online</string>
+    <string name="notif_page_available">Situs kembali online!</string>
+    <string name="trigger_name_any_change">Semua perubahan</string>
+    <string name="trigger_name_title">Perubahan judul</string>
+    <string name="trigger_name_stock">Status stok</string>
+    <string name="trigger_name_price_drop">Penurunan harga</string>
+    <string name="trigger_name_price_increase">Kenaikan harga</string>
+    <string name="trigger_name_price_any_change">Perubahan harga</string>
+    <string name="trigger_name_keyword_appeared">Kata ditambahkan</string>
+    <string name="trigger_name_keyword_disappeared">Kata dihapus</string>
+    <string name="trigger_name_numeric_less">Kurang dari</string>
+    <string name="trigger_name_numeric_greater">Lebih dari</string>
+    <string name="trigger_name_numeric_increased">Angka naik</string>
+    <string name="trigger_name_item_count">Jumlah item daftar</string>
+    <string name="trigger_name_new_file">File baru</string>
+    <string name="label_desktop_mode_short">Versi desktop</string>
+    <string name="label_custom_headers_placeholder">cth. Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">Area atau kata untuk dilewati wajib diisi</string>
+    <string name="ignore_check_summary">Cocok %1$d dari %2$d</string>
+    <string name="ignore_rules_header">Aturan • %1$d</string>
+    <string name="ignore_empty_title">Belum ada aturan abaikan</string>
+    <string name="ignore_empty_desc">Blok atau kata yang ditambahkan di atas atau dipilih di situs akan muncul di sini sebagai kartu</string>
+    <string name="ignore_rule_not_found">Tidak ditemukan</string>
+    <string name="ignore_rule_phrase_too_short">Minimal 2 karakter</string>
+    <string name="error_webview_proxy_socks_auth">Proxy SOCKS5 dengan nama pengguna dan kata sandi tidak didukung di mode peramban</string>
+    <string name="error_webview_proxy_unsupported">Perutean proxy di mode peramban tidak didukung oleh WebView pada perangkat ini</string>
+    <string name="label_select_element">Pemilihan area</string>
+    <string name="title_group_editing">Folder</string>
+    <string name="group_editing_sheet_hint">Pengaturan parameter untuk situs di folder ini</string>
+    <string name="label_sites_auto_check">Cek otomatis situs</string>
+    <string name="title_batch_mode">Pilihan</string>
+    <string name="title_selected_sites">Situs terpilih</string>
+    <string name="batch_editing_sheet_hint">Pengaturan parameter untuk situs yang dipilih</string>
+    <string name="visual_selector_selected_count">Dipilih: %1$d</string>
+    <string name="visual_selector_only_this">Hanya ini (1)</string>
+    <string name="visual_selector_similar_count">Serupa (%1$d)</string>
+    <string name="visual_selector_hint">Menyentuh blok pada halaman akan menyorotnya</string>
+    <string name="visual_selector_multi_hint">Menyentuh blok akan menyorotnya. Beberapa blok dapat ditambahkan dalam satu sesi</string>
+    <string name="visual_selector_save_count">Simpan (%1$d)</string>
+    <string name="visual_selector_queued_count">Antrean: %1$d</string>
+    <string name="visual_selector_reset">Reset</string>
+    <string name="visual_selector_expand_parent">Perluas</string>
+    <string name="visual_selector_narrow_child">Persempit</string>
+    <string name="visual_selector_hide">Sembunyikan</string>
+    <string name="visual_selector_mode_select">Pilih</string>
+    <string name="visual_selector_mode_browse">Jelajah</string>
+    <string name="visual_selector_browse_hint">Mode interaktif: banner dapat ditutup, halaman digulir, atau akun masuk</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">Cari</string>
+    <string name="search_filters_reset">Hapus filter</string>
+    <string name="search_criteria_reset_all">Hapus pencarian</string>
+    <string name="filter_unchanged">Tidak berubah</string>
+    <string name="filter_regex_short">Pola</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="other">Ditemukan %1$d situs</item>
+    </plurals>
+    <string name="search_placeholder_short">Nama, alamat, atau folder</string>
+    <string name="search_no_results">Situs tidak ditemukan</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">Sakelar utama untuk mengaktifkan atau menonaktifkan cek otomatis bagi semua situs.</string>
+    <string name="settings_sleep_mode_desc">Menjeda cek otomatis situs selama waktu tertentu dalam sehari. Aktif saat cek otomatis situs diaktifkan.</string>
+    <string name="settings_wifi_only_desc">Menjalankan cek otomatis situs melalui Wi-Fi saja untuk menghemat data seluler. Aktif saat cek otomatis situs diaktifkan.</string>
+    <string name="settings_device_notifications_desc">Menerima notifikasi sistem di perangkat ini untuk perubahan dan kesalahan situs, dengan suara dan prioritas khusus.</string>
+    <string name="settings_telegram_desc">Mengirim peringatan perubahan situs ke obrolan Telegram Anda melalui bot Anda sendiri.</string>
+    <string name="settings_webhook_desc">Mengirim peringatan perubahan situs ke Discord, Slack, atau layanan Anda sendiri.</string>
+    <string name="settings_theme_desc">Memilih tema aplikasi (sistem, terang, gelap, atau OLED) dengan penyesuaian otomatis ke palet warna sistem (kecuali OLED).</string>
+    <string name="settings_language_desc">Mengubah bahasa aplikasi secara terpisah dari bahasa sistem perangkat Anda.</string>
+    <string name="settings_sort_desc">Mengatur urutan folder dan situs di halaman \"Situs\".</string>
+    <string name="settings_battery_low_desc">Menjeda cek otomatis situs sementara saat baterai turun di bawah 15%.</string>
+    <string name="settings_battery_unrestricted_desc">Membiarkan aplikasi berjalan tanpa mode tidur sistem agar cek otomatis situs tiba tanpa tertunda.</string>
+    <string name="settings_biometric_desc">Melindungi akses aplikasi dengan biometrik atau PIN perangkat Anda.</string>
+    <string name="settings_screen_protection_desc">Memblokir tangkapan layar dan menyembunyikan konten aplikasi di aplikasi terbaru. Aktif saat kunci biometrik diaktifkan.</string>
+    <string name="settings_history_retention_desc">Pembersihan otomatis riwayat perubahan situs lama untuk menghemat penyimpanan perangkat.</string>
+    <string name="settings_auto_backup_desc">Pencadangan berkala situs dan riwayat perubahan ke penyimpanan internal (menyimpan 5 file terbaru).</string>
+    <string name="settings_auto_backup_dialog_hint">Frekuensi cadangan ke Documents/Mutate dan enkripsi AES-256</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">Cek otomatis situs</string>
+    <string name="settings_battery_open_manual">Pengaturan baterai harus dibuka secara manual</string>
+    <string name="settings_wifi_only">Hanya Wi-Fi</string>
+    <string name="settings_battery_low">Hemat daya</string>
+    <string name="settings_battery_unrestricted">Tanpa batasan</string>
+    <string name="settings_biometric">Biometrik</string>
+    <string name="settings_screen_protection">Proteksi layar</string>
+    <string name="settings_biometric_setup">Biometrik belum diatur pada perangkat</string>
+    <string name="settings_biometric_enabled_toast">Kunci biometrik diaktifkan</string>
+    <string name="settings_biometric_disabled_toast">Kunci biometrik dinonaktifkan</string>
+    <string name="settings_sounds_system_val">Sistem</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">Terhubung</string>
+    <string name="settings_telegram_dialog_hint">Pengaturan bot untuk mengirim peringatan perubahan situs</string>
+    <string name="settings_webhook_dialog_hint">Pengaturan URL untuk mengirim peringatan perubahan situs</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">Pesan berhasil dikirim ke Telegram</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; Pesan uji coba. Integrasi Telegram berhasil dikonfigurasi.</string>
+    <string name="settings_telegram_empty">Bot Token dan Chat ID wajib diisi</string>
+    <string name="settings_telegram_error">Kesalahan Telegram: %1$s</string>
+    <string name="settings_webhook_ok">Webhook berhasil</string>
+    <string name="settings_webhook_error">Kesalahan Webhook: %1$s</string>
+    <string name="settings_webhook_empty">URL Webhook wajib diisi</string>
+    <string name="settings_webhook_test_site">Situs uji coba</string>
+    <string name="settings_webhook_test_summary">Panggilan Webhook uji coba dari Mutate</string>
+    <string name="settings_sleep_mode">Mode tidur</string>
+    <string name="settings_history_retention">Riwayat</string>
+    <string name="settings_auto_backup">Cadangan otomatis</string>
+    <string name="settings_export_action">Ekspor</string>
+    <string name="settings_export_action_sub">Menyimpan file cadangan berisi situs dan riwayat perubahan ke penyimpanan internal.</string>
+    <string name="settings_import_action">Impor</string>
+    <string name="settings_import_action_sub">Memulihkan situs dan riwayat perubahan dari file cadangan yang disimpan sebelumnya.</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_sort">Urutan</string>
+    <string name="settings_test_connection">Uji koneksi</string>
+    <string name="settings_auto_backup_dialog_title">Cadangan otomatis</string>
+    <string name="settings_theme_picker_hint">Pemilihan warna antarmuka aplikasi</string>
+    <string name="settings_lang_picker_hint">Pemilihan bahasa antarmuka aplikasi</string>
+    <string name="settings_sort_picker_hint">Pemilihan urutan folder dan situs di halaman \"Situs\"</string>
+    <string name="settings_retention_picker_hint">Pemilihan penyimpanan riwayat perubahan situs</string>
+
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">Berdasarkan urutan tambah</string>
+    <string name="sort_by_time">Berdasarkan waktu pembaruan</string>
+    <string name="sort_alpha">Berdasarkan abjad</string>
+    <string name="settings_widget_background">Widget</string>
+    <string name="settings_widget_bg_desc">Menyesuaikan transparansi latar belakang widget di layar utama Anda.</string>
+    <string name="settings_widget_bg_picker_hint">Pemilihan latar belakang widget</string>
+    <string name="widget_bg_standard">Standar</string>
+    <string name="widget_bg_translucent">Translusen</string>
+    <string name="widget_bg_transparent">Transparan</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">%1$s – %2$s</string>
+    <string name="label_sleep_start">Mulai</string>
+    <string name="label_sleep_end">Selesai</string>
+    <string name="settings_sleep_dialog_hint">Pemilihan jam untuk menjeda cek otomatis situs</string>
+    <string name="settings_battery_restore_hint">Untuk memulihkan mode standar: \"Dioptimalkan\"</string>
+    <string name="settings_battery_unrestricted_hint">Ketuk teks \"Izinkan penggunaan latar belakang\" (atau Baterai) → Tanpa batasan</string>
+    <string name="settings_retention_last_50_val">50 salinan terakhir</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="share_csv_history_title">Riwayat perubahan: %1$s</string>
+    <string name="share_csv_price_title">Riwayat harga: %1$s</string>
+    <string name="section_proxy_hint">Pengaturan server proxy kustom untuk akses yang dibatasi</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">Alamat server (IP atau domain)</string>
+    <string name="label_proxy_port">Port</string>
+    <string name="label_proxy_username">Nama pengguna</string>
+    <string name="label_proxy_password">Kata sandi</string>
+    <string name="error_proxy_host_required">Alamat proxy wajib diisi</string>
+    <string name="error_proxy_port_invalid">Port valid: 1–65535</string>
+    <string name="error_headers_required">Header HTTP wajib diisi</string>
+    <string name="error_headers_format">Format: Nama: Nilai</string>
+    <string name="label_webhook_url_placeholder">URL Webhook</string>
+    <string name="settings_webhook_http_warning">Koneksi HTTP tidak terenkripsi. Hanya disarankan untuk jaringan lokal (LAN); gunakan HTTPS melalui internet.</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">Periksa situs</string>
+    <string name="site_delete">Hapus</string>
+    <string name="site_delete_confirm">Hapus?</string>
+    <string name="site_delete_selected_history_desc">Semua riwayat perubahan untuk situs ini juga akan dihapus.</string>
+    <string name="site_stop_tracking_confirm">\"%1$s\" dan riwayat perubahannya akan dihapus.</string>
+    <string name="site_selected_count">Dipilih: %1$d</string>
+    <string name="site_price_analytics">Riwayat harga</string>
+    <string name="site_inspector">Lihat konten</string>
+    <string name="site_clear_history">Hapus riwayat</string>
+    <string name="site_clear_history_dialog_title">Hapus riwayat?</string>
+    <string name="site_clear_history_confirm">Semua salinan tersimpan untuk \"%1$s\" akan dihapus.</string>
+    <string name="no_sites">Belum ada situs yang ditambahkan</string>
+    <string name="no_sites_desc">Halaman untuk memantau pembaruan konten, penurunan harga, dan stok akan muncul di sini</string>
+    <string name="detail_pane_empty_title">Belum ada situs dipilih</string>
+    <string name="detail_pane_empty_desc">Perubahan, riwayat, dan statistik pemeriksaan akan muncul di sini</string>
+    <string name="status_not_checked_yet">Belum diperiksa</string>
+    <string name="status_badge_paused">jeda</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_changed">Berubah</string>
+    <string name="status_checked">Diperiksa</string>
+    <string name="status_paused">Dijeda</string>
+    <string name="status_checked_at">Diperiksa %1$s</string>
+    <string name="status_changed_at">Berubah %1$s</string>
+    <string name="status_paused_since">Dijeda sejak %1$s</string>
+    <string name="status_error_since">%1$s sejak %2$s</string>
+    <string name="action_unpin_site">Lepas sematan</string>
+    <string name="action_pin_site">Sematkan di daftar</string>
+    <string name="action_pause_tracking">Jeda cek otomatis</string>
+    <string name="action_resume_tracking">Lanjutkan cek otomatis</string>
+    <string name="action_edit">Edit</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">Cache (304): Konten tidak berubah</string>
+    <string name="diff_added_short">Ditambahkan (+%1$d)</string>
+    <string name="diff_removed_short">Dihapus (-%1$d)</string>
+    <string name="trigger_title">Perubahan judul</string>
+    <string name="diff_added_content">Konten baru ditambahkan (+%1$d)</string>
+    <string name="diff_removed_content">Konten diperbarui (-%1$d)</string>
+    <string name="diff_changes_detected">Perubahan terdeteksi pada halaman</string>
+    <string name="history_empty">Belum ada snapshot perubahan.</string>
+    <string name="history_search_archive">Cari di web.archive.org</string>
+    <string name="history_internet_archive">Internet Archive</string>
+    <string name="price_not_recorded">Harga pada halaman belum tercatat.</string>
+    <string name="price_not_found">Harga tidak ditemukan</string>
+    <string name="price_detected">Harga ditemukan: %1$s</string>
+    <string name="price_current">Harga saat ini</string>
+    <string name="price_current_value">Harga saat ini: %1$s</string>
+    <string name="price_timeline">Riwayat harga</string>
+    <string name="price_stable">Tidak ada fluktuasi</string>
+    <string name="price_discount">Diskon</string>
+    <string name="price_increase">Kenaikan harga</string>
+    <string name="price_report_title">Riwayat harga: %1$s</string>
+    <string name="price_share">Bagikan harga: %1$s</string>
+    <string name="stock_in_stock">Tersedia</string>
+    <string name="stock_out_of_stock">Stok habis</string>
+    <string name="stock_preorder">Pre-order / Segera hadir</string>
+    <string name="stock_unknown">Status stok tidak diketahui</string>
+    <string name="stock_status_label">Stok: %1$s</string>
+    <string name="extracted_number">Angka ditemukan: %1$s</string>
+    <string name="number_not_found">Angka tidak ditemukan di halaman</string>
+    <string name="request_error">Kesalahan permintaan</string>
+    <string name="http_ok">Berhasil (%1$d)</string>
+    <string name="status_code_ok">Berhasil (%1$d)</string>
+    <string name="status_code_error_generic">Kesalahan (%1$d)</string>
+    <string name="status_code_400">Permintaan buruk (400)</string>
+    <string name="status_code_401">Perlu masuk akun (401)</string>
+    <string name="status_code_403">Akses ditolak (403)</string>
+    <string name="status_code_404">Tidak ditemukan (404)</string>
+    <string name="status_code_408">Waktu habis (408)</string>
+    <string name="status_code_429">Terlalu banyak permintaan (429)</string>
+    <string name="status_code_500">Kesalahan server (500)</string>
+    <string name="status_code_502">Kesalahan server (502)</string>
+    <string name="status_code_503">Tidak tersedia (503)</string>
+    <string name="status_code_504">Waktu habis (504)</string>
+    <string name="status_tile_ok">OK (%1$d)</string>
+    <string name="status_tile_error">Gagal (%1$d)</string>
+    <string name="list_items_found">Item dalam daftar: %1$d</string>
+    <string name="files_found_count">File ditemukan: %1$d</string>
+    <string name="files_not_found">Tidak ada file unduhan yang ditemukan</string>
+    <string name="history_filter_all">Semua</string>
+    <string name="history_filter_7d">7 hr</string>
+    <string name="history_filter_30d">30 hr</string>
+    <string name="history_filter_90d">90 hr</string>
+    <string name="history_empty_filter">Tidak ada catatan perubahan untuk periode yang dipilih</string>
+    <string name="history_empty_desc">Snapshot akan disimpan di sini secara otomatis setiap kali perubahan muncul di halaman.</string>
+    <string name="history_archive_copy">Snapshot arsip</string>
+    <string name="history_added_title">Ditambahkan +%1$d</string>
+    <string name="history_removed_title">Dihapus -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">%1$d mnt lalu</string>
+    <string name="time_hr_ago">%1$d jam lalu</string>
+    <string name="report_date">Tanggal laporan: %1$s</string>
+    <string name="widget_no_new_changes">Tidak ada perubahan baru terdeteksi</string>
+    <string name="widget_monitoring_disabled">Pemeriksaan nonaktif</string>
+    <string name="status_service_sleep">Mode tidur hingga %1$02d:00</string>
+    <string name="status_service_disabled">Nonaktif</string>
+    <string name="status_service_wifi_only">Hanya Wi-Fi</string>
+    <string name="status_service_waiting_wifi">Menunggu Wi-Fi</string>
+    <string name="summary_unchanged_304">Cache (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">Diskon dan ketersediaan barang</string>
+    <string name="notif_channel_deals_desc">Notifikasi untuk penurunan harga dan barang tersedia kembali</string>
+    <string name="notif_channel_updates">Pembaruan situs dan berita</string>
+    <string name="notif_channel_updates_desc">Notifikasi untuk konten baru dan perubahan halaman</string>
+    <string name="notif_channel_errors">Kesalahan koneksi dan pemantauan</string>
+    <string name="notif_channel_errors_desc">Informasi tentang gangguan jaringan atau ketersediaan server</string>
+    <string name="notif_mutate_site_changes">Mutate: Perubahan situs</string>
+    <string name="notif_locked_public_text">Aktivitas baru (detail disembunyikan)</string>
+    <string name="notif_error_page">Kesalahan: %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">Masuk</string>
+    <string name="lock_confirm_identity">Konfirmasi identitas Anda untuk membuka aplikasi</string>
+    <string name="lock_biometric_unavailable">Kunci layar atau biometrik tidak tersedia di perangkat ini. Setelan keamanan harus dikonfigurasi sebelum membuka kunci.</string>
+    <string name="lock_open_security_settings">Setelan keamanan</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">Gagal menyimpan file</string>
+    <string name="error_encryption_failed">Gagal mengenkripsi data sensitif</string>
+    <string name="error_decryption_failed">Gagal mendekripsi kredensial tersimpan</string>
+    <string name="backup_invalid_format">Format file tidak valid</string>
+    <string name="share_generated_by">Dihasilkan oleh Mutate</string>
+    <string name="share_could_not_open">Tidak dapat membuka menu bagikan</string>
+    <string name="share_could_not_open_link">Tidak dapat membuka tautan</string>
+    <string name="share_could_not_open_browser">Tidak dapat membuka peramban</string>
+    <string name="share_history">Bagikan riwayat: %1$s</string>
+    <string name="share_changes">Bagikan perubahan: %1$s</string>
+    <string name="share_analytics">Bagikan statistik: %1$s</string>
+    <string name="share_history_report_title">Riwayat perubahan: %1$s</string>
+    <string name="share_changes_report_title">Perubahan situs: %1$s</string>
+    <string name="share_link_line">Tautan: %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;Rincian perubahan:&lt;/b&gt;</string>
+
+    <string name="action_export_database">Ekspor</string>
+    <string name="backup_export_dialog_title">Ekspor</string>
+    <string name="backup_export_dialog_hint">Menyimpan ke Documents/Mutate dan enkripsi AES-256</string>
+    <string name="backup_protect_password">Proteksi kata sandi</string>
+    <string name="backup_unencrypted_warning">Tanpa kata sandi, file disimpan tanpa enkripsi di penyimpanan bersama, dan kredensial proxy serta header HTTP dikecualikan demi keamanan.</string>
+    <string name="backup_password_placeholder">Kata sandi</string>
+    <string name="backup_error_empty_password">Kata sandi wajib diisi</string>
+    <string name="backup_import_password_title">Kata sandi</string>
+    <string name="backup_import_password_hint">File ini dienkripsi dengan AES-256</string>
+    <string name="backup_action_decrypt_import">Impor</string>
+    <string name="backup_error_wrong_password">Kata sandi salah atau file rusak</string>
+    <string name="backup_saved_title">Cadangan tersimpan</string>
+    <string name="backup_saved_to_folder">Penyimpanan internal ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">Membuat cadangan…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">Riwayat dibersihkan</string>
+    <string name="event_page_activated">Pemeriksaan dilanjutkan</string>
+    <string name="event_page_paused">Pemeriksaan dijeda</string>
+    <string name="event_page_pinned">Disematkan di daftar</string>
+    <string name="event_page_unpinned">Sematan dilepas dari daftar</string>
+    <string name="event_no_active_pages">Tidak ada situs aktif</string>
+    <string name="event_page_changed">Perubahan ditemukan</string>
+    <string name="event_page_error">Kesalahan pemeriksaan: %1$s</string>
+    <string name="event_batch_result_changed">Perubahan ditemukan: %1$d</string>
+    <string name="event_batch_result_no_changes">Pemeriksaan selesai: tidak ada perubahan</string>
+    <string name="event_batch_result_failed">Kesalahan pemeriksaan: %1$d</string>
+    <string name="event_batch_result_mixed">Perubahan: %1$d, kesalahan: %2$d</string>
+    <string name="event_page_checked_ok">Tidak ada perubahan</string>
+    <string name="event_connection_error">Kesalahan koneksi</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">Pemilihan waktu tunggu untuk pemuatan halaman</string>
+    <string name="js_delay_sub_val">Tunggu: %1$d dtk</string>
+    <string name="js_delay_seconds">%1$d dtk</string>
+    <string name="sensitivity_words_5">Mulai 5 kata</string>
+    <string name="sensitivity_words_20">Mulai 20 kata</string>
+    <string name="trigger_name_any_change_words_5">Perubahan mulai 5 kata</string>
+    <string name="trigger_name_any_change_words_20">Perubahan mulai 20 kata</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">Alamat situs wajib diisi</string>
+    <string name="error_invalid_url_format">Alamat situs tidak valid</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">Tidak dapat menemukan host (DNS/offline): %1$s</string>
+    <string name="error_timeout">Server tidak merespons tepat waktu (waktu habis)</string>
+    <string name="error_cloudflare">Proteksi bot aktif (Cloudflare / CAPTCHA)</string>
+    <string name="error_ssl">Kesalahan keamanan sertifikat SSL</string>
+    <string name="error_http">Kesalahan server HTTP %1$d: %2$s</string>
+    <string name="error_http_code">Kesalahan server HTTP (%1$d)</string>
+    <string name="error_empty_page">Halaman kosong diterima</string>
+    <string name="error_http_400">Permintaan tidak valid (400)</string>
+    <string name="error_http_401">Perlu masuk akun (401)</string>
+    <string name="error_http_403">Akses ditolak (403)</string>
+    <string name="error_http_404">Halaman tidak ditemukan (404)</string>
+    <string name="error_http_408">Waktu permintaan habis (408)</string>
+    <string name="error_http_429">Terlalu banyak permintaan, dibatasi (429)</string>
+    <string name="error_http_500">Kesalahan internal server (500)</string>
+    <string name="error_http_502">Server tidak tersedia (Bad Gateway 502)</string>
+    <string name="error_http_503">Layanan kelebihan beban (503)</string>
+    <string name="error_http_504">Waktu gateway habis (504)</string>
+    <string name="error_page_too_large">Ukuran halaman melebihi batas 5 MB</string>
+    <string name="error_unsupported_content_type">Jenis konten tidak didukung (bukan teks)</string>
+    <string name="error_connection_reset">Koneksi terputus oleh server</string>
+    <string name="error_network_io">Kesalahan koneksi jaringan</string>
+    <string name="error_failed_to_load">Gagal memuat halaman</string>
+    <string name="error_unknown_network">Kesalahan jaringan tidak dikenal</string>
+    <string name="error_local_network_permission">Izin akses jaringan lokal diperlukan untuk alamat ini</string>
+
+    <!-- Plurals (Indonesian) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="other">%1$d situs dihapus</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="other">%1$d situs dilanjutkan</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="other">%1$d situs dijeda</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="other">Parameter diperbarui untuk %1$d situs</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="other">%1$d situs diimpor</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="other">Hapus %1$d situs?</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="other">%1$d catatan</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="other">%1$d blok</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="other">%1$d cocok</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">Cari</string>
+    <string name="settings_blocks">Blok</string>
+    <string name="settings_blocks_desc">Mengatur tampilan awal folder dan bagian saat layar dibuka — diciutkan, diperluas, atau dengan petunjuk bantuan.</string>
+    <string name="settings_blocks_picker_hint">Pemilihan status awal folder dan bagian</string>
+    <string name="blocks_state_collapsed">Diciutkan</string>
+    <string name="blocks_state_expanded">Diperluas</string>
+    <string name="blocks_state_expanded_with_help">Diperluas dengan bantuan</string>
+    <string name="status_hint_sleep">Mode tidur hingga %1$02d:00</string>
+    <string name="status_hint_disabled">Pemeriksaan nonaktif</string>
+    <string name="status_hint_wifi_only">Cek otomatis hanya berjalan lewat Wi-Fi</string>
+    <string name="status_hint_waiting_wifi">Menunggu Wi-Fi untuk menjalankan cek otomatis</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">Baru</string>
+    <string name="diff_tab_full_text">Halaman</string>
+    <string name="diff_tab_changes">Perubahan</string>
+    <string name="diff_unchanged_title">Tidak ada perubahan terdeteksi</string>
+    <string name="diff_unchanged_304_desc">Konten tidak berubah. Dikonfirmasi melalui cache server (304) tanpa memakai data.</string>
+    <string name="diff_unchanged_desc">Konten halaman belum berubah sejak pemeriksaan sebelumnya.</string>
+    <plurals name="plurals_words_count">
+        <item quantity="other">%1$d kata</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="other">%1$d karakter</item>
+    </plurals>
+    <string name="diff_content_empty">Tidak dapat membaca teks dari halaman ini. Periksa bagian \"Filter\" atau aktifkan \"Mode peramban\" di setelan situs.</string>
+    <string name="toast_text_copied">Teks disalin ke papan klip</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">Perubahan +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">Tanpa perubahan</string>
+    <string name="inspector_tab_info">Info</string>
+    <string name="inspector_tab_actions">Aksi</string>
+    <string name="inspector_event_result">Hasil</string>
+    <string name="inspector_first_baseline">Dasar tersimpan</string>
+    <string name="inspector_server_response">Respons</string>
+    <string name="inspector_enabled">Aktif</string>
+    <string name="inspector_smart_disabled">Nonaktif</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">Memeriksa…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">Kata kunci</string>
+    <string name="tag_price">Harga</string>
+    <string name="toast_fragment_ignored">Fragmen ditambahkan ke daftar abaikan</string>
+    <string name="action_do_not_track">Abaikan</string>
+    <string name="dialog_do_not_track_title">Abaikan fragmen ini?</string>
+    <string name="dialog_do_not_track_msg">Fragmen \"%1$s\" akan ditambahkan ke daftar abaikan.</string>
+    <string name="dialog_unsaved_shared_title">Data belum disimpan</string>
+    <string name="dialog_unsaved_shared_msg">Ganti parameter saat ini dengan tautan baru?</string>
+    <string name="dialog_unsaved_keep">Pertahankan</string>
+    <string name="dialog_unsaved_replace">Ganti</string>
+    <string name="diff_empty_changes_title">Tidak ada perubahan tercatat</string>
+    <string name="diff_empty_changes_desc">Snapshot awal disimpan. Perbandingan akan muncul setelah perubahan pertama pada halaman.</string>
+    <string name="diff_empty_new_title">Tidak ada konten baru</string>
+    <string name="diff_empty_new_desc">Tidak ada teks baru yang ditambahkan ke halaman pada pemeriksaan terakhir.</string>
+    <string name="diff_content_empty_title">Konten tidak ditemukan</string>
+    <string name="history_empty_title">Log perubahan kosong</string>
+    <string name="price_empty_title">Harga belum terdeteksi</string>
+    <string name="price_empty_desc">Grafik dan riwayat harga akan muncul otomatis setelah harga terdeteksi pada pemeriksaan berikutnya.</string>
+    <string name="keyword_found_in_text">Ditemukan di halaman: \"%1$s\"</string>
+    <string name="keyword_not_found_in_text">Tidak ditemukan di halaman: \"%1$s\"</string>
+    <string name="price_metric_min">Minimum</string>
+    <string name="price_metric_max">Maksimum</string>
+    <string name="price_metric_initial">Awal</string>
+
+    <string name="action_stay">Tetap</string>
+    <string name="dialog_cancel_add_title">Batalkan penambahan?</string>
+    <string name="dialog_cancel_add_msg">Semua data yang dimasukkan akan hilang</string>
+    <string name="dialog_cancel_edit_title">Batalkan pengeditan?</string>
+    <string name="dialog_cancel_edit_msg">Semua perubahan yang belum disimpan akan hilang</string>
+
+    <string name="share_records_count">Catatan: %1$d</string>
+    <string name="share_history_truncated">… [Arsip lengkap tersimpan di aplikasi]</string>
+    <string name="share_last_checked">Pemeriksaan terakhir: %1$s</string>
+    <string name="share_last_changed">Perubahan terakhir: %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">Buat bot melalui @BotFather ↗</string>
+    <string name="settings_telegram_hint_userinfobot">Cari Chat ID melalui @userinfobot ↗</string>
+    <string name="settings_webhook_hint_discord">Cara membuat Webhook Discord ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">Statistik pemeriksaan</string>
+    <string name="site_analytics_activity_title">Aktivitas</string>
+    <string name="site_analytics_total_short">Total</string>
+    <string name="site_analytics_7d_short">7 hari</string>
+    <string name="site_analytics_30d_short">30 hari</string>
+    <string name="site_analytics_status_label">Status</string>
+    <string name="site_analytics_latency_label">Respons</string>
+    <string name="site_analytics_size_label">Ukuran</string>
+    <string name="site_analytics_rhythm">Frekuensi pembaruan</string>
+    <string name="site_analytics_tracking_since">Dipantau selama</string>
+    <string name="site_analytics_today">Hari ini (hari ke-1)</string>
+    <string name="site_analytics_check_interval">Cek otomatis</string>
+    <string name="site_analytics_mode_adaptive">Cerdas</string>
+    <string name="site_analytics_mode_custom">Jadwal khusus</string>
+    <string name="site_analytics_never">Belum ada data</string>
+    <string name="site_analytics_frequency_rare">Pemeriksaan jarang</string>
+    <string name="site_analytics_health_title">Koneksi</string>
+    <string name="share_analytics_title">Statistik pemeriksaan: %1$s</string>
+    <string name="site_analytics_timeline_title">Lini masa &amp; jadwal</string>
+    <string name="site_analytics_last_check">Terakhir diperiksa</string>
+    <string name="site_analytics_last_change">Perubahan terakhir</string>
+    <string name="site_analytics_cache_label">Penghematan data</string>
+    <string name="site_analytics_cache_supported">Didukung (304)</string>
+    <string name="site_analytics_cache_not_supported">Tidak didukung</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="other">~%1$d perubahan / hari</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="other">~%1$d perubahan / minggu</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="other">~%1$d perubahan / bulan</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="other">%1$d hari (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_next">Lanjut</string>
+    <string name="onboarding_start">Mulai</string>
+    <string name="onboarding_step1_title">Selamat datang di Mutate</string>
+    <string name="onboarding_step1_subtitle">Pelacakan otomatis untuk perubahan situs web, harga, dan stok</string>
+    <string name="onboarding_feature_open_title">Open source &amp; Tanpa langganan</string>
+    <string name="onboarding_feature_open_desc">Kode sumber terbuka untuk dilihat di GitHub. Tanpa iklan, pelacak, atau paket berbayar.</string>
+    <string name="onboarding_feature_pro_title">Peralatan profesional</string>
+    <string name="onboarding_feature_pro_desc">Pemilihan area di situs, proxy HTTP/SOCKS5, header HTTP, dan pola Regex.</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100% lokal &amp; privat</string>
+    <string name="onboarding_feature_privacy_desc">Permintaan langsung dari perangkat Anda tanpa server pihak ketiga. Cadangan terenkripsi AES-256.</string>
+    <string name="onboarding_step2_title">Izin sistem</string>
+    <string name="onboarding_step2_subtitle">Diperlukan untuk cek otomatis situs tepat waktu dan pengiriman peringatan</string>
+    <string name="onboarding_action_allow">Izinkan</string>
+    <string name="onboarding_status_allowed">Diizinkan</string>
+    <string name="onboarding_perm_notif_title">Notifikasi</string>
+    <string name="onboarding_perm_notif_desc">Izin menampilkan peringatan untuk pembaruan dan penurunan harga yang terdeteksi.</string>
+    <string name="onboarding_perm_battery_title">Tanpa batasan</string>
+    <string name="onboarding_perm_battery_desc">Membiarkan aplikasi berjalan tanpa tidur baterai sistem agar cek otomatis tepat waktu.</string>
+    <string name="onboarding_step3_title">Siap memantau</string>
+    <string name="onboarding_step3_subtitle">Semua sudah siap — siap untuk situs web pertama yang dipantau</string>
+    <string name="onboarding_tip_add_title">Penambahan cepat</string>
+    <string name="onboarding_tip_add_desc">Tautan dapat ditempel di tab Tambah atau dikirim lewat menu Bagikan langsung dari peramban mana pun.</string>
+    <string name="onboarding_tip_precision_title">Penargetan tepat</string>
+    <string name="onboarding_tip_precision_desc">Blok tertentu (seperti harga atau stok) dapat disorot di halaman, elemen pengganggu diabaikan, atau jadwal khusus diatur.</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">Tentang</string>
+    <string name="about_version">Versi</string>
+    <string name="about_version_desc">Rilis saat ini • Halaman rilis GitHub</string>
+    <string name="about_author_manifest_title">Dari penulis</string>
+    <string name="about_author_manifest_sub">Kisah, misi, dan alasan Mutate gratis.</string>
+    <string name="about_author_manifest_action">Kisah</string>
+    <string name="about_author_manifest_sheet_title">Dari penulis</string>
+    <string name="about_author_manifest_sheet_subtitle">Kisah, misi, dan alasan Mutate gratis</string>
+    <string name="about_author_manifest_text">Saya Serhii, 51 tahun, dari Ukraina Tengah.\n\nSaya membutuhkan alat sederhana untuk memantau perubahan situs web tanpa batasan atau hambatan buatan. Setelah mencari dan tidak menemukan yang terasa tepat, saya memutuskan untuk membangunnya sendiri. Awalnya saya ingin membuat sesuatu yang minimalis, tetapi terbawa suasana — dan begitulah Mutate lahir. Saya membuatnya dengan bantuan kecerdasan buatan. Awalnya terasa kaku, seolah dipahat dengan kapak. Namun langkah demi langkah, ia tumbuh lebih halus, lebih cepat, dan lebih andal. Saya benar-benar menyukainya.\n\nSaya membuatnya untuk diri sendiri, dan sekarang saya senang membagikannya dengan Anda. Mutate berjalan sepenuhnya di perangkat Anda dan sepenuhnya open-source, yang sangat penting bagi saya.\n\nGunakan dengan bebas, tanpa langganan, paywall, atau niat komersial apa pun dari pihak saya. Biarlah ia berguna untuk kebaikan!\n\nSaya sangat bersyukur kepada Tuhan Juruselamat saya dalam nama Tuhan Yesus Kristus, yang memberi saya kekuatan dan ketekunan di antara serangan rudal dan pemadaman listrik untuk menciptakan alat bermakna ini yang dapat saya bagikan dengan gembira.\n\nDamai sejahtera menyertai Anda!\n\nCherkasy, Desember 2026</string>
+    <string name="about_how_it_works">Cara kerja</string>
+    <string name="guide_privacy_title">Privasi &amp; Open Source</string>
+    <string name="guide_privacy_desc">Tanpa iklan, pelacak, atau langganan tersembunyi. Semua permintaan berjalan langsung dari perangkat Anda tanpa server pihak ketiga, dan kode sumber sepenuhnya terbuka serta transparan di GitHub.</string>
+    <string name="about_how_it_works_desc">Prinsip privasi dan tips jelas untuk pelacakan situs yang akurat.</string>
+    <string name="about_how_it_works_sheet_hint">Privasi dan tips bermanfaat untuk pelacakan situs</string>
+    <string name="guide_adaptive_title">Cek cerdas</string>
+    <string name="guide_adaptive_desc">Saat situs lama tidak memiliki pembaruan, aplikasi memeriksanya lebih jarang (hingga sekali sehari) untuk menghemat baterai. Begitu ada pembaruan, interval normal Anda kembali.</string>
+    <string name="guide_selector_title">Pemilihan area situs</string>
+    <string name="guide_selector_desc">Memantau seluruh halaman tidak diperlukan bila hanya harga atau status stok yang penting. Di dalam Filter → Pantau → Pilih di situs, satu atau beberapa blok dapat diantrekan lewat Tambah dan disimpan dalam satu sesi agar banner di sekitarnya diabaikan.</string>
+    <string name="guide_ignore_title">Mengabaikan gangguan dinamis</string>
+    <string name="guide_ignore_desc">Jika peringatan terpicu oleh jam atau penghitung (seperti \"5 menit lalu\"), tombol Abaikan di tab Baru akan melewati fragmen itu pada pemeriksaan berikutnya, atau beberapa blok pengganggu dapat dikecualikan sekaligus lewat Filter → Abaikan → Pilih di situs.</string>
+    <string name="guide_js_title">Situs dinamis &amp; Mode peramban</string>
+    <string name="guide_js_desc">Banyak toko memuat harga secara bertahap setelah dibuka. Jika halaman terbaca kosong, menaikkan waktu tunggu ke 3–5 detik di Koneksi → Mode peramban membantu konten selesai dimuat.</string>
+    <string name="guide_triggers_title">Harga, stok &amp; kondisi</string>
+    <string name="guide_triggers_desc">Bagian Kondisi mengatur peringatan penurunan harga dengan grafik, pemeriksaan stok kembali tersedia, kata kunci target, atau file unduhan baru.</string>
+    <string name="guide_cache_title">Penghematan data</string>
+    <string name="guide_cache_desc">Saat didukung oleh situs, aplikasi hanya memeriksa penanda pembaruan kecil alih-alih mengunduh seluruh halaman, sehingga menghemat data seluler.</string>
+    <string name="about_action_overview">Ringkasan</string>
+    <string name="about_contact_dev">Hubungi pengembang</string>
+    <string name="about_contact_dev_desc">Saluran untuk pertanyaan, kesan, dan ide peningkatan aplikasi.</string>
+    <string name="about_contact_sheet_hint">Pilihan saluran untuk menghubungi penulis aplikasi</string>
+    <string name="about_send_report">Laporkan masalah</string>
+    <string name="about_send_report_desc">Mengirim email ke pengembang beserta diagnostik perangkat otomatis.</string>
+    <string name="about_privacy_policy">Kebijakan privasi</string>
+    <string name="about_privacy_policy_desc">Semua data tetap berada di perangkat Anda — tanpa analitik atau pelacakan sama sekali.</string>
+    <string name="about_report_email_subject">[Mutate Bug Report] v%1$s - %2$s</string>
+    <string name="about_action_contact">Kontak</string>
+    <string name="about_action_report">Laporkan</string>
+    <string name="about_action_view">Lihat</string>
+    <string name="about_feedback_email_subject">[Mutate Feedback &amp; Ide] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">Halo! Jelaskan apa yang terjadi dan cara mereproduksi masalahnya:\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">Halo! Bagikan pendapat, kesan, atau ide Anda untuk menyempurnakan Mutate:\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">Diagnostik sistem (membantu menyelesaikan masalah lebih cepat):</string>
+    <string name="about_email_section_app_info">Informasi aplikasi:</string>
+    <string name="about_email_battery_unrestricted">Tanpa batasan</string>
+    <string name="about_email_battery_optimized">Standar / Dioptimalkan</string>
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">Selektor tidak ditemukan</string>
+    <string name="rule_miss_regex_no_match_short">Pola tidak cocok</string>
+    <string name="rule_miss_regex_invalid_short">Sintaks Regex tidak valid</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">Selektor tidak ditemukan — struktur halaman mungkin berubah</string>
+    <string name="event_regex_no_match">Pola Regex tidak menemukan kecocokan di halaman</string>
+    <string name="event_regex_invalid">Sintaks pola Regex tidak valid</string>
+    <string name="diff_empty_not_checked_title">Belum diperiksa</string>
+    <string name="diff_empty_not_checked_desc">Ketuk Periksa di atas atau tunggu pemeriksaan otomatis terjadwal berikutnya.</string>
+    <string name="diff_empty_offline_title">Tidak ada koneksi</string>
+    <string name="diff_empty_offline_desc">Tidak dapat menjangkau situs. Periksa koneksi internet, DNS, atau alamat situs lalu coba lagi.</string>
+    <string name="diff_empty_blocked_title">Akses diblokir atau dibatasi</string>
+    <string name="diff_empty_blocked_desc">Perlindungan bot (Cloudflare / CAPTCHA) atau batas permintaan memblokir akses. Coba aktifkan mode Browser, perpanjang interval, atau gunakan proxy.</string>
+    <string name="diff_empty_http_error_title">Kesalahan memuat: %1$s</string>
+    <string name="diff_empty_http_error_desc">Server mengembalikan kesalahan. Periksa tautan situs di browser atau coba lagi nanti.</string>
+    <string name="diff_empty_selector_title">Area terpilih tidak ditemukan</string>
+    <string name="diff_empty_selector_desc">Selektor CSS tidak lagi cocok dengan elemen di halaman. Tata letak situs mungkin berubah atau memerlukan mode Browser — perbarui selektor di Filter.</string>
+    <string name="diff_empty_regex_title">Pola tidak menemukan kecocokan</string>
+    <string name="diff_empty_regex_desc">Pola Regex Anda tidak cocok dengan teks apa pun di halaman. Perbarui pola di Filter atau aktifkan mode Browser.</string>
+    <string name="extraction_full_page_empty">Teks terbaca tidak ditemukan di halaman — coba mode Browser (jeda 3–5 dtk) atau periksa Filter</string>
+    <string name="site_analytics_24h_short">24 jam</string>
+    <string name="site_analytics_collecting">Data masih terlalu sedikit</string>
+</resources>

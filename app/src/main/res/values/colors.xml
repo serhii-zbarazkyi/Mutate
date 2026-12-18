@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash screen background for LIGHT THEME -->
+    <color name="splash_background">#FFF2F3F6</color>
+
+    <!-- Notification icon tint -->
+    <color name="widget_icon_tint">#FF1A73E8</color>
+
+    <!-- Text selection action mode background -->
+    <color name="action_mode_bg">#E1ECFD</color>
+
+    <!-- Widget click ripple -->
+    <color name="widget_ripple_color">#331A73E8</color>
+</resources>

@@ -1,0 +1,5 @@
+First release of Mutate!
+• Track price drops (with charts & CSV), restocks, text updates, keywords, numbers, lists, and new files
+• Visual element picker right on the page (Select & Browse modes) + JS Browser mode
+• Smart Check, custom schedules, Sleep Mode, and ETag/304 data saving
+• HTTP/SOCKS5 proxies, Telegram, Webhooks, Wayback Machine, biometrics, and AES-256 backups

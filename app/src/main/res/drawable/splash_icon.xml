@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288"
+    tools:ignore="VectorRaster">
+
+    <!-- Left capsule: Brand Blue -->
+    <path
+        android:strokeColor="#1A73E8"
+        android:strokeWidth="26.0"
+        android:strokeLineCap="round"
+        android:pathData="M 110.0,110.0 L 110.0,178.0" />
+
+    <!-- Center capsule: Brand Red -->
+    <path
+        android:strokeColor="#E53935"
+        android:strokeWidth="26.0"
+        android:strokeLineCap="round"
+        android:pathData="M 144.0,110.0 L 144.0,178.0" />
+
+    <!-- Right capsule: Brand Yellow -->
+    <path
+        android:strokeColor="#FBC02D"
+        android:strokeWidth="26.0"
+        android:strokeLineCap="round"
+        android:pathData="M 178.0,110.0 L 178.0,178.0" />
+
+</vector>

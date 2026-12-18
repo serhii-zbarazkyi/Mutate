@@ -1,0 +1,20 @@
+Schluss mit dem ständigen manuellen Neuladen derselben Tabs. Mutate behält deine wichtigen Webseiten leise im Blick und meldet sich sofort, wenn sich etwas Entscheidendes ändert.
+
+Wofür Mutate im Alltag hilft:
+• Angebote & Shopping — verpasse keinen Preissturz und erfahre sofort, wenn ein Artikel wieder lieferbar ist.
+• Anzeigen, Jobs & Tickets — werde benachrichtigt, sobald neue Einträge oder gesuchte Stichwörter erscheinen.
+• Releases & Dateien — erhalte Hinweise, wenn neue Downloads, Firmware-Updates oder geänderte Texte online gehen.
+• Kurse & Erreichbarkeit — verfolge Zahlenwerte über/unter deinem Schwellenwert oder wenn eine Website wieder erreichbar ist.
+
+Privat, kostenlos & Open Source:
+Mutate läuft direkt auf deinem Smartphone — ohne Konto, Werbung, Tracking-SDKs, Abos oder Entwickler-Server. Abfragen gehen direkt an die von dir gewählten Websites (optionale Telegram-Alerts, Webhooks oder Wayback Machine bleiben aus, bis du sie selbst aktivierst).
+
+Profi-Werkzeuge bei Bedarf:
+• Visuelle Auswahl auf der Website — tippe im integrierten Browser direkt auf den gewünschten Preis oder Block (Auswahl- und Surf-Modus).
+• Rauschfilter — ignoriere Banner, Besucherzähler oder dynamische Phrasen und extrahiere Werte per Regex.
+• Dynamische Seiten — der Browser-Modus (JS-Rendering) mit einstellbarer Wartezeit lädt auch verzögerte Inhalte zuverlässig.
+• Preisverlauf & Diagramme — automatische Sparklines, Min/Max/Start-Werte und CSV-Export.
+• Akku- & Datensparsam — Smart-Check (passt Intervalle bei ruhigen Seiten an), Zeitpläne pro Website, Schlafmodus, Nur-WLAN und HTTP ETag / 304.
+• Netzwerk-Kontrolle — Desktop-Ansicht, eigene HTTP-Header/Cookies und HTTP/SOCKS5-Proxys pro Website.
+• Sicherheit & Backups — biometrische Sperre mit Bildschirmschutz, Android Keystore (AES-256-GCM) und passwortgeschützte AES-256-Backups.
+• Modernes Android-Design — Material 3 Expressive, Hell-, Dunkel- und reines OLED-Design, Tablet-Layout und Homescreen-Widget.

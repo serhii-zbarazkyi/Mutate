@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingQuantity,UnusedQuantity">
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_add">添加</string>
+    <string name="action_delete">删除</string>
+    <string name="action_refresh">检查</string>
+    <string name="action_clear">清除</string>
+    <string name="action_share">分享</string>
+    <string name="action_share_changes">分享改动</string>
+    <string name="action_share_history">分享历史</string>
+    <string name="action_share_statistics">分享统计</string>
+    <string name="action_share_price">分享价格</string>
+    <string name="action_copy">复制</string>
+    <string name="action_restore">恢复</string>
+    <string name="action_unlock">解锁</string>
+    <string name="action_select_all">全选</string>
+    <string name="action_deselect_all">取消全选</string>
+    <string name="action_back">返回</string>
+    <string name="action_undo">撤销</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_resume">恢复</string>
+    <string name="action_check_now">检查</string>
+    <string name="action_mark_read">标记已读</string>
+    <string name="action_open_site">打开</string>
+    <string name="action_add_site_cta">添加网站</string>
+    <string name="action_copy_link">复制链接</string>
+    <string name="toast_link_copied">链接已复制到剪贴板</string>
+    <string name="action_expand_all">全部展开</string>
+    <string name="action_collapse_all">全部折叠</string>
+    <string name="action_search_by_text">文本搜索</string>
+    <string name="action_collapse_search">隐藏搜索</string>
+    <string name="error">错误</string>
+    <string name="advanced">连接</string>
+    <string name="parameters">参数</string>
+    <string name="pinned">已置顶</string>
+    <string name="just_now">刚刚</string>
+    <string name="today">今天</string>
+    <string name="yesterday">昨天</string>
+    <string name="general_category">常规</string>
+    <string name="minutes_short">分钟</string>
+    <string name="hours_short">小时</string>
+    <string name="seconds_short">秒</string>
+    <string name="ms_unit">毫秒</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">周一至周五</string>
+    <string name="days_sat_sun">周六至周日</string>
+    <string name="schedule_daily">每天</string>
+    <string name="schedule_weekdays">工作日 (周一至周五)</string>
+    <string name="schedule_weekend">周末 (周六至周日)</string>
+    <string name="schedule_selected_days">所选日期</string>
+    <string name="label_schedule_days">星期</string>
+    <string name="label_schedule_hours">时段</string>
+    <string name="schedule_mode_groups">日期分组</string>
+    <string name="schedule_mode_individual">单独日期</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15分钟</string>
+    <string name="interval_30_min">30分钟</string>
+    <string name="interval_1_hr">1小时</string>
+    <string name="interval_2_hr">2小时</string>
+    <string name="interval_4_hr">4小时</string>
+    <string name="interval_12_hr">12小时</string>
+    <string name="interval_24_hr">24小时</string>
+    <string name="label_interval_short">自动检查</string>
+    <string name="interval_custom">自定义</string>
+    <string name="label_adaptive_short">智能检查</string>
+    <string name="label_custom_schedule_short">自定义计划</string>
+    <string name="interval_picker_hint">检查间隔选择</string>
+    <string name="interval_custom_minutes_hint">15分钟或以上</string>
+    <string name="custom_schedule_picker_hint">选择网站检查的星期与时段</string>
+    <string name="custom_schedule_zero_window_warning">开始和结束时间相同会创建零时长检查窗口</string>
+    <string name="retention_7_days">7天</string>
+    <string name="retention_30_days">30天</string>
+    <string name="retention_90_days">90天</string>
+    <string name="retention_180_days">180天</string>
+    <string name="retention_365_days">365天</string>
+    <string name="retention_unlimited">无限制</string>
+    <string name="backup_interval_1_day">1天</string>
+    <string name="backup_interval_3_days">3天</string>
+    <string name="backup_interval_7_days">7天</string>
+    <string name="backup_interval_30_days">30天</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">网站</string>
+    <string name="title_settings">设置</string>
+    <string name="title_new_site">添加</string>
+    <string name="title_edit_site">编辑</string>
+    <string name="title_change_history">变更历史</string>
+
+    <!-- Section Headers & Help Hints -->
+    <string name="section_site">网站</string>
+    <string name="section_organization">整理</string>
+    <string name="label_group">文件夹</string>
+    <string name="label_tag">标签</string>
+    <string name="label_new_group">新建文件夹</string>
+    <string name="group_picker_hint">选择或新建文件夹</string>
+    <string name="tag_picker_hint">选择优先级标记</string>
+    <string name="section_schedule">计划</string>
+    <string name="section_filters">筛选</string>
+    <string name="section_condition">条件</string>
+    <string name="section_service">服务</string>
+    <string name="section_power">电池</string>
+    <string name="section_notifications_title">通知</string>
+    <string name="settings_device_notifications_title">设备</string>
+    <string name="section_interface">界面</string>
+    <string name="section_security_title">安全</string>
+    <string name="section_storage">存储</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">网站</string>
+    <string name="tab_add">添加</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">无标签</string>
+    <string name="color_tag_red">紧急</string>
+    <string name="color_tag_yellow">高</string>
+    <string name="color_tag_blue">中</string>
+    <string name="color_tag_green">低</string>
+    <string name="color_tag_purple">特别</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">列表中的网站名称。若留空，将自动获取网页标题。</string>
+    <string name="form_site_url_desc">应用将监视其更新的网页链接。</string>
+    <string name="form_group_desc">将同类网站归类到文件夹中，让“网站”页面保持整洁。</string>
+    <string name="form_tag_desc">用于在列表中快速识别重要网站的彩色优先级标记。</string>
+    <string name="form_interval_desc">应用自动检查此网站更新的频率。</string>
+    <string name="form_adaptive_desc">节省电量：长期无变化的网站会降低检查频率（至少每天一次），检测到更新后恢复正常。</string>
+    <string name="form_custom_schedule_desc">仅在选定的星期和时段运行检查。</string>
+    <string name="form_filter_track_desc">仅监视页面中选定的区块（如价格或列表），而非整个网站。</string>
+    <string name="form_filter_ignore_desc">检查时跳过干扰区块、广告、时间戳或特定短语。</string>
+    <string name="form_filter_regex_desc">按模式仅提取匹配的文本片段 — 例如版本号、日期或代码。</string>
+    <string name="form_cond_base_desc">文本更新、标题变化或网站恢复访问时提醒。未选择其他条件时默认开启。</string>
+    <string name="form_cond_goods_desc">跟踪降价、涨价及重新有货状态。</string>
+    <string name="form_cond_keywords_desc">目标词在页面中出现或消失时提醒。</string>
+    <string name="form_cond_numeric_desc">跟踪数值（汇率、评分或库存量）突破阈值或上升。</string>
+    <string name="form_cond_elements_desc">列表新增条目或出现新下载文件时提醒。</string>
+    <string name="form_notify_errors_desc">网站无法访问或停止响应时提醒。</string>
+    <string name="form_js_render_desc">像真实浏览器一样加载页面 — 当页面空白、价格加载较慢或启用防爬虫保护时非常有用。</string>
+    <string name="form_desktop_desc">加载完整桌面版网站而非移动版。</string>
+    <string name="form_wayback_desc">每次检测到变动时在 web.archive.org 保存网页快照。</string>
+    <string name="form_headers_desc">用于需要登录页面的额外请求头和 Cookie。</string>
+    <string name="form_proxy_desc">当访问受地区或网络限制时，通过代理服务器检查网站。</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">网站名称</string>
+    <string name="label_group_name">文件夹名称</string>
+    <string name="label_url">网站地址</string>
+    <string name="label_filter_track">追踪</string>
+    <string name="label_filter_ignore">忽略</string>
+    <string name="label_filter_regex">模式</string>
+    <string name="filter_not_selected">未选择</string>
+    <string name="filter_regex_sheet_hint">配置用于精确提取文本的模式 (Regex)</string>
+    <string name="label_regex_placeholder">例如 v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">失败提醒</string>
+    <string name="label_js_render">浏览器模式</string>
+    <string name="label_wayback_machine">自动归档</string>
+    <string name="label_http_headers">HTTP 请求头</string>
+    <string name="http_headers_sheet_hint">为受保护页面配置请求头和 Cookie</string>
+    <string name="label_proxy_server">代理</string>
+    <string name="filter_track_sheet_hint">配置需要监视的页面区域</string>
+    <string name="track_empty_title">未选择追踪区域</string>
+    <string name="track_empty_desc">上方添加或在网页中点选的区块会以卡片形式显示在此处。若无规则，将追踪整个页面</string>
+    <string name="track_full_page_card_title">整个页面（未设置选择器）</string>
+    <string name="filter_ignore_sheet_hint">配置要跳过的页面区域或词语</string>
+    <string name="action_pick_on_site">在网页上选择</string>
+    <string name="action_test_extraction_short">内容检查</string>
+    <string name="extraction_preview_title">找到的文本</string>
+    <string name="extraction_result_empty">在所选区域未找到文本</string>
+    <string name="regex_no_matches">未找到匹配此模式的内容</string>
+    <string name="regex_invalid_pattern">Regex 模式语法无效</string>
+    <string name="label_css_track">追踪内容</string>
+    <string name="label_css_ignore">要跳过的区域或词语</string>
+    <string name="condition_hint_base">文本、标题与网站可用性条件</string>
+    <string name="condition_hint_goods">价格与库存条件选择</string>
+    <string name="condition_hint_keywords">设置要监视的关键词（用逗号分隔）</string>
+    <string name="condition_hint_numeric">设置页面的数值条件</string>
+    <string name="condition_hint_elements">列表条目与新文件条件选择</string>
+    <string name="threshold_less_placeholder">小于 (例如 25)</string>
+    <string name="threshold_greater_placeholder">大于 (例如 100)</string>
+    <string name="condition_group_base">文本变更</string>
+    <string name="condition_group_goods">价格与库存</string>
+    <string name="condition_group_keywords">关键词</string>
+    <string name="condition_group_numeric">数值</string>
+    <string name="condition_group_elements">列表与文件</string>
+    <string name="trigger_name_page_available">网站恢复在线</string>
+    <string name="notif_page_available">网站已恢复在线！</string>
+    <string name="trigger_name_any_change">任何变动</string>
+    <string name="trigger_name_title">标题变更</string>
+    <string name="trigger_name_stock">库存状态</string>
+    <string name="trigger_name_price_drop">降价</string>
+    <string name="trigger_name_price_increase">涨价</string>
+    <string name="trigger_name_price_any_change">价格变动</string>
+    <string name="trigger_name_keyword_appeared">出现词语</string>
+    <string name="trigger_name_keyword_disappeared">词语消失</string>
+    <string name="trigger_name_numeric_less">小于</string>
+    <string name="trigger_name_numeric_greater">大于</string>
+    <string name="trigger_name_numeric_increased">数值上升</string>
+    <string name="trigger_name_item_count">列表条目数</string>
+    <string name="trigger_name_new_file">新文件</string>
+    <string name="label_desktop_mode_short">桌面版</string>
+    <string name="label_custom_headers_placeholder">例如 Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">请输入要跳过的区域或词语</string>
+    <string name="ignore_check_summary">匹配 %1$d / %2$d</string>
+    <string name="ignore_rules_header">规则 • %1$d</string>
+    <string name="ignore_empty_title">暂无忽略规则</string>
+    <string name="ignore_empty_desc">上方添加或在网页中选择的区块与词语会以卡片形式显示在此处</string>
+    <string name="ignore_rule_not_found">未找到</string>
+    <string name="ignore_rule_phrase_too_short">至少 2 个字符</string>
+    <string name="error_webview_proxy_socks_auth">浏览器模式下不支持带用户名和密码的 SOCKS5 代理</string>
+    <string name="error_webview_proxy_unsupported">此设备的 WebView 不支持在浏览器模式下进行代理路由</string>
+    <string name="label_select_element">区域选择</string>
+    <string name="title_group_editing">文件夹</string>
+    <string name="group_editing_sheet_hint">为此文件夹中的网站设置参数</string>
+    <string name="label_sites_auto_check">网站自动检查</string>
+    <string name="title_batch_mode">选择</string>
+    <string name="title_selected_sites">已选网站</string>
+    <string name="batch_editing_sheet_hint">为所选网站设置参数</string>
+    <string name="visual_selector_selected_count">已选: %1$d</string>
+    <string name="visual_selector_only_this">仅此项 (1)</string>
+    <string name="visual_selector_similar_count">相似 (%1$d)</string>
+    <string name="visual_selector_hint">轻触页面上的区块即可高亮显示</string>
+    <string name="visual_selector_multi_hint">轻触区块即可高亮。单次会话可添加多个区块</string>
+    <string name="visual_selector_save_count">保存 (%1$d)</string>
+    <string name="visual_selector_queued_count">已队列: %1$d</string>
+    <string name="visual_selector_reset">重置</string>
+    <string name="visual_selector_expand_parent">扩大</string>
+    <string name="visual_selector_narrow_child">缩小</string>
+    <string name="visual_selector_hide">隐藏</string>
+    <string name="visual_selector_mode_select">选择</string>
+    <string name="visual_selector_mode_browse">浏览</string>
+    <string name="visual_selector_browse_hint">交互模式：可关闭横幅、滚动页面或登录账号</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">搜索</string>
+    <string name="search_filters_reset">清除筛选</string>
+    <string name="search_criteria_reset_all">清除搜索</string>
+    <string name="filter_unchanged">无变化</string>
+    <string name="filter_regex_short">模式</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="other">找到 %1$d 个网站</item>
+    </plurals>
+    <string name="search_placeholder_short">名称、地址或文件夹</string>
+    <string name="search_no_results">未找到网站</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">用于统一开启或关闭所有网站自动检查的总开关。</string>
+    <string name="settings_sleep_mode_desc">在设定的时段内暂停网站自动检查。开启“网站自动检查”时有效。</string>
+    <string name="settings_wifi_only_desc">仅通过 Wi-Fi 运行网站自动检查以节省移动数据。开启“网站自动检查”时有效。</string>
+    <string name="settings_device_notifications_desc">在此设备上接收网站变更和错误的系统通知，支持自定义铃声和优先级。</string>
+    <string name="settings_telegram_desc">通过您自己的机器人将网站变动提醒发送到您的 Telegram 聊天。</string>
+    <string name="settings_webhook_desc">将网站变动提醒发送到 Discord、Slack 或您自己的服务。</string>
+    <string name="settings_theme_desc">选择应用主题（跟随系统、浅色、深色或 OLED），并自动适配系统配色（OLED 除外）。</string>
+    <string name="settings_language_desc">独立于设备系统语言更改应用语言。</string>
+    <string name="settings_sort_desc">设置“网站”页面中文件夹和网站的排列顺序。</string>
+    <string name="settings_battery_low_desc">电量低于 15% 时临时暂停网站自动检查。</string>
+    <string name="settings_battery_unrestricted_desc">允许应用在后台无系统休眠运行，确保网站自动检查不延迟。</string>
+    <string name="settings_biometric_desc">使用生物识别或设备 PIN 码保护应用访问。</string>
+    <string name="settings_screen_protection_desc">禁止截屏并在最近任务中隐藏应用内容。开启生物识别锁时有效。</string>
+    <string name="settings_history_retention_desc">自动清理旧的网站变更历史以节省设备存储空间。</string>
+    <string name="settings_auto_backup_desc">定期将网站与变更历史备份到内部存储（保留最新的 5 个文件）。</string>
+    <string name="settings_auto_backup_dialog_hint">备份至 Documents/Mutate 的频率及 AES-256 加密</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">网站自动检查</string>
+    <string name="settings_battery_open_manual">需要手动打开电池设置</string>
+    <string name="settings_wifi_only">仅限 Wi-Fi</string>
+    <string name="settings_battery_low">省电保护</string>
+    <string name="settings_battery_unrestricted">无限制运行</string>
+    <string name="settings_biometric">生物识别</string>
+    <string name="settings_screen_protection">屏幕保护</string>
+    <string name="settings_biometric_setup">设备尚未配置生物识别</string>
+    <string name="settings_biometric_enabled_toast">生物识别锁已启用</string>
+    <string name="settings_biometric_disabled_toast">生物识别锁已禁用</string>
+    <string name="settings_sounds_system_val">系统</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">已连接</string>
+    <string name="settings_telegram_dialog_hint">配置用于发送网站变动提醒的机器人</string>
+    <string name="settings_webhook_dialog_hint">配置用于发送网站变动提醒的 URL</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">消息已成功发送至 Telegram</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; 测试消息。Telegram 集成配置成功。</string>
+    <string name="settings_telegram_empty">需要填写 Bot Token 和 Chat ID</string>
+    <string name="settings_telegram_error">Telegram 错误: %1$s</string>
+    <string name="settings_webhook_ok">Webhook 成功</string>
+    <string name="settings_webhook_error">Webhook 错误: %1$s</string>
+    <string name="settings_webhook_empty">需要填写 Webhook URL</string>
+    <string name="settings_webhook_test_site">测试网站</string>
+    <string name="settings_webhook_test_summary">来自 Mutate 的测试 Webhook 调用</string>
+    <string name="settings_sleep_mode">睡眠时段</string>
+    <string name="settings_history_retention">历史记录</string>
+    <string name="settings_auto_backup">自动备份</string>
+    <string name="settings_export_action">导出</string>
+    <string name="settings_export_action_sub">将包含网站和变更历史的备份文件保存到内部存储。</string>
+    <string name="settings_import_action">导入</string>
+    <string name="settings_import_action_sub">从先前保存的备份文件中恢复网站与变更历史。</string>
+    <string name="settings_theme">主题</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_sort">排序</string>
+    <string name="settings_test_connection">测试连接</string>
+    <string name="settings_auto_backup_dialog_title">自动备份</string>
+    <string name="settings_theme_picker_hint">应用界面配色选择</string>
+    <string name="settings_lang_picker_hint">应用界面语言选择</string>
+    <string name="settings_sort_picker_hint">“网站”页面中文件夹与网站的排序选择</string>
+    <string name="settings_retention_picker_hint">网站变更历史保留期限选择</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">按添加顺序</string>
+    <string name="sort_by_time">按更新时间</string>
+    <string name="sort_alpha">按字母顺序</string>
+    <string name="settings_widget_background">小部件</string>
+    <string name="settings_widget_bg_desc">调整主屏幕上小部件的背景透明度。</string>
+    <string name="settings_widget_bg_picker_hint">小部件背景选择</string>
+    <string name="widget_bg_standard">标准</string>
+    <string name="widget_bg_translucent">半透明</string>
+    <string name="widget_bg_transparent">透明</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">%1$s – %2$s</string>
+    <string name="label_sleep_start">开始</string>
+    <string name="label_sleep_end">结束</string>
+    <string name="settings_sleep_dialog_hint">选择暂停网站自动检查的时段</string>
+    <string name="settings_battery_restore_hint">恢复标准模式: “已优化”</string>
+    <string name="settings_battery_unrestricted_hint">点击“允许后台使用”文本（或电池）→ 无限制</string>
+    <string name="settings_retention_last_50_val">最近 50 份副本</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="share_csv_history_title">变更历史: %1$s</string>
+    <string name="share_csv_price_title">价格历史: %1$s</string>
+    <string name="section_proxy_hint">为受限访问配置自定义代理服务器</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">服务器地址（IP 或域名）</string>
+    <string name="label_proxy_port">端口</string>
+    <string name="label_proxy_username">用户名</string>
+    <string name="label_proxy_password">密码</string>
+    <string name="error_proxy_host_required">需要填写代理地址</string>
+    <string name="error_proxy_port_invalid">有效端口: 1–65535</string>
+    <string name="error_headers_required">需要填写 HTTP 请求头</string>
+    <string name="error_headers_format">格式: 名称: 值</string>
+    <string name="label_webhook_url_placeholder">Webhook URL</string>
+    <string name="settings_webhook_http_warning">未加密的 HTTP 连接。仅建议用于局域网 (LAN)；在互联网上请使用 HTTPS。</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">检查网站</string>
+    <string name="site_delete">删除</string>
+    <string name="site_delete_confirm">删除？</string>
+    <string name="site_delete_selected_history_desc">这些网站的所有变更历史也将被删除。</string>
+    <string name="site_stop_tracking_confirm">将删除“%1$s”及其变更历史。</string>
+    <string name="site_selected_count">已选: %1$d</string>
+    <string name="site_price_analytics">价格历史</string>
+    <string name="site_inspector">查看内容</string>
+    <string name="site_clear_history">清除历史</string>
+    <string name="site_clear_history_dialog_title">清除历史？</string>
+    <string name="site_clear_history_confirm">将删除“%1$s”的所有已保存副本。</string>
+    <string name="no_sites">尚未添加网站</string>
+    <string name="no_sites_desc">用于跟踪内容更新、降价和库存状态的网页将显示在此处</string>
+    <string name="detail_pane_empty_title">未选择网站</string>
+    <string name="detail_pane_empty_desc">变更、历史记录和检查统计将显示在此处</string>
+    <string name="status_not_checked_yet">尚未检查</string>
+    <string name="status_badge_paused">暂停</string>
+    <string name="status_offline">离线</string>
+    <string name="status_changed">已变更</string>
+    <string name="status_checked">已检查</string>
+    <string name="status_paused">已暂停</string>
+    <string name="status_checked_at">已检查 %1$s</string>
+    <string name="status_changed_at">已变更 %1$s</string>
+    <string name="status_paused_since">暂停于 %1$s</string>
+    <string name="status_error_since">%1$s（自 %2$s）</string>
+    <string name="action_unpin_site">取消置顶</string>
+    <string name="action_pin_site">在列表中置顶</string>
+    <string name="action_pause_tracking">暂停自动检查</string>
+    <string name="action_resume_tracking">恢复自动检查</string>
+    <string name="action_edit">编辑</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">缓存 (304): 内容未变更</string>
+    <string name="diff_added_short">新增 (+%1$d)</string>
+    <string name="diff_removed_short">移除 (-%1$d)</string>
+    <string name="trigger_title">标题变更</string>
+    <string name="diff_added_content">新增内容 (+%1$d)</string>
+    <string name="diff_removed_content">内容已更新 (-%1$d)</string>
+    <string name="diff_changes_detected">页面检测到变动</string>
+    <string name="history_empty">暂无变更快照。</string>
+    <string name="history_search_archive">在 web.archive.org 搜索</string>
+    <string name="history_internet_archive">Internet Archive</string>
+    <string name="price_not_recorded">页面价格尚未记录。</string>
+    <string name="price_not_found">未找到价格</string>
+    <string name="price_detected">找到价格: %1$s</string>
+    <string name="price_current">当前价格</string>
+    <string name="price_current_value">当前价格: %1$s</string>
+    <string name="price_timeline">价格历史</string>
+    <string name="price_stable">无波动</string>
+    <string name="price_discount">降价</string>
+    <string name="price_increase">涨价</string>
+    <string name="price_report_title">价格历史: %1$s</string>
+    <string name="price_share">分享价格: %1$s</string>
+    <string name="stock_in_stock">有货</string>
+    <string name="stock_out_of_stock">缺货</string>
+    <string name="stock_preorder">预售 / 即将上市</string>
+    <string name="stock_unknown">库存状态未知</string>
+    <string name="stock_status_label">库存: %1$s</string>
+    <string name="extracted_number">找到数值: %1$s</string>
+    <string name="number_not_found">页面上未找到数字</string>
+    <string name="request_error">请求错误</string>
+    <string name="http_ok">成功 (%1$d)</string>
+    <string name="status_code_ok">成功 (%1$d)</string>
+    <string name="status_code_error_generic">错误 (%1$d)</string>
+    <string name="status_code_400">错误请求 (400)</string>
+    <string name="status_code_401">需要登录 (401)</string>
+    <string name="status_code_403">拒绝访问 (403)</string>
+    <string name="status_code_404">未找到 (404)</string>
+    <string name="status_code_408">超时 (408)</string>
+    <string name="status_code_429">请求过多 (429)</string>
+    <string name="status_code_500">服务器错误 (500)</string>
+    <string name="status_code_502">服务器错误 (502)</string>
+    <string name="status_code_503">不可用 (503)</string>
+    <string name="status_code_504">超时 (504)</string>
+    <string name="status_tile_ok">OK (%1$d)</string>
+    <string name="status_tile_error">失败 (%1$d)</string>
+    <string name="list_items_found">列表项: %1$d</string>
+    <string name="files_found_count">找到文件: %1$d</string>
+    <string name="files_not_found">未找到可下载文件</string>
+    <string name="history_filter_all">全部</string>
+    <string name="history_filter_7d">7天</string>
+    <string name="history_filter_30d">30天</string>
+    <string name="history_filter_90d">90天</string>
+    <string name="history_empty_filter">所选时段内无变更记录</string>
+    <string name="history_empty_desc">每当页面出现变化时，快照都会自动保存在这里。</string>
+    <string name="history_archive_copy">归档快照</string>
+    <string name="history_added_title">新增 +%1$d</string>
+    <string name="history_removed_title">移除 -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">%1$d 分钟前</string>
+    <string name="time_hr_ago">%1$d 小时前</string>
+    <string name="report_date">报告日期: %1$s</string>
+    <string name="widget_no_new_changes">未检测到新变动</string>
+    <string name="widget_monitoring_disabled">检查已停用</string>
+    <string name="status_service_sleep">睡眠时段至 %1$02d:00</string>
+    <string name="status_service_disabled">已停用</string>
+    <string name="status_service_wifi_only">仅限 Wi-Fi</string>
+    <string name="status_service_waiting_wifi">等待 Wi-Fi</string>
+    <string name="summary_unchanged_304">缓存 (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">折扣与商品库存</string>
+    <string name="notif_channel_deals_desc">降价和恢复有货的提醒</string>
+    <string name="notif_channel_updates">网站与资讯更新</string>
+    <string name="notif_channel_updates_desc">新内容和页面变动的提醒</string>
+    <string name="notif_channel_errors">连接与监视错误</string>
+    <string name="notif_channel_errors_desc">网络故障或服务器可用性信息</string>
+    <string name="notif_mutate_site_changes">Mutate: 网站变动</string>
+    <string name="notif_locked_public_text">新动态（详情已隐藏）</string>
+    <string name="notif_error_page">错误: %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">登录</string>
+    <string name="lock_confirm_identity">请验证您的身份以打开应用</string>
+    <string name="lock_biometric_unavailable">此设备上的屏幕锁定或生物识别不可用。解锁前必须先配置安全设置。</string>
+    <string name="lock_open_security_settings">安全设置</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">保存文件失败</string>
+    <string name="error_encryption_failed">加密敏感数据失败</string>
+    <string name="error_decryption_failed">解密已保存的凭据失败</string>
+    <string name="backup_invalid_format">文件格式无效</string>
+    <string name="share_generated_by">由 Mutate 生成</string>
+    <string name="share_could_not_open">无法打开分享菜单</string>
+    <string name="share_could_not_open_link">无法打开链接</string>
+    <string name="share_could_not_open_browser">无法打开浏览器</string>
+    <string name="share_history">分享历史: %1$s</string>
+    <string name="share_changes">分享改动: %1$s</string>
+    <string name="share_analytics">分享统计: %1$s</string>
+    <string name="share_history_report_title">变更历史: %1$s</string>
+    <string name="share_changes_report_title">网站变动: %1$s</string>
+    <string name="share_link_line">链接: %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;变动详情:&lt;/b&gt;</string>
+
+    <string name="action_export_database">导出</string>
+    <string name="backup_export_dialog_title">导出</string>
+    <string name="backup_export_dialog_hint">保存到 Documents/Mutate 并使用 AES-256 加密</string>
+    <string name="backup_protect_password">密码保护</string>
+    <string name="backup_unencrypted_warning">若不设置密码，文件将以未加密形式保存在共享存储中，且出于安全原因会省略代理凭据和 HTTP 请求头。</string>
+    <string name="backup_password_placeholder">密码</string>
+    <string name="backup_error_empty_password">需要填写密码</string>
+    <string name="backup_import_password_title">密码</string>
+    <string name="backup_import_password_hint">此文件已使用 AES-256 加密</string>
+    <string name="backup_action_decrypt_import">导入</string>
+    <string name="backup_error_wrong_password">密码错误或文件已损坏</string>
+    <string name="backup_saved_title">备份已保存</string>
+    <string name="backup_saved_to_folder">内部存储 ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">正在创建备份…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">历史记录已清除</string>
+    <string name="event_page_activated">已恢复检查</string>
+    <string name="event_page_paused">已暂停检查</string>
+    <string name="event_page_pinned">已在列表中置顶</string>
+    <string name="event_page_unpinned">已从列表取消置顶</string>
+    <string name="event_no_active_pages">没有活跃的网站</string>
+    <string name="event_page_changed">发现变动</string>
+    <string name="event_page_error">检查出错: %1$s</string>
+    <string name="event_batch_result_changed">发现变动: %1$d</string>
+    <string name="event_batch_result_no_changes">检查完成: 无变动</string>
+    <string name="event_batch_result_failed">检查出错: %1$d</string>
+    <string name="event_batch_result_mixed">变动: %1$d，出错: %2$d</string>
+    <string name="event_page_checked_ok">无变动</string>
+    <string name="event_connection_error">连接错误</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">选择页面加载等待时间</string>
+    <string name="js_delay_sub_val">等待: %1$d 秒</string>
+    <string name="js_delay_seconds">%1$d 秒</string>
+    <string name="sensitivity_words_5">满 5 个词</string>
+    <string name="sensitivity_words_20">满 20 个词</string>
+    <string name="trigger_name_any_change_words_5">变动满 5 个词</string>
+    <string name="trigger_name_any_change_words_20">变动满 20 个词</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">需要填写网站地址</string>
+    <string name="error_invalid_url_format">无效的网站地址</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">无法解析主机 (DNS/离线): %1$s</string>
+    <string name="error_timeout">服务器未及时响应（连接超时）</string>
+    <string name="error_cloudflare">已触发防机器人保护 (Cloudflare / CAPTCHA)</string>
+    <string name="error_ssl">SSL 证书安全错误</string>
+    <string name="error_http">HTTP 服务器错误 %1$d: %2$s</string>
+    <string name="error_http_code">HTTP 服务器错误 (%1$d)</string>
+    <string name="error_empty_page">收到空白页面</string>
+    <string name="error_http_400">错误请求 (400)</string>
+    <string name="error_http_401">需要登录 (401)</string>
+    <string name="error_http_403">拒绝访问 (403)</string>
+    <string name="error_http_404">未找到页面 (404)</string>
+    <string name="error_http_408">请求超时 (408)</string>
+    <string name="error_http_429">请求过于频繁，已被限流 (429)</string>
+    <string name="error_http_500">内部服务器错误 (500)</string>
+    <string name="error_http_502">服务器不可用 (Bad Gateway 502)</string>
+    <string name="error_http_503">服务过载 (503)</string>
+    <string name="error_http_504">网关超时 (504)</string>
+    <string name="error_page_too_large">页面大小超过 5 MB 上限</string>
+    <string name="error_unsupported_content_type">不支持的内容类型（非文本）</string>
+    <string name="error_connection_reset">连接被服务器中断</string>
+    <string name="error_network_io">网络连接错误</string>
+    <string name="error_failed_to_load">页面加载失败</string>
+    <string name="error_unknown_network">未知网络错误</string>
+    <string name="error_local_network_permission">检查此地址需要本地网络访问权限</string>
+
+    <!-- Plurals (Simplified Chinese) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="other">已删除 %1$d 个网站</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="other">已恢复 %1$d 个网站</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="other">已暂停 %1$d 个网站</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="other">已更新 %1$d 个网站的参数</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="other">已导入 %1$d 个网站</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="other">删除 %1$d 个网站？</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="other">%1$d 条记录</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="other">%1$d 个区块</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="other">%1$d 处匹配</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">搜索</string>
+    <string name="settings_blocks">区块</string>
+    <string name="settings_blocks_desc">设置打开页面时文件夹和分区的初始外观 — 折叠、展开或带帮助提示。</string>
+    <string name="settings_blocks_picker_hint">文件夹和分区初始状态选择</string>
+    <string name="blocks_state_collapsed">折叠</string>
+    <string name="blocks_state_expanded">展开</string>
+    <string name="blocks_state_expanded_with_help">展开并附带帮助</string>
+    <string name="status_hint_sleep">睡眠时段至 %1$02d:00</string>
+    <string name="status_hint_disabled">检查已停用</string>
+    <string name="status_hint_wifi_only">自动检查仅在 Wi-Fi 下运行</string>
+    <string name="status_hint_waiting_wifi">正在等待 Wi-Fi 以运行自动检查</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">新增</string>
+    <string name="diff_tab_full_text">页面</string>
+    <string name="diff_tab_changes">改动</string>
+    <string name="diff_unchanged_title">未检测到变动</string>
+    <string name="diff_unchanged_304_desc">内容无变化。已通过服务器缓存 (304) 确认，未消耗流量。</string>
+    <string name="diff_unchanged_desc">自上次检查以来，页面内容未发生变化。</string>
+    <plurals name="plurals_words_count">
+        <item quantity="other">%1$d 词</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="other">%1$d 字符</item>
+    </plurals>
+    <string name="diff_content_empty">无法从此页面读取文本。请检查“筛选”部分或在网站设置中开启“浏览器模式”。</string>
+    <string name="toast_text_copied">文本已复制到剪贴板</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">改动 +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">无变动</string>
+    <string name="inspector_tab_info">信息</string>
+    <string name="inspector_tab_actions">操作</string>
+    <string name="inspector_event_result">结果</string>
+    <string name="inspector_first_baseline">已保存基准</string>
+    <string name="inspector_server_response">响应</string>
+    <string name="inspector_enabled">已启用</string>
+    <string name="inspector_smart_disabled">已禁用</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">正在检查…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">关键词</string>
+    <string name="tag_price">价格</string>
+    <string name="toast_fragment_ignored">片段已添加到忽略列表</string>
+    <string name="action_do_not_track">忽略</string>
+    <string name="dialog_do_not_track_title">忽略此片段？</string>
+    <string name="dialog_do_not_track_msg">片段“%1$s”将被添加到忽略列表。</string>
+    <string name="dialog_unsaved_shared_title">未保存的数据</string>
+    <string name="dialog_unsaved_shared_msg">是否用新链接替换当前参数？</string>
+    <string name="dialog_unsaved_keep">保留</string>
+    <string name="dialog_unsaved_replace">替换</string>
+    <string name="diff_empty_changes_title">未记录到变动</string>
+    <string name="diff_empty_changes_desc">已保存初始快照。页面发生首次变化后将在此显示对比。</string>
+    <string name="diff_empty_new_title">无新增内容</string>
+    <string name="diff_empty_new_desc">最近一次检查期间页面未增加新文本。</string>
+    <string name="diff_content_empty_title">未找到内容</string>
+    <string name="history_empty_title">变更日志为空</string>
+    <string name="price_empty_title">尚未检测到价格</string>
+    <string name="price_empty_desc">未来检查中检测到价格后，价格图表和历史将自动显示。</string>
+    <string name="keyword_found_in_text">在页面中找到: “%1$s”</string>
+    <string name="keyword_not_found_in_text">页面中未找到: “%1$s”</string>
+    <string name="price_metric_min">最低</string>
+    <string name="price_metric_max">最高</string>
+    <string name="price_metric_initial">初始</string>
+
+    <string name="action_stay">留下</string>
+    <string name="dialog_cancel_add_title">取消添加？</string>
+    <string name="dialog_cancel_add_msg">所有已输入的数据都将丢失</string>
+    <string name="dialog_cancel_edit_title">取消编辑？</string>
+    <string name="dialog_cancel_edit_msg">所有未保存的更改都将丢失</string>
+
+    <string name="share_records_count">记录数: %1$d</string>
+    <string name="share_history_truncated">… [完整归档保存在应用中]</string>
+    <string name="share_last_checked">上次检查: %1$s</string>
+    <string name="share_last_changed">上次变更: %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">通过 @BotFather 创建机器人 ↗</string>
+    <string name="settings_telegram_hint_userinfobot">通过 @userinfobot 查询 Chat ID ↗</string>
+    <string name="settings_webhook_hint_discord">如何创建 Discord Webhook ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">检查统计</string>
+    <string name="site_analytics_activity_title">活跃度</string>
+    <string name="site_analytics_total_short">总计</string>
+    <string name="site_analytics_7d_short">7天</string>
+    <string name="site_analytics_30d_short">30天</string>
+    <string name="site_analytics_status_label">状态</string>
+    <string name="site_analytics_latency_label">响应</string>
+    <string name="site_analytics_size_label">大小</string>
+    <string name="site_analytics_rhythm">更新频率</string>
+    <string name="site_analytics_tracking_since">已追踪</string>
+    <string name="site_analytics_today">今天（第 1 天）</string>
+    <string name="site_analytics_check_interval">自动检查</string>
+    <string name="site_analytics_mode_adaptive">智能</string>
+    <string name="site_analytics_mode_custom">自定义计划</string>
+    <string name="site_analytics_never">暂无数据</string>
+    <string name="site_analytics_frequency_rare">检查稀少</string>
+    <string name="site_analytics_health_title">连接</string>
+    <string name="share_analytics_title">检查统计: %1$s</string>
+    <string name="site_analytics_timeline_title">时间线与计划</string>
+    <string name="site_analytics_last_check">上次检查</string>
+    <string name="site_analytics_last_change">上次变动</string>
+    <string name="site_analytics_cache_label">流量节省</string>
+    <string name="site_analytics_cache_supported">支持 (304)</string>
+    <string name="site_analytics_cache_not_supported">不支持</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="other">约 %1$d 次变动 / 天</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="other">约 %1$d 次变动 / 周</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="other">约 %1$d 次变动 / 月</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="other">%1$d 天 (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_start">开始使用</string>
+    <string name="onboarding_step1_title">欢迎使用 Mutate</string>
+    <string name="onboarding_step1_subtitle">自动追踪网站变动、价格和库存状态</string>
+    <string name="onboarding_feature_open_title">开源且无订阅</string>
+    <string name="onboarding_feature_open_desc">源代码可在 GitHub 公开查看。没有广告、追踪器或付费档位。</string>
+    <string name="onboarding_feature_pro_title">专业工具集</string>
+    <string name="onboarding_feature_pro_desc">支持网页区域选择、HTTP/SOCKS5 代理、HTTP 请求头和 Regex 模式。</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100% 本地与私密</string>
+    <string name="onboarding_feature_privacy_desc">直接从您的设备发出请求，不经过第三方服务器。支持 AES-256 加密备份。</string>
+    <string name="onboarding_step2_title">系统权限</string>
+    <string name="onboarding_step2_subtitle">用于按时执行网站自动检查和发送提醒</string>
+    <string name="onboarding_action_allow">允许</string>
+    <string name="onboarding_status_allowed">已允许</string>
+    <string name="onboarding_perm_notif_title">通知</string>
+    <string name="onboarding_perm_notif_desc">允许显示检测到的更新和降价提醒。</string>
+    <string name="onboarding_perm_battery_title">无限制运行</string>
+    <string name="onboarding_perm_battery_desc">让应用在没有系统电池休眠的情况下运行，确保自动检查按时到达。</string>
+    <string name="onboarding_step3_title">准备就绪</string>
+    <string name="onboarding_step3_subtitle">一切已配置妥当 — 可以开始添加首批监视网站</string>
+    <string name="onboarding_tip_add_title">快速添加</string>
+    <string name="onboarding_tip_add_desc">可在“添加”标签页粘贴链接，或直接从任意浏览器的分享菜单发送。</string>
+    <string name="onboarding_tip_precision_title">精准目标</string>
+    <string name="onboarding_tip_precision_desc">可在页面上高亮特定区块（如价格或库存）、忽略干扰元素或设定自定义计划。</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">关于</string>
+    <string name="about_version">版本</string>
+    <string name="about_version_desc">当前版本 • GitHub 发布页面</string>
+    <string name="about_author_manifest_title">作者寄语</string>
+    <string name="about_author_manifest_sub">故事、初心以及 Mutate 保持免费的原因。</string>
+    <string name="about_author_manifest_action">故事</string>
+    <string name="about_author_manifest_sheet_title">作者寄语</string>
+    <string name="about_author_manifest_sheet_subtitle">故事、初心以及 Mutate 保持免费的原因</string>
+    <string name="about_author_manifest_text">我是谢尔希（Serhii），来自乌克兰中部，今年 51 岁。\n\n我曾需要一个简单且没有限制或人为壁垒的工具来监控网站变动。寻觅一番却没找到合意的作品，于是决定自己动手制作。起初只想做个极简工具，结果越做越投入 — Mutate 就这样诞生了。我是在人工智能的帮助下开发它的。一开始它很粗糙，像用斧头劈出来一样。但一步步打磨下来，它变得更顺畅、快速且可靠。我由衷地爱上了它。\n\n我最初为自己而做，如今很高兴能与大家分享。Mutate 完全运行在您的设备上，并彻底开源，这对我而言至关重要。\n\n请自由使用，没有订阅、付费墙或任何商业意图。愿它只为行善而服务！\n\n我由衷感谢救主上帝奉主耶稣基督的名，在导弹袭击与停电之间赐予我力量和毅力，让我能够做出这款乐意分享的实用工具。\n\n愿平安与你们同在！\n\n切尔卡瑟，2026 年 12 月</string>
+    <string name="about_how_it_works">工作原理</string>
+    <string name="guide_privacy_title">隐私与开源</string>
+    <string name="guide_privacy_desc">无广告、追踪器或隐藏订阅。所有请求直接从您的设备发出，不经过第三方服务器，源代码在 GitHub 上完全开放透明。</string>
+    <string name="about_how_it_works_desc">隐私原则以及准确追踪网站的实用技巧。</string>
+    <string name="about_how_it_works_sheet_hint">隐私原则与网站追踪实用技巧</string>
+    <string name="guide_adaptive_title">智能检查</string>
+    <string name="guide_adaptive_desc">当网站长期没有更新时，应用会降低检查频率（最多每天一次）以节省电量。一旦出现更新，就会恢复您的正常间隔。</string>
+    <string name="guide_selector_title">网站区域选择</string>
+    <string name="guide_selector_desc">当只关心价格或库存徽章时，无需监视整个页面。在“筛选 → 追踪 → 在网页上选择”中，可通过“添加”将单个或多个区块加入队列并在一次会话中保存，从而忽略周围横幅。</string>
+    <string name="guide_ignore_title">忽略动态噪点</string>
+    <string name="guide_ignore_desc">如果提醒被时钟或计数器（例如“5 分钟前”）触发，“新增”标签页上的“忽略”按钮可在后续检查中跳过该片段，也可以通过“筛选 → 忽略 → 在网页上选择”一次性排除多个干扰区块。</string>
+    <string name="guide_js_title">动态网站与浏览器模式</string>
+    <string name="guide_js_desc">许多商店在打开页面后会逐步加载价格。如果页面读取为空，在“连接 → 浏览器模式”中将等待时间增加到 3–5 秒有助于内容加载完成。</string>
+    <string name="guide_triggers_title">价格、库存与条件</string>
+    <string name="guide_triggers_desc">“条件”部分可设置带图表的降价提醒、恢复有货检查、目标关键词或新的可下载文件。</string>
+    <string name="guide_cache_title">节省流量</string>
+    <string name="guide_cache_desc">在网站支持的情况下，应用仅检查一个极小的更新标记而非下载整页，从而节省移动数据。</string>
+    <string name="about_action_overview">概览</string>
+    <string name="about_contact_dev">联系开发者</string>
+    <string name="about_contact_dev_desc">用于提问、反馈感受及提出改进建议的渠道。</string>
+    <string name="about_contact_sheet_hint">选择与作者联系的渠道</string>
+    <string name="about_send_report">报告问题</string>
+    <string name="about_send_report_desc">向开发者发送附带自动设备诊断信息的电子邮件。</string>
+    <string name="about_privacy_policy">隐私政策</string>
+    <string name="about_privacy_policy_desc">所有数据严格保留在您的设备上 — 零分析和零追踪。</string>
+    <string name="about_report_email_subject">[Mutate Bug Report] v%1$s - %2$s</string>
+    <string name="about_action_contact">联系</string>
+    <string name="about_action_report">反馈</string>
+    <string name="about_action_view">查看</string>
+    <string name="about_feedback_email_subject">[Mutate Feedback &amp; 建议] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">您好！请描述发生了什么以及如何复现此问题：\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">您好！请分享您对改进 Mutate 的想法、感受或建议：\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">系统诊断（有助于更快定位问题）：</string>
+    <string name="about_email_section_app_info">应用信息：</string>
+    <string name="about_email_battery_unrestricted">无限制运行</string>
+    <string name="about_email_battery_optimized">标准 / 已优化</string>
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">未找到选择器</string>
+    <string name="rule_miss_regex_no_match_short">模式无匹配结果</string>
+    <string name="rule_miss_regex_invalid_short">Regex 语法无效</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">未找到选择器 — 页面结构可能已更改</string>
+    <string name="event_regex_no_match">Regex 模式在页面上未找到任何匹配项</string>
+    <string name="event_regex_invalid">Regex 模式语法无效</string>
+    <string name="diff_empty_not_checked_title">尚未检查</string>
+    <string name="diff_empty_not_checked_desc">点击上方「检查」或等待下一次计划的自动检查。</string>
+    <string name="diff_empty_offline_title">无网络连接</string>
+    <string name="diff_empty_offline_desc">无法连接目标网站。请检查网络连接、DNS 或网址后重试。</string>
+    <string name="diff_empty_blocked_title">访问被拦截或受限</string>
+    <string name="diff_empty_blocked_desc">反爬虫保护（Cloudflare / 验证码）或频率限制拦截了请求。请尝试开启浏览器模式、延长检查间隔或使用代理。</string>
+    <string name="diff_empty_http_error_title">加载错误：%1$s</string>
+    <string name="diff_empty_http_error_desc">服务器返回错误。请在浏览器中检查链接或稍后再试。</string>
+    <string name="diff_empty_selector_title">未找到选定区域</string>
+    <string name="diff_empty_selector_desc">CSS 选择器在页面上已无匹配内容。网页结构可能已变更或需要浏览器模式 — 请在「过滤器」中更新选择器。</string>
+    <string name="diff_empty_regex_title">模式未找到匹配项</string>
+    <string name="diff_empty_regex_desc">您的 Regex 模式未匹配到页面中的任何文本。请在「过滤器」中修改模式或开启浏览器模式。</string>
+    <string name="extraction_full_page_empty">页面未找到可读文本 — 请尝试浏览器模式（等待 3–5 秒）或检查过滤器</string>
+    <string name="site_analytics_24h_short">24小时</string>
+    <string name="site_analytics_collecting">数据尚不足</string>
+</resources>

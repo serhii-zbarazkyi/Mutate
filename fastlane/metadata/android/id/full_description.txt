@@ -1,0 +1,20 @@
+Berhentilah menyegarkan tab yang sama setiap jam. Mutate diam-diam memantau halaman web penting langsung di ponselmu dan memberi tahu begitu ada perubahan yang berarti.
+
+Berguna setiap hari:
+• Diskon & Belanja — tangkap penurunan harga dan jadilah yang pertama tahu saat barang kembali tersedia.
+• Lowongan, Iklan & Tiket — dapatkan notifikasi saat entri baru atau kata kunci incaran muncul di halaman.
+• Rilis & File — terima peringatan begitu file unduhan, firmware, atau revisi teks baru terbit.
+• Nilai & Status Online — pantau angka melewati batas tertentu atau saat situs kembali online.
+
+Privat, Gratis & Sumber Terbuka:
+Mutate berjalan langsung di perangkatmu — tanpa akun, iklan, analitik, langganan, maupun server pengembang. Permintaan dikirim langsung ke situs yang kamu tambahkan (integrasi opsional seperti Telegram, Webhook, atau Wayback Machine tetap mati kecuali kamu mengaktifkannya).
+
+Akurasi pro saat dibutuhkan:
+• Pemilih Visual — ketuk langsung harga atau bagian halaman di browser bawaan (mode Pilih & Jelajah).
+• Penyaring Gangguan — abaikan banner, penghitung, atau teks dinamis, serta ambil nilai pasti dengan Regex.
+• Halaman Dinamis — mode Browser (rendering JS) dengan waktu tunggu khusus membaca harga yang dimuat lambat.
+• Riwayat & Grafik Harga — grafik tren otomatis, statistik min/maks/awal, dan ekspor CSV.
+• Hemat Baterai & Kuota — Pemeriksaan Cerdas adaptif, jadwal hari & jam per situs, Mode Tidur, khusus Wi-Fi, dan cache HTTP ETag / 304.
+• Jaringan Lanjutan — tampilan desktop, header HTTP/cookie khusus, dan proxy HTTP/SOCKS5 per situs.
+• Keamanan & Cadangan — kunci biometrik dengan pelindung layar, enkripsi Android Keystore (AES-256-GCM), dan cadangan kata sandi AES-256.
+• UI Android Modern — Material 3 Expressive, tema Terang, Gelap, dan OLED murni, tata letak tablet, serta widget layar utama.

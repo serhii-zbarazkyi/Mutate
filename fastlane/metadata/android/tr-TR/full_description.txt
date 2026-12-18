@@ -1,0 +1,20 @@
+Aynı sekmeleri her saat başı elle yenilemeyi bırakın. Mutate önemsediğiniz sayfaları telefonunuzda sessizce izler ve kritik bir şey değiştiği anda sizi uyarır.
+
+Günlük hayatta ne işe yarar:
+• Fırsatlar ve Alışveriş — fiyat düşüşlerini yakalayın, tükenen ürün stoka girdiği an ilk siz öğrenin.
+• İlanlar, İş ve Biletler — listeye yeni öğeler eklendiğinde veya aradığınız kelimeler belirdiğinde haber alın.
+• Sürümler ve Dosyalar — yeni bir indirme, yazılım güncellemesi veya metin değişikliği yayınlanır yayınlanmaz bildirim alın.
+• Kurlar ve Erişilebilirlik — sayısal değerler hedefi geçtiğinde veya çöken bir site tekrar açıldığında takip edin.
+
+Gizli, Ücretsiz ve Açık Kaynak:
+Mutate doğrudan cihazınızda çalışır — hesap yok, reklam yok, izleme yok, abonelik yok ve geliştirici sunucusu yok. İstekler doğrudan seçtiğiniz sitelere gider (Telegram, Webhook veya Wayback Machine yalnızca siz açarsanız çalışır).
+
+Gerektiğinde profesyonel hassasiyet:
+• Sitede Görsel Seçim — yerleşik tarayıcıda istediğiniz fiyata veya alana dokunun (Seçim ve Gezinme modları arasında geçin).
+• Gürültü Filtreleme — reklamları, sayaçları veya dinamik ifadeleri yok sayın; Regex ile tam değerleri ayıklayın.
+• Dinamik Sayfalar — ayarlanabilir bekleme süreli Tarayıcı Modu (JS) geç yüklenen fiyatları eksiksiz okur.
+• Fiyat Geçmişi ve Grafikler — otomatik fiyat grafiği, en düşük/en yüksek/başlangıç değerleri ve CSV dışa aktarma.
+• Pil ve Veri Dostu — Akıllı Kontrol, site bazlı gün/saat planı, Uyku Modu, yalnızca Wi-Fi ve HTTP ETag / 304 önbelleği.
+• Gelişmiş Ağ — masaüstü modu, özel HTTP başlıkları/çerezler ve her site için ayrı HTTP/SOCKS5 proxy.
+• Güvenlik ve Yedekleme — ekran korumalı biyometrik kilit, Android Keystore (AES-256-GCM) ve AES-256 şifreli yedekler.
+• Modern Android Arayüzü — Material 3 Expressive, Açık, Koyu ve saf OLED temaları, tablet düzeni ve ana ekran widget'ı.

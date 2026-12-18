@@ -1,0 +1,5 @@
+Erste Version von Mutate!
+• Preise (mit Verlauf & CSV), Verfügbarkeit, Texte, Wörter, Zahlen, Listen & neue Dateien überwachen
+• Visuelle Auswahl direkt auf der Website (Auswahl & Surfen) + Browser-Modus (JS)
+• Smart-Check, eigene Zeitpläne, Schlafmodus & ETag/304-Datensparen
+• HTTP/SOCKS5-Proxys, Telegram, Webhooks, Wayback Machine, Biometrie & AES-256-Backups

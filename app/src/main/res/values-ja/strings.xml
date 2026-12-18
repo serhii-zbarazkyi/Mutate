@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingQuantity,UnusedQuantity">
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+    <string name="action_add">追加</string>
+    <string name="action_delete">削除</string>
+    <string name="action_refresh">確認</string>
+    <string name="action_clear">消去</string>
+    <string name="action_share">共有</string>
+    <string name="action_share_changes">変更を共有</string>
+    <string name="action_share_history">履歴を共有</string>
+    <string name="action_share_statistics">統計を共有</string>
+    <string name="action_share_price">価格を共有</string>
+    <string name="action_copy">コピー</string>
+    <string name="action_restore">復元</string>
+    <string name="action_unlock">ロック解除</string>
+    <string name="action_select_all">すべて選択</string>
+    <string name="action_deselect_all">選択解除</string>
+    <string name="action_back">戻る</string>
+    <string name="action_undo">元に戻す</string>
+    <string name="action_pause">一時停止</string>
+    <string name="action_resume">再開</string>
+    <string name="action_check_now">確認</string>
+    <string name="action_mark_read">既読にする</string>
+    <string name="action_open_site">開く</string>
+    <string name="action_add_site_cta">サイトを追加</string>
+    <string name="action_copy_link">リンクをコピー</string>
+    <string name="toast_link_copied">リンクをクリップボードにコピーしました</string>
+    <string name="action_expand_all">すべて展開</string>
+    <string name="action_collapse_all">すべて折りたたむ</string>
+    <string name="action_search_by_text">テキスト検索</string>
+    <string name="action_collapse_search">検索を閉じる</string>
+    <string name="error">エラー</string>
+    <string name="advanced">接続</string>
+    <string name="parameters">パラメーター</string>
+    <string name="pinned">固定</string>
+    <string name="just_now">たった今</string>
+    <string name="today">今日</string>
+    <string name="yesterday">昨日</string>
+    <string name="general_category">一般</string>
+    <string name="minutes_short">分</string>
+    <string name="hours_short">時間</string>
+    <string name="seconds_short">秒</string>
+    <string name="ms_unit">ms</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">月〜金</string>
+    <string name="days_sat_sun">土〜日</string>
+    <string name="schedule_daily">毎日</string>
+    <string name="schedule_weekdays">平日 (月〜金)</string>
+    <string name="schedule_weekend">週末 (土〜日)</string>
+    <string name="schedule_selected_days">指定した曜日</string>
+    <string name="label_schedule_days">曜日</string>
+    <string name="label_schedule_hours">時間帯</string>
+    <string name="schedule_mode_groups">曜日グループ</string>
+    <string name="schedule_mode_individual">個別の曜日</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15分</string>
+    <string name="interval_30_min">30分</string>
+    <string name="interval_1_hr">1時間</string>
+    <string name="interval_2_hr">2時間</string>
+    <string name="interval_4_hr">4時間</string>
+    <string name="interval_12_hr">12時間</string>
+    <string name="interval_24_hr">24時間</string>
+    <string name="label_interval_short">自動確認</string>
+    <string name="interval_custom">カスタム</string>
+    <string name="label_adaptive_short">スマート確認</string>
+    <string name="label_custom_schedule_short">個別スケジュール</string>
+    <string name="interval_picker_hint">確認間隔の選択</string>
+    <string name="interval_custom_minutes_hint">15分以上</string>
+    <string name="custom_schedule_picker_hint">サイト確認を行う曜日と時間帯の選択</string>
+    <string name="custom_schedule_zero_window_warning">開始時刻と終了時刻が同じだと確認時間がゼロになります</string>
+    <string name="retention_7_days">7日間</string>
+    <string name="retention_30_days">30日間</string>
+    <string name="retention_90_days">90日間</string>
+    <string name="retention_180_days">180日間</string>
+    <string name="retention_365_days">365日間</string>
+    <string name="retention_unlimited">無制限</string>
+    <string name="backup_interval_1_day">1日</string>
+    <string name="backup_interval_3_days">3日</string>
+    <string name="backup_interval_7_days">7日</string>
+    <string name="backup_interval_30_days">30日</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">サイト</string>
+    <string name="title_settings">設定</string>
+    <string name="title_new_site">追加</string>
+    <string name="title_edit_site">編集</string>
+    <string name="title_change_history">変更履歴</string>
+
+    <!-- Section Headers & Help Hints -->
+    <string name="section_site">サイト</string>
+    <string name="section_organization">整理</string>
+    <string name="label_group">フォルダー</string>
+    <string name="label_tag">タグ</string>
+    <string name="label_new_group">フォルダー作成</string>
+    <string name="group_picker_hint">フォルダーの選択または作成</string>
+    <string name="tag_picker_hint">優先度バッジの選択</string>
+    <string name="section_schedule">スケジュール</string>
+    <string name="section_filters">フィルター</string>
+    <string name="section_condition">条件</string>
+    <string name="section_service">サービス</string>
+    <string name="section_power">バッテリー</string>
+    <string name="section_notifications_title">通知</string>
+    <string name="settings_device_notifications_title">端末</string>
+    <string name="section_interface">外観</string>
+    <string name="section_security_title">セキュリティ</string>
+    <string name="section_storage">ストレージ</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">サイト</string>
+    <string name="tab_add">追加</string>
+    <string name="tab_settings">設定</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">タグなし</string>
+    <string name="color_tag_red">重要</string>
+    <string name="color_tag_yellow">高</string>
+    <string name="color_tag_blue">中</string>
+    <string name="color_tag_green">低</string>
+    <string name="color_tag_purple">特別</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">一覧に表示するサイト名です。空欄にするとページタイトルが自動取得されます。</string>
+    <string name="form_site_url_desc">更新を監視するWebページのリンクです。</string>
+    <string name="form_group_desc">関連するサイトをフォルダーにまとめて「サイト」ページを整理します。</string>
+    <string name="form_tag_desc">一覧で重要なサイトをすぐ見分けられる優先度カラーバッジです。</string>
+    <string name="form_interval_desc">このサイトの更新をアプリが自動確認する頻度です。</string>
+    <string name="form_adaptive_desc">節電機能：長期間変化がないサイトは確認頻度を下げ（最低1日1回）、更新後に通常の間隔へ戻ります。</string>
+    <string name="form_custom_schedule_desc">指定した曜日と時間帯にのみ確認を実行します。</string>
+    <string name="form_filter_track_desc">サイト全体ではなく、ページ内の選択したブロック（価格や一覧など）のみを監視します。</string>
+    <string name="form_filter_ignore_desc">確認時に不要なブロック、広告、時刻表示、特定の語句をスキップします。</string>
+    <string name="form_filter_regex_desc">バージョン番号や日付、コードなど、パターンに一致するテキスト部分のみを抽出します。</string>
+    <string name="form_cond_base_desc">テキストの更新、タイトル変更、サイト復旧を通知します。他の条件が未選択の場合、既定で有効になります。</string>
+    <string name="form_cond_goods_desc">割引、値上がり、再入荷による在庫復活を追跡します。</string>
+    <string name="form_cond_keywords_desc">指定したキーワードがページに出現または消失した際に通知します。</string>
+    <string name="form_cond_numeric_desc">数値（レート、評価、在庫数など）がしきい値を超えたときや上昇したときを追跡します。</string>
+    <string name="form_cond_elements_desc">一覧の新規項目や新しいダウンロードファイルを通知します。</string>
+    <string name="form_notify_errors_desc">サイトがダウンまたは応答しなくなった際に通知します。</string>
+    <string name="form_js_render_desc">実際のブラウザのようにページを読み込みます。ページが空になる場合や価格の遅延読み込み、ボット保護がある場合に有効です。</string>
+    <string name="form_desktop_desc">モバイル版ではなくPC向けのフルデスクトップ版サイトを読み込みます。</string>
+    <string name="form_wayback_desc">変更を検知するたびにweb.archive.orgへスナップショットを保存します。</string>
+    <string name="form_headers_desc">ログインが必要なページ向けの追加リクエストヘッダーとCookieです。</string>
+    <string name="form_proxy_desc">地域やネットワークでアクセスが制限されている場合、プロキシサーバー経由でサイトを確認します。</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">サイト名</string>
+    <string name="label_group_name">フォルダー名</string>
+    <string name="label_url">サイトアドレス</string>
+    <string name="label_filter_track">監視</string>
+    <string name="label_filter_ignore">除外</string>
+    <string name="label_filter_regex">パターン</string>
+    <string name="filter_not_selected">未選択</string>
+    <string name="filter_regex_sheet_hint">正確なテキスト抽出用パターンの設定 (Regex)</string>
+    <string name="label_regex_placeholder">例: v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">エラー通知</string>
+    <string name="label_js_render">ブラウザモード</string>
+    <string name="label_wayback_machine">自動アーカイブ</string>
+    <string name="label_http_headers">HTTPヘッダー</string>
+    <string name="http_headers_sheet_hint">保護されたページ用のリクエストヘッダーとCookie設定</string>
+    <string name="label_proxy_server">プロキシ</string>
+    <string name="filter_track_sheet_hint">監視するページ領域の設定</string>
+    <string name="track_empty_title">監視領域が選択されていません</string>
+    <string name="track_empty_desc">上で追加またはサイト上で選択したブロックがカードとして表示されます。ルール未設定時はページ全体を監視します</string>
+    <string name="track_full_page_card_title">ページ全体（セレクター未設定）</string>
+    <string name="filter_ignore_sheet_hint">スキップするページ領域または語句の設定</string>
+    <string name="action_pick_on_site">サイト上で選択</string>
+    <string name="action_test_extraction_short">内容確認</string>
+    <string name="extraction_preview_title">見つかったテキスト</string>
+    <string name="extraction_result_empty">選択した領域にテキストが見つかりません</string>
+    <string name="regex_no_matches">このパターンに一致する箇所はありません</string>
+    <string name="regex_invalid_pattern">Regexパターンの構文が無効です</string>
+    <string name="label_css_track">監視対象</string>
+    <string name="label_css_ignore">スキップする領域または語句</string>
+    <string name="condition_hint_base">テキスト、タイトル、サイト稼働状況の条件</string>
+    <string name="condition_hint_goods">価格と在庫状況の条件選択</string>
+    <string name="condition_hint_keywords">監視するキーワード設定（カンマ区切り）</string>
+    <string name="condition_hint_numeric">ページ上の数値条件の設定</string>
+    <string name="condition_hint_elements">一覧項目と新規ファイルの条件選択</string>
+    <string name="threshold_less_placeholder">指定値未満 (例: 25)</string>
+    <string name="threshold_greater_placeholder">指定値超 (例: 100)</string>
+    <string name="condition_group_base">テキスト変更</string>
+    <string name="condition_group_goods">価格と在庫</string>
+    <string name="condition_group_keywords">キーワード</string>
+    <string name="condition_group_numeric">数値</string>
+    <string name="condition_group_elements">一覧とファイル</string>
+    <string name="trigger_name_page_available">サイト復旧</string>
+    <string name="notif_page_available">サイトが再び利用可能になりました！</string>
+    <string name="trigger_name_any_change">すべての変更</string>
+    <string name="trigger_name_title">タイトル変更</string>
+    <string name="trigger_name_stock">在庫状況</string>
+    <string name="trigger_name_price_drop">値下げ</string>
+    <string name="trigger_name_price_increase">値上げ</string>
+    <string name="trigger_name_price_any_change">価格変動</string>
+    <string name="trigger_name_keyword_appeared">語句が追加</string>
+    <string name="trigger_name_keyword_disappeared">語句が削除</string>
+    <string name="trigger_name_numeric_less">指定値未満</string>
+    <string name="trigger_name_numeric_greater">指定値超</string>
+    <string name="trigger_name_numeric_increased">数値が上昇</string>
+    <string name="trigger_name_item_count">一覧項目数</string>
+    <string name="trigger_name_new_file">新規ファイル</string>
+    <string name="label_desktop_mode_short">デスクトップ版</string>
+    <string name="label_custom_headers_placeholder">例: Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">スキップする領域または語句が必要です</string>
+    <string name="ignore_check_summary">%2$d件中%1$d件一致</string>
+    <string name="ignore_rules_header">ルール • %1$d</string>
+    <string name="ignore_empty_title">除外ルールはまだありません</string>
+    <string name="ignore_empty_desc">上で追加またはサイト上で選択したブロックや語句がカードとして表示されます</string>
+    <string name="ignore_rule_not_found">見つかりません</string>
+    <string name="ignore_rule_phrase_too_short">2文字以上必要です</string>
+    <string name="error_webview_proxy_socks_auth">ユーザー名とパスワード付きのSOCKS5プロキシはブラウザモードでサポートされていません</string>
+    <string name="error_webview_proxy_unsupported">ブラウザモードでのプロキシ経路はこの端末のWebViewでサポートされていません</string>
+    <string name="label_select_element">領域の選択</string>
+    <string name="title_group_editing">フォルダー</string>
+    <string name="group_editing_sheet_hint">このフォルダー内のサイトのパラメーター設定</string>
+    <string name="label_sites_auto_check">サイト自動確認</string>
+    <string name="title_batch_mode">選択</string>
+    <string name="title_selected_sites">選択したサイト</string>
+    <string name="batch_editing_sheet_hint">選択したサイトのパラメーター設定</string>
+    <string name="visual_selector_selected_count">選択中: %1$d</string>
+    <string name="visual_selector_only_this">これのみ (1)</string>
+    <string name="visual_selector_similar_count">類似 (%1$d)</string>
+    <string name="visual_selector_hint">ページ上のブロックをタップすると強調表示されます</string>
+    <string name="visual_selector_multi_hint">ブロックをタップすると強調表示されます。1回のセッションで複数追加できます</string>
+    <string name="visual_selector_save_count">保存 (%1$d)</string>
+    <string name="visual_selector_queued_count">追加済み: %1$d</string>
+    <string name="visual_selector_reset">リセット</string>
+    <string name="visual_selector_expand_parent">拡大</string>
+    <string name="visual_selector_narrow_child">縮小</string>
+    <string name="visual_selector_hide">非表示</string>
+    <string name="visual_selector_mode_select">選択</string>
+    <string name="visual_selector_mode_browse">閲覧</string>
+    <string name="visual_selector_browse_hint">対話モード：バナーを閉じたり、スクロールやログインができます</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">検索</string>
+    <string name="search_filters_reset">フィルターをクリア</string>
+    <string name="search_criteria_reset_all">検索をクリア</string>
+    <string name="filter_unchanged">変更なし</string>
+    <string name="filter_regex_short">パターン</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="other">%1$d件のサイトが見つかりました</item>
+    </plurals>
+    <string name="search_placeholder_short">名前、アドレス、またはフォルダー</string>
+    <string name="search_no_results">サイトが見つかりません</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">すべてのサイトの自動確認をまとめてオン／オフするマスタースイッチです。</string>
+    <string name="settings_sleep_mode_desc">指定した時間帯にサイト自動確認を一時停止します。「サイト自動確認」がオンのときに有効です。</string>
+    <string name="settings_wifi_only_desc">モバイルデータ節約のためWi-Fi接続時のみ自動確認を実行します。「サイト自動確認」がオンのときに有効です。</string>
+    <string name="settings_device_notifications_desc">変更やエラーについて、好みの通知音と優先度でこの端末にシステム通知を表示します。</string>
+    <string name="settings_telegram_desc">ご自身のボット経由でTelegramチャットにサイト変更通知を送信します。</string>
+    <string name="settings_webhook_desc">Discord、Slack、または独自サービスへサイト変更通知を送信します。</string>
+    <string name="settings_theme_desc">アプリのテーマ（システム、ライト、ダーク、OLED）を選択します（OLED以外はシステム配色に自動適応）。</string>
+    <string name="settings_language_desc">端末のシステム言語とは別にアプリの表示言語を変更します。</string>
+    <string name="settings_sort_desc">「サイト」ページでのフォルダーとサイトの並び順を設定します。</string>
+    <string name="settings_battery_low_desc">バッテリー残量が15%を下回るとサイト自動確認を一時停止します。</string>
+    <string name="settings_battery_unrestricted_desc">システムによる休止を防ぎ、サイト自動確認が遅れずに実行されるようにします。</string>
+    <string name="settings_biometric_desc">生体認証または端末のPINでアプリへのアクセスを保護します。</string>
+    <string name="settings_screen_protection_desc">スクリーンショットを禁止し、履歴画面でアプリ内容を隠します。生体認証ロックが有効なときに動作します。</string>
+    <string name="settings_history_retention_desc">端末のストレージを節約するため、古い変更履歴を自動的に削除します。</string>
+    <string name="settings_auto_backup_desc">サイトと変更履歴を内部ストレージへ定期的にバックアップします（最新5件を保持）。</string>
+    <string name="settings_auto_backup_dialog_hint">Documents/Mutateへのバックアップ頻度とAES-256暗号化</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">サイト自動確認</string>
+    <string name="settings_battery_open_manual">バッテリー設定を手動で開く必要があります</string>
+    <string name="settings_wifi_only">Wi-Fiのみ</string>
+    <string name="settings_battery_low">省電力</string>
+    <string name="settings_battery_unrestricted">制限なし</string>
+    <string name="settings_biometric">生体認証</string>
+    <string name="settings_screen_protection">画面保護</string>
+    <string name="settings_biometric_setup">端末に生体認証が設定されていません</string>
+    <string name="settings_biometric_enabled_toast">生体認証ロックを有効にしました</string>
+    <string name="settings_biometric_disabled_toast">生体認証ロックを無効にしました</string>
+    <string name="settings_sounds_system_val">システム</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">接続済み</string>
+    <string name="settings_telegram_dialog_hint">変更通知を送信するボットの設定</string>
+    <string name="settings_webhook_dialog_hint">変更通知を送信するURLの設定</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">Telegramへメッセージを送信しました</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; テストメッセージです。Telegram連携が正常に設定されました。</string>
+    <string name="settings_telegram_empty">Bot TokenとChat IDが必要です</string>
+    <string name="settings_telegram_error">Telegramエラー: %1$s</string>
+    <string name="settings_webhook_ok">Webhookが成功しました</string>
+    <string name="settings_webhook_error">Webhookエラー: %1$s</string>
+    <string name="settings_webhook_empty">Webhook URLが必要です</string>
+    <string name="settings_webhook_test_site">テストサイト</string>
+    <string name="settings_webhook_test_summary">MutateからのテストWebhook呼び出し</string>
+    <string name="settings_sleep_mode">おやすみモード</string>
+    <string name="settings_history_retention">履歴</string>
+    <string name="settings_auto_backup">自動バックアップ</string>
+    <string name="settings_export_action">エクスポート</string>
+    <string name="settings_export_action_sub">サイトと変更履歴のバックアップファイルを内部ストレージに保存します。</string>
+    <string name="settings_import_action">インポート</string>
+    <string name="settings_import_action_sub">以前保存したバックアップファイルからサイトと変更履歴を復元します。</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_sort">並び替え</string>
+    <string name="settings_test_connection">接続テスト</string>
+    <string name="settings_auto_backup_dialog_title">自動バックアップ</string>
+    <string name="settings_theme_picker_hint">アプリ外観カラーの選択</string>
+    <string name="settings_lang_picker_hint">アプリ表示言語の選択</string>
+    <string name="settings_sort_picker_hint">「サイト」ページでのフォルダーとサイトの並び順</string>
+    <string name="settings_retention_picker_hint">サイト変更履歴の保存期間の選択</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">追加順</string>
+    <string name="sort_by_time">更新時間順</string>
+    <string name="sort_alpha">名前順</string>
+    <string name="settings_widget_background">ウィジェット</string>
+    <string name="settings_widget_bg_desc">ホーム画面のウィジェット背景の透明度を調整します。</string>
+    <string name="settings_widget_bg_picker_hint">ウィジェット背景の選択</string>
+    <string name="widget_bg_standard">標準</string>
+    <string name="widget_bg_translucent">半透明</string>
+    <string name="widget_bg_transparent">透明</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">%1$s – %2$s</string>
+    <string name="label_sleep_start">開始</string>
+    <string name="label_sleep_end">終了</string>
+    <string name="settings_sleep_dialog_hint">サイト自動確認を一時停止する時間帯の選択</string>
+    <string name="settings_battery_restore_hint">標準モードに戻すには:「最適化」</string>
+    <string name="settings_battery_unrestricted_hint">「バックグラウンドでの使用を許可」（またはバッテリー）をタップ → 制限なし</string>
+    <string name="settings_retention_last_50_val">最新50件のコピー</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">CSVエクスポート</string>
+    <string name="share_csv_history_title">変更履歴: %1$s</string>
+    <string name="share_csv_price_title">価格履歴: %1$s</string>
+    <string name="section_proxy_hint">制限されたアクセス向けのカスタムプロキシサーバー設定</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">サーバーアドレス (IPまたはドメイン)</string>
+    <string name="label_proxy_port">ポート</string>
+    <string name="label_proxy_username">ユーザー名</string>
+    <string name="label_proxy_password">パスワード</string>
+    <string name="error_proxy_host_required">プロキシアドレスが必要です</string>
+    <string name="error_proxy_port_invalid">有効なポート: 1–65535</string>
+    <string name="error_headers_required">HTTPヘッダーが必要です</string>
+    <string name="error_headers_format">形式: 名前: 値</string>
+    <string name="label_webhook_url_placeholder">Webhook URL</string>
+    <string name="settings_webhook_http_warning">暗号化されていないHTTP接続です。ローカルネットワーク（LAN）のみ推奨、インターネット経由ではHTTPSを使用してください。</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">サイトを確認</string>
+    <string name="site_delete">削除</string>
+    <string name="site_delete_confirm">削除しますか？</string>
+    <string name="site_delete_selected_history_desc">これらのサイトの変更履歴もすべて削除されます。</string>
+    <string name="site_stop_tracking_confirm">「%1$s」とその変更履歴が削除されます。</string>
+    <string name="site_selected_count">選択中: %1$d</string>
+    <string name="site_price_analytics">価格履歴</string>
+    <string name="site_inspector">コンテンツを表示</string>
+    <string name="site_clear_history">履歴を消去</string>
+    <string name="site_clear_history_dialog_title">履歴を消去しますか？</string>
+    <string name="site_clear_history_confirm">「%1$s」の保存されたすべてのコピーが削除されます。</string>
+    <string name="no_sites">サイトがまだ追加されていません</string>
+    <string name="no_sites_desc">コンテンツ更新、値下げ、在庫状況を監視するサイトがここに表示されます</string>
+    <string name="detail_pane_empty_title">サイトが選択されていません</string>
+    <string name="detail_pane_empty_desc">変更内容、履歴、確認統計がここに表示されます</string>
+    <string name="status_not_checked_yet">未確認</string>
+    <string name="status_badge_paused">一時停止</string>
+    <string name="status_offline">オフライン</string>
+    <string name="status_changed">変更あり</string>
+    <string name="status_checked">確認済み</string>
+    <string name="status_paused">一時停止中</string>
+    <string name="status_checked_at">確認 %1$s</string>
+    <string name="status_changed_at">変更 %1$s</string>
+    <string name="status_paused_since">停止 %1$s〜</string>
+    <string name="status_error_since">%1$s (%2$s〜)</string>
+    <string name="action_unpin_site">固定を解除</string>
+    <string name="action_pin_site">リストに固定</string>
+    <string name="action_pause_tracking">自動確認を一時停止</string>
+    <string name="action_resume_tracking">自動確認を再開</string>
+    <string name="action_edit">編集</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">キャッシュ (304): 内容変更なし</string>
+    <string name="diff_added_short">追加 (+%1$d)</string>
+    <string name="diff_removed_short">削除 (-%1$d)</string>
+    <string name="trigger_title">タイトル変更</string>
+    <string name="diff_added_content">新しいコンテンツが追加 (+%1$d)</string>
+    <string name="diff_removed_content">コンテンツが更新 (-%1$d)</string>
+    <string name="diff_changes_detected">ページ上で変更が検出されました</string>
+    <string name="history_empty">変更スナップショットはまだありません。</string>
+    <string name="history_search_archive">web.archive.orgで検索</string>
+    <string name="history_internet_archive">Internet Archive</string>
+    <string name="price_not_recorded">ページの価格はまだ記録されていません。</string>
+    <string name="price_not_found">価格が見つかりません</string>
+    <string name="price_detected">見つかった価格: %1$s</string>
+    <string name="price_current">現在の価格</string>
+    <string name="price_current_value">現在の価格: %1$s</string>
+    <string name="price_timeline">価格履歴</string>
+    <string name="price_stable">変動なし</string>
+    <string name="price_discount">割引</string>
+    <string name="price_increase">値上げ</string>
+    <string name="price_report_title">価格履歴: %1$s</string>
+    <string name="price_share">価格を共有: %1$s</string>
+    <string name="stock_in_stock">在庫あり</string>
+    <string name="stock_out_of_stock">在庫切れ</string>
+    <string name="stock_preorder">予約受付中 / 近日入荷</string>
+    <string name="stock_unknown">在庫状況不明</string>
+    <string name="stock_status_label">在庫: %1$s</string>
+    <string name="extracted_number">見つかった数値: %1$s</string>
+    <string name="number_not_found">ページ内に数値が見つかりません</string>
+    <string name="request_error">リクエストエラー</string>
+    <string name="http_ok">成功 (%1$d)</string>
+    <string name="status_code_ok">成功 (%1$d)</string>
+    <string name="status_code_error_generic">エラー (%1$d)</string>
+    <string name="status_code_400">不正なリクエスト (400)</string>
+    <string name="status_code_401">ログインが必要 (401)</string>
+    <string name="status_code_403">アクセス拒否 (403)</string>
+    <string name="status_code_404">見つかりません (404)</string>
+    <string name="status_code_408">タイムアウト (408)</string>
+    <string name="status_code_429">リクエスト過多 (429)</string>
+    <string name="status_code_500">サーバーエラー (500)</string>
+    <string name="status_code_502">サーバーエラー (502)</string>
+    <string name="status_code_503">利用不可 (503)</string>
+    <string name="status_code_504">タイムアウト (504)</string>
+    <string name="status_tile_ok">OK (%1$d)</string>
+    <string name="status_tile_error">失敗 (%1$d)</string>
+    <string name="list_items_found">リスト内の項目: %1$d</string>
+    <string name="files_found_count">見つかったファイル: %1$d</string>
+    <string name="files_not_found">ダウンロード可能なファイルが見つかりません</string>
+    <string name="history_filter_all">すべて</string>
+    <string name="history_filter_7d">7日</string>
+    <string name="history_filter_30d">30日</string>
+    <string name="history_filter_90d">90日</string>
+    <string name="history_empty_filter">選択した期間の変更記録はありません</string>
+    <string name="history_empty_desc">ページに変更が現れると、スナップショットがここに自動保存されます。</string>
+    <string name="history_archive_copy">アーカイブコピー</string>
+    <string name="history_added_title">追加 +%1$d</string>
+    <string name="history_removed_title">削除 -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">%1$d分前</string>
+    <string name="time_hr_ago">%1$d時間前</string>
+    <string name="report_date">レポート日: %1$s</string>
+    <string name="widget_no_new_changes">新しい変更は検出されませんでした</string>
+    <string name="widget_monitoring_disabled">確認は無効です</string>
+    <string name="status_service_sleep">%1$02d:00までおやすみモード</string>
+    <string name="status_service_disabled">無効</string>
+    <string name="status_service_wifi_only">Wi-Fiのみ</string>
+    <string name="status_service_waiting_wifi">Wi-Fi待機中</string>
+    <string name="summary_unchanged_304">キャッシュ (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">割引と商品の在庫状況</string>
+    <string name="notif_channel_deals_desc">値下げや再入荷に関する通知</string>
+    <string name="notif_channel_updates">サイトとニュースの更新</string>
+    <string name="notif_channel_updates_desc">新しいコンテンツやページ変更に関する通知</string>
+    <string name="notif_channel_errors">接続と監視のエラー</string>
+    <string name="notif_channel_errors_desc">ネットワーク障害やサーバー稼働状況に関する情報</string>
+    <string name="notif_mutate_site_changes">Mutate: サイトの変更</string>
+    <string name="notif_locked_public_text">新しいアクティビティ（詳細は非表示）</string>
+    <string name="notif_error_page">エラー: %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">サインイン</string>
+    <string name="lock_confirm_identity">アプリを開くには本人確認を行ってください</string>
+    <string name="lock_biometric_unavailable">この端末では画面ロックまたは生体認証を利用できません。ロック解除の前にセキュリティ設定を構成してください。</string>
+    <string name="lock_open_security_settings">セキュリティ設定</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">ファイルの保存に失敗しました</string>
+    <string name="error_encryption_failed">機密データの暗号化に失敗しました</string>
+    <string name="error_decryption_failed">保存された認証情報の復号に失敗しました</string>
+    <string name="backup_invalid_format">無効なファイル形式です</string>
+    <string name="share_generated_by">Mutateで生成</string>
+    <string name="share_could_not_open">共有メニューを開けませんでした</string>
+    <string name="share_could_not_open_link">リンクを開けませんでした</string>
+    <string name="share_could_not_open_browser">ブラウザを開けませんでした</string>
+    <string name="share_history">履歴を共有: %1$s</string>
+    <string name="share_changes">変更を共有: %1$s</string>
+    <string name="share_analytics">統計を共有: %1$s</string>
+    <string name="share_history_report_title">変更履歴: %1$s</string>
+    <string name="share_changes_report_title">サイトの変更: %1$s</string>
+    <string name="share_link_line">リンク: %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;変更の詳細:&lt;/b&gt;</string>
+
+    <string name="action_export_database">エクスポート</string>
+    <string name="backup_export_dialog_title">エクスポート</string>
+    <string name="backup_export_dialog_hint">Documents/Mutateへの保存とAES-256暗号化</string>
+    <string name="backup_protect_password">パスワード保護</string>
+    <string name="backup_unencrypted_warning">パスワードなしの場合、ファイルは共有ストレージに暗号化されずに保存され、セキュリティのためプロキシ認証情報とHTTPヘッダーは除外されます。</string>
+    <string name="backup_password_placeholder">パスワード</string>
+    <string name="backup_error_empty_password">パスワードが必要です</string>
+    <string name="backup_import_password_title">パスワード</string>
+    <string name="backup_import_password_hint">このファイルはAES-256で暗号化されています</string>
+    <string name="backup_action_decrypt_import">インポート</string>
+    <string name="backup_error_wrong_password">パスワードが違うかファイルが破損しています</string>
+    <string name="backup_saved_title">バックアップを保存しました</string>
+    <string name="backup_saved_to_folder">内部ストレージ ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">バックアップを作成中…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">履歴を消去しました</string>
+    <string name="event_page_activated">確認を再開しました</string>
+    <string name="event_page_paused">確認を一時停止しました</string>
+    <string name="event_page_pinned">リストに固定しました</string>
+    <string name="event_page_unpinned">リストの固定を解除しました</string>
+    <string name="event_no_active_pages">有効なサイトがありません</string>
+    <string name="event_page_changed">変更が見つかりました</string>
+    <string name="event_page_error">確認エラー: %1$s</string>
+    <string name="event_batch_result_changed">変更が見つかりました: %1$d</string>
+    <string name="event_batch_result_no_changes">確認完了: 変更なし</string>
+    <string name="event_batch_result_failed">確認エラー: %1$d</string>
+    <string name="event_batch_result_mixed">変更: %1$d、エラー: %2$d</string>
+    <string name="event_page_checked_ok">変更なし</string>
+    <string name="event_connection_error">接続エラー</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">ページ読み込みの待機時間を選択</string>
+    <string name="js_delay_sub_val">待機: %1$d秒</string>
+    <string name="js_delay_seconds">%1$d秒</string>
+    <string name="sensitivity_words_5">5単語以上</string>
+    <string name="sensitivity_words_20">20単語以上</string>
+    <string name="trigger_name_any_change_words_5">5単語以上の変更</string>
+    <string name="trigger_name_any_change_words_20">20単語以上の変更</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">サイトアドレスが必要です</string>
+    <string name="error_invalid_url_format">無効なサイトアドレスです</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">ホストを解決できませんでした (DNS/オフライン): %1$s</string>
+    <string name="error_timeout">サーバーが時間内に応答しませんでした (接続タイムアウト)</string>
+    <string name="error_cloudflare">ボット保護が有効です (Cloudflare / CAPTCHA)</string>
+    <string name="error_ssl">SSL証明書のセキュリティエラー</string>
+    <string name="error_http">HTTPサーバーエラー %1$d: %2$s</string>
+    <string name="error_http_code">HTTPサーバーエラー (%1$d)</string>
+    <string name="error_empty_page">空のページを受信しました</string>
+    <string name="error_http_400">不正なリクエスト (400)</string>
+    <string name="error_http_401">ログインが必要です (401)</string>
+    <string name="error_http_403">アクセスが拒否されました (403)</string>
+    <string name="error_http_404">ページが見つかりません (404)</string>
+    <string name="error_http_408">リクエストがタイムアウトしました (408)</string>
+    <string name="error_http_429">リクエストが多すぎます (429)</string>
+    <string name="error_http_500">内部サーバーエラー (500)</string>
+    <string name="error_http_502">サーバーが利用できません (Bad Gateway 502)</string>
+    <string name="error_http_503">サービスが過負荷です (503)</string>
+    <string name="error_http_504">ゲートウェイがタイムアウトしました (504)</string>
+    <string name="error_page_too_large">ページサイズが5 MBの上限を超えています</string>
+    <string name="error_unsupported_content_type">サポートされていないコンテンツ形式です（テキスト以外）</string>
+    <string name="error_connection_reset">サーバーによって接続が切断されました</string>
+    <string name="error_network_io">ネットワーク接続エラー</string>
+    <string name="error_failed_to_load">ページの読み込みに失敗しました</string>
+    <string name="error_unknown_network">不明なネットワークエラー</string>
+    <string name="error_local_network_permission">このアドレスにはローカルネットワークへのアクセス許可が必要です</string>
+
+    <!-- Plurals (Japanese) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="other">%1$d件のサイトを削除しました</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="other">%1$d件のサイトを再開しました</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="other">%1$d件のサイトを一時停止しました</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="other">%1$d件のサイトのパラメーターを更新しました</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="other">%1$d件のサイトをインポートしました</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="other">%1$d件のサイトを削除しますか？</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="other">%1$d件</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="other">%1$dブロック</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="other">%1$d件一致</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">検索</string>
+    <string name="settings_blocks">ブロック</string>
+    <string name="settings_blocks_desc">画面を開いたときのフォルダーとセクションの初期表示（折りたたみ、展開、ヘルプ付き）を設定します。</string>
+    <string name="settings_blocks_picker_hint">フォルダーとセクションの初期状態の選択</string>
+    <string name="blocks_state_collapsed">折りたたみ</string>
+    <string name="blocks_state_expanded">展開</string>
+    <string name="blocks_state_expanded_with_help">ヘルプ付きで展開</string>
+    <string name="status_hint_sleep">%1$02d:00までおやすみモード</string>
+    <string name="status_hint_disabled">確認はオフです</string>
+    <string name="status_hint_wifi_only">自動確認はWi-Fi接続時のみ実行されます</string>
+    <string name="status_hint_waiting_wifi">自動確認の実行をWi-Fi待機中です</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">新着</string>
+    <string name="diff_tab_full_text">ページ</string>
+    <string name="diff_tab_changes">変更</string>
+    <string name="diff_unchanged_title">変更は検出されませんでした</string>
+    <string name="diff_unchanged_304_desc">内容に変更はありません。通信量を消費せずサーバーキャッシュ (304) で確認しました。</string>
+    <string name="diff_unchanged_desc">前回の確認からページ内容は変わっていません。</string>
+    <plurals name="plurals_words_count">
+        <item quantity="other">%1$d語</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="other">%1$d文字</item>
+    </plurals>
+    <string name="diff_content_empty">このページからテキストを読み取れませんでした。サイト設定の「フィルター」セクションを確認するか、「ブラウザモード」を有効にしてください。</string>
+    <string name="toast_text_copied">テキストをクリップボードにコピーしました</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">変更 +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">変更なし</string>
+    <string name="inspector_tab_info">情報</string>
+    <string name="inspector_tab_actions">操作</string>
+    <string name="inspector_event_result">結果</string>
+    <string name="inspector_first_baseline">基準を保存済み</string>
+    <string name="inspector_server_response">応答</string>
+    <string name="inspector_enabled">有効</string>
+    <string name="inspector_smart_disabled">無効</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">確認中…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">キーワード</string>
+    <string name="tag_price">価格</string>
+    <string name="toast_fragment_ignored">除外リストに追加しました</string>
+    <string name="action_do_not_track">除外</string>
+    <string name="dialog_do_not_track_title">この部分を除外しますか？</string>
+    <string name="dialog_do_not_track_msg">「%1$s」を除外リストに追加します。</string>
+    <string name="dialog_unsaved_shared_title">未保存のデータ</string>
+    <string name="dialog_unsaved_shared_msg">現在のパラメーターを新しいリンクで置き換えますか？</string>
+    <string name="dialog_unsaved_keep">維持</string>
+    <string name="dialog_unsaved_replace">置き換える</string>
+    <string name="diff_empty_changes_title">変更は記録されていません</string>
+    <string name="diff_empty_changes_desc">初期スナップショットを保存しました。ページ上の最初の変更後に比較が表示されます。</string>
+    <string name="diff_empty_new_title">新しいコンテンツはありません</string>
+    <string name="diff_empty_new_desc">最新の確認ではページに新しいテキストは追加されませんでした。</string>
+    <string name="diff_content_empty_title">コンテンツが見つかりません</string>
+    <string name="history_empty_title">変更ログは空です</string>
+    <string name="price_empty_title">価格はまだ検出されていません</string>
+    <string name="price_empty_desc">今後の確認で価格が検出されると、価格グラフと履歴が自動的に表示されます。</string>
+    <string name="keyword_found_in_text">ページ上で見つかりました: 「%1$s」</string>
+    <string name="keyword_not_found_in_text">ページ上で見つかりません: 「%1$s」</string>
+    <string name="price_metric_min">最安値</string>
+    <string name="price_metric_max">最高値</string>
+    <string name="price_metric_initial">初期値</string>
+
+    <string name="action_stay">とどまる</string>
+    <string name="dialog_cancel_add_title">追加を中止しますか？</string>
+    <string name="dialog_cancel_add_msg">入力した内容はすべて失われます</string>
+    <string name="dialog_cancel_edit_title">編集を中止しますか？</string>
+    <string name="dialog_cancel_edit_msg">未保存の変更はすべて失われます</string>
+
+    <string name="share_records_count">記録数: %1$d</string>
+    <string name="share_history_truncated">… [全アーカイブはアプリ内に保存]</string>
+    <string name="share_last_checked">最終確認: %1$s</string>
+    <string name="share_last_changed">最終変更: %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">\@BotFatherでボットを作成 ↗</string>
+    <string name="settings_telegram_hint_userinfobot">\@userinfobotでChat IDを確認 ↗</string>
+    <string name="settings_webhook_hint_discord">Discord Webhookの作成方法 ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">確認統計</string>
+    <string name="site_analytics_activity_title">アクティビティ</string>
+    <string name="site_analytics_total_short">合計</string>
+    <string name="site_analytics_7d_short">7日間</string>
+    <string name="site_analytics_30d_short">30日間</string>
+    <string name="site_analytics_status_label">状態</string>
+    <string name="site_analytics_latency_label">応答</string>
+    <string name="site_analytics_size_label">サイズ</string>
+    <string name="site_analytics_rhythm">更新頻度</string>
+    <string name="site_analytics_tracking_since">監視期間</string>
+    <string name="site_analytics_today">今日 (1日目)</string>
+    <string name="site_analytics_check_interval">自動確認</string>
+    <string name="site_analytics_mode_adaptive">スマート</string>
+    <string name="site_analytics_mode_custom">個別スケジュール</string>
+    <string name="site_analytics_never">データなし</string>
+    <string name="site_analytics_frequency_rare">確認頻度が低い</string>
+    <string name="site_analytics_health_title">接続</string>
+    <string name="share_analytics_title">確認統計: %1$s</string>
+    <string name="site_analytics_timeline_title">タイムラインとスケジュール</string>
+    <string name="site_analytics_last_check">最終確認</string>
+    <string name="site_analytics_last_change">最終変更</string>
+    <string name="site_analytics_cache_label">通信量の節約</string>
+    <string name="site_analytics_cache_supported">対応 (304)</string>
+    <string name="site_analytics_cache_not_supported">非対応</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="other">約%1$d回の変更 / 日</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="other">約%1$d回の変更 / 週</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="other">約%1$d回の変更 / 月</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="other">%1$d日 (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_start">始める</string>
+    <string name="onboarding_step1_title">Mutateへようこそ</string>
+    <string name="onboarding_step1_subtitle">Webサイトの変更、価格、在庫を自動で追跡</string>
+    <string name="onboarding_feature_open_title">オープンソース＆サブスクなし</string>
+    <string name="onboarding_feature_open_desc">ソースコードはGitHubで公開されています。広告、トラッカー、有料プランはありません。</string>
+    <string name="onboarding_feature_pro_title">充実のツール</string>
+    <string name="onboarding_feature_pro_desc">サイト上の領域選択、HTTP/SOCKS5プロキシ、HTTPヘッダー、Regexパターンに対応。</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100%ローカル＆プライベート</string>
+    <string name="onboarding_feature_privacy_desc">外部サーバーを介さず端末から直接リクエスト。AES-256暗号化バックアップ対応。</string>
+    <string name="onboarding_step2_title">システム権限</string>
+    <string name="onboarding_step2_subtitle">タイムリーなサイト自動確認と通知の配信に必要です</string>
+    <string name="onboarding_action_allow">許可</string>
+    <string name="onboarding_status_allowed">許可済み</string>
+    <string name="onboarding_perm_notif_title">通知</string>
+    <string name="onboarding_perm_notif_desc">検出された更新や値下げのアラートを表示するための権限。</string>
+    <string name="onboarding_perm_battery_title">制限なし</string>
+    <string name="onboarding_perm_battery_desc">サイト自動確認が時間通りに行われるよう、システムのバッテリー休止なしで動作させます。</string>
+    <string name="onboarding_step3_title">追跡の準備完了</string>
+    <string name="onboarding_step3_subtitle">すべて整いました — 最初のサイトを監視できます</string>
+    <string name="onboarding_tip_add_title">かんたん追加</string>
+    <string name="onboarding_tip_add_desc">追加タブにリンクを貼り付けるか、任意のブラウザの共有メニューから直接送れます。</string>
+    <string name="onboarding_tip_precision_title">ピンポイント指定</string>
+    <string name="onboarding_tip_precision_desc">ページ上の特定ブロック（価格や在庫など）を強調表示したり、不要要素を除外したり、独自予定を設定できます。</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">アプリについて</string>
+    <string name="about_version">バージョン</string>
+    <string name="about_version_desc">現在のリリース • GitHubリリースページ</string>
+    <string name="about_author_manifest_title">作者より</string>
+    <string name="about_author_manifest_sub">誕生の物語、理念、そしてMutateが無料である理由。</string>
+    <string name="about_author_manifest_action">物語</string>
+    <string name="about_author_manifest_sheet_title">作者より</string>
+    <string name="about_author_manifest_sheet_subtitle">誕生の物語、理念、そしてMutateが無料である理由</string>
+    <string name="about_author_manifest_text">中央ウクライナ出身、51歳のセルヒイ（Serhii）です。\n\n制限や人為的な壁のない、Webサイトの変更を監視するシンプルなツールが必要でした。探しても納得のいくものが見つからなかったため、自分で作ることにしました。最初は最小限のものを作るつもりでしたが、熱中してしまい — こうしてMutateが生まれました。AIの助けを借りて開発しました。最初は斧で荒削りにしたように無骨でした。しかし一歩ずつ、より滑らかで高速、そして頼れるツールへと育ちました。心から愛着を持っています。\n\n自分のために作ったものですが、今こうして皆さんと共有できることを嬉しく思います。Mutateは完全にあなたの端末上で動作し、完全なオープンソースです。これは私にとってとても大切なことです。\n\nサブスクリプションや課金の壁、商業的な意図は一切ありませんので、どうぞ自由にお使いください。良きことのために役立てば幸いです！\n\nミサイル攻撃と停電の合間に、喜んで分かち合えるこの意義あるツールを作る力と忍耐を与えてくださった主イエス・キリストの御名による救い主なる神に深く感謝いたします。\n\n皆さんに平安がありますように！\n\nチェルカースィ、2026年12月</string>
+    <string name="about_how_it_works">仕組み</string>
+    <string name="guide_privacy_title">プライバシーとオープンソース</string>
+    <string name="guide_privacy_desc">広告、トラッカー、隠れたサブスクはありません。すべてのリクエストは外部サーバーなしで端末から直接送信され、ソースコードはGitHubで完全に公開されています。</string>
+    <string name="about_how_it_works_desc">プライバシーの原則と正確なサイト追跡のためのわかりやすいヒント。</string>
+    <string name="about_how_it_works_sheet_hint">プライバシーとサイト追跡に役立つヒント</string>
+    <string name="guide_adaptive_title">スマート確認</string>
+    <string name="guide_adaptive_desc">サイトに長期間更新がない場合、バッテリーを節約するために確認頻度を下げます（最大1日1回まで）。更新が現れるとすぐに通常の間隔に戻ります。</string>
+    <string name="guide_selector_title">サイト上の領域選択</string>
+    <string name="guide_selector_desc">価格や在庫バッジだけが必要な場合、ページ全体を監視する必要はありません。フィルター → 監視 → サイト上で選択から、追加で1つ以上のブロックをキューに入れて1回のセッションで保存し、周囲のバナーを無視できます。</string>
+    <string name="guide_ignore_title">動的なノイズの除外</string>
+    <string name="guide_ignore_desc">時計やカウンター（「5分前」など）に通知が反応する場合は、新着タブの除外ボタンで以降のチェックからその部分をスキップするか、フィルター → 除外 → サイト上で選択から複数の不要ブロックをまとめて除外できます。</string>
+    <string name="guide_js_title">動的サイトとブラウザモード</string>
+    <string name="guide_js_desc">多くのショップではページを開いた後に価格が徐々に読み込まれます。ページが空として読み取られる場合は、接続 → ブラウザモードで待機時間を3〜5秒に増やすと読み込みが完了しやすくなります。</string>
+    <string name="guide_triggers_title">価格、在庫と条件</string>
+    <string name="guide_triggers_desc">条件セクションでは、グラフ付きの値下げアラート、再入荷チェック、対象キーワード、新しいダウンロードファイルの設定が行えます。</string>
+    <string name="guide_cache_title">通信量の節約</string>
+    <string name="guide_cache_desc">サイトが対応している場合、ページ全体をダウンロードせず小さな更新マーカーのみを確認するため、モバイルデータ通信を節約できます。</string>
+    <string name="about_action_overview">概要</string>
+    <string name="about_contact_dev">開発者に連絡</string>
+    <string name="about_contact_dev_desc">質問、感想、アプリ改善のアイデアを送る窓口です。</string>
+    <string name="about_contact_sheet_hint">アプリ作者への連絡手段を選択</string>
+    <string name="about_send_report">問題を報告</string>
+    <string name="about_send_report_desc">端末の自動診断情報を含めて開発者へメールを送信します。</string>
+    <string name="about_privacy_policy">プライバシーポリシー</string>
+    <string name="about_privacy_policy_desc">すべてのデータは端末内のみに保存され、解析や追跡は一切行いません。</string>
+    <string name="about_report_email_subject">[Mutate Bug Report] v%1$s - %2$s</string>
+    <string name="about_action_contact">連絡</string>
+    <string name="about_action_report">報告</string>
+    <string name="about_action_view">表示</string>
+    <string name="about_feedback_email_subject">[Mutate Feedback &amp; Ideas] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">こんにちは！発生した問題と再現手順をご記入ください:\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">こんにちは！Mutateへのご感想や改善のアイデアをお聞かせください:\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">システム診断情報（問題の迅速な解決に役立ちます）:</string>
+    <string name="about_email_section_app_info">アプリ情報:</string>
+    <string name="about_email_battery_unrestricted">制限なし</string>
+    <string name="about_email_battery_optimized">標準 / 最適化</string>
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">セレクタが見つかりません</string>
+    <string name="rule_miss_regex_no_match_short">一致するパターンなし</string>
+    <string name="rule_miss_regex_invalid_short">無効な正規表現</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">セレクタが見つかりません — ページ構造が変更された可能性があります</string>
+    <string name="event_regex_no_match">ページ内で正規表現パターンに一致する箇所がありません</string>
+    <string name="event_regex_invalid">正規表現パターンの構文が無効です</string>
+    <string name="diff_empty_not_checked_title">未チェック</string>
+    <string name="diff_empty_not_checked_desc">上の「チェック」をタップするか、次回の自動チェックをお待ちください。</string>
+    <string name="diff_empty_offline_title">接続できません</string>
+    <string name="diff_empty_offline_desc">サイトに接続できませんでした。インターネット接続、DNS、またはURLを確認して再試行してください。</string>
+    <string name="diff_empty_blocked_title">アクセスがブロックまたは制限されました</string>
+    <string name="diff_empty_blocked_desc">ボット対策（Cloudflare / CAPTCHA）またはアクセス制限によりブロックされました。ブラウザモードの有効化、間隔の延長、またはプロキシ設定をお試しください。</string>
+    <string name="diff_empty_http_error_title">読み込みエラー: %1$s</string>
+    <string name="diff_empty_http_error_desc">サーバーがエラーを返しました。ブラウザでリンクを確認するか、後ほど再試行してください。</string>
+    <string name="diff_empty_selector_title">選択領域が見つかりません</string>
+    <string name="diff_empty_selector_desc">CSSセレクタに一致する要素がページ上にありません。レイアウト変更またはブラウザモードが必要な可能性があります — フィルターから更新してください。</string>
+    <string name="diff_empty_regex_title">一致するテキストがありません</string>
+    <string name="diff_empty_regex_desc">正規表現パターンがページ内のテキストに一致しませんでした。フィルターでパターンを更新するか、ブラウザモードを有効にしてください。</string>
+    <string name="extraction_full_page_empty">ページに読み取れるテキストが見つかりません — ブラウザモード（待機3〜5秒）やフィルターをお試しください</string>
+    <string name="site_analytics_24h_short">24時間</string>
+    <string name="site_analytics_collecting">データ収集中</string>
+</resources>

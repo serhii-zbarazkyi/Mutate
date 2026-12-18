@@ -1,0 +1,5 @@
+Ra mắt Mutate phiên bản đầu tiên!
+• Theo dõi giảm giá (biểu đồ & CSV), hàng về kho, văn bản, từ khóa, số, danh sách và tệp mới
+• Chọn trực quan ngay trên trang (Chế độ Chọn & Duyệt) + Trình duyệt (JS)
+• Kiểm tra thông minh, lịch riêng, chế độ ngủ và tiết kiệm dữ liệu ETag/304
+• Proxy HTTP/SOCKS5, Telegram, Webhook, Wayback Machine, sinh trắc học và sao lưu AES-256

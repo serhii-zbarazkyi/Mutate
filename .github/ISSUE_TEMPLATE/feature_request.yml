@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest a new feature, trigger, or improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What monitoring scenario or limitation does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe how you would like this feature to work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Additional context
+      description: Examples of websites, screenshots, or related ideas.
+    validations:
+      required: false

@@ -1,0 +1,20 @@
+Deja de recargar las mismas pestañas cada hora. Mutate vigila en silencio las páginas que te importan directamente desde tu teléfono y te avisa al instante cuando cambia algo clave.
+
+Ideal para tu día a día:
+• Ofertas y compras — caza bajadas de precio y entérate primero cuando un producto vuelve a tener stock.
+• Anuncios, empleo y entradas — recibe avisos cuando aparezcan nuevos elementos en una lista o palabras clave.
+• Lanzamientos y archivos — detecta al momento nuevas descargas, firmware o actualizaciones de texto.
+• Tasas y disponibilidad — controla valores numéricos que crucen tu umbral o cuándo una web vuelve a estar en línea.
+
+Privada, gratuita y de código abierto:
+Mutate funciona directamente en tu dispositivo: sin cuentas, anuncios, analíticas, suscripciones ni servidores del desarrollador. Las peticiones van directo a las webs que añades (y Telegram, Webhooks o Wayback Machine permanecen desactivados salvo que los actives).
+
+Precisión profesional cuando la necesitas:
+• Selector visual en el sitio — toca el precio o bloque exacto en el navegador integrado (modos Selección y Navegación).
+• Filtro de ruido — ignora banners, contadores o frases dinámicas y extrae datos precisos con Regex.
+• Páginas dinámicas — el modo Navegador (JS) con espera configurable carga precios que tardan en aparecer.
+• Historial y gráficos de precios — gráficas automáticas, valores mín./máx./inicial y exportación CSV.
+• Ahorro de batería y datos — comprobación inteligente adaptativa, horarios por sitio, modo sueño, solo Wi-Fi y caché HTTP ETag / 304.
+• Red avanzada — modo escritorio, cabeceras HTTP/cookies y proxies HTTP/SOCKS5 por sitio.
+• Seguridad y copias — bloqueo biométrico con protección de pantalla, cifrado Android Keystore (AES-256-GCM) y respaldos AES-256.
+• Interfaz moderna — Material 3 Expressive, temas claro, oscuro y OLED puro, diseño para tabletas y widget.

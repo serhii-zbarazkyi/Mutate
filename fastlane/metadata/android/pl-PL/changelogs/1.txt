@@ -1,0 +1,5 @@
+Pierwsze wydanie Mutate!
+• Śledź spadki cen (wykres i CSV), dostępność, zmiany tekstu, słowa, liczby, listy i nowe pliki
+• Wizualny wybór na stronie (Wybór i Przeglądanie) + tryb Przeglądarki (JS)
+• Inteligentne sprawdzanie, własny harmonogram, tryb snu i cache ETag/304
+• Proxy HTTP/SOCKS5, Telegram, Webhooki, Wayback Machine, biometria i kopie AES-256

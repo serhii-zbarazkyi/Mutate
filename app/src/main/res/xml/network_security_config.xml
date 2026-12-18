@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Allow user-configured http:// sites and LAN endpoints -->
+    <base-config cleartextTrafficPermitted="true" />
+
+    <!-- Enforce HTTPS for built-in app service domains -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.telegram.org</domain>
+        <domain includeSubdomains="true">web.archive.org</domain>
+        <domain includeSubdomains="false">www.google.com</domain>
+    </domain-config>
+</network-security-config>

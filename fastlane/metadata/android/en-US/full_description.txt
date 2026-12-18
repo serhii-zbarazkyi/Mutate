@@ -1,0 +1,20 @@
+Stop refreshing the same tabs every hour. Mutate quietly watches the web pages you care about right on your phone and alerts you the moment something important changes.
+
+Made for everyday monitoring:
+• Deals & Shopping — catch price drops and be the first to know when an item is back in stock.
+• Listings, Jobs & Tickets — get notified when new entries appear in a list or target keywords show up.
+• Releases & Files — receive an alert as soon as a new download, firmware update, or text revision is posted.
+• Rates & Uptime — track numeric values crossing your threshold or a website coming back online.
+
+Private, Free & Open Source:
+Mutate runs directly on your device — with no accounts, no ads, no analytics, no subscriptions, and no developer servers. Requests go straight from your phone to the sites you add (and optional Telegram alerts, Webhooks, or Wayback Machine archiving stay off unless you enable them).
+
+Pro-grade precision when you need it:
+• Visual Selector Picker — tap the exact price or section inside the built-in browser (switch between Select and Browse modes) instead of watching an entire cluttered page.
+• Noise Filtering — ignore banners, view counters, or dynamic phrases, and extract exact values with Regular Expressions (Regex).
+• Dynamic Pages — Browser Mode (JS rendering) with configurable wait delay handles slow-loading prices and single-page apps.
+• Price History & Charts — automatic price sparklines, min/max/initial stats, and CSV export.
+• Battery & Data Friendly — Smart Check adaptive polling, per-site days and hours schedules, Sleep Mode, Wi-Fi-only option, and HTTP ETag / Last-Modified (304) caching.
+• Advanced Networking — Desktop mode, custom HTTP headers or cookies, and per-site HTTP/SOCKS5 proxies.
+• Security & Backups — biometric lock with screen protection, Android Keystore (AES-256-GCM) credential encryption, and AES-256 password-encrypted backups.
+• Modern Android UI — Material 3 Expressive, Light, Dark, and pure OLED themes, adaptive tablet layout, and a home screen widget.

@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingQuantity,UnusedQuantity">
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">Hủy</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_add">Thêm</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_refresh">Kiểm tra</string>
+    <string name="action_clear">Xóa sạch</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_share_changes">Chia sẻ thay đổi</string>
+    <string name="action_share_history">Chia sẻ lịch sử</string>
+    <string name="action_share_statistics">Chia sẻ thống kê</string>
+    <string name="action_share_price">Chia sẻ giá</string>
+    <string name="action_copy">Sao chép</string>
+    <string name="action_restore">Khôi phục</string>
+    <string name="action_unlock">Mở khóa</string>
+    <string name="action_select_all">Chọn tất cả</string>
+    <string name="action_deselect_all">Bỏ chọn tất cả</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_undo">Hoàn tác</string>
+    <string name="action_pause">Tạm dừng</string>
+    <string name="action_resume">Tiếp tục</string>
+    <string name="action_check_now">Kiểm tra</string>
+    <string name="action_mark_read">Đã đọc</string>
+    <string name="action_open_site">Mở</string>
+    <string name="action_add_site_cta">Thêm trang web</string>
+    <string name="action_copy_link">Sao chép liên kết</string>
+    <string name="toast_link_copied">Đã sao chép liên kết vào khay nhớ tạm</string>
+    <string name="action_expand_all">Mở rộng tất cả</string>
+    <string name="action_collapse_all">Thu gọn tất cả</string>
+    <string name="action_search_by_text">Tìm theo văn bản</string>
+    <string name="action_collapse_search">Ẩn tìm kiếm</string>
+    <string name="error">Lỗi</string>
+    <string name="advanced">Kết nối</string>
+    <string name="parameters">Thông số</string>
+    <string name="pinned">Đã ghim</string>
+    <string name="just_now">Vừa xong</string>
+    <string name="today">Hôm nay</string>
+    <string name="yesterday">Hôm qua</string>
+    <string name="general_category">Chung</string>
+    <string name="minutes_short">phút</string>
+    <string name="hours_short">giờ</string>
+    <string name="seconds_short">giây</string>
+    <string name="ms_unit">ms</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">T2–T6</string>
+    <string name="days_sat_sun">T7–CN</string>
+    <string name="schedule_daily">Hàng ngày</string>
+    <string name="schedule_weekdays">Ngày trong tuần (T2–T6)</string>
+    <string name="schedule_weekend">Cuối tuần (T7–CN)</string>
+    <string name="schedule_selected_days">Ngày đã chọn</string>
+    <string name="label_schedule_days">Các ngày trong tuần</string>
+    <string name="label_schedule_hours">Các giờ trong ngày</string>
+    <string name="schedule_mode_groups">Nhóm ngày</string>
+    <string name="schedule_mode_individual">Từng ngày riêng</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15 phút</string>
+    <string name="interval_30_min">30 phút</string>
+    <string name="interval_1_hr">1 giờ</string>
+    <string name="interval_2_hr">2 giờ</string>
+    <string name="interval_4_hr">4 giờ</string>
+    <string name="interval_12_hr">12 giờ</string>
+    <string name="interval_24_hr">24 giờ</string>
+    <string name="label_interval_short">Tự kiểm tra</string>
+    <string name="interval_custom">Tùy chỉnh</string>
+    <string name="label_adaptive_short">Kiểm tra thông minh</string>
+    <string name="label_custom_schedule_short">Lịch tùy chỉnh</string>
+    <string name="interval_picker_hint">Chọn khoảng thời gian kiểm tra</string>
+    <string name="interval_custom_minutes_hint">Từ 15 phút trở lên</string>
+    <string name="custom_schedule_picker_hint">Chọn ngày và giờ kiểm tra trang</string>
+    <string name="custom_schedule_zero_window_warning">Giờ bắt đầu và kết thúc giống nhau tạo khung kiểm tra bằng không</string>
+    <string name="retention_7_days">7 ngày</string>
+    <string name="retention_30_days">30 ngày</string>
+    <string name="retention_90_days">90 ngày</string>
+    <string name="retention_180_days">180 ngày</string>
+    <string name="retention_365_days">365 ngày</string>
+    <string name="retention_unlimited">Không giới hạn</string>
+    <string name="backup_interval_1_day">1 ngày</string>
+    <string name="backup_interval_3_days">3 ngày</string>
+    <string name="backup_interval_7_days">7 ngày</string>
+    <string name="backup_interval_30_days">30 ngày</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">Trang web</string>
+    <string name="title_settings">Cài đặt</string>
+    <string name="title_new_site">Thêm</string>
+    <string name="title_edit_site">Chỉnh sửa</string>
+    <string name="title_change_history">Lịch sử thay đổi</string>
+
+    <!-- Section Headers & Help Hints -->
+    <string name="section_site">Trang web</string>
+    <string name="section_organization">Tổ chức</string>
+    <string name="label_group">Thư mục</string>
+    <string name="label_tag">Thẻ</string>
+    <string name="label_new_group">Tạo thư mục</string>
+    <string name="group_picker_hint">Chọn hoặc tạo thư mục</string>
+    <string name="tag_picker_hint">Chọn nhãn mức độ ưu tiên</string>
+    <string name="section_schedule">Lịch trình</string>
+    <string name="section_filters">Bộ lọc</string>
+    <string name="section_condition">Điều kiện</string>
+    <string name="section_service">Dịch vụ</string>
+    <string name="section_power">Pin</string>
+    <string name="section_notifications_title">Thông báo</string>
+    <string name="settings_device_notifications_title">Thiết bị</string>
+    <string name="section_interface">Giao diện</string>
+    <string name="section_security_title">Bảo mật</string>
+    <string name="section_storage">Bộ nhớ</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">Trang</string>
+    <string name="tab_add">Thêm</string>
+    <string name="tab_settings">Cài đặt</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">Không nhãn</string>
+    <string name="color_tag_red">Khẩn cấp</string>
+    <string name="color_tag_yellow">Cao</string>
+    <string name="color_tag_blue">Trung bình</string>
+    <string name="color_tag_green">Thấp</string>
+    <string name="color_tag_purple">Đặc biệt</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">Tên hiển thị của trang trong danh sách. Nếu để trống, tiêu đề trang sẽ được lấy tự động.</string>
+    <string name="form_site_url_desc">Liên kết đến trang web mà ứng dụng sẽ theo dõi cập nhật.</string>
+    <string name="form_group_desc">Nhóm các trang liên quan vào thư mục để giữ trang \"Trang\" luôn gọn gàng.</string>
+    <string name="form_tag_desc">Nhãn màu ưu tiên giúp nhận diện nhanh các trang quan trọng trong danh sách.</string>
+    <string name="form_interval_desc">Tần suất ứng dụng tự động kiểm tra cập nhật cho trang này.</string>
+    <string name="form_adaptive_desc">Tiết kiệm pin: các trang lâu không đổi sẽ được kiểm tra thưa hơn (ít nhất mỗi ngày một lần) và trở lại bình thường sau khi có cập nhật.</string>
+    <string name="form_custom_schedule_desc">Chỉ chạy kiểm tra vào những ngày và giờ đã chọn.</string>
+    <string name="form_filter_track_desc">Chỉ theo dõi một khối đã chọn trên trang (như giá hoặc danh sách) thay vì toàn bộ trang web.</string>
+    <string name="form_filter_ignore_desc">Bỏ qua các khối gây nhiễu, quảng cáo, dấu thời gian hoặc cụm từ cụ thể khi kiểm tra.</string>
+    <string name="form_filter_regex_desc">Chỉ trích xuất đoạn văn bản khớp với mẫu — như số phiên bản, ngày tháng hoặc mã.</string>
+    <string name="form_cond_base_desc">Cảnh báo khi có cập nhật văn bản, đổi tiêu đề hoặc trang hoạt động trở lại. Được bật mặc định khi không chọn điều kiện khác.</string>
+    <string name="form_cond_goods_desc">Theo dõi giảm giá, tăng giá và trạng thái có hàng trở lại.</string>
+    <string name="form_cond_keywords_desc">Cảnh báo khi các từ mục tiêu xuất hiện hoặc biến mất khỏi trang.</string>
+    <string name="form_cond_numeric_desc">Theo dõi giá trị số (tỷ giá, điểm đánh giá hoặc số lượng tồn) vượt ngưỡng hoặc tăng lên.</string>
+    <string name="form_cond_elements_desc">Cảnh báo khi có mục mới trong danh sách hoặc tệp tải xuống mới.</string>
+    <string name="form_notify_errors_desc">Cảnh báo khi trang web ngừng hoạt động hoặc không phản hồi.</string>
+    <string name="form_js_render_desc">Tải trang như trình duyệt thực — hữu ích khi trang bị trống, giá tải chậm hoặc có bảo vệ chống bot.</string>
+    <string name="form_desktop_desc">Tải phiên bản trang web đầy đủ cho máy tính thay vì phiên bản di động.</string>
+    <string name="form_wayback_desc">Lưu bản chụp trên web.archive.org mỗi khi phát hiện thay đổi.</string>
+    <string name="form_headers_desc">Tiêu đề yêu cầu bổ sung và cookie cho những trang yêu cầu đăng nhập.</string>
+    <string name="form_proxy_desc">Kiểm tra trang qua máy chủ proxy khi quyền truy cập bị giới hạn theo vùng hoặc mạng.</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">Tên trang web</string>
+    <string name="label_group_name">Tên thư mục</string>
+    <string name="label_url">Địa chỉ trang</string>
+    <string name="label_filter_track">Theo dõi</string>
+    <string name="label_filter_ignore">Bỏ qua</string>
+    <string name="label_filter_regex">Mẫu</string>
+    <string name="filter_not_selected">Chưa chọn</string>
+    <string name="filter_regex_sheet_hint">Thiết lập mẫu để trích xuất văn bản chính xác (Regex)</string>
+    <string name="label_regex_placeholder">vd. v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">Cảnh báo lỗi</string>
+    <string name="label_js_render">Chế độ trình duyệt</string>
+    <string name="label_wayback_machine">Tự động lưu trữ</string>
+    <string name="label_http_headers">Tiêu đề HTTP</string>
+    <string name="http_headers_sheet_hint">Thiết lập tiêu đề yêu cầu và cookie cho trang được bảo vệ</string>
+    <string name="label_proxy_server">Proxy</string>
+    <string name="filter_track_sheet_hint">Thiết lập vùng trên trang để theo dõi</string>
+    <string name="track_empty_title">Chưa chọn vùng theo dõi</string>
+    <string name="track_empty_desc">Các khối được thêm ở trên hoặc chọn trên trang sẽ xuất hiện tại đây dưới dạng thẻ. Nếu không có quy tắc, toàn bộ trang sẽ được theo dõi</string>
+    <string name="track_full_page_card_title">Toàn trang (chưa đặt bộ chọn)</string>
+    <string name="filter_ignore_sheet_hint">Thiết lập vùng trang hoặc từ cần bỏ qua</string>
+    <string name="action_pick_on_site">Chọn trên trang</string>
+    <string name="action_test_extraction_short">Kiểm tra nội dung</string>
+    <string name="extraction_preview_title">Văn bản tìm thấy</string>
+    <string name="extraction_result_empty">Không tìm thấy văn bản nào trong vùng đã chọn</string>
+    <string name="regex_no_matches">Không tìm thấy kết quả khớp với mẫu này</string>
+    <string name="regex_invalid_pattern">Cú pháp mẫu Regex không hợp lệ</string>
+    <string name="label_css_track">Nội dung cần theo dõi</string>
+    <string name="label_css_ignore">Vùng hoặc từ cần bỏ qua</string>
+    <string name="condition_hint_base">Điều kiện văn bản, tiêu đề và khả năng truy cập trang</string>
+    <string name="condition_hint_goods">Chọn điều kiện giá và tồn kho</string>
+    <string name="condition_hint_keywords">Thiết lập từ khóa cần theo dõi (phân tách bằng dấu phẩy)</string>
+    <string name="condition_hint_numeric">Thiết lập điều kiện số cho trang</string>
+    <string name="condition_hint_elements">Chọn điều kiện mục danh sách và tệp mới</string>
+    <string name="threshold_less_placeholder">Nhỏ hơn (vd. 25)</string>
+    <string name="threshold_greater_placeholder">Lớn hơn (vd. 100)</string>
+    <string name="condition_group_base">Thay đổi văn bản</string>
+    <string name="condition_group_goods">Giá &amp; tồn kho</string>
+    <string name="condition_group_keywords">Từ khóa</string>
+    <string name="condition_group_numeric">Số</string>
+    <string name="condition_group_elements">Danh sách &amp; tệp</string>
+    <string name="trigger_name_page_available">Trang hoạt động lại</string>
+    <string name="notif_page_available">Trang web đã hoạt động trở lại!</string>
+    <string name="trigger_name_any_change">Mọi thay đổi</string>
+    <string name="trigger_name_title">Thay đổi tiêu đề</string>
+    <string name="trigger_name_stock">Tình trạng kho</string>
+    <string name="trigger_name_price_drop">Giảm giá</string>
+    <string name="trigger_name_price_increase">Tăng giá</string>
+    <string name="trigger_name_price_any_change">Thay đổi giá</string>
+    <string name="trigger_name_keyword_appeared">Thêm từ</string>
+    <string name="trigger_name_keyword_disappeared">Mất từ</string>
+    <string name="trigger_name_numeric_less">Nhỏ hơn</string>
+    <string name="trigger_name_numeric_greater">Lớn hơn</string>
+    <string name="trigger_name_numeric_increased">Số tăng lên</string>
+    <string name="trigger_name_item_count">Số mục trong danh sách</string>
+    <string name="trigger_name_new_file">Tệp mới</string>
+    <string name="label_desktop_mode_short">Bản máy tính</string>
+    <string name="label_custom_headers_placeholder">vd. Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">Cần nhập vùng hoặc từ cần bỏ qua</string>
+    <string name="ignore_check_summary">Khớp %1$d trên %2$d</string>
+    <string name="ignore_rules_header">Quy tắc • %1$d</string>
+    <string name="ignore_empty_title">Chưa có quy tắc bỏ qua</string>
+    <string name="ignore_empty_desc">Các khối hoặc từ được thêm ở trên hoặc chọn trên trang sẽ xuất hiện tại đây dưới dạng thẻ</string>
+    <string name="ignore_rule_not_found">Không tìm thấy</string>
+    <string name="ignore_rule_phrase_too_short">Tối thiểu 2 ký tự</string>
+    <string name="error_webview_proxy_socks_auth">Proxy SOCKS5 có tên đăng nhập và mật khẩu không được hỗ trợ ở chế độ trình duyệt</string>
+    <string name="error_webview_proxy_unsupported">Định tuyến proxy ở chế độ trình duyệt không được WebView trên thiết bị này hỗ trợ</string>
+    <string name="label_select_element">Chọn vùng</string>
+    <string name="title_group_editing">Thư mục</string>
+    <string name="group_editing_sheet_hint">Thiết lập thông số cho các trang trong thư mục này</string>
+    <string name="label_sites_auto_check">Tự kiểm tra trang</string>
+    <string name="title_batch_mode">Đã chọn</string>
+    <string name="title_selected_sites">Trang đã chọn</string>
+    <string name="batch_editing_sheet_hint">Thiết lập thông số cho các trang đã chọn</string>
+    <string name="visual_selector_selected_count">Đã chọn: %1$d</string>
+    <string name="visual_selector_only_this">Chỉ khối này (1)</string>
+    <string name="visual_selector_similar_count">Tương tự (%1$d)</string>
+    <string name="visual_selector_hint">Chạm vào một khối trên trang để làm nổi bật</string>
+    <string name="visual_selector_multi_hint">Chạm vào khối để làm nổi bật. Có thể thêm nhiều khối trong một phiên</string>
+    <string name="visual_selector_save_count">Lưu (%1$d)</string>
+    <string name="visual_selector_queued_count">Trong hàng đợi: %1$d</string>
+    <string name="visual_selector_reset">Đặt lại</string>
+    <string name="visual_selector_expand_parent">Mở rộng</string>
+    <string name="visual_selector_narrow_child">Thu hẹp</string>
+    <string name="visual_selector_hide">Ẩn</string>
+    <string name="visual_selector_mode_select">Chọn</string>
+    <string name="visual_selector_mode_browse">Duyệt</string>
+    <string name="visual_selector_browse_hint">Chế độ tương tác: có thể đóng biểu ngữ, cuộn trang hoặc đăng nhập tài khoản</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">Tìm kiếm</string>
+    <string name="search_filters_reset">Xóa bộ lọc</string>
+    <string name="search_criteria_reset_all">Xóa tìm kiếm</string>
+    <string name="filter_unchanged">Không đổi</string>
+    <string name="filter_regex_short">Mẫu</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="other">Tìm thấy %1$d trang web</item>
+    </plurals>
+    <string name="search_placeholder_short">Tên, địa chỉ hoặc thư mục</string>
+    <string name="search_no_results">Không tìm thấy trang web nào</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">Công tắc chính để bật hoặc tắt việc kiểm tra tự động cho tất cả trang.</string>
+    <string name="settings_sleep_mode_desc">Tạm dừng tự kiểm tra trang trong một khoảng thời gian trong ngày. Hoạt động khi \"Tự động kiểm tra trang\" được bật.</string>
+    <string name="settings_wifi_only_desc">Chỉ chạy tự kiểm tra trang qua Wi-Fi để tiết kiệm dữ liệu di động. Hoạt động khi \"Tự động kiểm tra trang\" được bật.</string>
+    <string name="settings_device_notifications_desc">Nhận thông báo hệ thống trên thiết bị này khi có thay đổi và lỗi trang, kèm âm thanh và mức ưu tiên tùy chỉnh.</string>
+    <string name="settings_telegram_desc">Gửi cảnh báo thay đổi trang vào cuộc trò chuyện Telegram qua bot của riêng bạn.</string>
+    <string name="settings_webhook_desc">Gửi cảnh báo thay đổi trang tới Discord, Slack hoặc dịch vụ riêng của bạn.</string>
+    <string name="settings_theme_desc">Chọn giao diện ứng dụng (hệ thống, sáng, tối hoặc OLED) với tự động thích ứng bảng màu hệ thống (trừ OLED).</string>
+    <string name="settings_language_desc">Thay đổi ngôn ngữ ứng dụng độc lập với ngôn ngữ hệ thống của thiết bị.</string>
+    <string name="settings_sort_desc">Thiết lập thứ tự thư mục và trang trên trang \"Trang\".</string>
+    <string name="settings_battery_low_desc">Tạm dừng tự kiểm tra trang khi mức pin xuống dưới 15%.</string>
+    <string name="settings_battery_unrestricted_desc">Cho phép ứng dụng chạy không bị hệ thống tạm ngủ để kiểm tra tự động diễn ra đúng giờ.</string>
+    <string name="settings_biometric_desc">Bảo vệ quyền truy cập ứng dụng bằng sinh trắc học hoặc mã PIN thiết bị.</string>
+    <string name="settings_screen_protection_desc">Chặn chụp ảnh màn hình và ẩn nội dung trong ứng dụng gần đây. Hoạt động khi khóa sinh trắc học được bật.</string>
+    <string name="settings_history_retention_desc">Tự động dọn dẹp lịch sử thay đổi trang cũ để tiết kiệm bộ nhớ thiết bị.</string>
+    <string name="settings_auto_backup_desc">Sao lưu định kỳ trang và lịch sử thay đổi vào bộ nhớ trong (giữ 5 tệp mới nhất).</string>
+    <string name="settings_auto_backup_dialog_hint">Tần suất sao lưu vào Documents/Mutate và mã hóa AES-256</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">Tự động kiểm tra trang</string>
+    <string name="settings_battery_open_manual">Cần mở cài đặt pin thủ công</string>
+    <string name="settings_wifi_only">Chỉ Wi-Fi</string>
+    <string name="settings_battery_low">Tiết kiệm pin</string>
+    <string name="settings_battery_unrestricted">Không hạn chế</string>
+    <string name="settings_biometric">Sinh trắc học</string>
+    <string name="settings_screen_protection">Bảo vệ màn hình</string>
+    <string name="settings_biometric_setup">Chưa thiết lập sinh trắc học trên thiết bị</string>
+    <string name="settings_biometric_enabled_toast">Đã bật khóa sinh trắc học</string>
+    <string name="settings_biometric_disabled_toast">Đã tắt khóa sinh trắc học</string>
+    <string name="settings_sounds_system_val">Hệ thống</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">Đã kết nối</string>
+    <string name="settings_telegram_dialog_hint">Thiết lập bot để gửi cảnh báo thay đổi trang</string>
+    <string name="settings_webhook_dialog_hint">Thiết lập URL để gửi cảnh báo thay đổi trang</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">Đã gửi tin nhắn đến Telegram thành công</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; Tin nhắn kiểm tra. Tích hợp Telegram đã được cấu hình thành công.</string>
+    <string name="settings_telegram_empty">Cần có Bot Token và Chat ID</string>
+    <string name="settings_telegram_error">Lỗi Telegram: %1$s</string>
+    <string name="settings_webhook_ok">Webhook thành công</string>
+    <string name="settings_webhook_error">Lỗi Webhook: %1$s</string>
+    <string name="settings_webhook_empty">Cần có URL Webhook</string>
+    <string name="settings_webhook_test_site">Trang thử nghiệm</string>
+    <string name="settings_webhook_test_summary">Lệnh gọi Webhook thử nghiệm từ Mutate</string>
+    <string name="settings_sleep_mode">Chế độ ngủ</string>
+    <string name="settings_history_retention">Lịch sử</string>
+    <string name="settings_auto_backup">Tự sao lưu</string>
+    <string name="settings_export_action">Xuất</string>
+    <string name="settings_export_action_sub">Lưu tệp sao lưu chứa danh sách trang và lịch sử thay đổi vào bộ nhớ trong.</string>
+    <string name="settings_import_action">Nhập</string>
+    <string name="settings_import_action_sub">Khôi phục danh sách trang và lịch sử thay đổi từ tệp sao lưu đã lưu trước đó.</string>
+    <string name="settings_theme">Chủ đề</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_sort">Sắp xếp</string>
+    <string name="settings_test_connection">Kiểm tra kết nối</string>
+    <string name="settings_auto_backup_dialog_title">Tự sao lưu</string>
+    <string name="settings_theme_picker_hint">Chọn màu giao diện ứng dụng</string>
+    <string name="settings_lang_picker_hint">Chọn ngôn ngữ giao diện ứng dụng</string>
+    <string name="settings_sort_picker_hint">Chọn thứ tự thư mục và trang trên trang \"Trang\"</string>
+    <string name="settings_retention_picker_hint">Chọn thời gian lưu giữ lịch sử thay đổi</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="theme_system">Hệ thống</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">Theo thứ tự thêm</string>
+    <string name="sort_by_time">Theo thời gian cập nhật</string>
+    <string name="sort_alpha">Theo bảng chữ cái</string>
+    <string name="settings_widget_background">Tiện ích</string>
+    <string name="settings_widget_bg_desc">Điều chỉnh độ trong suốt nền tiện ích trên màn hình chính.</string>
+    <string name="settings_widget_bg_picker_hint">Chọn nền tiện ích</string>
+    <string name="widget_bg_standard">Tiêu chuẩn</string>
+    <string name="widget_bg_translucent">Mờ ảo</string>
+    <string name="widget_bg_transparent">Trong suốt</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">%1$s – %2$s</string>
+    <string name="label_sleep_start">Bắt đầu</string>
+    <string name="label_sleep_end">Kết thúc</string>
+    <string name="settings_sleep_dialog_hint">Chọn khung giờ tạm dừng tự kiểm tra trang</string>
+    <string name="settings_battery_restore_hint">Để khôi phục chế độ chuẩn: \"Tối ưu hóa\"</string>
+    <string name="settings_battery_unrestricted_hint">Chạm vào dòng chữ \"Cho phép sử dụng dưới nền\" (hoặc Pin) → Không hạn chế</string>
+    <string name="settings_retention_last_50_val">50 bản sao gần nhất</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">Xuất CSV</string>
+    <string name="share_csv_history_title">Lịch sử thay đổi: %1$s</string>
+    <string name="share_csv_price_title">Lịch sử giá: %1$s</string>
+    <string name="section_proxy_hint">Thiết lập máy chủ proxy tùy chỉnh khi quyền truy cập bị hạn chế</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">Địa chỉ máy chủ (IP hoặc tên miền)</string>
+    <string name="label_proxy_port">Cổng</string>
+    <string name="label_proxy_username">Tên đăng nhập</string>
+    <string name="label_proxy_password">Mật khẩu</string>
+    <string name="error_proxy_host_required">Cần nhập địa chỉ proxy</string>
+    <string name="error_proxy_port_invalid">Cổng hợp lệ: 1–65535</string>
+    <string name="error_headers_required">Cần nhập tiêu đề HTTP</string>
+    <string name="error_headers_format">Định dạng: Tên: Giá trị</string>
+    <string name="label_webhook_url_placeholder">URL Webhook</string>
+    <string name="settings_webhook_http_warning">Kết nối HTTP không được mã hóa. Chỉ khuyến nghị cho mạng cục bộ (LAN); hãy dùng HTTPS qua internet.</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">Kiểm tra trang</string>
+    <string name="site_delete">Xóa</string>
+    <string name="site_delete_confirm">Xóa?</string>
+    <string name="site_delete_selected_history_desc">Toàn bộ lịch sử thay đổi của các trang này cũng sẽ bị xóa.</string>
+    <string name="site_stop_tracking_confirm">\"%1$s\" và lịch sử thay đổi sẽ bị xóa.</string>
+    <string name="site_selected_count">Đã chọn: %1$d</string>
+    <string name="site_price_analytics">Lịch sử giá</string>
+    <string name="site_inspector">Xem nội dung</string>
+    <string name="site_clear_history">Xóa lịch sử</string>
+    <string name="site_clear_history_dialog_title">Xóa lịch sử?</string>
+    <string name="site_clear_history_confirm">Toàn bộ bản sao đã lưu cho \"%1$s\" sẽ bị xóa.</string>
+    <string name="no_sites">Chưa có trang web nào</string>
+    <string name="no_sites_desc">Các trang theo dõi cập nhật nội dung, giảm giá và hàng tồn kho sẽ hiển thị ở đây</string>
+    <string name="detail_pane_empty_title">Chưa chọn trang nào</string>
+    <string name="detail_pane_empty_desc">Thay đổi, lịch sử và thống kê kiểm tra sẽ xuất hiện ở đây</string>
+    <string name="status_not_checked_yet">Chưa kiểm tra</string>
+    <string name="status_badge_paused">tạm dừng</string>
+    <string name="status_offline">Ngoại tuyến</string>
+    <string name="status_changed">Đã thay đổi</string>
+    <string name="status_checked">Đã kiểm tra</string>
+    <string name="status_paused">Đã tạm dừng</string>
+    <string name="status_checked_at">Đã kiểm tra %1$s</string>
+    <string name="status_changed_at">Đã đổi %1$s</string>
+    <string name="status_paused_since">Tạm dừng từ %1$s</string>
+    <string name="status_error_since">%1$s từ %2$s</string>
+    <string name="action_unpin_site">Bỏ ghim khỏi danh sách</string>
+    <string name="action_pin_site">Ghim vào danh sách</string>
+    <string name="action_pause_tracking">Tạm dừng tự kiểm tra</string>
+    <string name="action_resume_tracking">Tiếp tục tự kiểm tra</string>
+    <string name="action_edit">Chỉnh sửa</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">Bộ nhớ đệm (304): Nội dung không đổi</string>
+    <string name="diff_added_short">Đã thêm (+%1$d)</string>
+    <string name="diff_removed_short">Đã xóa (-%1$d)</string>
+    <string name="trigger_title">Thay đổi tiêu đề</string>
+    <string name="diff_added_content">Nội dung mới được thêm (+%1$d)</string>
+    <string name="diff_removed_content">Nội dung đã cập nhật (-%1$d)</string>
+    <string name="diff_changes_detected">Phát hiện thay đổi trên trang</string>
+    <string name="history_empty">Chưa có bản chụp thay đổi nào.</string>
+    <string name="history_search_archive">Tìm trên web.archive.org</string>
+    <string name="history_internet_archive">Internet Archive</string>
+    <string name="price_not_recorded">Giá trên trang chưa được ghi nhận.</string>
+    <string name="price_not_found">Không tìm thấy giá</string>
+    <string name="price_detected">Giá tìm thấy: %1$s</string>
+    <string name="price_current">Giá hiện tại</string>
+    <string name="price_current_value">Giá hiện tại: %1$s</string>
+    <string name="price_timeline">Lịch sử giá</string>
+    <string name="price_stable">Không biến động</string>
+    <string name="price_discount">Giảm giá</string>
+    <string name="price_increase">Tăng giá</string>
+    <string name="price_report_title">Lịch sử giá: %1$s</string>
+    <string name="price_share">Chia sẻ giá: %1$s</string>
+    <string name="stock_in_stock">Còn hàng</string>
+    <string name="stock_out_of_stock">Hết hàng</string>
+    <string name="stock_preorder">Đặt trước / Sắp có</string>
+    <string name="stock_unknown">Tình trạng kho không xác định</string>
+    <string name="stock_status_label">Kho hàng: %1$s</string>
+    <string name="extracted_number">Số tìm thấy: %1$s</string>
+    <string name="number_not_found">Không tìm thấy số trên trang</string>
+    <string name="request_error">Lỗi yêu cầu</string>
+    <string name="http_ok">Thành công (%1$d)</string>
+    <string name="status_code_ok">Thành công (%1$d)</string>
+    <string name="status_code_error_generic">Lỗi (%1$d)</string>
+    <string name="status_code_400">Yêu cầu sai (400)</string>
+    <string name="status_code_401">Cần đăng nhập (401)</string>
+    <string name="status_code_403">Bị từ chối truy cập (403)</string>
+    <string name="status_code_404">Không tìm thấy (404)</string>
+    <string name="status_code_408">Quá thời gian chờ (408)</string>
+    <string name="status_code_429">Quá nhiều yêu cầu (429)</string>
+    <string name="status_code_500">Lỗi máy chủ (500)</string>
+    <string name="status_code_502">Lỗi máy chủ (502)</string>
+    <string name="status_code_503">Không khả dụng (503)</string>
+    <string name="status_code_504">Quá thời gian chờ (504)</string>
+    <string name="status_tile_ok">OK (%1$d)</string>
+    <string name="status_tile_error">Lỗi (%1$d)</string>
+    <string name="list_items_found">Số mục trong danh sách: %1$d</string>
+    <string name="files_found_count">Số tệp tìm thấy: %1$d</string>
+    <string name="files_not_found">Không tìm thấy tệp tải xuống nào</string>
+    <string name="history_filter_all">Tất cả</string>
+    <string name="history_filter_7d">7 ng</string>
+    <string name="history_filter_30d">30 ng</string>
+    <string name="history_filter_90d">90 ng</string>
+    <string name="history_empty_filter">Không có bản ghi thay đổi cho khoảng thời gian đã chọn</string>
+    <string name="history_empty_desc">Bản chụp sẽ tự động được lưu tại đây bất cứ khi nào trang xuất hiện thay đổi.</string>
+    <string name="history_archive_copy">Bản chụp lưu trữ</string>
+    <string name="history_added_title">Đã thêm +%1$d</string>
+    <string name="history_removed_title">Đã xóa -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">%1$d phút trước</string>
+    <string name="time_hr_ago">%1$d giờ trước</string>
+    <string name="report_date">Ngày báo cáo: %1$s</string>
+    <string name="widget_no_new_changes">Không phát hiện thay đổi mới</string>
+    <string name="widget_monitoring_disabled">Đã tắt kiểm tra</string>
+    <string name="status_service_sleep">Chế độ ngủ đến %1$02d:00</string>
+    <string name="status_service_disabled">Đã tắt</string>
+    <string name="status_service_wifi_only">Chỉ Wi-Fi</string>
+    <string name="status_service_waiting_wifi">Đang chờ Wi-Fi</string>
+    <string name="summary_unchanged_304">Bộ nhớ đệm (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">Giảm giá và tình trạng sản phẩm</string>
+    <string name="notif_channel_deals_desc">Cảnh báo giảm giá và hàng về kho trở lại</string>
+    <string name="notif_channel_updates">Cập nhật trang web và tin tức</string>
+    <string name="notif_channel_updates_desc">Cảnh báo nội dung mới và thay đổi trên trang</string>
+    <string name="notif_channel_errors">Lỗi kết nối và theo dõi</string>
+    <string name="notif_channel_errors_desc">Thông tin về sự cố mạng hoặc tình trạng máy chủ</string>
+    <string name="notif_mutate_site_changes">Mutate: Thay đổi trên trang</string>
+    <string name="notif_locked_public_text">Hoạt động mới (đã ẩn chi tiết)</string>
+    <string name="notif_error_page">Lỗi: %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">Đăng nhập</string>
+    <string name="lock_confirm_identity">Xác nhận danh tính để mở ứng dụng</string>
+    <string name="lock_biometric_unavailable">Khóa màn hình hoặc sinh trắc học không khả dụng trên thiết bị này. Cần cấu hình cài đặt bảo mật trước khi mở khóa.</string>
+    <string name="lock_open_security_settings">Cài đặt bảo mật</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">Lưu tệp thất bại</string>
+    <string name="error_encryption_failed">Không thể mã hóa dữ liệu nhạy cảm</string>
+    <string name="error_decryption_failed">Không thể giải mã thông tin đăng nhập đã lưu</string>
+    <string name="backup_invalid_format">Định dạng tệp không hợp lệ</string>
+    <string name="share_generated_by">Tạo bởi Mutate</string>
+    <string name="share_could_not_open">Không thể mở menu chia sẻ</string>
+    <string name="share_could_not_open_link">Không thể mở liên kết</string>
+    <string name="share_could_not_open_browser">Không thể mở trình duyệt</string>
+    <string name="share_history">Chia sẻ lịch sử: %1$s</string>
+    <string name="share_changes">Chia sẻ thay đổi: %1$s</string>
+    <string name="share_analytics">Chia sẻ thống kê: %1$s</string>
+    <string name="share_history_report_title">Lịch sử thay đổi: %1$s</string>
+    <string name="share_changes_report_title">Thay đổi trên trang: %1$s</string>
+    <string name="share_link_line">Liên kết: %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;Chi tiết thay đổi:&lt;/b&gt;</string>
+
+    <string name="action_export_database">Xuất</string>
+    <string name="backup_export_dialog_title">Xuất</string>
+    <string name="backup_export_dialog_hint">Lưu vào Documents/Mutate và mã hóa AES-256</string>
+    <string name="backup_protect_password">Bảo vệ bằng mật khẩu</string>
+    <string name="backup_unencrypted_warning">Nếu không có mật khẩu, tệp sẽ được lưu không mã hóa trong bộ nhớ dùng chung và thông tin proxy cùng tiêu đề HTTP bị lược bỏ để bảo mật.</string>
+    <string name="backup_password_placeholder">Mật khẩu</string>
+    <string name="backup_error_empty_password">Cần nhập mật khẩu</string>
+    <string name="backup_import_password_title">Mật khẩu</string>
+    <string name="backup_import_password_hint">Tệp này được mã hóa bằng AES-256</string>
+    <string name="backup_action_decrypt_import">Nhập</string>
+    <string name="backup_error_wrong_password">Mật khẩu không đúng hoặc tệp bị hỏng</string>
+    <string name="backup_saved_title">Đã lưu bản sao lưu</string>
+    <string name="backup_saved_to_folder">Bộ nhớ trong ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">Đang tạo bản sao lưu…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">Đã xóa lịch sử</string>
+    <string name="event_page_activated">Đã tiếp tục kiểm tra</string>
+    <string name="event_page_paused">Đã tạm dừng kiểm tra</string>
+    <string name="event_page_pinned">Đã ghim vào danh sách</string>
+    <string name="event_page_unpinned">Đã bỏ ghim khỏi danh sách</string>
+    <string name="event_no_active_pages">Không có trang nào đang hoạt động</string>
+    <string name="event_page_changed">Đã tìm thấy thay đổi</string>
+    <string name="event_page_error">Lỗi kiểm tra: %1$s</string>
+    <string name="event_batch_result_changed">Đã tìm thấy thay đổi: %1$d</string>
+    <string name="event_batch_result_no_changes">Kiểm tra xong: không có thay đổi</string>
+    <string name="event_batch_result_failed">Lỗi kiểm tra: %1$d</string>
+    <string name="event_batch_result_mixed">Thay đổi: %1$d, lỗi: %2$d</string>
+    <string name="event_page_checked_ok">Không có thay đổi</string>
+    <string name="event_connection_error">Lỗi kết nối</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">Chọn thời gian chờ tải trang</string>
+    <string name="js_delay_sub_val">Chờ: %1$d giây</string>
+    <string name="js_delay_seconds">%1$d giây</string>
+    <string name="sensitivity_words_5">Từ 5 từ</string>
+    <string name="sensitivity_words_20">Từ 20 từ</string>
+    <string name="trigger_name_any_change_words_5">Thay đổi từ 5 từ</string>
+    <string name="trigger_name_any_change_words_20">Thay đổi từ 20 từ</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">Cần nhập địa chỉ trang web</string>
+    <string name="error_invalid_url_format">Địa chỉ trang web không hợp lệ</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">Không thể phân giải máy chủ (DNS/ngoại tuyến): %1$s</string>
+    <string name="error_timeout">Máy chủ không phản hồi kịp thời (hết thời gian chờ)</string>
+    <string name="error_cloudflare">Bảo vệ chống bot đang hoạt động (Cloudflare / CAPTCHA)</string>
+    <string name="error_ssl">Lỗi bảo mật chứng chỉ SSL</string>
+    <string name="error_http">Lỗi máy chủ HTTP %1$d: %2$s</string>
+    <string name="error_http_code">Lỗi máy chủ HTTP (%1$d)</string>
+    <string name="error_empty_page">Nhận được trang trống</string>
+    <string name="error_http_400">Yêu cầu không hợp lệ (400)</string>
+    <string name="error_http_401">Cần đăng nhập (401)</string>
+    <string name="error_http_403">Bị từ chối truy cập (403)</string>
+    <string name="error_http_404">Không tìm thấy trang (404)</string>
+    <string name="error_http_408">Hết thời gian chờ yêu cầu (408)</string>
+    <string name="error_http_429">Quá nhiều yêu cầu, bị giới hạn (429)</string>
+    <string name="error_http_500">Lỗi máy chủ nội bộ (500)</string>
+    <string name="error_http_502">Máy chủ không khả dụng (Bad Gateway 502)</string>
+    <string name="error_http_503">Dịch vụ quá tải (503)</string>
+    <string name="error_http_504">Hết thời gian chờ cổng kết nối (504)</string>
+    <string name="error_page_too_large">Kích thước trang vượt quá giới hạn 5 MB</string>
+    <string name="error_unsupported_content_type">Loại nội dung không được hỗ trợ (không phải văn bản)</string>
+    <string name="error_connection_reset">Kết nối bị máy chủ ngắt</string>
+    <string name="error_network_io">Lỗi kết nối mạng</string>
+    <string name="error_failed_to_load">Không thể tải trang</string>
+    <string name="error_unknown_network">Lỗi mạng không xác định</string>
+    <string name="error_local_network_permission">Cần cấp quyền truy cập mạng cục bộ cho địa chỉ này</string>
+
+    <!-- Plurals (Vietnamese) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="other">Đã xóa %1$d trang web</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="other">Đã tiếp tục %1$d trang web</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="other">Đã tạm dừng %1$d trang web</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="other">Đã cập nhật thông số cho %1$d trang web</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="other">Đã nhập %1$d trang web</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="other">Xóa %1$d trang web?</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="other">%1$d bản ghi</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="other">%1$d khối</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="other">%1$d kết quả khớp</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">Tìm</string>
+    <string name="settings_blocks">Khối</string>
+    <string name="settings_blocks_desc">Thiết lập giao diện ban đầu của thư mục và mục khi mở màn hình — thu gọn, mở rộng hoặc kèm gợi ý.</string>
+    <string name="settings_blocks_picker_hint">Chọn trạng thái ban đầu của thư mục và mục</string>
+    <string name="blocks_state_collapsed">Thu gọn</string>
+    <string name="blocks_state_expanded">Mở rộng</string>
+    <string name="blocks_state_expanded_with_help">Mở rộng kèm trợ giúp</string>
+    <string name="status_hint_sleep">Chế độ ngủ đến %1$02d:00</string>
+    <string name="status_hint_disabled">Đã tắt kiểm tra</string>
+    <string name="status_hint_wifi_only">Kiểm tra tự động chỉ chạy qua Wi-Fi</string>
+    <string name="status_hint_waiting_wifi">Đang chờ Wi-Fi để chạy kiểm tra tự động</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">Mới</string>
+    <string name="diff_tab_full_text">Trang</string>
+    <string name="diff_tab_changes">Thay đổi</string>
+    <string name="diff_unchanged_title">Không phát hiện thay đổi</string>
+    <string name="diff_unchanged_304_desc">Nội dung không đổi. Đã xác nhận qua bộ đệm máy chủ (304) mà không tốn dữ liệu.</string>
+    <string name="diff_unchanged_desc">Nội dung trang không thay đổi kể từ lần kiểm tra trước.</string>
+    <plurals name="plurals_words_count">
+        <item quantity="other">%1$d từ</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="other">%1$d ký tự</item>
+    </plurals>
+    <string name="diff_content_empty">Không thể đọc văn bản từ trang này. Hãy kiểm tra phần \"Bộ lọc\" hoặc bật \"Chế độ trình duyệt\" trong cài đặt trang.</string>
+    <string name="toast_text_copied">Đã sao chép văn bản vào khay nhớ tạm</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">Thay đổi +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">Không có thay đổi</string>
+    <string name="inspector_tab_info">Thông tin</string>
+    <string name="inspector_tab_actions">Tác vụ</string>
+    <string name="inspector_event_result">Kết quả</string>
+    <string name="inspector_first_baseline">Đã lưu bản gốc</string>
+    <string name="inspector_server_response">Phản hồi</string>
+    <string name="inspector_enabled">Đã bật</string>
+    <string name="inspector_smart_disabled">Đã tắt</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">Đang kiểm tra…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">Từ khóa</string>
+    <string name="tag_price">Giá</string>
+    <string name="toast_fragment_ignored">Đã thêm đoạn văn bản vào danh sách bỏ qua</string>
+    <string name="action_do_not_track">Bỏ qua</string>
+    <string name="dialog_do_not_track_title">Bỏ qua đoạn này?</string>
+    <string name="dialog_do_not_track_msg">Đoạn \"%1$s\" sẽ được thêm vào danh sách bỏ qua.</string>
+    <string name="dialog_unsaved_shared_title">Dữ liệu chưa lưu</string>
+    <string name="dialog_unsaved_shared_msg">Thay thế các thông số hiện tại bằng liên kết mới?</string>
+    <string name="dialog_unsaved_keep">Giữ</string>
+    <string name="dialog_unsaved_replace">Thay thế</string>
+    <string name="diff_empty_changes_title">Chưa ghi nhận thay đổi nào</string>
+    <string name="diff_empty_changes_desc">Đã lưu bản chụp đầu tiên. So sánh sẽ xuất hiện sau lần thay đổi đầu tiên trên trang.</string>
+    <string name="diff_empty_new_title">Không có nội dung mới</string>
+    <string name="diff_empty_new_desc">Không có văn bản mới nào được thêm vào trang trong lần kiểm tra gần nhất.</string>
+    <string name="diff_content_empty_title">Không tìm thấy nội dung</string>
+    <string name="history_empty_title">Nhật ký thay đổi đang trống</string>
+    <string name="price_empty_title">Chưa phát hiện giá</string>
+    <string name="price_empty_desc">Biểu đồ và lịch sử giá sẽ tự động hiển thị sau khi phát hiện giá trong các lần kiểm tra tới.</string>
+    <string name="keyword_found_in_text">Tìm thấy trên trang: \"%1$s\"</string>
+    <string name="keyword_not_found_in_text">Không tìm thấy trên trang: \"%1$s\"</string>
+    <string name="price_metric_min">Thấp nhất</string>
+    <string name="price_metric_max">Cao nhất</string>
+    <string name="price_metric_initial">Ban đầu</string>
+
+    <string name="action_stay">Ở lại</string>
+    <string name="dialog_cancel_add_title">Hủy thêm mới?</string>
+    <string name="dialog_cancel_add_msg">Mọi dữ liệu đã nhập sẽ bị mất</string>
+    <string name="dialog_cancel_edit_title">Hủy chỉnh sửa?</string>
+    <string name="dialog_cancel_edit_msg">Mọi thay đổi chưa lưu sẽ bị mất</string>
+
+    <string name="share_records_count">Bản ghi: %1$d</string>
+    <string name="share_history_truncated">… [Kho lưu trữ đầy đủ được lưu trong ứng dụng]</string>
+    <string name="share_last_checked">Kiểm tra lần cuối: %1$s</string>
+    <string name="share_last_changed">Thay đổi lần cuối: %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">Tạo bot qua @BotFather ↗</string>
+    <string name="settings_telegram_hint_userinfobot">Tìm Chat ID qua @userinfobot ↗</string>
+    <string name="settings_webhook_hint_discord">Cách tạo Webhook Discord ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">Thống kê kiểm tra</string>
+    <string name="site_analytics_activity_title">Hoạt động</string>
+    <string name="site_analytics_total_short">Tổng</string>
+    <string name="site_analytics_7d_short">7 ngày</string>
+    <string name="site_analytics_30d_short">30 ngày</string>
+    <string name="site_analytics_status_label">Trạng thái</string>
+    <string name="site_analytics_latency_label">Phản hồi</string>
+    <string name="site_analytics_size_label">Kích thước</string>
+    <string name="site_analytics_rhythm">Tần suất cập nhật</string>
+    <string name="site_analytics_tracking_since">Đã theo dõi</string>
+    <string name="site_analytics_today">Hôm nay (ngày 1)</string>
+    <string name="site_analytics_check_interval">Tự kiểm tra</string>
+    <string name="site_analytics_mode_adaptive">Thông minh</string>
+    <string name="site_analytics_mode_custom">Lịch tùy chỉnh</string>
+    <string name="site_analytics_never">Chưa có dữ liệu</string>
+    <string name="site_analytics_frequency_rare">Kiểm tra thưa</string>
+    <string name="site_analytics_health_title">Kết nối</string>
+    <string name="share_analytics_title">Thống kê kiểm tra: %1$s</string>
+    <string name="site_analytics_timeline_title">Mốc thời gian &amp; Lịch trình</string>
+    <string name="site_analytics_last_check">Kiểm tra lần cuối</string>
+    <string name="site_analytics_last_change">Thay đổi lần cuối</string>
+    <string name="site_analytics_cache_label">Tiết kiệm dữ liệu</string>
+    <string name="site_analytics_cache_supported">Có hỗ trợ (304)</string>
+    <string name="site_analytics_cache_not_supported">Không hỗ trợ</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="other">~%1$d thay đổi / ngày</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="other">~%1$d thay đổi / tuần</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="other">~%1$d thay đổi / tháng</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="other">%1$d ngày (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Bỏ qua</string>
+    <string name="onboarding_next">Tiếp</string>
+    <string name="onboarding_start">Bắt đầu</string>
+    <string name="onboarding_step1_title">Chào mừng đến với Mutate</string>
+    <string name="onboarding_step1_subtitle">Theo dõi tự động thay đổi trang web, giá cả và tồn kho</string>
+    <string name="onboarding_feature_open_title">Mã nguồn mở &amp; Không gói đăng ký</string>
+    <string name="onboarding_feature_open_desc">Mã nguồn mở công khai trên GitHub. Không quảng cáo, trình theo dõi hay gói trả phí.</string>
+    <string name="onboarding_feature_pro_title">Bộ công cụ chuyên nghiệp</string>
+    <string name="onboarding_feature_pro_desc">Chọn vùng trực tiếp trên trang, proxy HTTP/SOCKS5, tiêu đề HTTP và mẫu Regex.</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100% cục bộ &amp; riêng tư</string>
+    <string name="onboarding_feature_privacy_desc">Yêu cầu trực tiếp từ thiết bị mà không qua máy chủ trung gian. Sao lưu mã hóa AES-256.</string>
+    <string name="onboarding_step2_title">Quyền hệ thống</string>
+    <string name="onboarding_step2_subtitle">Cần thiết để tự kiểm tra trang đúng giờ và gửi cảnh báo</string>
+    <string name="onboarding_action_allow">Cho phép</string>
+    <string name="onboarding_status_allowed">Đã cho phép</string>
+    <string name="onboarding_perm_notif_title">Thông báo</string>
+    <string name="onboarding_perm_notif_desc">Quyền hiển thị cảnh báo cho các cập nhật và đợt giảm giá được phát hiện.</string>
+    <string name="onboarding_perm_battery_title">Không hạn chế</string>
+    <string name="onboarding_perm_battery_desc">Cho phép ứng dụng chạy mà không bị ngủ pin hệ thống để tự kiểm tra đúng giờ.</string>
+    <string name="onboarding_step3_title">Sẵn sàng theo dõi</string>
+    <string name="onboarding_step3_subtitle">Mọi thứ đã sẵn sàng — sẵn sàng cho các trang web đầu tiên của bạn</string>
+    <string name="onboarding_tip_add_title">Thêm nhanh</string>
+    <string name="onboarding_tip_add_desc">Có thể dán liên kết vào thẻ Thêm hoặc gửi qua menu Chia sẻ ngay từ bất kỳ trình duyệt nào.</string>
+    <string name="onboarding_tip_precision_title">Chọn mục tiêu chính xác</string>
+    <string name="onboarding_tip_precision_desc">Có thể làm nổi bật khối cụ thể (như giá hoặc tồn kho) trên trang, bỏ qua phần nhiễu hoặc đặt lịch riêng.</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">Giới thiệu</string>
+    <string name="about_version">Phiên bản</string>
+    <string name="about_version_desc">Bản phát hành hiện tại • Trang phát hành GitHub</string>
+    <string name="about_author_manifest_title">Lời tác giả</string>
+    <string name="about_author_manifest_sub">Câu chuyện, sứ mệnh và lý do Mutate miễn phí.</string>
+    <string name="about_author_manifest_action">Câu chuyện</string>
+    <string name="about_author_manifest_sheet_title">Lời tác giả</string>
+    <string name="about_author_manifest_sheet_subtitle">Câu chuyện, sứ mệnh và lý do Mutate miễn phí</string>
+    <string name="about_author_manifest_text">Tôi là Serhii, 51 tuổi, đến từ miền Trung Ukraine.\n\nTôi cần một công cụ đơn giản để theo dõi thay đổi trên trang web mà không bị giới hạn hay rào cản nhân tạo. Sau khi tìm kiếm mà không thấy công cụ nào phù hợp, tôi quyết định tự xây dựng. Ban đầu tôi muốn làm thứ gì đó tối giản, nhưng rồi bị cuốn vào — và Mutate đã ra đời như thế. Tôi đã xây dựng nó với sự trợ giúp của trí tuệ nhân tạo. Ban đầu, nó còn thô sơ như được đẽo bằng rìu. Nhưng từng bước một, nó trở nên mượt mà hơn, nhanh hơn và đáng tin cậy hơn. Tôi thực sự yêu mến nó.\n\nTôi làm cho chính mình và giờ đây rất vui được chia sẻ với các bạn. Mutate chạy hoàn toàn trên thiết bị của bạn và hoàn toàn mã nguồn mở, điều này rất quan trọng với tôi.\n\nHãy dùng thoải mái, không gói đăng ký, không thu phí và không có bất kỳ ý định thương mại nào từ phía tôi. Chỉ mong nó phục vụ cho điều tốt đẹp!\n\nTôi vô cùng biết ơn Thiên Chúa và Đấng Cứu Rỗi của tôi nhân danh Chúa Giê-su Christ, Đấng đã ban cho tôi sức mạnh và sự kiên trì giữa các cuộc tấn công tên lửa và mất điện để tạo nên công cụ ý nghĩa này mà tôi hân hoan chia sẻ.\n\nBình an cho bạn!\n\nCherkasy, tháng 12 năm 2026</string>
+    <string name="about_how_it_works">Cách hoạt động</string>
+    <string name="guide_privacy_title">Quyền riêng tư &amp; Mã nguồn mở</string>
+    <string name="guide_privacy_desc">Không quảng cáo, trình theo dõi hay gói đăng ký ẩn. Mọi yêu cầu chạy trực tiếp từ thiết bị của bạn không qua máy chủ bên thứ ba, và mã nguồn hoàn toàn mở minh bạch trên GitHub.</string>
+    <string name="about_how_it_works_desc">Nguyên tắc riêng tư và mẹo rõ ràng để theo dõi trang chính xác.</string>
+    <string name="about_how_it_works_sheet_hint">Quyền riêng tư và mẹo hữu ích khi theo dõi trang</string>
+    <string name="guide_adaptive_title">Kiểm tra thông minh</string>
+    <string name="guide_adaptive_desc">Khi một trang lâu không có cập nhật, ứng dụng sẽ kiểm tra thưa hơn (tối đa mỗi ngày một lần) để tiết kiệm pin. Ngay khi có cập nhật, khoảng thời gian bình thường sẽ quay lại.</string>
+    <string name="guide_selector_title">Chọn vùng trên trang</string>
+    <string name="guide_selector_desc">Không cần theo dõi toàn bộ trang khi chỉ giá hoặc trạng thái tồn kho là quan trọng. Trong Bộ lọc → Theo dõi → Chọn trên trang, có thể xếp hàng một hoặc nhiều khối qua nút Thêm và lưu trong một phiên để bỏ qua các biểu ngữ xung quanh.</string>
+    <string name="guide_ignore_title">Bỏ qua nhiễu động</string>
+    <string name="guide_ignore_desc">Nếu cảnh báo kích hoạt bởi đồng hồ hoặc bộ đếm (như \"5 phút trước\"), nút Bỏ qua ở thẻ Mới sẽ bỏ qua đoạn đó trong các lần kiểm tra sau, hoặc có thể loại trừ nhiều khối gây nhiễu cùng lúc qua Bộ lọc → Bỏ qua → Chọn trên trang.</string>
+    <string name="guide_js_title">Trang động &amp; Chế độ trình duyệt</string>
+    <string name="guide_js_desc">Nhiều cửa hàng tải giá dần sau khi mở trang. Nếu trang đọc ra bị trống, tăng thời gian chờ lên 3–5 giây trong Kết nối → Chế độ trình duyệt sẽ giúp nội dung tải xong.</string>
+    <string name="guide_triggers_title">Giá, tồn kho &amp; điều kiện</string>
+    <string name="guide_triggers_desc">Mục Điều kiện thiết lập cảnh báo giảm giá kèm biểu đồ, kiểm tra có hàng trở lại, từ khóa mục tiêu hoặc tệp tải xuống mới.</string>
+    <string name="guide_cache_title">Tiết kiệm dữ liệu</string>
+    <string name="guide_cache_desc">Khi được trang hỗ trợ, ứng dụng chỉ kiểm tra một dấu hiệu cập nhật nhỏ thay vì tải cả trang, giúp tiết kiệm dữ liệu di động.</string>
+    <string name="about_action_overview">Tổng quan</string>
+    <string name="about_contact_dev">Liên hệ nhà phát triển</string>
+    <string name="about_contact_dev_desc">Kênh đặt câu hỏi, chia sẻ cảm nhận và ý tưởng cải thiện ứng dụng.</string>
+    <string name="about_contact_sheet_hint">Chọn kênh để liên hệ với tác giả ứng dụng</string>
+    <string name="about_send_report">Báo cáo sự cố</string>
+    <string name="about_send_report_desc">Gửi email cho nhà phát triển kèm chẩn đoán thiết bị tự động.</string>
+    <string name="about_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="about_privacy_policy_desc">Mọi dữ liệu đều nằm hoàn toàn trên thiết bị của bạn — không phân tích hay theo dõi.</string>
+    <string name="about_report_email_subject">[Mutate Bug Report] v%1$s - %2$s</string>
+    <string name="about_action_contact">Liên hệ</string>
+    <string name="about_action_report">Báo cáo</string>
+    <string name="about_action_view">Xem</string>
+    <string name="about_feedback_email_subject">[Mutate Feedback &amp; Ý tưởng] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">Xin chào! Vui lòng mô tả điều đã xảy ra và cách tái hiện sự cố:\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">Xin chào! Hãy chia sẻ suy nghĩ, ấn tượng hoặc ý tưởng của bạn để cải thiện Mutate:\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">Chẩn đoán hệ thống (giúp xử lý sự cố nhanh hơn):</string>
+    <string name="about_email_section_app_info">Thông tin ứng dụng:</string>
+    <string name="about_email_battery_unrestricted">Không hạn chế</string>
+    <string name="about_email_battery_optimized">Tiêu chuẩn / Tối ưu hóa</string>
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">Không tìm thấy bộ chọn</string>
+    <string name="rule_miss_regex_no_match_short">Mẫu không khớp</string>
+    <string name="rule_miss_regex_invalid_short">Cú pháp Regex không hợp lệ</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">Không tìm thấy bộ chọn — cấu trúc trang có thể đã thay đổi</string>
+    <string name="event_regex_no_match">Mẫu Regex không tìm thấy kết quả khớp trên trang</string>
+    <string name="event_regex_invalid">Cú pháp mẫu Regex không hợp lệ</string>
+    <string name="diff_empty_not_checked_title">Chưa kiểm tra</string>
+    <string name="diff_empty_not_checked_desc">Nhấn Kiểm tra ở trên hoặc chờ lần kiểm tra tự động tiếp theo.</string>
+    <string name="diff_empty_offline_title">Không có kết nối</string>
+    <string name="diff_empty_offline_desc">Không thể truy cập trang web. Kiểm tra kết nối internet, DNS hoặc địa chỉ trang web rồi thử lại.</string>
+    <string name="diff_empty_blocked_title">Truy cập bị chặn hoặc giới hạn</string>
+    <string name="diff_empty_blocked_desc">Hệ thống chống bot (Cloudflare / CAPTCHA) hoặc giới hạn tần suất đã chặn yêu cầu. Thử bật chế độ Trình duyệt, tăng chu kỳ hoặc dùng proxy.</string>
+    <string name="diff_empty_http_error_title">Lỗi tải trang: %1$s</string>
+    <string name="diff_empty_http_error_desc">Máy chủ trả về lỗi. Hãy kiểm tra liên kết trong trình duyệt hoặc thử lại sau.</string>
+    <string name="diff_empty_selector_title">Không tìm thấy vùng đã chọn</string>
+    <string name="diff_empty_selector_desc">Bộ chọn CSS không còn khớp với nội dung trên trang. Bố cục trang có thể đã đổi hoặc cần chế độ Trình duyệt — hãy cập nhật bộ chọn trong Bộ lọc.</string>
+    <string name="diff_empty_regex_title">Mẫu không có kết quả khớp</string>
+    <string name="diff_empty_regex_desc">Mẫu Regex của bạn không khớp với văn bản nào trên trang. Hãy cập nhật mẫu trong Bộ lọc hoặc bật chế độ Trình duyệt.</string>
+    <string name="extraction_full_page_empty">Không tìm thấy văn bản đọc được trên trang — hãy thử chế độ Trình duyệt (chờ 3–5 giây) hoặc kiểm tra Bộ lọc</string>
+    <string name="site_analytics_24h_short">24 giờ</string>
+    <string name="site_analytics_collecting">Chưa đủ dữ liệu</string>
+</resources>

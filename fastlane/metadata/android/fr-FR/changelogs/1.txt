@@ -1,0 +1,5 @@
+Première version de Mutate !
+• Suivi des prix (graphiques & CSV), stocks, textes, mots-clés, nombres, listes et fichiers
+• Sélecteur visuel sur site (Sélection & Navigation) + mode Navigateur (JS)
+• Vérification intelligente, horaires dédiés, mode sommeil et cache ETag/304
+• Proxys HTTP/SOCKS5, Telegram, Webhooks, Wayback Machine, biométrie et sauvegardes AES-256

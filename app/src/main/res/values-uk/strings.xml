@@ -1,0 +1,853 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_add">Додати</string>
+    <string name="action_delete">Видалити</string>
+    <string name="action_refresh">Перевірити</string>
+    <string name="action_clear">Очистити</string>
+    <string name="action_share">Поділитися</string>
+    <string name="action_share_changes">Поділитися змінами</string>
+    <string name="action_share_history">Поділитися історією</string>
+    <string name="action_share_statistics">Поділитися статистикою</string>
+    <string name="action_share_price">Поділитися ціною</string>
+    <string name="action_copy">Копіювати</string>
+    <string name="action_restore">Відновити</string>
+    <string name="action_unlock">Розблокувати</string>
+    <string name="action_select_all">Вибрати всі</string>
+    <string name="action_deselect_all">Зняти всі</string>
+    <string name="action_back">Назад</string>
+    <string name="action_undo">Скасувати</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_resume">Відновити</string>
+    <string name="action_check_now">Перевірити</string>
+    <string name="action_mark_read">Позначити переглянутим</string>
+    <string name="action_open_site">Відкрити</string>
+    <string name="action_add_site_cta">Додати сайт</string>
+    <string name="action_copy_link">Копіювати посилання</string>
+    <string name="toast_link_copied">Посилання скопійовано</string>
+    <string name="action_expand_all">Розгорнути всі</string>
+    <string name="action_collapse_all">Згорнути всі</string>
+    <string name="action_search_by_text">Текстовий пошук</string>
+    <string name="action_collapse_search">Згорнути пошук</string>
+    <string name="error">Помилка</string>
+    <string name="advanced">Підключення</string>
+    <string name="parameters">Параметри</string>
+    <string name="pinned">Закріплено</string>
+    <string name="just_now">Щойно</string>
+    <string name="today">Сьогодні</string>
+    <string name="yesterday">Вчора</string>
+    <string name="general_category">Загальна</string>
+    <string name="minutes_short">хв</string>
+    <string name="hours_short">год</string>
+    <string name="seconds_short">сек</string>
+    <string name="ms_unit">мс</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">Пн–Пт</string>
+    <string name="days_sat_sun">Сб–Нд</string>
+    <string name="schedule_daily">Щодня</string>
+    <string name="schedule_weekdays">Будні (Пн-Пт)</string>
+    <string name="schedule_weekend">Вихідні (Сб-Нд)</string>
+    <string name="schedule_selected_days">Обрані дні</string>
+    <string name="label_schedule_days">Дні тижня</string>
+    <string name="label_schedule_hours">Години доби</string>
+    <string name="schedule_mode_groups">Групи днів</string>
+    <string name="schedule_mode_individual">Окремі дні</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15 хв</string>
+    <string name="interval_30_min">30 хв</string>
+    <string name="interval_1_hr">1 год</string>
+    <string name="interval_2_hr">2 год</string>
+    <string name="interval_4_hr">4 год</string>
+    <string name="interval_12_hr">12 год</string>
+    <string name="interval_24_hr">24 год</string>
+    <string name="label_interval_short">Автоперевірка</string>
+    <string name="interval_custom">Власний</string>
+    <string name="label_adaptive_short">Розумна перевірка</string>
+    <string name="label_custom_schedule_short">Власний графік</string>
+    <string name="interval_picker_hint">Вибір часу між перевірками сайту</string>
+    <string name="interval_custom_minutes_hint">Від 15 хв</string>
+    <string name="custom_schedule_picker_hint">Вибір днів і годин для перевірки сайту</string>
+    <string name="custom_schedule_zero_window_warning">Однакові години початку й кінця утворюють нульове вікно перевірок</string>
+    <string name="retention_7_days">7 днів</string>
+    <string name="retention_30_days">30 днів</string>
+    <string name="retention_90_days">90 днів</string>
+    <string name="retention_180_days">180 днів</string>
+    <string name="retention_365_days">365 днів</string>
+    <string name="retention_unlimited">Без обмежень</string>
+    <string name="backup_interval_1_day">1 день</string>
+    <string name="backup_interval_3_days">3 дні</string>
+    <string name="backup_interval_7_days">7 днів</string>
+    <string name="backup_interval_30_days">30 днів</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">Сайти</string>
+    <string name="title_settings">Налаштування</string>
+    <string name="title_new_site">Додати</string>
+    <string name="title_edit_site">Редагування</string>
+    <string name="title_change_history">Історія змін</string>
+
+    <!-- Section Headers & Help Hints (Clean Definition List Format) -->
+    <string name="section_site">Сайт</string>
+    <string name="section_organization">Організація</string>
+    <string name="label_group">Тека</string>
+    <string name="label_tag">Мітка</string>
+    <string name="label_new_group">Створення теки</string>
+    <string name="group_picker_hint">Вибір або створення нової теки</string>
+    <string name="tag_picker_hint">Вибір позначки важливості</string>
+    <string name="section_schedule">Розклад</string>
+    <string name="section_filters">Фільтр</string>
+    <string name="section_condition">Умова</string>
+    <string name="section_service">Служба</string>
+    <string name="section_power">Акумулятор</string>
+    <string name="section_notifications_title">Сповіщення</string>
+    <string name="settings_device_notifications_title">Пристрій</string>
+    <string name="section_interface">Інтерфейс</string>
+    <string name="section_security_title">Безпека</string>
+    <string name="section_storage">Сховище</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">Сайти</string>
+    <string name="tab_add">Додати</string>
+    <string name="tab_settings">Налаштування</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">Без мітки</string>
+    <string name="color_tag_red">Критичний</string>
+    <string name="color_tag_yellow">Високий</string>
+    <string name="color_tag_blue">Середній</string>
+    <string name="color_tag_green">Низький</string>
+    <string name="color_tag_purple">Особливий</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">Підпис сайту в списку. Якщо поле порожнє, назва візьметься зі сторінки автоматично.</string>
+    <string name="form_site_url_desc">Посилання на вебсторінку, за якою стежитиме додаток.</string>
+    <string name="form_group_desc">Групування схожих сайтів в одну теку для порядку на сторінці «Сайти».</string>
+    <string name="form_tag_desc">Кольорова позначка важливості, щоб швидко знаходити головні сайти в списку.</string>
+    <string name="form_interval_desc">Частота, з якою додаток автоматично перевіряє оновлення на сайті.</string>
+    <string name="form_adaptive_desc">Економія заряду: сайти, які довго без змін, перевіряються рідше, але не менше разу на добу, а після оновлення ритм повертається.</string>
+    <string name="form_custom_schedule_desc">Перевірка сайту лише у вибрані дні та години.</string>
+    <string name="form_filter_track_desc">Стеження лише за потрібним блоком сторінки (наприклад, ціною чи списком) замість усього сайту.</string>
+    <string name="form_filter_ignore_desc">Пропуск змін у непотрібних блоках, рекламі чи фразах (наприклад, годинник або лічильники).</string>
+    <string name="form_filter_regex_desc">Пошук лише потрібного фрагмента тексту за шаблоном — наприклад, номера версії, дати чи коду.</string>
+    <string name="form_cond_base_desc">Сповіщення про оновлення тексту, зміну заголовка чи повернення сайту в мережу. Працює за замовчуванням, якщо інших умов не обрано.</string>
+    <string name="form_cond_goods_desc">Відстеження знижок, зростання вартості та появи товару в наявності.</string>
+    <string name="form_cond_keywords_desc">Сповіщення про появу або зникнення потрібних слів на сторінці.</string>
+    <string name="form_cond_numeric_desc">Контроль числових значень (курсу, рейтингу чи залишку): вихід за межу або зростання.</string>
+    <string name="form_cond_elements_desc">Сповіщення про нові позиції у списках чи появу файлів для завантаження.</string>
+    <string name="form_notify_errors_desc">Попередження, якщо сайт перестав відкриватися або не відповідає.</string>
+    <string name="form_js_render_desc">Завантаження сайту як у звичайному браузері — допомагає, якщо сторінка порожня, ціна з\'являється не одразу або є захист від ботів.</string>
+    <string name="form_desktop_desc">Відкриття повної версії сайту для комп\'ютера замість мобільної.</string>
+    <string name="form_wayback_desc">Автоматичне збереження копії сторінки в інтернет-архіві (Wayback Machine) після кожної зміни.</string>
+    <string name="form_headers_desc">Додаткові параметри запиту та cookie для сторінок, що потребують входу в акаунт.</string>
+    <string name="form_proxy_desc">Перевірка сайту через інший сервер (проксі), якщо доступ обмежено за країною чи мережею.</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">Назва сайту</string>
+    <string name="label_group_name">Назва теки</string>
+    <string name="label_url">Адреса сайту</string>
+    <string name="label_filter_track">Відстеження</string>
+    <string name="label_filter_ignore">Ігнорування</string>
+    <string name="label_filter_regex">Шаблон</string>
+    <string name="filter_not_selected">Не обрано</string>
+    <string name="filter_regex_sheet_hint">Налаштування точного пошуку за шаблоном (Regex)</string>
+    <string name="label_regex_placeholder">напр. v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">Повідомлення про збої</string>
+    <string name="label_js_render">Режим браузера</string>
+    <string name="label_wayback_machine">Архівування</string>
+    <string name="label_http_headers">HTTP-заголовки</string>
+    <string name="http_headers_sheet_hint">Налаштування заголовків запиту або cookie для доступу</string>
+    <string name="label_proxy_server">Проксі</string>
+    <string name="filter_track_sheet_hint">Налаштування ділянок сторінки для перевірки змін</string>
+    <string name="track_empty_title">Області відстеження не обрано</string>
+    <string name="track_empty_desc">Додані вище або обрані на сайті блоки з’являться тут у вигляді карток. Без правил перевіряється вся сторінка</string>
+    <string name="track_full_page_card_title">Вся сторінка (селектор не задано)</string>
+    <string name="filter_ignore_sheet_hint">Налаштування ділянок сайту або слів для пропуску</string>
+    <string name="action_pick_on_site">Вибір на сайті</string>
+    <string name="action_test_extraction_short">Перевірка вмісту</string>
+    <string name="extraction_preview_title">Знайдений текст</string>
+    <string name="extraction_result_empty">У вибраній ділянці тексту не знайдено</string>
+    <string name="extraction_full_page_empty">Текст на сторінці не знайдено — спробуйте «Режим браузера» (затримку 3–5 сек) або перевірте «Фільтр»</string>
+    <string name="regex_no_matches">За цим шаблоном збігів не знайдено</string>
+    <string name="regex_invalid_pattern">Некоректний синтаксис шаблону Regex</string>
+    <string name="label_css_track">Що відстежувати</string>
+    <string name="label_css_ignore">Блок або слово для пропуску</string>
+    <string name="condition_hint_base">Вибір умов зміни тексту й доступності сайту</string>
+    <string name="condition_hint_goods">Вибір умов для ціни та наявності товару</string>
+    <string name="condition_hint_keywords">Налаштування слів для пошуку (кілька — через кому)</string>
+    <string name="condition_hint_numeric">Налаштування умов для чисел на сторінці</string>
+    <string name="condition_hint_elements">Вибір умов для списків і нових файлів</string>
+    <string name="threshold_less_placeholder">Менше за (наприклад, 25)</string>
+    <string name="threshold_greater_placeholder">Більше за (наприклад, 100)</string>
+    <string name="condition_group_base">Зміна тексту</string>
+    <string name="condition_group_goods">Товар і ціна</string>
+    <string name="condition_group_keywords">Ключове слово</string>
+    <string name="condition_group_numeric">Число</string>
+    <string name="condition_group_elements">Список і файл</string>
+    <string name="trigger_name_page_available">Сайт знову працює</string>
+    <string name="notif_page_available">Сайт знову працює!</string>
+    <string name="trigger_name_any_change">Будь-яка зміна</string>
+    <string name="trigger_name_title">Зміна заголовка</string>
+    <string name="trigger_name_stock">Наявність товару</string>
+    <string name="trigger_name_price_drop">Зниження ціни</string>
+    <string name="trigger_name_price_increase">Зростання ціни</string>
+    <string name="trigger_name_price_any_change">Зміна ціни</string>
+    <string name="trigger_name_keyword_appeared">Поява слова</string>
+    <string name="trigger_name_keyword_disappeared">Зникнення слова</string>
+    <string name="trigger_name_numeric_less">Менше за</string>
+    <string name="trigger_name_numeric_greater">Більше за</string>
+    <string name="trigger_name_numeric_increased">Число зросло</string>
+    <string name="trigger_name_item_count">Кількість у списку</string>
+    <string name="trigger_name_new_file">Новий файл</string>
+    <string name="label_desktop_mode_short">Версія для ПК</string>
+    <string name="label_custom_headers_placeholder">напр. Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">Потрібен блок або слово для пропуску</string>
+    <string name="ignore_check_summary">Спрацювало %1$d з %2$d</string>
+    <string name="ignore_rules_header">Правила • %1$d</string>
+    <string name="ignore_empty_title">Правил ігнорування ще немає</string>
+    <string name="ignore_empty_desc">Додані вище або обрані на сайті блоки та слова з’являться тут у вигляді карток</string>
+    <string name="ignore_rule_not_found">Не знайдено</string>
+    <string name="ignore_rule_phrase_too_short">Мінімум 2 символи</string>
+    <string name="error_webview_proxy_socks_auth">Проксі SOCKS5 із логіном і паролем не підтримуються в режимі браузера</string>
+    <string name="error_webview_proxy_unsupported">Робота проксі в режимі браузера не підтримується версією WebView на цьому пристрої</string>
+    <string name="label_select_element">Вибір ділянки</string>
+    <string name="title_group_editing">Тека</string>
+    <string name="group_editing_sheet_hint">Налаштування параметрів для сайтів цієї теки</string>
+    <string name="label_sites_auto_check">Автоперевірка сайтів</string>
+    <string name="title_batch_mode">Вибір</string>
+    <string name="title_selected_sites">Обрані сайти</string>
+    <string name="batch_editing_sheet_hint">Налаштування параметрів для обраних сайтів</string>
+    <string name="visual_selector_selected_count">Обрано: %1$d</string>
+    <string name="visual_selector_only_this">Лише цей (1)</string>
+    <string name="visual_selector_similar_count">Схожі (%1$d)</string>
+    <string name="visual_selector_hint">Дотик до потрібного блоку на сторінці виділить його</string>
+    <string name="visual_selector_multi_hint">Дотик до блоку виділяє його. Кілька блоків можна додати за один сеанс</string>
+    <string name="visual_selector_save_count">Зберегти (%1$d)</string>
+    <string name="visual_selector_queued_count">У списку: %1$d</string>
+    <string name="visual_selector_reset">Скинути</string>
+    <string name="visual_selector_expand_parent">Розширити</string>
+    <string name="visual_selector_narrow_child">Звузити</string>
+    <string name="visual_selector_hide">Приховати</string>
+    <string name="visual_selector_mode_select">Вибір</string>
+    <string name="visual_selector_mode_browse">Браузер</string>
+    <string name="visual_selector_browse_hint">Режим браузера: можна закривати банери, гортати сторінку або входити в акаунт</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">Пошук</string>
+    <string name="search_filters_reset">Очистити фільтри</string>
+    <string name="search_criteria_reset_all">Очистити пошук</string>
+    <string name="filter_unchanged">Без змін</string>
+    <string name="filter_regex_short">Шаблон</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="one">Знайдено %1$d сайт</item>
+        <item quantity="few">Знайдено %1$d сайти</item>
+        <item quantity="many">Знайдено %1$d сайтів</item>
+        <item quantity="other">Знайдено %1$d сайту</item>
+    </plurals>
+    <string name="search_placeholder_short">Назва, адреса або тека</string>
+    <string name="search_no_results">Сайти не знайдено</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">Загальне увімкнення або вимкнення автоперевірок для всіх сайтів.</string>
+    <string name="settings_sleep_mode_desc">Призупинення автоперевірок сайтів у вибраний період доби. Працює, коли автоперевірка сайтів увімкнена.</string>
+    <string name="settings_wifi_only_desc">Виконання автоперевірок сайтів лише через Wi-Fi для економії мобільного інтернету. Працює, коли автоперевірка сайтів увімкнена.</string>
+    <string name="settings_device_notifications_desc">Отримання системних сповіщень на цьому пристрої про зміни на сайтах та збої — із вибором звуків і важливості.</string>
+    <string name="settings_telegram_desc">Надсилання сповіщень про зміни на сайтах у ваш Telegram-чат через власного бота.</string>
+    <string name="settings_webhook_desc">Надсилання сповіщень про зміни на сайтах у Discord, Slack або на власний сервіс.</string>
+    <string name="settings_theme_desc">Вибір теми оформлення (системна, світла, темна чи OLED) з автоматичним підлаштуванням до колірної палітри системи (крім OLED).</string>
+    <string name="settings_language_desc">Зміна мови інтерфейсу додатка незалежно від системної.</string>
+    <string name="settings_sort_desc">Налаштування черговості тек і сайтів на сторінці «Сайти».</string>
+    <string name="settings_battery_low_desc">Тимчасова пауза автоперевірок сайтів при заряді батареї нижче 15%.</string>
+    <string name="settings_battery_unrestricted_desc">Дозвіл системі не присипляти додаток, щоб автоперевірки сайтів проходили без затримок.</string>
+    <string name="settings_biometric_desc">Захист доступу до додатка через біометрію чи PIN-код пристрою.</string>
+    <string name="settings_screen_protection_desc">Заборона знімків екрана й приховування вмісту вікна у списку нещодавніх програм. Працює, коли біометрія увімкнена.</string>
+    <string name="settings_history_retention_desc">Налаштування автовидалення старої історії змін сайтів для економії пам’яті пристрою.</string>
+    <string name="settings_auto_backup_desc">Регулярне збереження резервної копії сайтів та історії змін у внутрішнє сховище (залишаються 5 останніх файлів).</string>
+    <string name="settings_auto_backup_dialog_hint">Періодичність копій у Documents/Mutate та шифрування AES-256</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">Автоперевірка сайтів</string>
+    <string name="settings_battery_open_manual">Налаштування батареї потрібно відкрити вручну</string>
+    <string name="settings_wifi_only">Тільки Wi-Fi</string>
+    <string name="settings_battery_low">Енергозбереження</string>
+    <string name="settings_battery_unrestricted">Безперебійна робота</string>
+    <string name="settings_biometric">Біометрія</string>
+    <string name="settings_screen_protection">Захист екрана</string>
+    <string name="settings_biometric_setup">Біометрію не налаштовано в системі</string>
+    <string name="settings_biometric_enabled_toast">Біометричний захист увімкнено</string>
+    <string name="settings_biometric_disabled_toast">Біометричний захист вимкнено</string>
+    <string name="settings_sounds_system_val">Системні</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">Підключено</string>
+    <string name="settings_telegram_dialog_hint">Налаштування бота для надсилання сповіщень про зміни</string>
+    <string name="settings_webhook_dialog_hint">Налаштування адреси для надсилання сповіщень про зміни</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">Повідомлення успішно надіслано в Telegram</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; Тестове повідомлення. Інтеграцію з Telegram успішно налаштовано.</string>
+    <string name="settings_telegram_empty">Потрібні Bot Token та Chat ID</string>
+    <string name="settings_telegram_error">Помилка Telegram: %1$s</string>
+    <string name="settings_webhook_ok">Webhook успішно спрацював</string>
+    <string name="settings_webhook_error">Помилка Webhook: %1$s</string>
+    <string name="settings_webhook_empty">Потрібна адреса вебхука</string>
+    <string name="settings_webhook_test_site">Тестовий сайт</string>
+    <string name="settings_webhook_test_summary">Тестовий виклик Webhook з додатка Mutate</string>
+    <string name="settings_sleep_mode">Режим сну</string>
+    <string name="settings_history_retention">Історія</string>
+    <string name="settings_auto_backup">Автобекап</string>
+    <string name="settings_export_action">Експорт</string>
+    <string name="settings_export_action_sub">Збереження резервного файлу з сайтами й історією змін у внутрішнє сховище.</string>
+    <string name="settings_import_action">Імпорт</string>
+    <string name="settings_import_action_sub">Відновлення сайтів та історії змін із раніше збереженого резервного файлу.</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_language">Мова</string>
+    <string name="settings_sort">Сортування</string>
+    <string name="settings_test_connection">Перевірка зв\'язку</string>
+    <string name="settings_auto_backup_dialog_title">Автобекап</string>
+    <string name="settings_theme_picker_hint">Вибір кольорів інтерфейсу додатка</string>
+    <string name="settings_lang_picker_hint">Вибір мови інтерфейсу додатка</string>
+    <string name="settings_sort_picker_hint">Вибір порядку тек і сайтів на сторінці «Сайти»</string>
+    <string name="settings_retention_picker_hint">Вибір терміну зберігання історії змін сайтів</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
+    <string name="theme_system">Системна</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">За додаванням</string>
+    <string name="sort_by_time">За часом оновлення</string>
+    <string name="sort_alpha">За алфавітом</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">З %1$s до %2$s</string>
+    <string name="label_sleep_start">Початок</string>
+    <string name="label_sleep_end">Кінець</string>
+    <string name="settings_sleep_dialog_hint">Вибір періоду доби для призупинення автоперевірок сайтів</string>
+    <string name="settings_battery_restore_hint">Для повернення режиму: «Оптимізовано»</string>
+    <string name="settings_battery_unrestricted_hint">Натисніть на текст «Дозволити фоновий режим» (або «Акумулятор») → «Без обмежень»</string>
+    <string name="settings_retention_last_50_val">Останні 50 копій</string>
+    <string name="settings_widget_background">Віджет</string>
+    <string name="settings_widget_bg_desc">Налаштування прозорості фону віджета на головному екрані пристрою.</string>
+    <string name="settings_widget_bg_picker_hint">Вибір фону віджета</string>
+    <string name="widget_bg_standard">Стандартний</string>
+    <string name="widget_bg_translucent">Напівпрозорий</string>
+    <string name="widget_bg_transparent">Прозорий</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">Експорт CSV</string>
+    <string name="share_csv_history_title">Історія змін: %1$s</string>
+    <string name="share_csv_price_title">Історія ціни: %1$s</string>
+    <string name="section_proxy_hint">Налаштування проксі-сервера для обходу обмежень доступу</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">Адреса сервера (IP або домен)</string>
+    <string name="label_proxy_port">Порт</string>
+    <string name="label_proxy_username">Логін</string>
+    <string name="label_proxy_password">Пароль</string>
+    <string name="error_proxy_host_required">Потрібна адреса проксі</string>
+    <string name="error_proxy_port_invalid">Допустимий порт: 1–65535</string>
+    <string name="error_headers_required">Потрібні HTTP-заголовки</string>
+    <string name="error_headers_format">Формат: Назва: Значення</string>
+    <string name="label_webhook_url_placeholder">Адреса вебхука</string>
+    <string name="settings_webhook_http_warning">Незашифроване HTTP-з\'єднання. Рекомендовано лише для локальної мережі (LAN); у відкритому інтернеті використовуйте HTTPS.</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">Перевірити</string>
+    <string name="site_delete">Видалити</string>
+    <string name="site_delete_confirm">Видалити?</string>
+    <string name="site_delete_selected_history_desc">Усю історію змін цих сайтів також буде видалено.</string>
+    <string name="site_stop_tracking_confirm">«%1$s» та історію змін буде видалено.</string>
+    <string name="site_selected_count">Обрано: %1$d</string>
+    <string name="site_price_analytics">Історія ціни</string>
+    <string name="site_inspector">Переглянути вміст</string>
+    <string name="site_clear_history">Очистити історію</string>
+    <string name="site_clear_history_dialog_title">Очистити історію?</string>
+    <string name="site_clear_history_confirm">Усі збережені копії для «%1$s» буде видалено.</string>
+    <string name="no_sites">Поки що немає сайтів</string>
+    <string name="no_sites_desc">Тут з\'являться сторінки для відстеження цін, оновлень контенту та наявності товарів</string>
+    <string name="detail_pane_empty_title">Сайт не обрано</string>
+    <string name="detail_pane_empty_desc">Тут відображатимуться зміни, історія та статистика перевірок</string>
+    <string name="status_not_checked_yet">Ще не перевірялося</string>
+    <string name="status_badge_paused">пауза</string>
+    <string name="status_offline">Офлайн</string>
+    <string name="status_changed">Змінено</string>
+    <string name="status_checked">Перевірено</string>
+    <string name="status_paused">Призупинено</string>
+    <string name="status_checked_at">Перевірено %1$s</string>
+    <string name="status_changed_at">Змінено %1$s</string>
+    <string name="status_paused_since">Призупинено з %1$s</string>
+    <string name="status_error_since">%1$s з %2$s</string>
+    <string name="action_unpin_site">Відкріпити в списку</string>
+    <string name="action_pin_site">Закріпити в списку</string>
+    <string name="action_pause_tracking">Призупинити автоперевірки</string>
+    <string name="action_resume_tracking">Відновити автоперевірки</string>
+    <string name="action_edit">Редагувати</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">Кеш (304): Вміст без змін</string>
+    <string name="diff_added_short">Додано (+%1$d)</string>
+    <string name="diff_removed_short">Вилучено (-%1$d)</string>
+    <string name="trigger_title">Зміна заголовка</string>
+    <string name="diff_added_content">Додано новий вміст (+%1$d)</string>
+    <string name="diff_removed_content">Вміст оновлено (-%1$d)</string>
+    <string name="diff_changes_detected">Виявлено зміни на сторінці</string>
+    <string name="history_empty">Знімки змін поки відсутні.</string>
+    <string name="history_search_archive">Пошук у web.archive.org</string>
+    <string name="history_internet_archive">Інтернет-архів</string>
+    <string name="price_not_recorded">Ціну на сторінці ще не зафіксовано.</string>
+    <string name="price_not_found">Ціну не знайдено</string>
+    <string name="price_detected">Знайдена ціна: %1$s</string>
+    <string name="price_current">Поточна ціна</string>
+    <string name="price_current_value">Поточна ціна: %1$s</string>
+    <string name="price_timeline">Історія цін</string>
+    <string name="price_stable">Без коливань</string>
+    <string name="price_discount">Знижка</string>
+    <string name="price_increase">Зростання ціни</string>
+    <string name="price_report_title">Історія ціни: %1$s</string>
+    <string name="price_share">Поділитися ціною: %1$s</string>
+    <string name="stock_in_stock">В наявності</string>
+    <string name="stock_out_of_stock">Немає в наявності</string>
+    <string name="stock_preorder">Передзамовлення / Очікується</string>
+    <string name="stock_unknown">Статус наявності не визначено</string>
+    <string name="stock_status_label">Наявність: %1$s</string>
+    <string name="extracted_number">Знайдене число: %1$s</string>
+    <string name="number_not_found">Число на сторінці не знайдено</string>
+    <string name="request_error">Помилка запиту</string>
+    <string name="http_ok">Успішно (%1$d)</string>
+    <string name="status_code_ok">Успішно (%1$d)</string>
+    <string name="status_code_error_generic">Помилка (%1$d)</string>
+    <string name="status_code_400">Помилка запиту (400)</string>
+    <string name="status_code_401">Потрібен вхід (401)</string>
+    <string name="status_code_403">Доступ заборонено (403)</string>
+    <string name="status_code_404">Не знайдено (404)</string>
+    <string name="status_code_408">Таймаут (408)</string>
+    <string name="status_code_429">Забагато запитів (429)</string>
+    <string name="status_code_500">Помилка сервера (500)</string>
+    <string name="status_code_502">Помилка шлюзу (502)</string>
+    <string name="status_code_503">Сервіс недоступний (503)</string>
+    <string name="status_code_504">Таймаут сервера (504)</string>
+    <string name="status_tile_ok">ОК (%1$d)</string>
+    <string name="status_tile_error">Збій (%1$d)</string>
+    <string name="list_items_found">Позицій у списку: %1$d</string>
+    <string name="files_found_count">Знайдено файлів: %1$d</string>
+    <string name="files_not_found">Файлів для завантаження не знайдено</string>
+    <string name="history_filter_all">Все</string>
+    <string name="history_filter_7d">7 д</string>
+    <string name="history_filter_30d">30 д</string>
+    <string name="history_filter_90d">90 д</string>
+    <string name="history_empty_filter">Немає записів змін за обраний період</string>
+    <string name="history_empty_desc">Копії зберігатимуться тут автоматично, щойно на сторінці з\'являться зміни.</string>
+    <string name="history_archive_copy">Архівний знімок</string>
+    <string name="history_added_title">Додано +%1$d</string>
+    <string name="history_removed_title">Вилучено -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">%1$d хв тому</string>
+    <string name="time_hr_ago">%1$d год тому</string>
+    <string name="report_date">Дата звіту: %1$s</string>
+    <string name="widget_no_new_changes">Нових змін не виявлено</string>
+    <string name="widget_monitoring_disabled">Перевірки вимкнено</string>
+    <string name="status_service_sleep">Режим сну до %1$02d:00</string>
+    <string name="status_service_disabled">Вимкнено</string>
+    <string name="status_service_wifi_only">Тільки Wi-Fi</string>
+    <string name="status_service_waiting_wifi">Очікування Wi-Fi</string>
+    <string name="summary_unchanged_304">Кеш (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">Знижки та наявність товарів</string>
+    <string name="notif_channel_deals_desc">Сповіщення про падіння цін та появу товарів у наявності</string>
+    <string name="notif_channel_updates">Оновлення сайтів та новин</string>
+    <string name="notif_channel_updates_desc">Сповіщення про нові матеріали та зміни на сторінках</string>
+    <string name="notif_channel_errors">Помилки зв\'язку та моніторингу</string>
+    <string name="notif_channel_errors_desc">Інформаційні повідомлення про збої мережі або доступність серверів</string>
+    <string name="notif_mutate_site_changes">Mutate: Зміни на сайті</string>
+    <string name="notif_locked_public_text">Нова подія (вміст приховано)</string>
+    <string name="notif_error_page">Помилка: %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">Вхід</string>
+    <string name="lock_confirm_identity">Підтвердьте особу для входу в додаток</string>
+    <string name="lock_biometric_unavailable">Блокування екрана або біометрія недоступні на цьому пристрої. Для входу потрібні налаштовані параметри безпеки пристрою.</string>
+    <string name="lock_open_security_settings">Налаштування безпеки</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">Помилка збереження файлу</string>
+    <string name="error_encryption_failed">Не вдалося зашифрувати конфіденційні дані</string>
+    <string name="error_decryption_failed">Не вдалося розшифрувати збережені облікові дані</string>
+    <string name="backup_invalid_format">Некоректний формат файлу</string>
+    <string name="share_generated_by">Згенеровано додатком Mutate</string>
+    <string name="share_could_not_open">Не вдалося відкрити меню «Поділитися»</string>
+    <string name="share_could_not_open_link">Не вдалося відкрити посилання</string>
+    <string name="share_could_not_open_browser">Не вдалося відкрити браузер</string>
+    <string name="share_history">Поділитися історією: %1$s</string>
+    <string name="share_changes">Поділитися змінами: %1$s</string>
+    <string name="share_analytics">Поділитися статистикою: %1$s</string>
+    <string name="share_history_report_title">Історія змін: %1$s</string>
+    <string name="share_changes_report_title">Зміни на сайті: %1$s</string>
+    <string name="share_link_line">Посилання: %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;Зміст змін:&lt;/b&gt;</string>
+
+    <string name="action_export_database">Експортувати</string>
+    <string name="backup_export_dialog_title">Експорт</string>
+    <string name="backup_export_dialog_hint">Збереження у Documents/Mutate та шифрування AES-256</string>
+    <string name="backup_protect_password">Захист паролем</string>
+    <string name="backup_unencrypted_warning">Без пароля файл зберігається у спільному сховищі без шифрування, а облікові дані проксі та HTTP-заголовки не включаються для безпеки.</string>
+    <string name="backup_password_placeholder">Пароль</string>
+    <string name="backup_error_empty_password">Потрібен пароль</string>
+    <string name="backup_import_password_title">Пароль</string>
+    <string name="backup_import_password_hint">Цей файл зашифровано стандартом AES-256</string>
+    <string name="backup_action_decrypt_import">Імпорт</string>
+    <string name="backup_error_wrong_password">Неправильний пароль або пошкоджений файл</string>
+    <string name="backup_saved_title">Резервну копію збережено</string>
+    <string name="backup_saved_to_folder">Внутрішнє сховище ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">Створення резервної копії…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">Історію очищено</string>
+    <string name="event_page_activated">Перевірки відновлено</string>
+    <string name="event_page_paused">Перевірки призупинено</string>
+    <string name="event_page_pinned">Закріплено в списку</string>
+    <string name="event_page_unpinned">Відкріплено зі списку</string>
+    <string name="event_no_active_pages">Немає активних сайтів</string>
+    <string name="event_page_changed">Знайдено зміни</string>
+    <string name="event_page_error">Помилка перевірки: %1$s</string>
+    <string name="event_batch_result_changed">Знайдено змін: %1$d</string>
+    <string name="event_batch_result_no_changes">Перевірку завершено: без змін</string>
+    <string name="event_batch_result_failed">Помилок перевірки: %1$d</string>
+    <string name="event_batch_result_mixed">Змін: %1$d, помилок: %2$d</string>
+    <string name="event_page_checked_ok">Без змін</string>
+    <string name="event_connection_error">Помилка з\'єднання</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">Вибір паузи для повного завантаження сторінки</string>
+    <string name="js_delay_sub_val">Очікування: %1$d сек</string>
+    <string name="js_delay_seconds">%1$d сек</string>
+    <string name="sensitivity_words_5">Від 5 слів</string>
+    <string name="sensitivity_words_20">Від 20 слів</string>
+    <string name="trigger_name_any_change_words_5">Зміна від 5 слів</string>
+    <string name="trigger_name_any_change_words_20">Зміна від 20 слів</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">Потрібна адреса сайту</string>
+    <string name="error_invalid_url_format">Некоректна адреса сайту</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">Не вдалося знайти сервер (DNS/офлайн): %1$s</string>
+    <string name="error_timeout">Сервер не відповів вчасно (таймаут з\'єднання)</string>
+    <string name="error_cloudflare">Захист від ботів (Cloudflare / капча)</string>
+    <string name="error_ssl">Помилка безпеки SSL-сертифіката сайту</string>
+    <string name="error_http">Помилка сервера HTTP %1$d: %2$s</string>
+    <string name="error_http_code">Помилка сервера HTTP (%1$d)</string>
+    <string name="error_empty_page">Отримано порожню сторінку</string>
+    <string name="error_http_400">Некоректний запит (400)</string>
+    <string name="error_http_401">Потрібна авторизація на сайті (401)</string>
+    <string name="error_http_403">Доступ заборонено (403)</string>
+    <string name="error_http_404">Сторінку не знайдено (404)</string>
+    <string name="error_http_408">Час очікування відповіді вичерпано (408)</string>
+    <string name="error_http_429">Забагато запитів, обмеження сервера (429)</string>
+    <string name="error_http_500">Внутрішня помилка сервера (500)</string>
+    <string name="error_http_502">Сервер недоступний (Bad Gateway 502)</string>
+    <string name="error_http_503">Сервіс перевантажено (503)</string>
+    <string name="error_http_504">Сервер не відповів вчасно (Gateway Timeout 504)</string>
+    <string name="error_page_too_large">Розмір сторінки перевищує ліміт 5 МБ</string>
+    <string name="error_unsupported_content_type">Непідтримуваний формат вмісту (не вебсторінка)</string>
+    <string name="error_connection_reset">З\'єднання розірвано сервером</string>
+    <string name="error_network_io">Помилка мережевого з\'єднання</string>
+    <string name="error_failed_to_load">Не вдалося завантажити сторінку</string>
+    <string name="error_unknown_network">Невідома помилка мережі</string>
+    <string name="error_local_network_permission">Для перевірки цієї адреси потрібен дозвіл на доступ до локальної мережі</string>
+
+    <!-- Plurals (Grammatical Quantity Forms) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="one">Видалено %1$d сайт</item>
+        <item quantity="few">Видалено %1$d сайти</item>
+        <item quantity="many">Видалено %1$d сайтів</item>
+        <item quantity="other">Видалено %1$d сайту</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="one">Відновлено %1$d сайт</item>
+        <item quantity="few">Відновлено %1$d сайти</item>
+        <item quantity="many">Відновлено %1$d сайтів</item>
+        <item quantity="other">Відновлено %1$d сайту</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="one">Призупинено %1$d сайт</item>
+        <item quantity="few">Призупинено %1$d сайти</item>
+        <item quantity="many">Призупинено %1$d сайтів</item>
+        <item quantity="other">Призупинено %1$d сайту</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="one">Оновлено параметри для %1$d сайту</item>
+        <item quantity="few">Оновлено параметри для %1$d сайтів</item>
+        <item quantity="many">Оновлено параметри для %1$d сайтів</item>
+        <item quantity="other">Оновлено параметри для %1$d сайту</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="one">Імпортовано %1$d сайт</item>
+        <item quantity="few">Імпортовано %1$d сайти</item>
+        <item quantity="many">Імпортовано %1$d сайтів</item>
+        <item quantity="other">Імпортовано %1$d сайту</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="one">Видалити %1$d сайт?</item>
+        <item quantity="few">Видалити %1$d сайти?</item>
+        <item quantity="many">Видалити %1$d сайтів?</item>
+        <item quantity="other">Видалити %1$d сайту?</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="one">%1$d запис</item>
+        <item quantity="few">%1$d записи</item>
+        <item quantity="many">%1$d записів</item>
+        <item quantity="other">%1$d запису</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="one">%1$d блок</item>
+        <item quantity="few">%1$d блоки</item>
+        <item quantity="many">%1$d блоків</item>
+        <item quantity="other">%1$d блока</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="one">%1$d збіг</item>
+        <item quantity="few">%1$d збіги</item>
+        <item quantity="many">%1$d збігів</item>
+        <item quantity="other">%1$d збігу</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">Пошук</string>
+    <string name="settings_blocks">Блоки</string>
+    <string name="settings_blocks_desc">Налаштування початкового вигляду тек і розділів при відкритті екранів — згорнуті, розгорнуті або з довідками.</string>
+    <string name="settings_blocks_picker_hint">Вибір початкового вигляду тек і розділів на екранах додатка</string>
+    <string name="blocks_state_collapsed">Згорнуті</string>
+    <string name="blocks_state_expanded">Розгорнуті</string>
+    <string name="blocks_state_expanded_with_help">Розгорнуті з довідкою</string>
+    <string name="status_hint_sleep">Режим сну до %1$02d:00</string>
+    <string name="status_hint_disabled">Перевірки вимкнено</string>
+    <string name="status_hint_wifi_only">Автоперевірки працюють лише через Wi-Fi</string>
+    <string name="status_hint_waiting_wifi">Очікування Wi-Fi для автоперевірок</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">Нове</string>
+    <string name="diff_tab_full_text">Сторінка</string>
+    <string name="diff_tab_changes">Зміни</string>
+    <string name="diff_unchanged_title">Змін не виявлено</string>
+    <string name="diff_unchanged_304_desc">Вміст без змін. Сервер підтвердив це через кеш (304) без витрати трафіку.</string>
+    <string name="diff_unchanged_desc">Вміст сторінки не змінився з моменту попередньої перевірки.</string>
+    <plurals name="plurals_words_count">
+        <item quantity="one">%1$d слово</item>
+        <item quantity="few">%1$d слова</item>
+        <item quantity="many">%1$d слів</item>
+        <item quantity="other">%1$d слова</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="one">%1$d символ</item>
+        <item quantity="few">%1$d символи</item>
+        <item quantity="many">%1$d символів</item>
+        <item quantity="other">%1$d символу</item>
+    </plurals>
+    <string name="diff_content_empty">Не вдалося зчитати текст зі сторінки. Варто перевірити розділ «Фільтр» або увімкнути «Режим браузера» у параметрах сайту.</string>
+    <string name="toast_text_copied">Текст скопійовано</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">Зміни +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">Без змін</string>
+    <string name="inspector_tab_info">Інфо</string>
+    <string name="inspector_tab_actions">Дії</string>
+    <string name="inspector_event_result">Результат</string>
+    <string name="inspector_first_baseline">Базову копію збережено</string>
+    <string name="inspector_server_response">Відповідь</string>
+    <string name="inspector_enabled">Увімкнено</string>
+    <string name="inspector_smart_disabled">Вимкнено</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">Перевірка…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">Ключове слово</string>
+    <string name="tag_price">Ціна</string>
+    <string name="toast_fragment_ignored">Фрагмент додано до ігнорування</string>
+    <string name="action_do_not_track">Ігнорувати</string>
+    <string name="dialog_do_not_track_title">Ігнорувати цей фрагмент?</string>
+    <string name="dialog_do_not_track_msg">Фрагмент «%1$s» буде додано до списку ігнорування.</string>
+    <string name="dialog_unsaved_shared_title">Незбережені дані</string>
+    <string name="dialog_unsaved_shared_msg">Замінити поточні параметри новим посиланням?</string>
+    <string name="dialog_unsaved_keep">Залишити</string>
+    <string name="dialog_unsaved_replace">Замінити</string>
+    <string name="diff_empty_changes_title">Змін не зафіксовано</string>
+    <string name="diff_empty_changes_desc">Початкову копію збережено. Порівняння з\'явиться після першої зміни на сайті.</string>
+    <string name="diff_empty_new_title">Немає нового тексту</string>
+    <string name="diff_empty_new_desc">Під час останньої перевірки новий вміст на сторінці не з\'являвся.</string>
+    <string name="diff_content_empty_title">Текст не знайдено</string>
+    <string name="history_empty_title">Журнал змін порожній</string>
+    <string name="price_empty_title">Ціну ще не розпізнано</string>
+    <string name="price_empty_desc">Графік та історія коливань з\'являться тут автоматично після виявлення ціни під час наступних перевірок.</string>
+    <string name="keyword_found_in_text">Знайдено на сторінці: «%1$s»</string>
+    <string name="keyword_not_found_in_text">Немає на сторінці: «%1$s»</string>
+    <string name="price_metric_min">Мінімум</string>
+    <string name="price_metric_max">Максимум</string>
+    <string name="price_metric_initial">Початкова</string>
+
+    <string name="action_stay">Залишитися</string>
+    <string name="dialog_cancel_add_title">Скасувати додавання?</string>
+    <string name="dialog_cancel_add_msg">Усі введені дані буде втрачено</string>
+    <string name="dialog_cancel_edit_title">Скасувати редагування?</string>
+    <string name="dialog_cancel_edit_msg">Усі незбережені зміни буде втрачено</string>
+
+    <string name="share_records_count">Збережених знімків: %1$d</string>
+    <string name="share_history_truncated">… [Повний архів збережено в додатку]</string>
+    <string name="share_last_checked">Остання перевірка: %1$s</string>
+    <string name="share_last_changed">Останні зміни: %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">Створити бота через @BotFather ↗</string>
+    <string name="settings_telegram_hint_userinfobot">Дізнатися Chat ID через @userinfobot ↗</string>
+    <string name="settings_webhook_hint_discord">Як створити Webhook у Discord ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">Статистика перевірок</string>
+    <string name="site_analytics_activity_title">Активність</string>
+    <string name="site_analytics_total_short">Всього</string>
+    <string name="site_analytics_7d_short">За 7 днів</string>
+    <string name="site_analytics_24h_short">За 24 год</string>
+    <string name="site_analytics_30d_short">За 30 днів</string>
+    <string name="site_analytics_collecting">Ще замало даних</string>
+    <string name="site_analytics_status_label">Статус</string>
+    <string name="site_analytics_latency_label">Відповідь</string>
+    <string name="site_analytics_size_label">Розмір</string>
+    <string name="site_analytics_rhythm">Частота оновлень</string>
+    <string name="site_analytics_tracking_since">Відстежується</string>
+    <string name="site_analytics_today">Сьогодні (1-й день)</string>
+    <string name="site_analytics_check_interval">Автоперевірка</string>
+    <string name="site_analytics_mode_adaptive">Розумна</string>
+    <string name="site_analytics_mode_custom">Власний графік</string>
+    <string name="site_analytics_never">Ще немає даних</string>
+    <string name="site_analytics_frequency_rare">Рідкісні перевірки</string>
+    <string name="site_analytics_health_title">Підключення</string>
+    <string name="share_analytics_title">Статистика перевірок: %1$s</string>
+    <string name="site_analytics_timeline_title">Хронологія та розклад</string>
+    <string name="site_analytics_last_check">Остання перевірка</string>
+    <string name="site_analytics_last_change">Остання зміна</string>
+    <string name="site_analytics_cache_label">Економія трафіку</string>
+    <string name="site_analytics_cache_supported">Працює (304)</string>
+    <string name="site_analytics_cache_not_supported">Не підтримується</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="one">~%1$d зміна на день</item>
+        <item quantity="few">~%1$d зміни на день</item>
+        <item quantity="many">~%1$d змін на день</item>
+        <item quantity="other">~%1$d зміни на день</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="one">~%1$d зміна на тиждень</item>
+        <item quantity="few">~%1$d зміни на тиждень</item>
+        <item quantity="many">~%1$d змін на тиждень</item>
+        <item quantity="other">~%1$d зміни на тиждень</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="one">~%1$d зміна на місяць</item>
+        <item quantity="few">~%1$d зміни на місяць</item>
+        <item quantity="many">~%1$d змін на місяць</item>
+        <item quantity="other">~%1$d зміни на місяць</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="one">%1$d день (%2$s)</item>
+        <item quantity="few">%1$d дні (%2$s)</item>
+        <item quantity="many">%1$d днів (%2$s)</item>
+        <item quantity="other">%1$d дня (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Пропустити</string>
+    <string name="onboarding_next">Далі</string>
+    <string name="onboarding_start">Почати роботу</string>
+    <string name="onboarding_step1_title">Ласкаво прошу до Mutate</string>
+    <string name="onboarding_step1_subtitle">Автоматичне відстеження змін на сайтах, цін і наявності товарів</string>
+    <string name="onboarding_feature_open_title">Відкритий код без підписок</string>
+    <string name="onboarding_feature_open_desc">Код можна переглянути на GitHub. Без реклами, трекерів і платних тарифів.</string>
+    <string name="onboarding_feature_pro_title">Професійний арсенал</string>
+    <string name="onboarding_feature_pro_desc">Вибір ділянки на сайті, проксі HTTP/SOCKS5, HTTP-заголовки та шаблони Regex.</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100% локально та приватно</string>
+    <string name="onboarding_feature_privacy_desc">Прямі запити з пристрою без сторонніх серверів. Шифрування бекапів AES-256.</string>
+    <string name="onboarding_step2_title">Системні дозволи</string>
+    <string name="onboarding_step2_subtitle">Необхідні для вчасної автоперевірки сайтів і отримання сповіщень</string>
+    <string name="onboarding_action_allow">Дозволити</string>
+    <string name="onboarding_status_allowed">Дозволено</string>
+    <string name="onboarding_perm_notif_title">Сповіщення</string>
+    <string name="onboarding_perm_notif_desc">Дозвіл показувати сповіщення про зміни на сайтах та знижки.</string>
+    <string name="onboarding_perm_battery_title">Безперебійна робота</string>
+    <string name="onboarding_perm_battery_desc">Дозвіл системі не присипляти додаток, щоб автоперевірки сайтів проходили без затримок.</string>
+    <string name="onboarding_step3_title">Усе готово до роботи</string>
+    <string name="onboarding_step3_subtitle">Усе налаштовано — можна починати відстежувати перші сайти</string>
+    <string name="onboarding_tip_add_title">Швидке додавання</string>
+    <string name="onboarding_tip_add_desc">Посилання можна вставити у вкладці «Додати» або надіслати через меню «Поділитися» прямо з браузера.</string>
+    <string name="onboarding_tip_precision_title">Точний вибір</string>
+    <string name="onboarding_tip_precision_desc">На сайті можна виділити лише потрібний блок (ціну чи наявність), ігнорувати зайве або задати власний графік.</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">Про додаток</string>
+    <string name="about_version">Версія</string>
+    <string name="about_version_desc">Актуальна збірка • Сторінка релізів на GitHub</string>
+    <string name="about_author_manifest_title">Від автора</string>
+    <string name="about_author_manifest_sub">Історія, місія та чому Mutate безкоштовний.</string>
+    <string name="about_author_manifest_action">Історія</string>
+    <string name="about_author_manifest_sheet_title">Від автора</string>
+    <string name="about_author_manifest_sheet_subtitle">Історія, місія та чому Mutate безкоштовний</string>
+    <string name="about_author_manifest_text">Я Сергій із Центральної України. Мені 51 рік.\n\nШукав простий інструмент для відстеження змін на сайтах — без обмежень і перепон. Не знайшовши нічого до душі, вирішив написати його сам. Хотів щось дуже просте, але захопився — і так народився Mutate. Створював його за допомогою штучного інтелекту. Спочатку додаток був незграбним, наче сокирою тесаний. Але поступово він ставав зручнішим, швидшим і надійнішим. Я щиро полюбив його.\n\nРобив для себе, а тепер радий поділитися з вами. Mutate працює виключно на вашому пристрої та має відкритий код, що для мене принципово важливо.\n\nКористуйтеся без обмежень, без підписок і без жодної комерційної вигоди з мого боку. Тільки нехай він служить на добро!\n\nЯ щиро вдячний моєму Спасителю Богу в ім\'я Господа Ісуса Христа, Який у перервах між обстрілами та відключеннями світла давав мені сили й витривалість, щоб створити цей корисний додаток, яким я з радістю ділюся.\n\nМир вам!\n\nЧеркаси, грудень 2026 року</string>
+    <string name="about_how_it_works">Як це працює</string>
+    <string name="guide_privacy_title">Приватність і відкритий код</string>
+    <string name="guide_privacy_desc">Жодної реклами, трекерів чи прихованих підписок. Усі запити йдуть напряму з вашого пристрою без сторонніх серверів, а код відкритий і прозорий на GitHub.</string>
+    <string name="about_how_it_works_desc">Принципи приватності та зрозумілі поради для точного відстеження сайтів.</string>
+    <string name="about_how_it_works_sheet_hint">Приватність і корисні поради для відстеження сайтів</string>
+    <string name="guide_adaptive_title">Розумна перевірка</string>
+    <string name="guide_adaptive_desc">Якщо на сайті довго немає змін, додаток перевіряє його рідше (до разу на добу) і береже заряд. Щойно з\'являється оновлення — звичний ритм одразу повертається.</string>
+    <string name="guide_selector_title">Вибір ділянок на сайті</string>
+    <string name="guide_selector_desc">Не обов\'язково стежити за всією сторінкою, якщо потрібні лише ціна чи наявність. Через «Фільтр → Відстеження → Вибір на сайті» можна виділити одразу кілька потрібних блоків через «Додати» й зберегти одним сеансом, щоб решта сторінки не турбувала.</string>
+    <string name="guide_ignore_title">Ігнорування зайвого</string>
+    <string name="guide_ignore_desc">Якщо сповіщення спрацьовують на годинник чи лічильники (наприклад, «5 хвилин тому»), кнопку «Ігнорувати» у вкладці «Нове» достатньо натиснути один раз — або прибрати одразу кілька зайвих блоків через «Фільтр → Ігнорування → Вибір на сайті».</string>
+    <string name="guide_js_title">Складні сайти й режим браузера</string>
+    <string name="guide_js_desc">Багато магазинів підвантажують ціни поступово вже після відкриття. Якщо сторінка зчитується порожньою, у «Підключення → Режим браузера» варто збільшити очікування до 3–5 секунд.</string>
+    <string name="guide_triggers_title">Ціни, наявність та умови</string>
+    <string name="guide_triggers_desc">У розділі «Умова» налаштовуються сповіщення про падіння ціни з графіком, появу товару в наявності, потрібні слова або нові файли.</string>
+    <string name="guide_cache_title">Економія трафіку</string>
+    <string name="guide_cache_desc">Коли сайт це підтримує, додаток перевіряє лише короткий маркер оновлення замість завантаження всієї сторінки, що суттєво економить інтернет.</string>
+    <string name="about_action_overview">Огляд</string>
+    <string name="about_contact_dev">Зв\'язок із розробником</string>
+    <string name="about_contact_dev_desc">Канали для запитань, вражень та ідей щодо покращення додатка.</string>
+    <string name="about_contact_sheet_hint">Вибір каналу зв\'язку з автором додатка</string>
+    <string name="about_send_report">Повідомити про помилку</string>
+    <string name="about_send_report_desc">Надсилання листа розробнику з автоматичними технічними даними пристрою.</string>
+    <string name="about_privacy_policy">Політика конфіденційності</string>
+    <string name="about_privacy_policy_desc">Усі дані зберігаються виключно на пристрої — без аналітики й збору статистики.</string>
+    <string name="about_report_email_subject">[Звіт про помилку Mutate] v%1$s - %2$s</string>
+    <string name="about_action_contact">Написати</string>
+    <string name="about_action_report">Звіт</string>
+    <string name="about_action_view">Переглянути</string>
+    <string name="about_feedback_email_subject">[Відгук та ідеї Mutate] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">Вітаю! Будь ласка, опишіть, що саме пішло не так, або як повторити помилку:\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">Вітаю! Поділіться своїми враженнями, ідеями або побажаннями щодо Mutate:\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">Технічна інформація (допоможе швидше розібратися):</string>
+    <string name="about_email_section_app_info">Інформація про додаток:</string>
+    <string name="about_email_battery_unrestricted">Без обмежень</string>
+    <string name="about_email_battery_optimized">Стандартно / Оптимізовано</string>
+
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">Селектор не знайдено</string>
+    <string name="rule_miss_regex_no_match_short">Шаблон без збігів</string>
+    <string name="rule_miss_regex_invalid_short">Помилка в Regex</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">Селектор не знайдено — можливо, змінилася структура сайту</string>
+    <string name="event_regex_no_match">Шаблон Regex не знайшов збігів на сторінці</string>
+    <string name="event_regex_invalid">Некоректний синтаксис шаблону Regex</string>
+    <string name="diff_empty_not_checked_title">Ще не перевірялося</string>
+    <string name="diff_empty_not_checked_desc">Натисніть «Перевірити» або дочекайтеся наступної автоперевірки за розкладом.</string>
+    <string name="diff_empty_offline_title">Немає з\'єднання</string>
+    <string name="diff_empty_offline_desc">Не вдалося зв\'язатися із сервером. Перевірте інтернет, DNS чи адресу сайту та повторіть спробу.</string>
+    <string name="diff_empty_blocked_title">Запит заблоковано сайтом</string>
+    <string name="diff_empty_blocked_desc">Спрацював захист від ботів (Cloudflare / капча) або ліміт запитів. Спробуйте увімкнути «Режим браузера», збільшити інтервал чи налаштувати проксі.</string>
+    <string name="diff_empty_http_error_title">Помилка завантаження: %1$s</string>
+    <string name="diff_empty_http_error_desc">Сервер повернув помилку. Перевірте посилання у браузері або спробуйте пізніше.</string>
+    <string name="diff_empty_selector_title">Вибрану ділянку не знайдено</string>
+    <string name="diff_empty_selector_desc">CSS-селектор більше не знаходить блок на сторінці. Можливо, змінилася верстка сайту або потрібен «Режим браузера» — оновіть селектор у розділі «Фільтр».</string>
+    <string name="diff_empty_regex_title">Шаблон не знайшов збігів</string>
+    <string name="diff_empty_regex_desc">Шаблон Regex не знайшов потрібного фрагмента в тексті сторінки. Перевірте шаблон у розділі «Фільтр» або увімкніть «Режим браузера».</string>
+</resources>

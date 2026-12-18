@@ -1,0 +1,5 @@
+Mutate ilk sürümü yayında!
+• Fiyat düşüşleri (grafik ve CSV), stok, metin, anahtar kelime, sayı, liste ve yeni dosya takibi
+• Sayfa içi görsel seçici (Seçim ve Gezinme modları) + Tarayıcı modu (JS)
+• Akıllı kontrol, özel zamanlama, uyku modu ve ETag/304 veri tasarrufu
+• HTTP/SOCKS5 proxy, Telegram, Webhook, Wayback Machine, biyometrik kilit ve AES-256 yedekler

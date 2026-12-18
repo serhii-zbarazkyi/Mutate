@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingQuantity,UnusedQuantity">
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_refresh">Vérifier</string>
+    <string name="action_clear">Effacer</string>
+    <string name="action_share">Partager</string>
+    <string name="action_share_changes">Partager les changements</string>
+    <string name="action_share_history">Partager l\'historique</string>
+    <string name="action_share_statistics">Partager les statistiques</string>
+    <string name="action_share_price">Partager le prix</string>
+    <string name="action_copy">Copier</string>
+    <string name="action_restore">Restaurer</string>
+    <string name="action_unlock">Déverrouiller</string>
+    <string name="action_select_all">Tout sélectionner</string>
+    <string name="action_deselect_all">Tout désélectionner</string>
+    <string name="action_back">Retour</string>
+    <string name="action_undo">Annuler</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Reprendre</string>
+    <string name="action_check_now">Vérifier</string>
+    <string name="action_mark_read">Marquer lu</string>
+    <string name="action_open_site">Ouvrir</string>
+    <string name="action_add_site_cta">Ajouter un site</string>
+    <string name="action_copy_link">Copier le lien</string>
+    <string name="toast_link_copied">Lien copié dans le presse-papiers</string>
+    <string name="action_expand_all">Tout développer</string>
+    <string name="action_collapse_all">Tout réduire</string>
+    <string name="action_search_by_text">Recherche texte</string>
+    <string name="action_collapse_search">Masquer la recherche</string>
+    <string name="error">Erreur</string>
+    <string name="advanced">Connexion</string>
+    <string name="parameters">Paramètres</string>
+    <string name="pinned">Épinglé</string>
+    <string name="just_now">À l\'instant</string>
+    <string name="today">Aujourd\'hui</string>
+    <string name="yesterday">Hier</string>
+    <string name="general_category">Général</string>
+    <string name="minutes_short">min</string>
+    <string name="hours_short">h</string>
+    <string name="seconds_short">s</string>
+    <string name="ms_unit">ms</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">Lun–Ven</string>
+    <string name="days_sat_sun">Sam–Dim</string>
+    <string name="schedule_daily">Quotidien</string>
+    <string name="schedule_weekdays">Jours de semaine (Lun–Ven)</string>
+    <string name="schedule_weekend">Week-end (Sam–Dim)</string>
+    <string name="schedule_selected_days">Jours sélectionnés</string>
+    <string name="label_schedule_days">Jours de la semaine</string>
+    <string name="label_schedule_hours">Heures de la journée</string>
+    <string name="schedule_mode_groups">Groupes de jours</string>
+    <string name="schedule_mode_individual">Jours individuels</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15 min</string>
+    <string name="interval_30_min">30 min</string>
+    <string name="interval_1_hr">1 h</string>
+    <string name="interval_2_hr">2 h</string>
+    <string name="interval_4_hr">4 h</string>
+    <string name="interval_12_hr">12 h</string>
+    <string name="interval_24_hr">24 h</string>
+    <string name="label_interval_short">Vérification auto</string>
+    <string name="interval_custom">Personnalisé</string>
+    <string name="label_adaptive_short">Vérification intelligente</string>
+    <string name="label_custom_schedule_short">Horaire personnalisé</string>
+    <string name="interval_picker_hint">Choix de l\'intervalle de vérification</string>
+    <string name="interval_custom_minutes_hint">15 min ou plus</string>
+    <string name="custom_schedule_picker_hint">Choix des jours et heures de vérification</string>
+    <string name="custom_schedule_zero_window_warning">Des heures de début et de fin identiques créent une plage nulle</string>
+    <string name="retention_7_days">7 jours</string>
+    <string name="retention_30_days">30 jours</string>
+    <string name="retention_90_days">90 jours</string>
+    <string name="retention_180_days">180 jours</string>
+    <string name="retention_365_days">365 jours</string>
+    <string name="retention_unlimited">Illimité</string>
+    <string name="backup_interval_1_day">1 jour</string>
+    <string name="backup_interval_3_days">3 jours</string>
+    <string name="backup_interval_7_days">7 jours</string>
+    <string name="backup_interval_30_days">30 jours</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">Sites</string>
+    <string name="title_settings">Paramètres</string>
+    <string name="title_new_site">Ajouter</string>
+    <string name="title_edit_site">Modifier</string>
+    <string name="title_change_history">Historique des changements</string>
+
+    <!-- Section Headers & Help Hints -->
+    <string name="section_site">Site</string>
+    <string name="section_organization">Organisation</string>
+    <string name="label_group">Dossier</string>
+    <string name="label_tag">Étiquette</string>
+    <string name="label_new_group">Créer un dossier</string>
+    <string name="group_picker_hint">Sélection ou création de dossier</string>
+    <string name="tag_picker_hint">Sélection du badge de priorité</string>
+    <string name="section_schedule">Planification</string>
+    <string name="section_filters">Filtre</string>
+    <string name="section_condition">Condition</string>
+    <string name="section_service">Service</string>
+    <string name="section_power">Batterie</string>
+    <string name="section_notifications_title">Notifications</string>
+    <string name="settings_device_notifications_title">Appareil</string>
+    <string name="section_interface">Interface</string>
+    <string name="section_security_title">Sécurité</string>
+    <string name="section_storage">Stockage</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">Sites</string>
+    <string name="tab_add">Ajouter</string>
+    <string name="tab_settings">Paramètres</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">Aucune</string>
+    <string name="color_tag_red">Critique</string>
+    <string name="color_tag_yellow">Élevé</string>
+    <string name="color_tag_blue">Moyen</string>
+    <string name="color_tag_green">Bas</string>
+    <string name="color_tag_purple">Spécial</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">Nom du site dans votre liste. Si le champ reste vide, le titre de la page est repris automatiquement.</string>
+    <string name="form_site_url_desc">Lien vers la page web que l\'application surveillera pour détecter les mises à jour.</string>
+    <string name="form_group_desc">Regroupement des sites similaires dans des dossiers pour garder la page \"Sites\" bien rangée.</string>
+    <string name="form_tag_desc">Badge de priorité coloré pour repérer rapidement les sites importants dans votre liste.</string>
+    <string name="form_interval_desc">Fréquence à laquelle l\'application vérifie automatiquement ce site.</string>
+    <string name="form_adaptive_desc">Économie de batterie : les sites sans changement depuis longtemps sont vérifiés moins souvent (au moins une fois par jour) et retrouvent leur rythme normal après une mise à jour.</string>
+    <string name="form_custom_schedule_desc">Exécution des vérifications uniquement aux jours et heures choisis.</string>
+    <string name="form_filter_track_desc">Surveillance d\'un seul bloc de la page (comme un prix ou une liste) plutôt que de tout le site.</string>
+    <string name="form_filter_ignore_desc">Ignorer les blocs bruyants, publicités, horodatages ou phrases précises lors des vérifications.</string>
+    <string name="form_filter_regex_desc">Extraction uniquement d\'un fragment de texte correspondant à un modèle — tel qu\'un numéro de version, une date ou un code.</string>
+    <string name="form_cond_base_desc">Alertes lors de mises à jour du texte, changements de titre ou retour en ligne du site. Activé par défaut si aucune autre condition n\'est sélectionnée.</string>
+    <string name="form_cond_goods_desc">Suivi des remises, hausses de prix et retours en stock.</string>
+    <string name="form_cond_keywords_desc">Alertes lorsque les mots ciblés apparaissent ou disparaissent de la page.</string>
+    <string name="form_cond_numeric_desc">Suivi de valeurs numériques (taux, note ou quantité) franchissant un seuil ou en hausse.</string>
+    <string name="form_cond_elements_desc">Alertes pour les nouveaux éléments de liste ou nouveaux fichiers téléchargeables.</string>
+    <string name="form_notify_errors_desc">Alertes lorsque le site devient inaccessible ou ne répond plus.</string>
+    <string name="form_js_render_desc">Chargement de la page comme un vrai navigateur — utile si la page est vide, si les prix chargent lentement ou si une protection anti-bot est active.</string>
+    <string name="form_desktop_desc">Chargement de la version bureau complète au lieu de la version mobile.</string>
+    <string name="form_wayback_desc">Enregistrement d\'un instantané sur web.archive.org dès que des changements sont détectés.</string>
+    <string name="form_headers_desc">En-têtes de requête et cookies supplémentaires pour les pages nécessitant une connexion.</string>
+    <string name="form_proxy_desc">Vérification du site via un serveur proxy lorsque l\'accès est restreint par la région ou le réseau.</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">Nom du site</string>
+    <string name="label_group_name">Nom du dossier</string>
+    <string name="label_url">Adresse du site</string>
+    <string name="label_filter_track">Suivi</string>
+    <string name="label_filter_ignore">Ignorer</string>
+    <string name="label_filter_regex">Modèle</string>
+    <string name="filter_not_selected">Non sélectionné</string>
+    <string name="filter_regex_sheet_hint">Configuration de modèle pour l\'extraction exacte de texte (Regex)</string>
+    <string name="label_regex_placeholder">ex. v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">Alertes d\'échec</string>
+    <string name="label_js_render">Mode navigateur</string>
+    <string name="label_wayback_machine">Archivage auto</string>
+    <string name="label_http_headers">En-têtes HTTP</string>
+    <string name="http_headers_sheet_hint">Configuration d\'en-têtes et de cookies pour les pages protégées</string>
+    <string name="label_proxy_server">Proxy</string>
+    <string name="filter_track_sheet_hint">Configuration des zones de la page à surveiller</string>
+    <string name="track_empty_title">Aucune zone de suivi sélectionnée</string>
+    <string name="track_empty_desc">Les blocs ajoutés ci-dessus ou choisis sur le site apparaîtront ici sous forme de cartes. Sans règle, toute la page est suivie</string>
+    <string name="track_full_page_card_title">Page entière (aucun sélecteur défini)</string>
+    <string name="filter_ignore_sheet_hint">Configuration des zones de page ou mots à ignorer</string>
+    <string name="action_pick_on_site">Sélection sur le site</string>
+    <string name="action_test_extraction_short">Vérifier le contenu</string>
+    <string name="extraction_preview_title">Texte trouvé</string>
+    <string name="extraction_result_empty">Aucun texte trouvé dans la zone sélectionnée</string>
+    <string name="regex_no_matches">Aucune correspondance trouvée pour ce modèle</string>
+    <string name="regex_invalid_pattern">Syntaxe de modèle Regex invalide</string>
+    <string name="label_css_track">À surveiller</string>
+    <string name="label_css_ignore">Zone ou mot à ignorer</string>
+    <string name="condition_hint_base">Conditions de texte, de titre et de disponibilité du site</string>
+    <string name="condition_hint_goods">Sélection des conditions de prix et de stock</string>
+    <string name="condition_hint_keywords">Configuration des mots-clés à surveiller (séparés par des virgules)</string>
+    <string name="condition_hint_numeric">Configuration de condition numérique pour la page</string>
+    <string name="condition_hint_elements">Sélection des conditions d\'éléments de liste et de nouveaux fichiers</string>
+    <string name="threshold_less_placeholder">Inférieur à (ex. 25)</string>
+    <string name="threshold_greater_placeholder">Supérieur à (ex. 100)</string>
+    <string name="condition_group_base">Changement de texte</string>
+    <string name="condition_group_goods">Prix et stock</string>
+    <string name="condition_group_keywords">Mot-clé</string>
+    <string name="condition_group_numeric">Nombre</string>
+    <string name="condition_group_elements">Liste et fichier</string>
+    <string name="trigger_name_page_available">Site de nouveau en ligne</string>
+    <string name="notif_page_available">Le site est de nouveau en ligne !</string>
+    <string name="trigger_name_any_change">Tout changement</string>
+    <string name="trigger_name_title">Changement de titre</string>
+    <string name="trigger_name_stock">État du stock</string>
+    <string name="trigger_name_price_drop">Baisse de prix</string>
+    <string name="trigger_name_price_increase">Hausse de prix</string>
+    <string name="trigger_name_price_any_change">Changement de prix</string>
+    <string name="trigger_name_keyword_appeared">Mot ajouté</string>
+    <string name="trigger_name_keyword_disappeared">Mot retiré</string>
+    <string name="trigger_name_numeric_less">Inférieur à</string>
+    <string name="trigger_name_numeric_greater">Supérieur à</string>
+    <string name="trigger_name_numeric_increased">Nombre augmenté</string>
+    <string name="trigger_name_item_count">Éléments de la liste</string>
+    <string name="trigger_name_new_file">Nouveau fichier</string>
+    <string name="label_desktop_mode_short">Version bureau</string>
+    <string name="label_custom_headers_placeholder">ex. Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">Une zone ou un mot à ignorer est requis</string>
+    <string name="ignore_check_summary">%1$d sur %2$d trouvés</string>
+    <string name="ignore_rules_header">Règles • %1$d</string>
+    <string name="ignore_empty_title">Aucune règle d\'exclusion</string>
+    <string name="ignore_empty_desc">Les blocs ou mots ajoutés ci-dessus ou choisis sur le site apparaîtront ici sous forme de cartes</string>
+    <string name="ignore_rule_not_found">Introuvable</string>
+    <string name="ignore_rule_phrase_too_short">Minimum 2 caractères</string>
+    <string name="error_webview_proxy_socks_auth">Les proxys SOCKS5 avec identifiant et mot de passe ne sont pas pris en charge en mode navigateur</string>
+    <string name="error_webview_proxy_unsupported">Le routage proxy en mode navigateur n\'est pas pris en charge par le WebView de cet appareil</string>
+    <string name="label_select_element">Sélection de zone</string>
+    <string name="title_group_editing">Dossier</string>
+    <string name="group_editing_sheet_hint">Configuration des paramètres pour les sites de ce dossier</string>
+    <string name="label_sites_auto_check">Vérification auto des sites</string>
+    <string name="title_batch_mode">Sélection</string>
+    <string name="title_selected_sites">Sites sélectionnés</string>
+    <string name="batch_editing_sheet_hint">Configuration des paramètres pour les sites sélectionnés</string>
+    <string name="visual_selector_selected_count">Sélectionné : %1$d</string>
+    <string name="visual_selector_only_this">Celui-ci uniquement (1)</string>
+    <string name="visual_selector_similar_count">Similaires (%1$d)</string>
+    <string name="visual_selector_hint">Toucher un bloc sur la page le met en surbrillance</string>
+    <string name="visual_selector_multi_hint">Toucher un bloc le met en surbrillance. Plusieurs blocs peuvent être ajoutés en une session</string>
+    <string name="visual_selector_save_count">Sauver (%1$d)</string>
+    <string name="visual_selector_queued_count">En file : %1$d</string>
+    <string name="visual_selector_reset">Rétablir</string>
+    <string name="visual_selector_expand_parent">Élargir</string>
+    <string name="visual_selector_narrow_child">Réduire</string>
+    <string name="visual_selector_hide">Masquer</string>
+    <string name="visual_selector_mode_select">Choisir</string>
+    <string name="visual_selector_mode_browse">Naviguer</string>
+    <string name="visual_selector_browse_hint">Mode interactif : vous pouvez fermer les bannières, faire défiler ou vous connecter</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">Rechercher</string>
+    <string name="search_filters_reset">Effacer les filtres</string>
+    <string name="search_criteria_reset_all">Effacer la recherche</string>
+    <string name="filter_unchanged">Inchangé</string>
+    <string name="filter_regex_short">Modèle</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="one">%1$d site trouvé</item>
+        <item quantity="other">%1$d sites trouvés</item>
+    </plurals>
+    <string name="search_placeholder_short">Nom, adresse ou dossier</string>
+    <string name="search_no_results">Aucun site trouvé</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">Interrupteur principal pour activer ou désactiver les vérifications automatiques de tous les sites.</string>
+    <string name="settings_sleep_mode_desc">Mise en pause des vérifications auto pendant une plage horaire. Actif lorsque la vérification auto des sites est activée.</string>
+    <string name="settings_wifi_only_desc">Exécution des vérifications auto en Wi-Fi uniquement pour économiser les données mobiles. Actif lorsque la vérification auto des sites est activée.</string>
+    <string name="settings_device_notifications_desc">Réception de notifications système sur cet appareil pour les changements et erreurs, avec son et priorité personnalisés.</string>
+    <string name="settings_telegram_desc">Envoi des alertes de changement vers votre discussion Telegram via votre propre bot.</string>
+    <string name="settings_webhook_desc">Envoi des alertes de changement vers Discord, Slack ou votre propre service.</string>
+    <string name="settings_theme_desc">Choix du thème de l\'application (système, clair, sombre ou OLED) avec adaptation automatique à la palette système (sauf OLED).</string>
+    <string name="settings_language_desc">Modification de la langue de l\'application indépendamment de la langue système de l\'appareil.</string>
+    <string name="settings_sort_desc">Définition de l\'ordre des dossiers et des sites sur la page \"Sites\".</string>
+    <string name="settings_battery_low_desc">Mise en pause temporaire des vérifications auto lorsque la batterie descend sous 15 %.</string>
+    <string name="settings_battery_unrestricted_desc">Autorisation d\'exécuter l\'application sans mise en veille système afin que les vérifications arrivent sans retard.</string>
+    <string name="settings_biometric_desc">Protection de l\'accès à l\'application par biométrie ou code PIN de l\'appareil.</string>
+    <string name="settings_screen_protection_desc">Blocage des captures d\'écran et masquage du contenu dans les applications récentes. Actif lorsque le verrouillage biométrique est activé.</string>
+    <string name="settings_history_retention_desc">Nettoyage automatique de l\'ancien historique des changements pour libérer de l\'espace.</string>
+    <string name="settings_auto_backup_desc">Sauvegarde régulière des sites et de l\'historique dans le stockage interne (conserve les 5 derniers fichiers).</string>
+    <string name="settings_auto_backup_dialog_hint">Fréquence de sauvegarde dans Documents/Mutate et chiffrement AES-256</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">Vérification auto des sites</string>
+    <string name="settings_battery_open_manual">Ouvrir les paramètres de batterie manuellement</string>
+    <string name="settings_wifi_only">Wi-Fi uniquement</string>
+    <string name="settings_battery_low">Économie d\'énergie</string>
+    <string name="settings_battery_unrestricted">Sans restriction</string>
+    <string name="settings_biometric">Biométrie</string>
+    <string name="settings_screen_protection">Protection d\'écran</string>
+    <string name="settings_biometric_setup">Biométrie non configurée sur l\'appareil</string>
+    <string name="settings_biometric_enabled_toast">Verrouillage biométrique activé</string>
+    <string name="settings_biometric_disabled_toast">Verrouillage biométrique désactivé</string>
+    <string name="settings_sounds_system_val">Système</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">Connecté</string>
+    <string name="settings_telegram_dialog_hint">Configuration du bot pour l\'envoi des alertes de changement</string>
+    <string name="settings_webhook_dialog_hint">Configuration de l\'URL pour l\'envoi des alertes de changement</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">Message envoyé à Telegram avec succès</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; Message de test. Intégration Telegram configurée avec succès.</string>
+    <string name="settings_telegram_empty">Bot Token et Chat ID sont requis</string>
+    <string name="settings_telegram_error">Erreur Telegram : %1$s</string>
+    <string name="settings_webhook_ok">Webhook réussi</string>
+    <string name="settings_webhook_error">Erreur Webhook : %1$s</string>
+    <string name="settings_webhook_empty">L\'URL du Webhook est requise</string>
+    <string name="settings_webhook_test_site">Site de test</string>
+    <string name="settings_webhook_test_summary">Appel Webhook de test depuis Mutate</string>
+    <string name="settings_sleep_mode">Mode repos</string>
+    <string name="settings_history_retention">Historique</string>
+    <string name="settings_auto_backup">Sauvegarde auto</string>
+    <string name="settings_export_action">Exporter</string>
+    <string name="settings_export_action_sub">Enregistrement d\'un fichier de sauvegarde avec sites et historique dans le stockage interne.</string>
+    <string name="settings_import_action">Importer</string>
+    <string name="settings_import_action_sub">Restauration des sites et de l\'historique depuis un fichier de sauvegarde enregistré.</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_sort">Tri</string>
+    <string name="settings_test_connection">Tester la connexion</string>
+    <string name="settings_auto_backup_dialog_title">Sauvegarde auto</string>
+    <string name="settings_theme_picker_hint">Sélection des couleurs de l\'interface</string>
+    <string name="settings_lang_picker_hint">Sélection de la langue de l\'interface</string>
+    <string name="settings_sort_picker_hint">Sélection de l\'ordre des dossiers et des sites sur la page \"Sites\"</string>
+    <string name="settings_retention_picker_hint">Sélection de rétention de l\'historique des changements</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">Par ordre d\'ajout</string>
+    <string name="sort_by_time">Par heure de mise à jour</string>
+    <string name="sort_alpha">Alphabétique</string>
+    <string name="settings_widget_background">Widget</string>
+    <string name="settings_widget_bg_desc">Réglage de la transparence de l\'arrière-plan du widget sur l\'écran d\'accueil.</string>
+    <string name="settings_widget_bg_picker_hint">Sélection de l\'arrière-plan du widget</string>
+    <string name="widget_bg_standard">Standard</string>
+    <string name="widget_bg_translucent">Translucide</string>
+    <string name="widget_bg_transparent">Transparent</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">%1$s – %2$s</string>
+    <string name="label_sleep_start">Début</string>
+    <string name="label_sleep_end">Fin</string>
+    <string name="settings_sleep_dialog_hint">Sélection de la plage horaire pour suspendre les vérifications auto</string>
+    <string name="settings_battery_restore_hint">Pour rétablir le mode standard : \"Optimisé\"</string>
+    <string name="settings_battery_unrestricted_hint">Appuyez sur le texte \"Autoriser l\'utilisation en arrière-plan\" (ou Batterie) → Sans restriction</string>
+    <string name="settings_retention_last_50_val">50 dernières copies</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">Exporter CSV</string>
+    <string name="share_csv_history_title">Historique des changements : %1$s</string>
+    <string name="share_csv_price_title">Historique des prix : %1$s</string>
+    <string name="section_proxy_hint">Configuration d\'un serveur proxy personnalisé en cas d\'accès restreint</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">Adresse du serveur (IP ou domaine)</string>
+    <string name="label_proxy_port">Port</string>
+    <string name="label_proxy_username">Identifiant</string>
+    <string name="label_proxy_password">Mot de passe</string>
+    <string name="error_proxy_host_required">L\'adresse du proxy est requise</string>
+    <string name="error_proxy_port_invalid">Port valide : 1–65535</string>
+    <string name="error_headers_required">Les en-têtes HTTP sont requis</string>
+    <string name="error_headers_format">Format : Nom : Valeur</string>
+    <string name="label_webhook_url_placeholder">URL du Webhook</string>
+    <string name="settings_webhook_http_warning">Connexion HTTP non chiffrée. Recommandée uniquement sur réseau local (LAN) ; utilisez HTTPS sur Internet.</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">Vérifier le site</string>
+    <string name="site_delete">Supprimer</string>
+    <string name="site_delete_confirm">Supprimer ?</string>
+    <string name="site_delete_selected_history_desc">Tout l\'historique des changements de ces sites sera également supprimé.</string>
+    <string name="site_stop_tracking_confirm">\"%1$s\" et son historique des changements seront supprimés.</string>
+    <string name="site_selected_count">Sélectionnés : %1$d</string>
+    <string name="site_price_analytics">Historique des prix</string>
+    <string name="site_inspector">Afficher le contenu</string>
+    <string name="site_clear_history">Effacer l\'historique</string>
+    <string name="site_clear_history_dialog_title">Effacer l\'historique ?</string>
+    <string name="site_clear_history_confirm">Toutes les copies enregistrées pour \"%1$s\" seront supprimées.</string>
+    <string name="no_sites">Aucun site ajouté pour l\'instant</string>
+    <string name="no_sites_desc">Les pages pour suivre les mises à jour, baisses de prix et stocks apparaîtront ici</string>
+    <string name="detail_pane_empty_title">Aucun site sélectionné</string>
+    <string name="detail_pane_empty_desc">Les changements, l\'historique et les statistiques de vérification apparaîtront ici</string>
+    <string name="status_not_checked_yet">Pas encore vérifié</string>
+    <string name="status_badge_paused">pause</string>
+    <string name="status_offline">Hors ligne</string>
+    <string name="status_changed">Modifié</string>
+    <string name="status_checked">Vérifié</string>
+    <string name="status_paused">En pause</string>
+    <string name="status_checked_at">Vérifié %1$s</string>
+    <string name="status_changed_at">Modifié %1$s</string>
+    <string name="status_paused_since">En pause depuis %1$s</string>
+    <string name="status_error_since">%1$s depuis %2$s</string>
+    <string name="action_unpin_site">Détacher de la liste</string>
+    <string name="action_pin_site">Épingler dans la liste</string>
+    <string name="action_pause_tracking">Suspendre les vérifications</string>
+    <string name="action_resume_tracking">Reprendre les vérifications</string>
+    <string name="action_edit">Modifier</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">Cache (304) : Contenu inchangé</string>
+    <string name="diff_added_short">Ajouté (+%1$d)</string>
+    <string name="diff_removed_short">Supprimé (-%1$d)</string>
+    <string name="trigger_title">Changement de titre</string>
+    <string name="diff_added_content">Nouveau contenu ajouté (+%1$d)</string>
+    <string name="diff_removed_content">Contenu mis à jour (-%1$d)</string>
+    <string name="diff_changes_detected">Changements détectés sur la page</string>
+    <string name="history_empty">Aucun instantané de changement pour l\'instant.</string>
+    <string name="history_search_archive">Rechercher sur web.archive.org</string>
+    <string name="history_internet_archive">Internet Archive</string>
+    <string name="price_not_recorded">Le prix sur la page n\'a pas encore été enregistré.</string>
+    <string name="price_not_found">Prix introuvable</string>
+    <string name="price_detected">Prix trouvé : %1$s</string>
+    <string name="price_current">Prix actuel</string>
+    <string name="price_current_value">Prix actuel : %1$s</string>
+    <string name="price_timeline">Historique des prix</string>
+    <string name="price_stable">Aucune fluctuation</string>
+    <string name="price_discount">Remise</string>
+    <string name="price_increase">Hausse de prix</string>
+    <string name="price_report_title">Historique des prix : %1$s</string>
+    <string name="price_share">Partager le prix : %1$s</string>
+    <string name="stock_in_stock">En stock</string>
+    <string name="stock_out_of_stock">Rupture de stock</string>
+    <string name="stock_preorder">Précommande / Bientôt</string>
+    <string name="stock_unknown">État du stock inconnu</string>
+    <string name="stock_status_label">Stock : %1$s</string>
+    <string name="extracted_number">Nombre trouvé : %1$s</string>
+    <string name="number_not_found">Nombre introuvable sur la page</string>
+    <string name="request_error">Erreur de requête</string>
+    <string name="http_ok">Succès (%1$d)</string>
+    <string name="status_code_ok">Succès (%1$d)</string>
+    <string name="status_code_error_generic">Erreur (%1$d)</string>
+    <string name="status_code_400">Requête incorrecte (400)</string>
+    <string name="status_code_401">Connexion requise (401)</string>
+    <string name="status_code_403">Accès refusé (403)</string>
+    <string name="status_code_404">Introuvable (404)</string>
+    <string name="status_code_408">Délai dépassé (408)</string>
+    <string name="status_code_429">Trop de requêtes (429)</string>
+    <string name="status_code_500">Erreur serveur (500)</string>
+    <string name="status_code_502">Erreur serveur (502)</string>
+    <string name="status_code_503">Indisponible (503)</string>
+    <string name="status_code_504">Délai dépassé (504)</string>
+    <string name="status_tile_ok">OK (%1$d)</string>
+    <string name="status_tile_error">Échec (%1$d)</string>
+    <string name="list_items_found">Éléments dans la liste : %1$d</string>
+    <string name="files_found_count">Fichiers trouvés : %1$d</string>
+    <string name="files_not_found">Aucun fichier téléchargeable trouvé</string>
+    <string name="history_filter_all">Tout</string>
+    <string name="history_filter_7d">7 j</string>
+    <string name="history_filter_30d">30 j</string>
+    <string name="history_filter_90d">90 j</string>
+    <string name="history_empty_filter">Aucun enregistrement pour la période sélectionnée</string>
+    <string name="history_empty_desc">Des instantanés seront enregistrés ici automatiquement dès que des changements apparaîtront sur la page.</string>
+    <string name="history_archive_copy">Instantané d\'archive</string>
+    <string name="history_added_title">Ajouté +%1$d</string>
+    <string name="history_removed_title">Supprimé -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">Il y a %1$d min</string>
+    <string name="time_hr_ago">Il y a %1$d h</string>
+    <string name="report_date">Date du rapport : %1$s</string>
+    <string name="widget_no_new_changes">Aucun nouveau changement détecté</string>
+    <string name="widget_monitoring_disabled">Vérifications désactivées</string>
+    <string name="status_service_sleep">Mode repos jusqu\'à %1$02d:00</string>
+    <string name="status_service_disabled">Désactivé</string>
+    <string name="status_service_wifi_only">Wi-Fi seul</string>
+    <string name="status_service_waiting_wifi">En attente du Wi-Fi</string>
+    <string name="summary_unchanged_304">Cache (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">Remises et disponibilité des produits</string>
+    <string name="notif_channel_deals_desc">Alertes pour les baisses de prix et le retour en stock</string>
+    <string name="notif_channel_updates">Mises à jour des sites et actualités</string>
+    <string name="notif_channel_updates_desc">Alertes pour le nouveau contenu et les changements de page</string>
+    <string name="notif_channel_errors">Erreurs de connexion et de surveillance</string>
+    <string name="notif_channel_errors_desc">Informations sur les pannes réseau ou la disponibilité des serveurs</string>
+    <string name="notif_mutate_site_changes">Mutate : Changements sur le site</string>
+    <string name="notif_locked_public_text">Nouvelle activité (détails masqués)</string>
+    <string name="notif_error_page">Erreur : %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">Connexion</string>
+    <string name="lock_confirm_identity">Confirmez votre identité pour ouvrir l\'application</string>
+    <string name="lock_biometric_unavailable">Le verrouillage de l\'écran ou la biométrie ne sont pas disponibles sur cet appareil. Vous devez configurer les paramètres de sécurité avant de déverrouiller.</string>
+    <string name="lock_open_security_settings">Paramètres de sécurité</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">Échec de l\'enregistrement du fichier</string>
+    <string name="error_encryption_failed">Échec du chiffrement des données sensibles</string>
+    <string name="error_decryption_failed">Échec du déchiffrement des identifiants enregistrés</string>
+    <string name="backup_invalid_format">Format de fichier invalide</string>
+    <string name="share_generated_by">Généré par Mutate</string>
+    <string name="share_could_not_open">Impossible d\'ouvrir le menu de partage</string>
+    <string name="share_could_not_open_link">Impossible d\'ouvrir le lien</string>
+    <string name="share_could_not_open_browser">Impossible d\'ouvrir le navigateur</string>
+    <string name="share_history">Partager l\'historique : %1$s</string>
+    <string name="share_changes">Partager les changements : %1$s</string>
+    <string name="share_analytics">Partager les statistiques : %1$s</string>
+    <string name="share_history_report_title">Historique des changements : %1$s</string>
+    <string name="share_changes_report_title">Changements sur le site : %1$s</string>
+    <string name="share_link_line">Lien : %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;Détails des changements :&lt;/b&gt;</string>
+
+    <string name="action_export_database">Exporter</string>
+    <string name="backup_export_dialog_title">Exporter</string>
+    <string name="backup_export_dialog_hint">Enregistrement dans Documents/Mutate et chiffrement AES-256</string>
+    <string name="backup_protect_password">Protection par mot de passe</string>
+    <string name="backup_unencrypted_warning">Sans mot de passe, le fichier est enregistré en clair dans le stockage partagé et les identifiants proxy et en-têtes HTTP sont omis par sécurité.</string>
+    <string name="backup_password_placeholder">Mot de passe</string>
+    <string name="backup_error_empty_password">Le mot de passe est requis</string>
+    <string name="backup_import_password_title">Mot de passe</string>
+    <string name="backup_import_password_hint">Ce fichier est chiffré avec AES-256</string>
+    <string name="backup_action_decrypt_import">Importer</string>
+    <string name="backup_error_wrong_password">Mot de passe incorrect ou fichier endommagé</string>
+    <string name="backup_saved_title">Sauvegarde enregistrée</string>
+    <string name="backup_saved_to_folder">Stockage interne ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">Création de la sauvegarde…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">Historique effacé</string>
+    <string name="event_page_activated">Vérifications reprises</string>
+    <string name="event_page_paused">Vérifications suspendues</string>
+    <string name="event_page_pinned">Épinglé dans la liste</string>
+    <string name="event_page_unpinned">Détaché de la liste</string>
+    <string name="event_no_active_pages">Aucun site actif</string>
+    <string name="event_page_changed">Changements trouvés</string>
+    <string name="event_page_error">Erreur de vérification : %1$s</string>
+    <string name="event_batch_result_changed">Changements trouvés : %1$d</string>
+    <string name="event_batch_result_no_changes">Vérification terminée : aucun changement</string>
+    <string name="event_batch_result_failed">Erreurs de vérification : %1$d</string>
+    <string name="event_batch_result_mixed">Changements : %1$d, erreurs : %2$d</string>
+    <string name="event_page_checked_ok">Aucun changement</string>
+    <string name="event_connection_error">Erreur de connexion</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">Sélection du temps d\'attente pour le chargement de la page</string>
+    <string name="js_delay_sub_val">Attente : %1$d s</string>
+    <string name="js_delay_seconds">%1$d s</string>
+    <string name="sensitivity_words_5">À partir de 5 mots</string>
+    <string name="sensitivity_words_20">À partir de 20 mots</string>
+    <string name="trigger_name_any_change_words_5">Changement dès 5 mots</string>
+    <string name="trigger_name_any_change_words_20">Changement dès 20 mots</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">L\'adresse du site est requise</string>
+    <string name="error_invalid_url_format">Adresse de site invalide</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">Impossible de résoudre l\'hôte (DNS/hors ligne) : %1$s</string>
+    <string name="error_timeout">Le serveur n\'a pas répondu à temps (délai dépassé)</string>
+    <string name="error_cloudflare">Protection anti-bot active (Cloudflare / CAPTCHA)</string>
+    <string name="error_ssl">Erreur de sécurité du certificat SSL</string>
+    <string name="error_http">Erreur serveur HTTP %1$d : %2$s</string>
+    <string name="error_http_code">Erreur serveur HTTP (%1$d)</string>
+    <string name="error_empty_page">Page vide reçue</string>
+    <string name="error_http_400">Requête invalide (400)</string>
+    <string name="error_http_401">Connexion requise (401)</string>
+    <string name="error_http_403">Accès refusé (403)</string>
+    <string name="error_http_404">Page non trouvée (404)</string>
+    <string name="error_http_408">Délai de requête dépassé (408)</string>
+    <string name="error_http_429">Trop de requêtes, débit limité (429)</string>
+    <string name="error_http_500">Erreur interne du serveur (500)</string>
+    <string name="error_http_502">Serveur indisponible (Bad Gateway 502)</string>
+    <string name="error_http_503">Service surchargé (503)</string>
+    <string name="error_http_504">Délai de passerelle dépassé (504)</string>
+    <string name="error_page_too_large">La taille de la page dépasse la limite de 5 Mo</string>
+    <string name="error_unsupported_content_type">Type de contenu non pris en charge (non textuel)</string>
+    <string name="error_connection_reset">Connexion interrompue par le serveur</string>
+    <string name="error_network_io">Erreur de connexion réseau</string>
+    <string name="error_failed_to_load">Échec du chargement de la page</string>
+    <string name="error_unknown_network">Erreur réseau inconnue</string>
+    <string name="error_local_network_permission">L\'autorisation d\'accès au réseau local est requise pour cette adresse</string>
+
+    <!-- Plurals (French) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="one">%1$d site supprimé</item>
+        <item quantity="other">%1$d sites supprimés</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="one">%1$d site repris</item>
+        <item quantity="other">%1$d sites repris</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="one">%1$d site suspendu</item>
+        <item quantity="other">%1$d sites suspendus</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="one">Paramètres mis à jour pour %1$d site</item>
+        <item quantity="other">Paramètres mis à jour pour %1$d sites</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="one">%1$d site importé</item>
+        <item quantity="other">%1$d sites importés</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="one">Supprimer %1$d site ?</item>
+        <item quantity="other">Supprimer %1$d sites ?</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="one">%1$d entrée</item>
+        <item quantity="other">%1$d entrées</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="one">%1$d bloc</item>
+        <item quantity="other">%1$d blocs</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="one">%1$d correspondance</item>
+        <item quantity="other">%1$d correspondances</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">Rechercher</string>
+    <string name="settings_blocks">Blocs</string>
+    <string name="settings_blocks_desc">Affichage initial des dossiers et sections à l\'ouverture des écrans — réduits, développés ou avec aide.</string>
+    <string name="settings_blocks_picker_hint">Sélection de l\'état initial des dossiers et sections</string>
+    <string name="blocks_state_collapsed">Réduits</string>
+    <string name="blocks_state_expanded">Développés</string>
+    <string name="blocks_state_expanded_with_help">Développés avec aide</string>
+    <string name="status_hint_sleep">Mode repos jusqu\'à %1$02d:00</string>
+    <string name="status_hint_disabled">Vérifications désactivées</string>
+    <string name="status_hint_wifi_only">L\'autovérification fonctionne uniquement en Wi-Fi</string>
+    <string name="status_hint_waiting_wifi">En attente du Wi-Fi pour lancer les vérifications</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">Nouveau</string>
+    <string name="diff_tab_full_text">Page</string>
+    <string name="diff_tab_changes">Changements</string>
+    <string name="diff_unchanged_title">Aucun changement détecté</string>
+    <string name="diff_unchanged_304_desc">Contenu inchangé. Confirmé par le cache serveur (304) sans consommer de données.</string>
+    <string name="diff_unchanged_desc">Le contenu de la page n\'a pas changé depuis la vérification précédente.</string>
+    <plurals name="plurals_words_count">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="one">%1$d car.</item>
+        <item quantity="other">%1$d car.</item>
+    </plurals>
+    <string name="diff_content_empty">Impossible de lire le texte de cette page. Vérifiez la section \"Filtre\" ou activez le \"Mode navigateur\" dans les paramètres du site.</string>
+    <string name="toast_text_copied">Texte copié dans le presse-papiers</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">Changements +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">Aucun changement</string>
+    <string name="inspector_tab_info">Info</string>
+    <string name="inspector_tab_actions">Actions</string>
+    <string name="inspector_event_result">Résultat</string>
+    <string name="inspector_first_baseline">Référence enregistrée</string>
+    <string name="inspector_server_response">Réponse</string>
+    <string name="inspector_enabled">Activé</string>
+    <string name="inspector_smart_disabled">Désactivé</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">Vérification…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">Mot-clé</string>
+    <string name="tag_price">Prix</string>
+    <string name="toast_fragment_ignored">Fragment ajouté à la liste d\'exclusion</string>
+    <string name="action_do_not_track">Ignorer</string>
+    <string name="dialog_do_not_track_title">Ignorer ce fragment ?</string>
+    <string name="dialog_do_not_track_msg">Le fragment \"%1$s\" sera ajouté à la liste d\'exclusion.</string>
+    <string name="dialog_unsaved_shared_title">Données non enregistrées</string>
+    <string name="dialog_unsaved_shared_msg">Remplacer les paramètres actuels par le nouveau lien ?</string>
+    <string name="dialog_unsaved_keep">Conserver</string>
+    <string name="dialog_unsaved_replace">Remplacer</string>
+    <string name="diff_empty_changes_title">Aucun changement enregistré</string>
+    <string name="diff_empty_changes_desc">Instantané initial enregistré. La comparaison apparaîtra après le premier changement sur la page.</string>
+    <string name="diff_empty_new_title">Aucun nouveau contenu</string>
+    <string name="diff_empty_new_desc">Aucun nouveau texte n\'a été ajouté à la page lors de la dernière vérification.</string>
+    <string name="diff_content_empty_title">Contenu introuvable</string>
+    <string name="history_empty_title">Le journal des changements est vide</string>
+    <string name="price_empty_title">Prix non encore détecté</string>
+    <string name="price_empty_desc">Les graphiques et l\'historique des prix apparaîtront automatiquement dès la détection d\'un prix lors des prochaines vérifications.</string>
+    <string name="keyword_found_in_text">Trouvé sur la page : \"%1$s\"</string>
+    <string name="keyword_not_found_in_text">Introuvable sur la page : \"%1$s\"</string>
+    <string name="price_metric_min">Minimum</string>
+    <string name="price_metric_max">Maximum</string>
+    <string name="price_metric_initial">Initial</string>
+
+    <string name="action_stay">Rester</string>
+    <string name="dialog_cancel_add_title">Annuler l\'ajout ?</string>
+    <string name="dialog_cancel_add_msg">Toutes les données saisies seront perdues</string>
+    <string name="dialog_cancel_edit_title">Annuler la modification ?</string>
+    <string name="dialog_cancel_edit_msg">Toutes les modifications non enregistrées seront perdues</string>
+
+    <string name="share_records_count">Enregistrements : %1$d</string>
+    <string name="share_history_truncated">… [Archive complète enregistrée dans l\'application]</string>
+    <string name="share_last_checked">Dernière vérification : %1$s</string>
+    <string name="share_last_changed">Derniers changements : %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">Créer un bot via @BotFather ↗</string>
+    <string name="settings_telegram_hint_userinfobot">Trouver le Chat ID via @userinfobot ↗</string>
+    <string name="settings_webhook_hint_discord">Comment créer un Webhook Discord ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">Statistiques de vérification</string>
+    <string name="site_analytics_activity_title">Activité</string>
+    <string name="site_analytics_total_short">Total</string>
+    <string name="site_analytics_7d_short">7 jours</string>
+    <string name="site_analytics_30d_short">30 jours</string>
+    <string name="site_analytics_status_label">État</string>
+    <string name="site_analytics_latency_label">Réponse</string>
+    <string name="site_analytics_size_label">Taille</string>
+    <string name="site_analytics_rhythm">Fréquence des mises à jour</string>
+    <string name="site_analytics_tracking_since">Suivi depuis</string>
+    <string name="site_analytics_today">Aujourd\'hui (1er jour)</string>
+    <string name="site_analytics_check_interval">Vérification auto</string>
+    <string name="site_analytics_mode_adaptive">Intelligente</string>
+    <string name="site_analytics_mode_custom">Horaire personnalisé</string>
+    <string name="site_analytics_never">Aucune donnée encore</string>
+    <string name="site_analytics_frequency_rare">Vérifications rares</string>
+    <string name="site_analytics_health_title">Connexion</string>
+    <string name="share_analytics_title">Statistiques de vérification : %1$s</string>
+    <string name="site_analytics_timeline_title">Chronologie et planning</string>
+    <string name="site_analytics_last_check">Dernière vérification</string>
+    <string name="site_analytics_last_change">Dernier changement</string>
+    <string name="site_analytics_cache_label">Économie de données</string>
+    <string name="site_analytics_cache_supported">Prise en charge (304)</string>
+    <string name="site_analytics_cache_not_supported">Non prise en charge</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="one">~%1$d changement / jour</item>
+        <item quantity="other">~%1$d changements / jour</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="one">~%1$d changement / semaine</item>
+        <item quantity="other">~%1$d changements / semaine</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="one">~%1$d changement / mois</item>
+        <item quantity="other">~%1$d changements / mois</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="one">%1$d jour (%2$s)</item>
+        <item quantity="other">%1$d jours (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_start">Commencer</string>
+    <string name="onboarding_step1_title">Bienvenue dans Mutate</string>
+    <string name="onboarding_step1_subtitle">Suivi automatique des changements sur les sites web, des prix et du stock</string>
+    <string name="onboarding_feature_open_title">Code ouvert et sans abonnement</string>
+    <string name="onboarding_feature_open_desc">Le code source est ouvert sur GitHub. Sans publicité, traqueur ni formule payante.</string>
+    <string name="onboarding_feature_pro_title">Outils professionnels</string>
+    <string name="onboarding_feature_pro_desc">Sélection de zone sur le site, proxy HTTP/SOCKS5, en-têtes HTTP et modèles Regex.</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100% local et privé</string>
+    <string name="onboarding_feature_privacy_desc">Requêtes directes depuis votre appareil sans serveur tiers. Sauvegardes chiffrées AES-256.</string>
+    <string name="onboarding_step2_title">Autorisations système</string>
+    <string name="onboarding_step2_subtitle">Requises pour la vérification auto ponctuelle et l\'envoi des alertes</string>
+    <string name="onboarding_action_allow">Autoriser</string>
+    <string name="onboarding_status_allowed">Autorisé</string>
+    <string name="onboarding_perm_notif_title">Notifications</string>
+    <string name="onboarding_perm_notif_desc">Autorisation d\'afficher des alertes pour les mises à jour détectées et baisses de prix.</string>
+    <string name="onboarding_perm_battery_title">Sans restriction</string>
+    <string name="onboarding_perm_battery_desc">Permet à l\'application de fonctionner sans mise en veille pour des vérifications ponctuelles.</string>
+    <string name="onboarding_step3_title">Prêt à surveiller</string>
+    <string name="onboarding_step3_subtitle">Tout est configuré — prêt pour vos premiers sites surveillés</string>
+    <string name="onboarding_tip_add_title">Ajout rapide</string>
+    <string name="onboarding_tip_add_desc">Les liens peuvent être collés dans l\'onglet Ajouter ou envoyés via le menu Partager depuis n\'importe quel navigateur.</string>
+    <string name="onboarding_tip_precision_title">Ciblage précis</string>
+    <string name="onboarding_tip_precision_desc">Des blocs spécifiques (prix ou stock) peuvent être surlignés sur la page, le bruit ignoré ou un horaire défini.</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">À propos</string>
+    <string name="about_version">Version</string>
+    <string name="about_version_desc">Version actuelle • Page des versions sur GitHub</string>
+    <string name="about_author_manifest_title">Par l\'auteur</string>
+    <string name="about_author_manifest_sub">Histoire, mission et pourquoi Mutate est gratuit.</string>
+    <string name="about_author_manifest_action">Histoire</string>
+    <string name="about_author_manifest_sheet_title">Par l\'auteur</string>
+    <string name="about_author_manifest_sheet_subtitle">Histoire, mission et pourquoi Mutate est gratuit</string>
+    <string name="about_author_manifest_text">Je suis Serhii, d\'Ukraine centrale, et j\'ai 51 ans.\n\nJ\'avais besoin d\'un outil simple pour surveiller les changements sur les sites web, sans limites ni barrières artificielles. Après avoir cherché sans rien trouver qui me convienne, j\'ai décidé de le créer moi-même. Je voulais quelque chose de minimaliste, mais je me suis laissé prendre au jeu — et c\'est ainsi qu\'est né Mutate. Je l\'ai conçu avec l\'aide de l\'intelligence artificielle. Au début, il était brut, comme taillé à la hache. Mais étape par étape, il est devenu plus fluide, rapide et fiable. Je m\'y suis sincèrement attaché.\n\nJe l\'ai fait pour moi et je suis maintenant ravi de le partager avec vous. Mutate fonctionne entièrement sur votre appareil et est totalement open-source, ce qui est essentiel pour moi.\n\nUtilisez-le librement, sans abonnements, sans paywalls et sans aucune intention commerciale de ma part. Puisse-t-il simplement servir au bien !\n\nJe suis profondément reconnaissant à mon Dieu et Sauveur au nom du Seigneur Jésus-Christ, qui m\'a donné la force et la persévérance entre les attaques de missiles et les coupures de courant pour créer cet outil utile que je peux partager avec joie.\n\nPaix sur vous !\n\nTcherkassy, décembre 2026</string>
+    <string name="about_how_it_works">Comment ça marche</string>
+    <string name="guide_privacy_title">Confidentialité et code ouvert</string>
+    <string name="guide_privacy_desc">Pas de publicité, de traqueurs ni d\'abonnements cachés. Toutes les requêtes partent directement de votre appareil sans serveur tiers, et le code source est entièrement ouvert sur GitHub.</string>
+    <string name="about_how_it_works_desc">Principes de confidentialité et conseils clairs pour un suivi précis des sites.</string>
+    <string name="about_how_it_works_sheet_hint">Confidentialité et conseils utiles pour la surveillance de sites</string>
+    <string name="guide_adaptive_title">Vérification intelligente</string>
+    <string name="guide_adaptive_desc">Lorsqu\'un site ne change pas depuis longtemps, l\'application le vérifie moins souvent (jusqu\'à une fois par jour) pour économiser la batterie. Dès qu\'une mise à jour apparaît, votre intervalle normal revient.</string>
+    <string name="guide_selector_title">Sélection de zone sur le site</string>
+    <string name="guide_selector_desc">Il n\'est pas nécessaire de surveiller toute la page lorsque seul un prix ou un statut de stock compte. Dans Filtre → Suivi → Sélection sur le site, un ou plusieurs blocs peuvent être ajoutés via Ajouter et enregistrés en une session afin d\'ignorer les bannières voisines.</string>
+    <string name="guide_ignore_title">Ignorer le bruit dynamique</string>
+    <string name="guide_ignore_desc">Si des alertes se déclenchent sur des horloges ou compteurs (comme \"il y a 5 minutes\"), le bouton Ignorer dans l\'onglet Nouveau ignore ce fragment aux prochaines vérifications, ou plusieurs blocs bruyants peuvent être exclus d\'un coup via Filtre → Ignorer → Sélection sur le site.</string>
+    <string name="guide_js_title">Sites dynamiques et Mode navigateur</string>
+    <string name="guide_js_desc">De nombreuses boutiques chargent les prix progressivement après ouverture. Si une page paraît vide, augmenter l\'attente à 3–5 secondes dans Connexion → Mode navigateur aide le contenu à finir de charger.</string>
+    <string name="guide_triggers_title">Prix, stock et conditions</string>
+    <string name="guide_triggers_desc">La section Condition configure les alertes de baisse de prix avec graphiques, les vérifications de retour en stock, les mots-clés ou les nouveaux fichiers téléchargeables.</string>
+    <string name="guide_cache_title">Économie de données</string>
+    <string name="guide_cache_desc">Lorsque le site le prend en charge, l\'application ne vérifie qu\'un minuscule marqueur de mise à jour au lieu de télécharger toute la page, économisant les données mobiles.</string>
+    <string name="about_action_overview">Aperçu</string>
+    <string name="about_contact_dev">Contacter le développeur</string>
+    <string name="about_contact_dev_desc">Canaux pour vos questions, impressions et idées pour améliorer l\'application.</string>
+    <string name="about_contact_sheet_hint">Sélection du canal pour contacter l\'auteur</string>
+    <string name="about_send_report">Signaler un problème</string>
+    <string name="about_send_report_desc">Envoi d\'un e-mail au développeur avec diagnostic automatique de l\'appareil.</string>
+    <string name="about_privacy_policy">Politique de confidentialité</string>
+    <string name="about_privacy_policy_desc">Toutes les données restent strictement sur votre appareil — sans aucune analyse ni suivi.</string>
+    <string name="about_report_email_subject">[Mutate Bug Report] v%1$s - %2$s</string>
+    <string name="about_action_contact">Contact</string>
+    <string name="about_action_report">Signaler</string>
+    <string name="about_action_view">Voir</string>
+    <string name="about_feedback_email_subject">[Mutate Feedback &amp; Idées] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">Bonjour ! Décrivez ce qui s\'est passé et comment reproduire le problème :\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">Bonjour ! Partagez vos avis, impressions ou idées pour améliorer Mutate :\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">Diagnostic système (aide à résoudre les problèmes plus rapidement) :</string>
+    <string name="about_email_section_app_info">Informations sur l\'application :</string>
+    <string name="about_email_battery_unrestricted">Sans restriction</string>
+    <string name="about_email_battery_optimized">Standard / Optimisé</string>
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">Sélecteur introuvable</string>
+    <string name="rule_miss_regex_no_match_short">Aucune correspondance</string>
+    <string name="rule_miss_regex_invalid_short">Syntaxe Regex invalide</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">Sélecteur introuvable — la structure de la page a peut-être changé</string>
+    <string name="event_regex_no_match">Le motif Regex n\'a trouvé aucune correspondance sur la page</string>
+    <string name="event_regex_invalid">Syntaxe du motif Regex invalide</string>
+    <string name="diff_empty_not_checked_title">Pas encore vérifié</string>
+    <string name="diff_empty_not_checked_desc">Appuyez sur Vérifier ci-dessus ou attendez la prochaine vérification planifiée.</string>
+    <string name="diff_empty_offline_title">Aucune connexion</string>
+    <string name="diff_empty_offline_desc">Impossible de joindre le site. Vérifiez votre connexion Internet, le DNS ou l\'adresse du site et réessayez.</string>
+    <string name="diff_empty_blocked_title">Accès bloqué ou limité</string>
+    <string name="diff_empty_blocked_desc">Une protection anti-bot (Cloudflare / CAPTCHA) ou une limite de requêtes a bloqué l\'accès. Essayez le mode Navigateur, augmentez l\'intervalle ou utilisez un proxy.</string>
+    <string name="diff_empty_http_error_title">Erreur de chargement : %1$s</string>
+    <string name="diff_empty_http_error_desc">Le serveur a renvoyé une erreur. Vérifiez le lien dans un navigateur ou réessayez plus tard.</string>
+    <string name="diff_empty_selector_title">Zone sélectionnée introuvable</string>
+    <string name="diff_empty_selector_desc">Le sélecteur CSS ne correspond plus à rien sur la page. La mise en page a peut-être changé ou requiert le mode Navigateur — mettez-le à jour dans Filtre.</string>
+    <string name="diff_empty_regex_title">Le motif ne correspond à rien</string>
+    <string name="diff_empty_regex_desc">Votre motif Regex n\'a trouvé aucun texte sur la page. Mettez-le à jour dans Filtre ou activez le mode Navigateur.</string>
+    <string name="extraction_full_page_empty">Aucun texte lisible trouvé sur la page — essayez le mode Navigateur (délai 3–5 s) ou vérifiez Filtre</string>
+    <string name="site_analytics_24h_short">24 h</string>
+    <string name="site_analytics_collecting">Trop peu de données</string>
+</resources>

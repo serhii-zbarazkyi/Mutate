@@ -1,0 +1,20 @@
+Chega de ficar recarregando as mesmas abas toda hora. O Mutate vigia silenciosamente as páginas que importam direto no seu celular e avisa na hora em que algo relevante muda.
+
+Útil no dia a dia:
+• Ofertas e compras — aproveite quedas de preço e saiba primeiro quando um produto volta ao estoque.
+• Anúncios, vagas e ingressos — receba alertas quando surgirem novos itens na lista ou palavras-chave.
+• Lançamentos e arquivos — seja avisado assim que um novo download, firmware ou texto atualizado for publicado.
+• Taxas e disponibilidade — monitore valores cruzando limites ou o momento em que um site volta ao ar.
+
+Privado, gratuito e código aberto:
+O Mutate roda diretamente no seu aparelho — sem contas, anúncios, rastreadores, assinaturas ou servidores do desenvolvedor. As requisições vão direto do telefone para os sites escolhidos (Telegram, Webhooks e Wayback Machine ficam desligados até você ativar).
+
+Precisão profissional quando precisar:
+• Seleção no site — toque exatamente no preço ou bloco desejado no navegador integrado (modos Selecionar e Navegar).
+• Filtro de ruído — ignore banners, contadores ou frases dinâmicas e extraia dados exatos com Regex.
+• Páginas dinâmicas — o modo Navegador (JS) com espera ajustável lê preços carregados aos poucos.
+• Histórico e gráficos de preços — gráficos automáticos, valores mín./máx./inicial e exportação em CSV.
+• Economia de bateria e dados — verificação inteligente adaptativa, dias e horários por site, modo Soneca, apenas Wi-Fi e cache HTTP ETag / 304.
+• Rede avançada — versão para computador, cabeçalhos HTTP/cookies personalizados e proxy HTTP/SOCKS5 por site.
+• Segurança e backups — bloqueio biométrico com proteção de tela, Android Keystore (AES-256-GCM) e backups com senha AES-256.
+• Visual moderno — Material 3 Expressive, temas Claro, Escuro e OLED puro, layout para tablets e widget.

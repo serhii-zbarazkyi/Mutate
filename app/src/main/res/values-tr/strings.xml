@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingQuantity,UnusedQuantity">
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_refresh">Denetle</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_share_changes">Değişiklikleri paylaş</string>
+    <string name="action_share_history">Geçmişi paylaş</string>
+    <string name="action_share_statistics">İstatistikleri paylaş</string>
+    <string name="action_share_price">Fiyatı paylaş</string>
+    <string name="action_copy">Kopyala</string>
+    <string name="action_restore">Geri yükle</string>
+    <string name="action_unlock">Kilidi aç</string>
+    <string name="action_select_all">Tümünü seç</string>
+    <string name="action_deselect_all">Seçimi kaldır</string>
+    <string name="action_back">Geri</string>
+    <string name="action_undo">Geri al</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_resume">Sürdür</string>
+    <string name="action_check_now">Denetle</string>
+    <string name="action_mark_read">Okundu say</string>
+    <string name="action_open_site">Aç</string>
+    <string name="action_add_site_cta">Site ekle</string>
+    <string name="action_copy_link">Bağlantıyı kopyala</string>
+    <string name="toast_link_copied">Bağlantı panoya kopyalandı</string>
+    <string name="action_expand_all">Tümünü genişlet</string>
+    <string name="action_collapse_all">Tümünü daralt</string>
+    <string name="action_search_by_text">Metin araması</string>
+    <string name="action_collapse_search">Aramayı gizle</string>
+    <string name="error">Hata</string>
+    <string name="advanced">Bağlantı</string>
+    <string name="parameters">Parametreler</string>
+    <string name="pinned">Sabitlendi</string>
+    <string name="just_now">Az önce</string>
+    <string name="today">Bugün</string>
+    <string name="yesterday">Dün</string>
+    <string name="general_category">Genel</string>
+    <string name="minutes_short">dk</string>
+    <string name="hours_short">sa</string>
+    <string name="seconds_short">sn</string>
+    <string name="ms_unit">ms</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">Pzt–Cum</string>
+    <string name="days_sat_sun">Cmt–Paz</string>
+    <string name="schedule_daily">Her gün</string>
+    <string name="schedule_weekdays">Hafta içi (Pzt–Cum)</string>
+    <string name="schedule_weekend">Hafta sonu (Cmt–Paz)</string>
+    <string name="schedule_selected_days">Seçilen günler</string>
+    <string name="label_schedule_days">Haftanın günleri</string>
+    <string name="label_schedule_hours">Günün saatleri</string>
+    <string name="schedule_mode_groups">Gün grupları</string>
+    <string name="schedule_mode_individual">Tek tek günler</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15 dk</string>
+    <string name="interval_30_min">30 dk</string>
+    <string name="interval_1_hr">1 sa</string>
+    <string name="interval_2_hr">2 sa</string>
+    <string name="interval_4_hr">4 sa</string>
+    <string name="interval_12_hr">12 sa</string>
+    <string name="interval_24_hr">24 sa</string>
+    <string name="label_interval_short">Oto denetim</string>
+    <string name="interval_custom">Özel</string>
+    <string name="label_adaptive_short">Akıllı denetim</string>
+    <string name="label_custom_schedule_short">Özel plan</string>
+    <string name="interval_picker_hint">Denetim aralığı seçimi</string>
+    <string name="interval_custom_minutes_hint">15 dk veya üzeri</string>
+    <string name="custom_schedule_picker_hint">Site denetimleri için gün ve saat seçimi</string>
+    <string name="custom_schedule_zero_window_warning">Aynı başlangıç ve bitiş saati sıfır uzunlukta bir denetim penceresi oluşturur</string>
+    <string name="retention_7_days">7 gün</string>
+    <string name="retention_30_days">30 gün</string>
+    <string name="retention_90_days">90 gün</string>
+    <string name="retention_180_days">180 gün</string>
+    <string name="retention_365_days">365 gün</string>
+    <string name="retention_unlimited">Sınırsız</string>
+    <string name="backup_interval_1_day">1 gün</string>
+    <string name="backup_interval_3_days">3 gün</string>
+    <string name="backup_interval_7_days">7 gün</string>
+    <string name="backup_interval_30_days">30 gün</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">Siteler</string>
+    <string name="title_settings">Ayarlar</string>
+    <string name="title_new_site">Ekle</string>
+    <string name="title_edit_site">Düzenle</string>
+    <string name="title_change_history">Değişiklik geçmişi</string>
+
+    <!-- Section Headers & Help Hints -->
+    <string name="section_site">Site</string>
+    <string name="section_organization">Düzenleme</string>
+    <string name="label_group">Klasör</string>
+    <string name="label_tag">Etiket</string>
+    <string name="label_new_group">Klasör oluşturma</string>
+    <string name="group_picker_hint">Klasör seçimi veya oluşturma</string>
+    <string name="tag_picker_hint">Öncelik rozeti seçimi</string>
+    <string name="section_schedule">Zamanlama</string>
+    <string name="section_filters">Filtre</string>
+    <string name="section_condition">Koşul</string>
+    <string name="section_service">Hizmet</string>
+    <string name="section_power">Pil</string>
+    <string name="section_notifications_title">Bildirimler</string>
+    <string name="settings_device_notifications_title">Cihaz</string>
+    <string name="section_interface">Arayüz</string>
+    <string name="section_security_title">Güvenlik</string>
+    <string name="section_storage">Depolama</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">Siteler</string>
+    <string name="tab_add">Ekle</string>
+    <string name="tab_settings">Ayarlar</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">Etiket yok</string>
+    <string name="color_tag_red">Kritik</string>
+    <string name="color_tag_yellow">Yüksek</string>
+    <string name="color_tag_blue">Orta</string>
+    <string name="color_tag_green">Düşük</string>
+    <string name="color_tag_purple">Özel</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">Listenizdeki site etiketi. Boş bırakılırsa sayfa başlığı otomatik alınır.</string>
+    <string name="form_site_url_desc">Uygulamanın güncellemeler için izleyeceği web sayfasının bağlantısı.</string>
+    <string name="form_group_desc">\"Siteler\" sayfasını düzenli tutmak için benzer siteleri klasörlerde gruplama.</string>
+    <string name="form_tag_desc">Listenizdeki önemli siteleri hızlıca fark etmek için renkli öncelik rozeti.</string>
+    <string name="form_interval_desc">Uygulamanın bu siteyi güncellemeler için ne sıklıkla otomatik denetleyeceği.</string>
+    <string name="form_adaptive_desc">Pil tasarrufu: uzun süre değişiklik olmayan siteler daha seyrek (en az günde bir) denetlenir ve güncellemeden sonra normale döner.</string>
+    <string name="form_custom_schedule_desc">Denetimleri yalnızca seçilen gün ve saatlerde çalıştırma.</string>
+    <string name="form_filter_track_desc">Tüm site yerine sayfadaki yalnızca seçili bir bloğu (fiyat veya liste gibi) izleme.</string>
+    <string name="form_filter_ignore_desc">Denetimler sırasında gürültülü blokları, reklamları, zaman damgalarını veya belirli ifadeleri atlama.</string>
+    <string name="form_filter_regex_desc">Sürüm numarası, tarih veya kod gibi kalıba uyan bir metin parçasını ayıklama.</string>
+    <string name="form_cond_base_desc">Metin güncellemeleri, başlık değişiklikleri veya sitenin yeniden erişilebilir olması için uyarılar. Başka koşul seçilmediğinde varsayılan olarak etkindir.</string>
+    <string name="form_cond_goods_desc">İndirimleri, fiyat artışlarını ve tekrar stok durumunu izleme.</string>
+    <string name="form_cond_keywords_desc">Hedef kelimeler sayfada göründüğünde veya kaybolduğunda uyarılar.</string>
+    <string name="form_cond_numeric_desc">Bir eşiği aşan veya artan sayısal değerleri (kur, puan veya stok adedi) izleme.</string>
+    <string name="form_cond_elements_desc">Yeni liste öğeleri veya yeni indirilebilir dosyalar için uyarılar.</string>
+    <string name="form_notify_errors_desc">Site kapandığında veya yanıt vermediğinde uyarılar.</string>
+    <string name="form_js_render_desc">Sayfayı gerçek bir tarayıcı gibi yükler — sayfa boşsa, fiyatlar geç yükleniyorsa veya bot koruması etkinse yardımcı olur.</string>
+    <string name="form_desktop_desc">Mobil sürüm yerine tam masaüstü web sitesini yükleme.</string>
+    <string name="form_wayback_desc">Değişiklik algılandığında web.archive.org üzerinde anlık görüntü kaydetme.</string>
+    <string name="form_headers_desc">Oturum açma gerektiren sayfalar için ek istek başlıkları ve çerezler.</string>
+    <string name="form_proxy_desc">Erişim bölge veya ağ tarafından kısıtlandığında siteyi bir proxy sunucusu üzerinden denetleme.</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">Site adı</string>
+    <string name="label_group_name">Klasör adı</string>
+    <string name="label_url">Site adresi</string>
+    <string name="label_filter_track">İzleme</string>
+    <string name="label_filter_ignore">Yoksayma</string>
+    <string name="label_filter_regex">Kalıp</string>
+    <string name="filter_not_selected">Seçilmedi</string>
+    <string name="filter_regex_sheet_hint">Tam metin ayıklama için kalıp kurulumu (Regex)</string>
+    <string name="label_regex_placeholder">ör. v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">Hata uyarıları</string>
+    <string name="label_js_render">Tarayıcı modu</string>
+    <string name="label_wayback_machine">Otomatik arşiv</string>
+    <string name="label_http_headers">HTTP başlıkları</string>
+    <string name="http_headers_sheet_hint">Korumalı sayfalar için istek başlıkları ve çerez kurulumu</string>
+    <string name="label_proxy_server">Proxy</string>
+    <string name="filter_track_sheet_hint">İzlenecek sayfa alanları kurulumu</string>
+    <string name="track_empty_title">İzleme alanı seçilmedi</string>
+    <string name="track_empty_desc">Yukarıda eklenen veya sitede seçilen bloklar burada kart olarak görünür. Kural yoksa sayfanın tamamı izlenir</string>
+    <string name="track_full_page_card_title">Tüm sayfa (seçici ayarlanmadı)</string>
+    <string name="filter_ignore_sheet_hint">Atlanacak sayfa alanları veya kelimeler kurulumu</string>
+    <string name="action_pick_on_site">Sitede seç</string>
+    <string name="action_test_extraction_short">İçerik denetimi</string>
+    <string name="extraction_preview_title">Bulunan metin</string>
+    <string name="extraction_result_empty">Seçilen alanda metin bulunamadı</string>
+    <string name="regex_no_matches">Bu kalıp için eşleşme bulunamadı</string>
+    <string name="regex_invalid_pattern">Geçersiz Regex kalıp sözdizimi</string>
+    <string name="label_css_track">Ne izlenecek</string>
+    <string name="label_css_ignore">Atlanacak alan veya kelime</string>
+    <string name="condition_hint_base">Metin, başlık ve site erişilebilirlik koşulları</string>
+    <string name="condition_hint_goods">Fiyat ve stok koşulu seçimi</string>
+    <string name="condition_hint_keywords">İzlenecek anahtar kelimeler kurulumu (virgülle ayrılmış)</string>
+    <string name="condition_hint_numeric">Sayfa için sayısal koşul kurulumu</string>
+    <string name="condition_hint_elements">Liste öğeleri ve yeni dosya koşulu seçimi</string>
+    <string name="threshold_less_placeholder">Küçüktür (ör. 25)</string>
+    <string name="threshold_greater_placeholder">Büyüktür (ör. 100)</string>
+    <string name="condition_group_base">Metin değişimi</string>
+    <string name="condition_group_goods">Fiyat ve stok</string>
+    <string name="condition_group_keywords">Anahtar kelime</string>
+    <string name="condition_group_numeric">Sayı</string>
+    <string name="condition_group_elements">Liste ve dosya</string>
+    <string name="trigger_name_page_available">Site tekrar çevrimiçi</string>
+    <string name="notif_page_available">Site tekrar çevrimiçi!</string>
+    <string name="trigger_name_any_change">Herhangi bir değişiklik</string>
+    <string name="trigger_name_title">Başlık değişimi</string>
+    <string name="trigger_name_stock">Stok durumu</string>
+    <string name="trigger_name_price_drop">Fiyat düşüşü</string>
+    <string name="trigger_name_price_increase">Fiyat artışı</string>
+    <string name="trigger_name_price_any_change">Fiyat değişimi</string>
+    <string name="trigger_name_keyword_appeared">Kelime eklendi</string>
+    <string name="trigger_name_keyword_disappeared">Kelime kaldırıldı</string>
+    <string name="trigger_name_numeric_less">Küçüktür</string>
+    <string name="trigger_name_numeric_greater">Büyüktür</string>
+    <string name="trigger_name_numeric_increased">Sayı arttı</string>
+    <string name="trigger_name_item_count">Liste öğe sayısı</string>
+    <string name="trigger_name_new_file">Yeni dosya</string>
+    <string name="label_desktop_mode_short">Masaüstü sürüm</string>
+    <string name="label_custom_headers_placeholder">ör. Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">Atlanacak alan veya kelime gereklidir</string>
+    <string name="ignore_check_summary">%2$d kuraldan %1$d tanesi eşleşti</string>
+    <string name="ignore_rules_header">Kurallar • %1$d</string>
+    <string name="ignore_empty_title">Henüz yoksayma kuralı yok</string>
+    <string name="ignore_empty_desc">Yukarıda eklenen veya sitede seçilen bloklar ve kelimeler burada kart olarak görünür</string>
+    <string name="ignore_rule_not_found">Bulunamadı</string>
+    <string name="ignore_rule_phrase_too_short">En az 2 karakter</string>
+    <string name="error_webview_proxy_socks_auth">Kullanıcı adı ve parolalı SOCKS5 proxy\'ler tarayıcı modunda desteklenmiyor</string>
+    <string name="error_webview_proxy_unsupported">Tarayıcı modunda proxy yönlendirmesi bu cihazın WebView sürümünde desteklenmiyor</string>
+    <string name="label_select_element">Alan seçimi</string>
+    <string name="title_group_editing">Klasör</string>
+    <string name="group_editing_sheet_hint">Bu klasördeki siteler için parametre kurulumu</string>
+    <string name="label_sites_auto_check">Site oto denetimleri</string>
+    <string name="title_batch_mode">Seçim</string>
+    <string name="title_selected_sites">Seçilen siteler</string>
+    <string name="batch_editing_sheet_hint">Seçilen siteler için parametre kurulumu</string>
+    <string name="visual_selector_selected_count">Seçilen: %1$d</string>
+    <string name="visual_selector_only_this">Yalnızca bu (1)</string>
+    <string name="visual_selector_similar_count">Benzer (%1$d)</string>
+    <string name="visual_selector_hint">Sayfadaki bir bloğa dokunmak onu vurgular</string>
+    <string name="visual_selector_multi_hint">Bir bloğa dokunmak onu vurgular. Tek oturumda birden çok blok eklenebilir</string>
+    <string name="visual_selector_save_count">Kaydet (%1$d)</string>
+    <string name="visual_selector_queued_count">Sırada: %1$d</string>
+    <string name="visual_selector_reset">Sıfırla</string>
+    <string name="visual_selector_expand_parent">Genişlet</string>
+    <string name="visual_selector_narrow_child">Daralt</string>
+    <string name="visual_selector_hide">Gizle</string>
+    <string name="visual_selector_mode_select">Seç</string>
+    <string name="visual_selector_mode_browse">Gezin</string>
+    <string name="visual_selector_browse_hint">Etkileşimli mod: afişler kapatılabilir, sayfa kaydırılabilir veya hesaplara giriş yapılabilir</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">Ara</string>
+    <string name="search_filters_reset">Filtreleri temizle</string>
+    <string name="search_criteria_reset_all">Aramayı temizle</string>
+    <string name="filter_unchanged">Değişmeyenler</string>
+    <string name="filter_regex_short">Kalıp</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="one">%1$d site bulundu</item>
+        <item quantity="other">%1$d site bulundu</item>
+    </plurals>
+    <string name="search_placeholder_short">Ad, adres veya klasör</string>
+    <string name="search_no_results">Site bulunamadı</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">Tüm siteler için otomatik site denetimlerini açıp kapatan ana anahtar.</string>
+    <string name="settings_sleep_mode_desc">Belirlenen gün saatlerinde site oto denetimlerini duraklatma. Site oto denetimi açıkken etkindir.</string>
+    <string name="settings_wifi_only_desc">Mobil veriden tasarruf için site oto denetimlerini yalnızca Wi-Fi üzerinden çalıştırma. Site oto denetimi açıkken etkindir.</string>
+    <string name="settings_device_notifications_desc">Özel ses ve öncelikle site değişiklikleri ve hataları için bu cihazda sistem bildirimleri alma.</string>
+    <string name="settings_telegram_desc">Kendi botunuz aracılığıyla Telegram sohbetinize site değişikliği uyarıları gönderme.</string>
+    <string name="settings_webhook_desc">Discord, Slack veya kendi hizmetinize site değişikliği uyarıları gönderme.</string>
+    <string name="settings_theme_desc">Sistem renk paletine otomatik uyumla uygulama temasını (sistem, açık, koyu veya OLED) seçme (OLED hariç).</string>
+    <string name="settings_language_desc">Uygulama dilini cihazın sistem dilinden bağımsız olarak değiştirme.</string>
+    <string name="settings_sort_desc">\"Siteler\" sayfasındaki klasör ve site sırasını ayarlama.</string>
+    <string name="settings_battery_low_desc">Pil seviyesi %15\'in altına düştüğünde site oto denetimlerini geçici olarak duraklatma.</string>
+    <string name="settings_battery_unrestricted_desc">Site oto denetimlerinin gecikmeden ulaşması için uygulamanın sistem uykusu olmadan çalışmasına izin verme.</string>
+    <string name="settings_biometric_desc">Uygulama erişimini biyometri veya cihaz PIN\'inizle koruma.</string>
+    <string name="settings_screen_protection_desc">Ekran görüntüsünü engelleme ve son uygulamalarda içeriği gizleme. Biyometrik kilit etkinken çalışır.</string>
+    <string name="settings_history_retention_desc">Cihaz depolamasından tasarruf için eski site değişiklik geçmişini otomatik temizleme.</string>
+    <string name="settings_auto_backup_desc">Sitelerin ve değişiklik geçmişinin dahili depolamaya düzenli yedeklenmesi (en son 5 dosyayı tutar).</string>
+    <string name="settings_auto_backup_dialog_hint">Documents/Mutate yedekleme sıklığı ve AES-256 şifreleme</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">Site oto denetimi</string>
+    <string name="settings_battery_open_manual">Pil ayarları manuel olarak açılmalıdır</string>
+    <string name="settings_wifi_only">Yalnızca Wi-Fi</string>
+    <string name="settings_battery_low">Güç tasarrufu</string>
+    <string name="settings_battery_unrestricted">Kesintisiz</string>
+    <string name="settings_biometric">Biyometri</string>
+    <string name="settings_screen_protection">Ekran koruması</string>
+    <string name="settings_biometric_setup">Cihazda biyometri ayarlanmamış</string>
+    <string name="settings_biometric_enabled_toast">Biyometrik kilit etkinleştirildi</string>
+    <string name="settings_biometric_disabled_toast">Biyometrik kilit devre dışı bırakıldı</string>
+    <string name="settings_sounds_system_val">Sistem</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">Bağlı</string>
+    <string name="settings_telegram_dialog_hint">Site değişikliği uyarıları için bot kurulumu</string>
+    <string name="settings_webhook_dialog_hint">Site değişikliği uyarıları için URL kurulumu</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">Mesaj Telegram\'a başarıyla gönderildi</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; Test mesajı. Telegram entegrasyonu başarıyla yapılandırıldı.</string>
+    <string name="settings_telegram_empty">Bot Token ve Chat ID gereklidir</string>
+    <string name="settings_telegram_error">Telegram hatası: %1$s</string>
+    <string name="settings_webhook_ok">Webhook başarıyla çalıştı</string>
+    <string name="settings_webhook_error">Webhook hatası: %1$s</string>
+    <string name="settings_webhook_empty">Webhook URL\'si gereklidir</string>
+    <string name="settings_webhook_test_site">Test sitesi</string>
+    <string name="settings_webhook_test_summary">Mutate üzerinden test Webhook çağrısı</string>
+    <string name="settings_sleep_mode">Uyku modu</string>
+    <string name="settings_history_retention">Geçmiş</string>
+    <string name="settings_auto_backup">Otomatik yedek</string>
+    <string name="settings_export_action">Dışa aktar</string>
+    <string name="settings_export_action_sub">Siteleri ve değişiklik geçmişini içeren yedek dosyasını dahili depolamaya kaydetme.</string>
+    <string name="settings_import_action">İçe aktar</string>
+    <string name="settings_import_action_sub">Daha önce kaydedilmiş yedek dosyasından siteleri ve değişiklik geçmişini geri yükleme.</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_sort">Sıralama</string>
+    <string name="settings_test_connection">Bağlantıyı test et</string>
+    <string name="settings_auto_backup_dialog_title">Otomatik yedek</string>
+    <string name="settings_theme_picker_hint">Uygulama arayüzü renk seçimi</string>
+    <string name="settings_lang_picker_hint">Uygulama arayüzü dil seçimi</string>
+    <string name="settings_sort_picker_hint">\"Siteler\" sayfasında klasör ve site sırası seçimi</string>
+    <string name="settings_retention_picker_hint">Site değişiklik geçmişi saklama süresi seçimi</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">Eklenme sırasına göre</string>
+    <string name="sort_by_time">Güncellenme zamanına göre</string>
+    <string name="sort_alpha">Alfabetik</string>
+    <string name="settings_widget_background">Widget</string>
+    <string name="settings_widget_bg_desc">Ana ekranınızdaki widget arka plan şeffaflığını ayarlama.</string>
+    <string name="settings_widget_bg_picker_hint">Widget arka planı seçimi</string>
+    <string name="widget_bg_standard">Standart</string>
+    <string name="widget_bg_translucent">Yarı saydam</string>
+    <string name="widget_bg_transparent">Saydam</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">%1$s – %2$s</string>
+    <string name="label_sleep_start">Başlangıç</string>
+    <string name="label_sleep_end">Bitiş</string>
+    <string name="settings_sleep_dialog_hint">Site oto denetimlerini duraklatmak için saat seçimi</string>
+    <string name="settings_battery_restore_hint">Standart modu geri yüklemek için: \"Optimize edilmiş\"</string>
+    <string name="settings_battery_unrestricted_hint">\"Arka plan kullanımına izin ver\" metnine (veya Pil) dokunun → Kısıtlanmamış</string>
+    <string name="settings_retention_last_50_val">Son 50 kopya</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">CSV dışa aktar</string>
+    <string name="share_csv_history_title">Değişiklik geçmişi: %1$s</string>
+    <string name="share_csv_price_title">Fiyat geçmişi: %1$s</string>
+    <string name="section_proxy_hint">Kısıtlı erişim için özel proxy sunucusu kurulumu</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">Sunucu adresi (IP veya alan adı)</string>
+    <string name="label_proxy_port">Bağlantı noktası</string>
+    <string name="label_proxy_username">Kullanıcı adı</string>
+    <string name="label_proxy_password">Parola</string>
+    <string name="error_proxy_host_required">Proxy adresi gereklidir</string>
+    <string name="error_proxy_port_invalid">Geçerli bağlantı noktası: 1–65535</string>
+    <string name="error_headers_required">HTTP başlıkları gereklidir</string>
+    <string name="error_headers_format">Biçim: Ad: Değer</string>
+    <string name="label_webhook_url_placeholder">Webhook URL</string>
+    <string name="settings_webhook_http_warning">Şifrelenmemiş HTTP bağlantısı. Yalnızca yerel ağ (LAN) için önerilir; internette HTTPS kullanın.</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">Siteyi denetle</string>
+    <string name="site_delete">Sil</string>
+    <string name="site_delete_confirm">Silinsin mi?</string>
+    <string name="site_delete_selected_history_desc">Bu sitelerin tüm değişiklik geçmişi de silinecektir.</string>
+    <string name="site_stop_tracking_confirm">\"%1$s\" ve değişiklik geçmişi silinecektir.</string>
+    <string name="site_selected_count">Seçilen: %1$d</string>
+    <string name="site_price_analytics">Fiyat geçmişi</string>
+    <string name="site_inspector">İçeriği görüntüle</string>
+    <string name="site_clear_history">Geçmişi temizle</string>
+    <string name="site_clear_history_dialog_title">Geçmiş temizlensin mi?</string>
+    <string name="site_clear_history_confirm">\"%1$s\" için kaydedilen tüm kopyalar silinecektir.</string>
+    <string name="no_sites">Henüz site eklenmedi</string>
+    <string name="no_sites_desc">İçerik güncellemelerini, fiyat düşüşlerini ve stok durumunu izlemek için sayfalar burada görünecek</string>
+    <string name="detail_pane_empty_title">Site seçilmedi</string>
+    <string name="detail_pane_empty_desc">Değişiklikler, geçmiş ve denetim istatistikleri burada görünecek</string>
+    <string name="status_not_checked_yet">Henüz denetlenmedi</string>
+    <string name="status_badge_paused">duraklatıldı</string>
+    <string name="status_offline">Çevrimdışı</string>
+    <string name="status_changed">Değişti</string>
+    <string name="status_checked">Denetlendi</string>
+    <string name="status_paused">Duraklatıldı</string>
+    <string name="status_checked_at">Denetlendi %1$s</string>
+    <string name="status_changed_at">Değişti %1$s</string>
+    <string name="status_paused_since">Duraklatıldı: %1$s</string>
+    <string name="status_error_since">%1$s (%2$s)</string>
+    <string name="action_unpin_site">Sabitlemeyi kaldır</string>
+    <string name="action_pin_site">Listeye sabitle</string>
+    <string name="action_pause_tracking">Oto denetimi duraklat</string>
+    <string name="action_resume_tracking">Oto denetimi sürdür</string>
+    <string name="action_edit">Düzenle</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">Önbellek (304): İçerik değişmedi</string>
+    <string name="diff_added_short">Eklendi (+%1$d)</string>
+    <string name="diff_removed_short">Kaldırıldı (-%1$d)</string>
+    <string name="trigger_title">Başlık değişimi</string>
+    <string name="diff_added_content">Yeni içerik eklendi (+%1$d)</string>
+    <string name="diff_removed_content">İçerik güncellendi (-%1$d)</string>
+    <string name="diff_changes_detected">Sayfada değişiklikler algılandı</string>
+    <string name="history_empty">Henüz değişiklik anlık görüntüsü yok.</string>
+    <string name="history_search_archive">web.archive.org üzerinde ara</string>
+    <string name="history_internet_archive">Internet Archive</string>
+    <string name="price_not_recorded">Sayfadaki fiyat henüz kaydedilmedi.</string>
+    <string name="price_not_found">Fiyat bulunamadı</string>
+    <string name="price_detected">Bulunan fiyat: %1$s</string>
+    <string name="price_current">Geçerli fiyat</string>
+    <string name="price_current_value">Geçerli fiyat: %1$s</string>
+    <string name="price_timeline">Fiyat geçmişi</string>
+    <string name="price_stable">Dalgalanma yok</string>
+    <string name="price_discount">İndirim</string>
+    <string name="price_increase">Fiyat artışı</string>
+    <string name="price_report_title">Fiyat geçmişi: %1$s</string>
+    <string name="price_share">Fiyatı paylaş: %1$s</string>
+    <string name="stock_in_stock">Stokta var</string>
+    <string name="stock_out_of_stock">Tükendi</string>
+    <string name="stock_preorder">Ön sipariş / Yakında</string>
+    <string name="stock_unknown">Stok durumu bilinmiyor</string>
+    <string name="stock_status_label">Stok: %1$s</string>
+    <string name="extracted_number">Bulunan sayı: %1$s</string>
+    <string name="number_not_found">Sayfada sayı bulunamadı</string>
+    <string name="request_error">İstek hatası</string>
+    <string name="http_ok">Başarılı (%1$d)</string>
+    <string name="status_code_ok">Başarılı (%1$d)</string>
+    <string name="status_code_error_generic">Hata (%1$d)</string>
+    <string name="status_code_400">Geçersiz istek (400)</string>
+    <string name="status_code_401">Oturum gerekli (401)</string>
+    <string name="status_code_403">Erişim engellendi (403)</string>
+    <string name="status_code_404">Bulunamadı (404)</string>
+    <string name="status_code_408">Zaman aşımı (408)</string>
+    <string name="status_code_429">Çok fazla istek (429)</string>
+    <string name="status_code_500">Sunucu hatası (500)</string>
+    <string name="status_code_502">Sunucu hatası (502)</string>
+    <string name="status_code_503">Kullanılamıyor (503)</string>
+    <string name="status_code_504">Zaman aşımı (504)</string>
+    <string name="status_tile_ok">OK (%1$d)</string>
+    <string name="status_tile_error">Hata (%1$d)</string>
+    <string name="list_items_found">Listedeki öğeler: %1$d</string>
+    <string name="files_found_count">Bulunan dosyalar: %1$d</string>
+    <string name="files_not_found">İndirilebilir dosya bulunamadı</string>
+    <string name="history_filter_all">Tümü</string>
+    <string name="history_filter_7d">7 g</string>
+    <string name="history_filter_30d">30 g</string>
+    <string name="history_filter_90d">90 g</string>
+    <string name="history_empty_filter">Seçilen dönem için değişiklik kaydı yok</string>
+    <string name="history_empty_desc">Sayfada değişiklik göründüğünde anlık görüntüler otomatik olarak burada saklanacaktır.</string>
+    <string name="history_archive_copy">Arşiv anlık görüntüsü</string>
+    <string name="history_added_title">Eklendi +%1$d</string>
+    <string name="history_removed_title">Kaldırıldı -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">%1$d dk önce</string>
+    <string name="time_hr_ago">%1$d sa önce</string>
+    <string name="report_date">Rapor tarihi: %1$s</string>
+    <string name="widget_no_new_changes">Yeni değişiklik algılanmadı</string>
+    <string name="widget_monitoring_disabled">Denetimler devre dışı</string>
+    <string name="status_service_sleep">%1$02d:00 saatine kadar uyku modu</string>
+    <string name="status_service_disabled">Devre dışı</string>
+    <string name="status_service_wifi_only">Yalnızca Wi-Fi</string>
+    <string name="status_service_waiting_wifi">Wi-Fi bekleniyor</string>
+    <string name="summary_unchanged_304">Önbellek (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">İndirimler ve ürün stok durumu</string>
+    <string name="notif_channel_deals_desc">Fiyat düşüşleri ve yeniden stok bildirimleri</string>
+    <string name="notif_channel_updates">Site ve haber güncellemeleri</string>
+    <string name="notif_channel_updates_desc">Yeni içerik ve sayfa değişiklik bildirimleri</string>
+    <string name="notif_channel_errors">Bağlantı ve izleme hataları</string>
+    <string name="notif_channel_errors_desc">Ağ kesintileri veya sunucu durumu hakkında bilgi</string>
+    <string name="notif_mutate_site_changes">Mutate: Site değişiklikleri</string>
+    <string name="notif_locked_public_text">Yeni etkinlik (ayrıntılar gizlendi)</string>
+    <string name="notif_error_page">Hata: %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">Giriş</string>
+    <string name="lock_confirm_identity">Uygulamayı açmak için kimliğinizi doğrulayın</string>
+    <string name="lock_biometric_unavailable">Bu cihazda ekran kilidi veya biyometri kullanılamıyor. Kilidi açmadan önce güvenlik ayarları yapılandırılmalıdır.</string>
+    <string name="lock_open_security_settings">Güvenlik ayarları</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">Dosya kaydedilemedi</string>
+    <string name="error_encryption_failed">Hassas veriler şifrelenemedi</string>
+    <string name="error_decryption_failed">Kaydedilen kimlik bilgileri çözülemedi</string>
+    <string name="backup_invalid_format">Geçersiz dosya biçimi</string>
+    <string name="share_generated_by">Mutate tarafından oluşturuldu</string>
+    <string name="share_could_not_open">Paylaşım menüsü açılamadı</string>
+    <string name="share_could_not_open_link">Bağlantı açılamadı</string>
+    <string name="share_could_not_open_browser">Tarayıcı açılamadı</string>
+    <string name="share_history">Geçmişi paylaş: %1$s</string>
+    <string name="share_changes">Değişiklikleri paylaş: %1$s</string>
+    <string name="share_analytics">İstatistikleri paylaş: %1$s</string>
+    <string name="share_history_report_title">Değişiklik geçmişi: %1$s</string>
+    <string name="share_changes_report_title">Site değişiklikleri: %1$s</string>
+    <string name="share_link_line">Bağlantı: %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;Değişiklik ayrıntıları:&lt;/b&gt;</string>
+
+    <string name="action_export_database">Dışa aktar</string>
+    <string name="backup_export_dialog_title">Dışa aktar</string>
+    <string name="backup_export_dialog_hint">Documents/Mutate klasörüne kaydetme ve AES-256 şifreleme</string>
+    <string name="backup_protect_password">Parola koruması</string>
+    <string name="backup_unencrypted_warning">Parola olmadan dosya paylaşılan depolamaya şifresiz kaydedilir ve güvenlik için proxy kimlik bilgileri ile HTTP başlıkları hariç tutulur.</string>
+    <string name="backup_password_placeholder">Parola</string>
+    <string name="backup_error_empty_password">Parola gereklidir</string>
+    <string name="backup_import_password_title">Parola</string>
+    <string name="backup_import_password_hint">Bu dosya AES-256 ile şifrelenmiştir</string>
+    <string name="backup_action_decrypt_import">İçe aktar</string>
+    <string name="backup_error_wrong_password">Yanlış parola veya bozuk dosya</string>
+    <string name="backup_saved_title">Yedek kaydedildi</string>
+    <string name="backup_saved_to_folder">Dahili depolama ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">Yedek oluşturuluyor…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">Geçmiş temizlendi</string>
+    <string name="event_page_activated">Denetimler sürdürüldü</string>
+    <string name="event_page_paused">Denetimler duraklatıldı</string>
+    <string name="event_page_pinned">Listeye sabitlendi</string>
+    <string name="event_page_unpinned">Listeden kaldırıldı</string>
+    <string name="event_no_active_pages">Etkin site yok</string>
+    <string name="event_page_changed">Değişiklikler bulundu</string>
+    <string name="event_page_error">Denetim hatası: %1$s</string>
+    <string name="event_batch_result_changed">Değişiklikler bulundu: %1$d</string>
+    <string name="event_batch_result_no_changes">Denetim tamamlandı: değişiklik yok</string>
+    <string name="event_batch_result_failed">Denetim hataları: %1$d</string>
+    <string name="event_batch_result_mixed">Değişiklik: %1$d, hata: %2$d</string>
+    <string name="event_page_checked_ok">Değişiklik yok</string>
+    <string name="event_connection_error">Bağlantı hatası</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">Sayfa yüklemesi için bekleme süresi seçimi</string>
+    <string name="js_delay_sub_val">Bekleme: %1$d sn</string>
+    <string name="js_delay_seconds">%1$d sn</string>
+    <string name="sensitivity_words_5">5 kelimeden itibaren</string>
+    <string name="sensitivity_words_20">20 kelimeden itibaren</string>
+    <string name="trigger_name_any_change_words_5">5 kelimeden itibaren değişim</string>
+    <string name="trigger_name_any_change_words_20">20 kelimeden itibaren değişim</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">Site adresi gereklidir</string>
+    <string name="error_invalid_url_format">Geçersiz site adresi</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">Ana bilgisayar çözülemedi (DNS/çevrimdışı): %1$s</string>
+    <string name="error_timeout">Sunucu zamanında yanıt vermedi (bağlantı zaman aşımı)</string>
+    <string name="error_cloudflare">Bot koruması etkin (Cloudflare / CAPTCHA)</string>
+    <string name="error_ssl">SSL sertifikası güvenlik hatası</string>
+    <string name="error_http">HTTP sunucu hatası %1$d: %2$s</string>
+    <string name="error_http_code">HTTP sunucu hatası (%1$d)</string>
+    <string name="error_empty_page">Boş sayfa alındı</string>
+    <string name="error_http_400">Geçersiz istek (400)</string>
+    <string name="error_http_401">Oturum açma gerekli (401)</string>
+    <string name="error_http_403">Erişim engellendi (403)</string>
+    <string name="error_http_404">Sayfa bulunamadı (404)</string>
+    <string name="error_http_408">İstek zaman aşımı (408)</string>
+    <string name="error_http_429">Çok fazla istek, hız sınırı (429)</string>
+    <string name="error_http_500">Dahili sunucu hatası (500)</string>
+    <string name="error_http_502">Sunucu kullanılamıyor (Bad Gateway 502)</string>
+    <string name="error_http_503">Hizmet aşırı yüklü (503)</string>
+    <string name="error_http_504">Ağ geçidi zaman aşımı (504)</string>
+    <string name="error_page_too_large">Sayfa boyutu 5 MB sınırını aşıyor</string>
+    <string name="error_unsupported_content_type">Desteklenmeyen içerik türü (metin dışı)</string>
+    <string name="error_connection_reset">Bağlantı sunucu tarafından kesildi</string>
+    <string name="error_network_io">Ağ bağlantısı hatası</string>
+    <string name="error_failed_to_load">Sayfa yüklenemedi</string>
+    <string name="error_unknown_network">Bilinmeyen ağ hatası</string>
+    <string name="error_local_network_permission">Bu adres için yerel ağ erişim izni gereklidir</string>
+
+    <!-- Plurals (Turkish) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="one">%1$d site silindi</item>
+        <item quantity="other">%1$d site silindi</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="one">%1$d site sürdürüldü</item>
+        <item quantity="other">%1$d site sürdürüldü</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="one">%1$d site duraklatıldı</item>
+        <item quantity="other">%1$d site duraklatıldı</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="one">%1$d site için parametreler güncellendi</item>
+        <item quantity="other">%1$d site için parametreler güncellendi</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="one">%1$d site içe aktarıldı</item>
+        <item quantity="other">%1$d site içe aktarıldı</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="one">%1$d site silinsin mi?</item>
+        <item quantity="other">%1$d site silinsin mi?</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="one">%1$d kayıt</item>
+        <item quantity="other">%1$d kayıt</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="one">%1$d blok</item>
+        <item quantity="other">%1$d blok</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="one">%1$d eşleşme</item>
+        <item quantity="other">%1$d eşleşme</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">Ara</string>
+    <string name="settings_blocks">Bloklar</string>
+    <string name="settings_blocks_desc">Ekranlar açıldığında klasör ve bölümlerin nasıl görüneceğini ayarlama — daraltılmış, genişletilmiş veya ipuçlu.</string>
+    <string name="settings_blocks_picker_hint">Başlangıç klasör ve bölüm durumu seçimi</string>
+    <string name="blocks_state_collapsed">Daraltılmış</string>
+    <string name="blocks_state_expanded">Genişletilmiş</string>
+    <string name="blocks_state_expanded_with_help">Yardımla genişletilmiş</string>
+    <string name="status_hint_sleep">%1$02d:00 saatine kadar uyku modu</string>
+    <string name="status_hint_disabled">Denetimler kapalı</string>
+    <string name="status_hint_wifi_only">Otomatik denetimler yalnızca Wi-Fi ile çalışır</string>
+    <string name="status_hint_waiting_wifi">Otomatik denetim için Wi-Fi bekleniyor</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">Yeni</string>
+    <string name="diff_tab_full_text">Sayfa</string>
+    <string name="diff_tab_changes">Değişim</string>
+    <string name="diff_unchanged_title">Değişiklik algılanmadı</string>
+    <string name="diff_unchanged_304_desc">İçerik değişmedi. Veri harcamadan sunucu önbelleği (304) ile doğrulandı.</string>
+    <string name="diff_unchanged_desc">Sayfa içeriği önceki denetimden bu yana değişmedi.</string>
+    <plurals name="plurals_words_count">
+        <item quantity="one">%1$d kelime</item>
+        <item quantity="other">%1$d kelime</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="one">%1$d karakter</item>
+        <item quantity="other">%1$d karakter</item>
+    </plurals>
+    <string name="diff_content_empty">Bu sayfadan metin okunamadı. Site ayarlarında \"Filtre\" bölümünü denetleyin veya \"Tarayıcı modu\"nu etkinleştirin.</string>
+    <string name="toast_text_copied">Metin panoya kopyalandı</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">Değişim +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">Değişiklik yok</string>
+    <string name="inspector_tab_info">Bilgi</string>
+    <string name="inspector_tab_actions">İşlemler</string>
+    <string name="inspector_event_result">Sonuç</string>
+    <string name="inspector_first_baseline">Temel kayıt alındı</string>
+    <string name="inspector_server_response">Yanıt</string>
+    <string name="inspector_enabled">Etkin</string>
+    <string name="inspector_smart_disabled">Devre dışı</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">Denetleniyor…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">Anahtar kelime</string>
+    <string name="tag_price">Fiyat</string>
+    <string name="toast_fragment_ignored">Parça yoksayılanlara eklendi</string>
+    <string name="action_do_not_track">Yoksay</string>
+    <string name="dialog_do_not_track_title">Bu parça yoksayılsın mı?</string>
+    <string name="dialog_do_not_track_msg">\"%1$s\" parçası yoksayılanlar listesine eklenecektir.</string>
+    <string name="dialog_unsaved_shared_title">Kaydedilmemiş veriler</string>
+    <string name="dialog_unsaved_shared_msg">Mevcut parametreler yeni bağlantıyla değiştirilsin mi?</string>
+    <string name="dialog_unsaved_keep">Koru</string>
+    <string name="dialog_unsaved_replace">Değiştir</string>
+    <string name="diff_empty_changes_title">Kayıtlı değişiklik yok</string>
+    <string name="diff_empty_changes_desc">Başlangıç görüntüsü kaydedildi. Karşılaştırma sayfadaki ilk değişiklikten sonra görünecektir.</string>
+    <string name="diff_empty_new_title">Yeni içerik yok</string>
+    <string name="diff_empty_new_desc">Son denetim sırasında sayfaya yeni bir metin eklenmedi.</string>
+    <string name="diff_content_empty_title">İçerik bulunamadı</string>
+    <string name="history_empty_title">Değişiklik günlüğü boş</string>
+    <string name="price_empty_title">Fiyat henüz algılanmadı</string>
+    <string name="price_empty_desc">Fiyat grafikleri ve geçmişi, sonraki denetimlerde fiyat algılandığında otomatik olarak görünecektir.</string>
+    <string name="keyword_found_in_text">Sayfada bulundu: \"%1$s\"</string>
+    <string name="keyword_not_found_in_text">Sayfada bulunamadı: \"%1$s\"</string>
+    <string name="price_metric_min">En düşük</string>
+    <string name="price_metric_max">En yüksek</string>
+    <string name="price_metric_initial">Başlangıç</string>
+
+    <string name="action_stay">Kal</string>
+    <string name="dialog_cancel_add_title">Ekleme iptal edilsin mi?</string>
+    <string name="dialog_cancel_add_msg">Girilen tüm veriler kaybolacaktır</string>
+    <string name="dialog_cancel_edit_title">Düzenleme iptal edilsin mi?</string>
+    <string name="dialog_cancel_edit_msg">Kaydedilmemiş tüm değişiklikler kaybolacaktır</string>
+
+    <string name="share_records_count">Kayıtlar: %1$d</string>
+    <string name="share_history_truncated">… [Tam arşiv uygulamada saklanmaktadır]</string>
+    <string name="share_last_checked">Son denetim: %1$s</string>
+    <string name="share_last_changed">Son değişiklikler: %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">\@BotFather üzerinden bot oluştur ↗</string>
+    <string name="settings_telegram_hint_userinfobot">\@userinfobot üzerinden Chat ID öğren ↗</string>
+    <string name="settings_webhook_hint_discord">Discord Webhook nasıl oluşturulur ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">Denetim istatistikleri</string>
+    <string name="site_analytics_activity_title">Etkinlik</string>
+    <string name="site_analytics_total_short">Toplam</string>
+    <string name="site_analytics_7d_short">7 gün</string>
+    <string name="site_analytics_30d_short">30 gün</string>
+    <string name="site_analytics_status_label">Durum</string>
+    <string name="site_analytics_latency_label">Yanıt</string>
+    <string name="site_analytics_size_label">Boyut</string>
+    <string name="site_analytics_rhythm">Güncelleme sıklığı</string>
+    <string name="site_analytics_tracking_since">İzleme süresi</string>
+    <string name="site_analytics_today">Bugün (1. gün)</string>
+    <string name="site_analytics_check_interval">Oto denetim</string>
+    <string name="site_analytics_mode_adaptive">Akıllı</string>
+    <string name="site_analytics_mode_custom">Özel plan</string>
+    <string name="site_analytics_never">Henüz veri yok</string>
+    <string name="site_analytics_frequency_rare">Seyrek denetimler</string>
+    <string name="site_analytics_health_title">Bağlantı</string>
+    <string name="share_analytics_title">Denetim istatistikleri: %1$s</string>
+    <string name="site_analytics_timeline_title">Zaman çizelgesi ve plan</string>
+    <string name="site_analytics_last_check">Son denetim</string>
+    <string name="site_analytics_last_change">Son değişiklik</string>
+    <string name="site_analytics_cache_label">Veri tasarrufu</string>
+    <string name="site_analytics_cache_supported">Destekleniyor (304)</string>
+    <string name="site_analytics_cache_not_supported">Desteklenmiyor</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="one">~%1$d değişiklik / gün</item>
+        <item quantity="other">~%1$d değişiklik / gün</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="one">~%1$d değişiklik / hafta</item>
+        <item quantity="other">~%1$d değişiklik / hafta</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="one">~%1$d değişiklik / ay</item>
+        <item quantity="other">~%1$d değişiklik / ay</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="one">%1$d gün (%2$s)</item>
+        <item quantity="other">%1$d gün (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Atla</string>
+    <string name="onboarding_next">İleri</string>
+    <string name="onboarding_start">Başla</string>
+    <string name="onboarding_step1_title">Mutate\'e Hoş Geldiniz</string>
+    <string name="onboarding_step1_subtitle">Web sitesi değişiklikleri, fiyatlar ve stok durumu için otomatik izleme</string>
+    <string name="onboarding_feature_open_title">Açık kaynak ve aboneliksiz</string>
+    <string name="onboarding_feature_open_desc">Kaynak kodu GitHub\'da görüntülenebilir. Reklam, izleyici veya ücretli plan yoktur.</string>
+    <string name="onboarding_feature_pro_title">Profesyonel araçlar</string>
+    <string name="onboarding_feature_pro_desc">Sitede alan seçimi, HTTP/SOCKS5 proxy, HTTP başlıkları ve Regex kalıpları.</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100% yerel ve gizli</string>
+    <string name="onboarding_feature_privacy_desc">Üçüncü taraf sunucular olmadan doğrudan cihazınızdan istekler. AES-256 şifreli yedekler.</string>
+    <string name="onboarding_step2_title">Sistem izinleri</string>
+    <string name="onboarding_step2_subtitle">Zamanında site oto denetimleri ve uyarı teslimi için gereklidir</string>
+    <string name="onboarding_action_allow">İzin ver</string>
+    <string name="onboarding_status_allowed">İzin verildi</string>
+    <string name="onboarding_perm_notif_title">Bildirimler</string>
+    <string name="onboarding_perm_notif_desc">Algılanan güncellemeler ve fiyat düşüşleri için uyarı gösterme izni.</string>
+    <string name="onboarding_perm_battery_title">Kesintisiz</string>
+    <string name="onboarding_perm_battery_desc">Site oto denetimlerinin zamanında ulaşması için sistem pil uykusu olmadan çalışma izni.</string>
+    <string name="onboarding_step3_title">İzlemeye hazır</string>
+    <string name="onboarding_step3_subtitle">Her şey ayarlandı — ilk izlenecek web siteleriniz için hazır</string>
+    <string name="onboarding_tip_add_title">Hızlı ekleme</string>
+    <string name="onboarding_tip_add_desc">Bağlantılar Ekle sekmesine yapıştırılabilir veya herhangi bir tarayıcıdan Paylaş menüsüyle gönderilebilir.</string>
+    <string name="onboarding_tip_precision_title">Hassas hedefleme</string>
+    <string name="onboarding_tip_precision_desc">Sayfada belirli bloklar (fiyat veya stok gibi) vurgulanabilir, gürültülü öğeler yoksayılabilir veya özel plan ayarlanabilir.</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">Hakkında</string>
+    <string name="about_version">Sürüm</string>
+    <string name="about_version_desc">Güncel sürüm • GitHub sürümler sayfası</string>
+    <string name="about_author_manifest_title">Geliştiriciden</string>
+    <string name="about_author_manifest_sub">Hikaye, misyon ve Mutate\'in neden ücretsiz olduğu.</string>
+    <string name="about_author_manifest_action">Hikaye</string>
+    <string name="about_author_manifest_sheet_title">Geliştiriciden</string>
+    <string name="about_author_manifest_sheet_subtitle">Hikaye, misyon ve Mutate\'in neden ücretsiz olduğu</string>
+    <string name="about_author_manifest_text">Ben Serhii, Orta Ukrayna\'danım ve 51 yaşındayım.\n\nSınırlar veya yapay engeller olmadan web sitelerindeki değişiklikleri izleyecek basit bir araca ihtiyacım vardı. Arayıp içime sinen bir şey bulamayınca kendim geliştirmeye karar verdim. Minimal bir şey yapmak için yola çıktım ama kendimi kaptırdım — ve böylece Mutate doğdu. Onu yapay zekanın yardımıyla oluşturdum. İlk başta baltayla yontulmuş gibi kabataslaktı. Ama her adımda daha akıcı, daha hızlı ve daha güvenilir hale geldi. Onu gerçekten çok sevdim.\n\nKendim için yaptım ve şimdi sizinle paylaşmaktan mutluluk duyuyorum. Mutate tamamen cihazınızda çalışır ve tamamen açık kaynaklıdır; bu benim için çok önemlidir.\n\nAbonelikler, ödeme duvarları veya hiçbir ticari niyetim olmadan özgürce kullanın. Yalnızca iyilik için hizmet etsin!\n\nFüze saldırıları ve elektrik kesintileri arasında bana güç ve azim vererek sevinçle paylaşabileceğim bu anlamlı aracı oluşturmamı sağlayan Kurtarıcım Tanrı\'ya Rabbimiz İsa Mesih\'in adıyla derin şükranlarımı sunuyorum.\n\nEsenlik sizinle olsun!\n\nÇerkası, Aralık 2026</string>
+    <string name="about_how_it_works">Nasıl çalışır</string>
+    <string name="guide_privacy_title">Gizlilik ve açık kaynak</string>
+    <string name="guide_privacy_desc">Reklam, izleyici veya gizli abonelik yoktur. Tüm istekler üçüncü taraf sunucular olmadan doğrudan cihazınızdan çalışır ve kaynak kodu GitHub\'da tamamen açık ve şeffaftır.</string>
+    <string name="about_how_it_works_desc">Doğru site izleme için gizlilik ilkeleri ve net ipuçları.</string>
+    <string name="about_how_it_works_sheet_hint">Site izleme için gizlilik ve faydalı ipuçları</string>
+    <string name="guide_adaptive_title">Akıllı denetim</string>
+    <string name="guide_adaptive_desc">Bir sitede uzun süre güncelleme olmadığında uygulama pil tasarrufu için siteyi daha seyrek (günde bir defaya kadar) denetler. Bir güncelleme göründüğünde normal aralığınız geri döner.</string>
+    <string name="guide_selector_title">Site alanı seçimi</string>
+    <string name="guide_selector_desc">Yalnızca fiyat veya stok rozeti önemli olduğunda tüm sayfayı izlemek gerekmez. Filtre → İzleme → Sitede seç içinde bir veya birkaç blok Ekle ile sıraya alınıp tek oturumda kaydedilebilir, böylece etraftaki afişler yoksayılır.</string>
+    <string name="guide_ignore_title">Dinamik gürültüyü yoksayma</string>
+    <string name="guide_ignore_desc">Uyarılar saatlere veya sayaçlara (\"5 dakika önce\" gibi) tetikleniyorsa, Yeni sekmesindeki Yoksay düğmesi gelecekteki denetimlerde bu parçayı atlar veya Filtre → Yoksayma → Sitede seç üzerinden birden çok gürültülü blok tek seferde hariç tutulabilir.</string>
+    <string name="guide_js_title">Dinamik siteler ve Tarayıcı modu</string>
+    <string name="guide_js_desc">Birçok mağaza açıldıktan sonra fiyatları kademeli yükler. Bir sayfa boş okunuyorsa Bağlantı → Tarayıcı modu altında bekleme süresini 3–5 saniyeye çıkarmak içeriğin yüklenmesini tamamlamaya yardımcı olur.</string>
+    <string name="guide_triggers_title">Fiyatlar, stok ve koşullar</string>
+    <string name="guide_triggers_desc">Koşul bölümü grafikli fiyat düşüşü uyarılarını, yeniden stok denetimlerini, hedef anahtar kelimeleri veya yeni indirilebilir dosyaları ayarlar.</string>
+    <string name="guide_cache_title">Veri tasarrufu</string>
+    <string name="guide_cache_desc">Site desteklediğinde uygulama tüm sayfayı indirmek yerine yalnızca küçük bir güncelleme işaretçisini denetler ve mobil veriden tasarruf sağlar.</string>
+    <string name="about_action_overview">Genel bakış</string>
+    <string name="about_contact_dev">Geliştiriciye ulaşın</string>
+    <string name="about_contact_dev_desc">Sorular, izlenimler ve uygulamayı geliştirme fikirleri için kanallar.</string>
+    <string name="about_contact_sheet_hint">Uygulama yazarıyla iletişim kanalı seçimi</string>
+    <string name="about_send_report">Sorun bildir</string>
+    <string name="about_send_report_desc">Otomatik cihaz tanılama verileriyle geliştiriciye e-posta gönderme.</string>
+    <string name="about_privacy_policy">Gizlilik politikası</string>
+    <string name="about_privacy_policy_desc">Tüm veriler kesinlikle cihazınızda kalır — sıfır analiz ve izleme ile.</string>
+    <string name="about_report_email_subject">[Mutate Bug Report] v%1$s - %2$s</string>
+    <string name="about_action_contact">İletişim</string>
+    <string name="about_action_report">Bildir</string>
+    <string name="about_action_view">Görüntüle</string>
+    <string name="about_feedback_email_subject">[Mutate Feedback &amp; Fikirler] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">Merhaba! Lütfen ne olduğunu ve sorunu nasıl yeniden oluşturabileceğimizi açıklayın:\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">Merhaba! Mutate\'i geliştirmek için düşüncelerinizi, izlenimlerinizi veya fikirlerinizi paylaşın:\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">Sistem tanılaması (sorunların daha hızlı çözülmesine yardımcı olur):</string>
+    <string name="about_email_section_app_info">Uygulama bilgileri:</string>
+    <string name="about_email_battery_unrestricted">Kesintisiz</string>
+    <string name="about_email_battery_optimized">Standart / Optimize edilmiş</string>
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">Seçici bulunamadı</string>
+    <string name="rule_miss_regex_no_match_short">Desen eşleşmedi</string>
+    <string name="rule_miss_regex_invalid_short">Geçersiz Regex sözdizimi</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">Seçici bulunamadı — sayfa yapısı değişmiş olabilir</string>
+    <string name="event_regex_no_match">Regex deseni sayfada eşleşme bulamadı</string>
+    <string name="event_regex_invalid">Geçersiz Regex desen sözdizimi</string>
+    <string name="diff_empty_not_checked_title">Henüz kontrol edilmedi</string>
+    <string name="diff_empty_not_checked_desc">Yukarıdaki Kontrol et düğmesine dokunun veya bir sonraki planlı kontrolü bekleyin.</string>
+    <string name="diff_empty_offline_title">Bağlantı yok</string>
+    <string name="diff_empty_offline_desc">Siteye ulaşılamadı. İnternet bağlantınızı, DNS ayarlarını veya site adresini kontrol edip tekrar deneyin.</string>
+    <string name="diff_empty_blocked_title">Erişim engellendi veya sınırlandı</string>
+    <string name="diff_empty_blocked_desc">Bot koruması (Cloudflare / CAPTCHA) veya istek sınırı erişimi engelledi. Tarayıcı modunu açmayı, aralığı artırmayı veya proxy kullanmayı deneyin.</string>
+    <string name="diff_empty_http_error_title">Yükleme hatası: %1$s</string>
+    <string name="diff_empty_http_error_desc">Sunucu bir hata döndürdü. Bağlantıyı tarayıcıda kontrol edin veya daha sonra tekrar deneyin.</string>
+    <string name="diff_empty_selector_title">Seçilen alan bulunamadı</string>
+    <string name="diff_empty_selector_desc">CSS seçicisi artık sayfada hiçbir öğeyle eşleşmiyor. Sayfa düzeni değişmiş veya Tarayıcı modu gerekiyor olabilir — Filtre bölümünden seçiciyi güncelleyin.</string>
+    <string name="diff_empty_regex_title">Desen eşleşme bulamadı</string>
+    <string name="diff_empty_regex_desc">Regex deseniniz sayfadaki hiçbir metinle eşleşmedi. Filtre bölümünden deseni güncelleyin veya Tarayıcı modunu açın.</string>
+    <string name="extraction_full_page_empty">Sayfada okunabilir metin bulunamadı — Tarayıcı modunu (3–5 sn bekleme) deneyin veya Filtre bölümünü kontrol edin</string>
+    <string name="site_analytics_24h_short">24 saat</string>
+    <string name="site_analytics_collecting">Henüz yeterli veri yok</string>
+</resources>

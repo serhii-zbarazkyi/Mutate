@@ -1,0 +1,20 @@
+Đừng tự tay tải lại cùng một trang web mỗi giờ nữa. Mutate âm thầm theo dõi các trang quan trọng ngay trên điện thoại và báo cho bạn ngay khoảnh khắc có thay đổi đáng chú ý.
+
+Hữu ích mỗi ngày:
+• Săn ưu đãi & mua sắm — bắt kịp đợt giảm giá và biết ngay khi món đồ hết hàng được nhập lại.
+• Tin đăng, việc làm & vé — nhận thông báo ngay khi danh sách có mục mới hoặc xuất hiện từ khóa cần tìm.
+• Bản phát hành & tệp — nắm bắt ngay khi có tệp tải về, firmware hoặc nội dung văn bản mới.
+• Tỷ giá & trạng thái trang — theo dõi con số vượt ngưỡng hoặc lúc trang web hoạt động trở lại.
+
+Riêng tư, Miễn phí & Mã nguồn mở:
+Mutate chạy trực tiếp trên thiết bị của bạn — không tài khoản, không quảng cáo, không theo dõi, không gói trả phí và không qua máy chủ nhà phát triển. Yêu cầu được gửi thẳng đến trang bạn thêm (Telegram, Webhook hay Wayback Machine chỉ hoạt động khi bạn tự bật).
+
+Công cụ chuyên sâu khi cần độ chính xác:
+• Chọn trực quan trên trang — chạm đúng giá hoặc vùng cần theo dõi trong trình duyệt tích hợp (chuyển đổi giữa chế độ Chọn và Duyệt).
+• Lọc nhiễu — bỏ qua biểu ngữ, bộ đếm hoặc cụm từ thay đổi liên tục và trích xuất chính xác bằng Regex.
+• Trang web động — Chế độ trình duyệt (JS) với thời gian chờ tùy chỉnh xử lý tốt giá tải chậm.
+• Lịch sử & biểu đồ giá — biểu đồ tự động, thống kê thấp nhất/cao nhất/ban đầu và xuất CSV.
+• Tiết kiệm pin & dữ liệu — Kiểm tra thông minh tự điều chỉnh, lịch ngày/giờ riêng cho từng trang, Chế độ ngủ, chỉ Wi-Fi và cache HTTP ETag / 304.
+• Mạng nâng cao — chế độ máy tính, tiêu đề HTTP/cookie tùy chỉnh và proxy HTTP/SOCKS5 theo từng trang.
+• Bảo mật & sao lưu — khóa sinh trắc học kèm chống chụp màn hình, mã hóa Android Keystore (AES-256-GCM) và sao lưu mật khẩu AES-256.
+• Giao diện hiện đại — Material 3 Expressive, chủ đề Sáng, Tối và OLED thuần, giao diện máy tính bảng và tiện ích màn hình chính.

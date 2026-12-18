@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingQuantity,UnusedQuantity">
+    <!-- Application & Common Actions -->
+    <string name="action_cancel">취소</string>
+    <string name="action_save">저장</string>
+    <string name="action_add">추가</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_refresh">확인</string>
+    <string name="action_clear">지우기</string>
+    <string name="action_share">공유</string>
+    <string name="action_share_changes">변경 공유</string>
+    <string name="action_share_history">기록 공유</string>
+    <string name="action_share_statistics">통계 공유</string>
+    <string name="action_share_price">가격 공유</string>
+    <string name="action_copy">복사</string>
+    <string name="action_restore">복원</string>
+    <string name="action_unlock">잠금 해제</string>
+    <string name="action_select_all">전체 선택</string>
+    <string name="action_deselect_all">선택 해제</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_undo">실행 취소</string>
+    <string name="action_pause">일시중지</string>
+    <string name="action_resume">재개</string>
+    <string name="action_check_now">확인</string>
+    <string name="action_mark_read">읽음 처리</string>
+    <string name="action_open_site">열기</string>
+    <string name="action_add_site_cta">사이트 추가</string>
+    <string name="action_copy_link">링크 복사</string>
+    <string name="toast_link_copied">링크가 클립보드에 복사되었습니다</string>
+    <string name="action_expand_all">모두 펼치기</string>
+    <string name="action_collapse_all">모두 접기</string>
+    <string name="action_search_by_text">텍스트 검색</string>
+    <string name="action_collapse_search">검색 숨기기</string>
+    <string name="error">오류</string>
+    <string name="advanced">연결</string>
+    <string name="parameters">매개변수</string>
+    <string name="pinned">고정됨</string>
+    <string name="just_now">방금 전</string>
+    <string name="today">오늘</string>
+    <string name="yesterday">어제</string>
+    <string name="general_category">일반</string>
+    <string name="minutes_short">분</string>
+    <string name="hours_short">시간</string>
+    <string name="seconds_short">초</string>
+    <string name="ms_unit">ms</string>
+
+    <!-- Days & Schedule Presets -->
+    <string name="days_mon_fri">월~금</string>
+    <string name="days_sat_sun">토~일</string>
+    <string name="schedule_daily">매일</string>
+    <string name="schedule_weekdays">주중 (월~금)</string>
+    <string name="schedule_weekend">주말 (토~일)</string>
+    <string name="schedule_selected_days">선택한 요일</string>
+    <string name="label_schedule_days">요일</string>
+    <string name="label_schedule_hours">시간대</string>
+    <string name="schedule_mode_groups">요일 그룹</string>
+    <string name="schedule_mode_individual">개별 요일</string>
+
+    <!-- Intervals & Retention -->
+    <string name="interval_15_min">15분</string>
+    <string name="interval_30_min">30분</string>
+    <string name="interval_1_hr">1시간</string>
+    <string name="interval_2_hr">2시간</string>
+    <string name="interval_4_hr">4시간</string>
+    <string name="interval_12_hr">12시간</string>
+    <string name="interval_24_hr">24시간</string>
+    <string name="label_interval_short">자동 확인</string>
+    <string name="interval_custom">사용자 지정</string>
+    <string name="label_adaptive_short">스마트 확인</string>
+    <string name="label_custom_schedule_short">맞춤 일정</string>
+    <string name="interval_picker_hint">확인 간격 선택</string>
+    <string name="interval_custom_minutes_hint">15분 이상</string>
+    <string name="custom_schedule_picker_hint">사이트 확인을 실행할 요일 및 시간 선택</string>
+    <string name="custom_schedule_zero_window_warning">시작 시간과 종료 시간이 같으면 확인 시간이 0이 됩니다</string>
+    <string name="retention_7_days">7일</string>
+    <string name="retention_30_days">30일</string>
+    <string name="retention_90_days">90일</string>
+    <string name="retention_180_days">180일</string>
+    <string name="retention_365_days">365일</string>
+    <string name="retention_unlimited">제한 없음</string>
+    <string name="backup_interval_1_day">1일</string>
+    <string name="backup_interval_3_days">3일</string>
+    <string name="backup_interval_7_days">7일</string>
+    <string name="backup_interval_30_days">30일</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="title_my_sites">사이트</string>
+    <string name="title_settings">설정</string>
+    <string name="title_new_site">추가</string>
+    <string name="title_edit_site">수정</string>
+    <string name="title_change_history">변경 기록</string>
+
+    <!-- Section Headers & Help Hints -->
+    <string name="section_site">사이트</string>
+    <string name="section_organization">정리</string>
+    <string name="label_group">폴더</string>
+    <string name="label_tag">태그</string>
+    <string name="label_new_group">폴더 만들기</string>
+    <string name="group_picker_hint">폴더 선택 또는 만들기</string>
+    <string name="tag_picker_hint">우선순위 배지 선택</string>
+    <string name="section_schedule">일정</string>
+    <string name="section_filters">필터</string>
+    <string name="section_condition">조건</string>
+    <string name="section_service">서비스</string>
+    <string name="section_power">배터리</string>
+    <string name="section_notifications_title">알림</string>
+    <string name="settings_device_notifications_title">기기</string>
+    <string name="section_interface">화면</string>
+    <string name="section_security_title">보안</string>
+    <string name="section_storage">저장공간</string>
+
+    <!-- Navigation Tabs & Island -->
+    <string name="tab_sites">사이트</string>
+    <string name="tab_add">추가</string>
+    <string name="tab_settings">설정</string>
+
+    <!-- Color Tags -->
+    <string name="color_tag_none">태그 없음</string>
+    <string name="color_tag_red">긴급</string>
+    <string name="color_tag_yellow">높음</string>
+    <string name="color_tag_blue">중간</string>
+    <string name="color_tag_green">낮음</string>
+    <string name="color_tag_purple">특별</string>
+
+    <!-- Inline Form & Filter Row Descriptions -->
+    <string name="form_site_name_desc">목록에 표시할 사이트 이름입니다. 비워 두면 페이지 제목이 자동으로 사용됩니다.</string>
+    <string name="form_site_url_desc">앱이 업데이트를 감시할 웹페이지 링크입니다.</string>
+    <string name="form_group_desc">비슷한 사이트를 폴더로 묶어 \"사이트\" 페이지를 깔끔하게 유지합니다.</string>
+    <string name="form_tag_desc">목록에서 중요한 사이트를 빠르게 구분할 수 있는 색상 우선순위 배지입니다.</string>
+    <string name="form_interval_desc">앱이 이 사이트의 업데이트를 자동으로 확인하는 주기입니다.</string>
+    <string name="form_adaptive_desc">배터리 절약: 오랫동안 변경이 없는 사이트는 더 드물게(하루 최소 1회) 확인하고, 업데이트 후 원래 주기로 돌아옵니다.</string>
+    <string name="form_custom_schedule_desc">선택한 요일과 시간대에만 확인을 실행합니다.</string>
+    <string name="form_filter_track_desc">전체 사이트 대신 페이지에서 선택한 블록(가격 또는 목록 등)만 감시합니다.</string>
+    <string name="form_filter_ignore_desc">확인 중 불필요한 블록, 광고, 시간 표시 또는 특정 문구를 건너뜁니다.</string>
+    <string name="form_filter_regex_desc">버전 번호, 날짜, 코드 등 패턴에 일치하는 텍스트 조각만 추출합니다.</string>
+    <string name="form_cond_base_desc">텍스트 업데이트, 제목 변경 또는 사이트 복구 시 알림을 보냅니다. 다른 조건을 선택하지 않으면 기본 활성화됩니다.</string>
+    <string name="form_cond_goods_desc">할인, 가격 인상 및 재입고 상태를 추적합니다.</string>
+    <string name="form_cond_keywords_desc">지정한 단어가 페이지에 나타나거나 사라질 때 알림을 보냅니다.</string>
+    <string name="form_cond_numeric_desc">숫자 값(환율, 평점, 재고 수량)이 기준을 넘거나 상승할 때 추적합니다.</string>
+    <string name="form_cond_elements_desc">새 목록 항목이나 새 다운로드 파일이 생길 때 알림을 보냅니다.</string>
+    <string name="form_notify_errors_desc">사이트 접속이 끊기거나 응답하지 않을 때 알림을 보냅니다.</string>
+    <string name="form_js_render_desc">실제 브라우저처럼 페이지를 불러옵니다. 페이지가 비어 있거나 가격이 천천히 로드되거나 봇 방지가 작동할 때 유용합니다.</string>
+    <string name="form_desktop_desc">모바일 버전 대신 전체 데스크톱 웹사이트를 불러옵니다.</string>
+    <string name="form_wayback_desc">변경이 감지될 때마다 web.archive.org에 스냅샷을 저장합니다.</string>
+    <string name="form_headers_desc">로그인이 필요한 페이지를 위한 추가 요청 헤더와 쿠키입니다.</string>
+    <string name="form_proxy_desc">지역이나 네트워크로 접근이 제한된 경우 프록시 서버를 통해 사이트를 확인합니다.</string>
+
+    <!-- Form & Inspector Labels -->
+    <string name="label_site_name">사이트 이름</string>
+    <string name="label_group_name">폴더 이름</string>
+    <string name="label_url">사이트 주소</string>
+    <string name="label_filter_track">추적</string>
+    <string name="label_filter_ignore">무시</string>
+    <string name="label_filter_regex">패턴</string>
+    <string name="filter_not_selected">선택 안 됨</string>
+    <string name="filter_regex_sheet_hint">정확한 텍스트 추출을 위한 패턴 설정 (Regex)</string>
+    <string name="label_regex_placeholder">예: v\\d+\\.\\d+\\.\\d+</string>
+    <string name="label_notify_failures">실패 알림</string>
+    <string name="label_js_render">브라우저 모드</string>
+    <string name="label_wayback_machine">자동 아카이브</string>
+    <string name="label_http_headers">HTTP 헤더</string>
+    <string name="http_headers_sheet_hint">보호된 페이지를 위한 요청 헤더 및 쿠키 설정</string>
+    <string name="label_proxy_server">프록시</string>
+    <string name="filter_track_sheet_hint">모니터링할 페이지 영역 설정</string>
+    <string name="track_empty_title">선택된 추적 영역이 없습니다</string>
+    <string name="track_empty_desc">위에서 추가하거나 사이트에서 선택한 블록이 카드로 표시됩니다. 규칙이 없으면 전체 페이지를 추적합니다</string>
+    <string name="track_full_page_card_title">전체 페이지 (선택자 미지정)</string>
+    <string name="filter_ignore_sheet_hint">건너뛸 페이지 영역 또는 단어 설정</string>
+    <string name="action_pick_on_site">사이트에서 선택</string>
+    <string name="action_test_extraction_short">내용 확인</string>
+    <string name="extraction_preview_title">찾은 텍스트</string>
+    <string name="extraction_result_empty">선택한 영역에서 텍스트를 찾을 수 없습니다</string>
+    <string name="regex_no_matches">이 패턴과 일치하는 항목이 없습니다</string>
+    <string name="regex_invalid_pattern">잘못된 Regex 패턴 구문입니다</string>
+    <string name="label_css_track">추적할 대상</string>
+    <string name="label_css_ignore">건너뛸 영역 또는 단어</string>
+    <string name="condition_hint_base">텍스트, 제목 및 사이트 접속 가능 여부 조건</string>
+    <string name="condition_hint_goods">가격 및 재고 조건 선택</string>
+    <string name="condition_hint_keywords">감시할 키워드 설정 (쉼표로 구분)</string>
+    <string name="condition_hint_numeric">페이지의 숫자 조건 설정</string>
+    <string name="condition_hint_elements">목록 항목 및 새 파일 조건 선택</string>
+    <string name="threshold_less_placeholder">다음 값 미만 (예: 25)</string>
+    <string name="threshold_greater_placeholder">다음 값 초과 (예: 100)</string>
+    <string name="condition_group_base">텍스트 변경</string>
+    <string name="condition_group_goods">가격 및 재고</string>
+    <string name="condition_group_keywords">키워드</string>
+    <string name="condition_group_numeric">숫자</string>
+    <string name="condition_group_elements">목록 및 파일</string>
+    <string name="trigger_name_page_available">사이트 다시 온라인</string>
+    <string name="notif_page_available">사이트가 다시 온라인 상태입니다!</string>
+    <string name="trigger_name_any_change">모든 변경</string>
+    <string name="trigger_name_title">제목 변경</string>
+    <string name="trigger_name_stock">재고 상태</string>
+    <string name="trigger_name_price_drop">가격 인하</string>
+    <string name="trigger_name_price_increase">가격 인상</string>
+    <string name="trigger_name_price_any_change">가격 변동</string>
+    <string name="trigger_name_keyword_appeared">단어 추가됨</string>
+    <string name="trigger_name_keyword_disappeared">단어 사라짐</string>
+    <string name="trigger_name_numeric_less">미만</string>
+    <string name="trigger_name_numeric_greater">초과</string>
+    <string name="trigger_name_numeric_increased">숫자 상승</string>
+    <string name="trigger_name_item_count">목록 항목 수</string>
+    <string name="trigger_name_new_file">새 파일</string>
+    <string name="label_desktop_mode_short">데스크톱 버전</string>
+    <string name="label_custom_headers_placeholder">예: Cookie: session_id=abc</string>
+    <string name="error_ignore_rule_required">건너뛸 영역 또는 단어가 필요합니다</string>
+    <string name="ignore_check_summary">%2$d개 중 %1$d개 일치</string>
+    <string name="ignore_rules_header">규칙 • %1$d</string>
+    <string name="ignore_empty_title">아직 무시 규칙이 없습니다</string>
+    <string name="ignore_empty_desc">위에서 추가하거나 사이트에서 선택한 블록 또는 단어가 카드로 표시됩니다</string>
+    <string name="ignore_rule_not_found">찾을 수 없음</string>
+    <string name="ignore_rule_phrase_too_short">최소 2자</string>
+    <string name="error_webview_proxy_socks_auth">사용자 이름과 비밀번호가 있는 SOCKS5 프록시는 브라우저 모드에서 지원되지 않습니다</string>
+    <string name="error_webview_proxy_unsupported">브라우저 모드에서의 프록시 라우팅은 이 기기의 WebView에서 지원되지 않습니다</string>
+    <string name="label_select_element">영역 선택</string>
+    <string name="title_group_editing">폴더</string>
+    <string name="group_editing_sheet_hint">이 폴더의 사이트 매개변수 설정</string>
+    <string name="label_sites_auto_check">사이트 자동 확인</string>
+    <string name="title_batch_mode">선택</string>
+    <string name="title_selected_sites">선택된 사이트</string>
+    <string name="batch_editing_sheet_hint">선택된 사이트 매개변수 설정</string>
+    <string name="visual_selector_selected_count">선택됨: %1$d</string>
+    <string name="visual_selector_only_this">이 항목만 (1)</string>
+    <string name="visual_selector_similar_count">유사 항목 (%1$d)</string>
+    <string name="visual_selector_hint">페이지의 블록을 터치하면 강조 표시됩니다</string>
+    <string name="visual_selector_multi_hint">블록을 터치하면 강조 표시됩니다. 한 세션에서 여러 블록을 추가할 수 있습니다</string>
+    <string name="visual_selector_save_count">저장 (%1$d)</string>
+    <string name="visual_selector_queued_count">대기 중: %1$d</string>
+    <string name="visual_selector_reset">초기화</string>
+    <string name="visual_selector_expand_parent">확장</string>
+    <string name="visual_selector_narrow_child">축소</string>
+    <string name="visual_selector_hide">숨김</string>
+    <string name="visual_selector_mode_select">선택</string>
+    <string name="visual_selector_mode_browse">탐색</string>
+    <string name="visual_selector_browse_hint">대화형 모드: 배너 닫기, 페이지 스크롤 또는 계정 로그인을 할 수 있습니다</string>
+
+    <!-- Search & Filters Hub -->
+    <string name="search_title">검색</string>
+    <string name="search_filters_reset">필터 지우기</string>
+    <string name="search_criteria_reset_all">검색 지우기</string>
+    <string name="filter_unchanged">변동 없음</string>
+    <string name="filter_regex_short">패턴</string>
+    <plurals name="plurals_search_found_sites">
+        <item quantity="other">사이트 %1$d개 발견</item>
+    </plurals>
+    <string name="search_placeholder_short">이름, 주소 또는 폴더</string>
+    <string name="search_no_results">사이트를 찾을 수 없습니다</string>
+
+    <!-- Settings Inline Descriptions -->
+    <string name="settings_bg_monitoring_desc">모든 사이트의 자동 확인을 켜거나 끄는 주 스위치입니다.</string>
+    <string name="settings_sleep_mode_desc">지정한 시간대에 사이트 자동 확인을 일시 중지합니다. \"사이트 자동 확인\"이 켜져 있을 때 작동합니다.</string>
+    <string name="settings_wifi_only_desc">모바일 데이터를 아끼기 위해 Wi-Fi 연결 시에만 사이트 자동 확인을 실행합니다. \"사이트 자동 확인\"이 켜져 있을 때 작동합니다.</string>
+    <string name="settings_device_notifications_desc">사용자 지정 알림음과 우선순위로 이 기기에서 사이트 변경 및 오류 시스템 알림을 받습니다.</string>
+    <string name="settings_telegram_desc">자신의 봇을 통해 Telegram 채팅으로 사이트 변경 알림을 보냅니다.</string>
+    <string name="settings_webhook_desc">Discord, Slack 또는 자체 서비스로 사이트 변경 알림을 보냅니다.</string>
+    <string name="settings_theme_desc">시스템 색상 팔레트에 자동 적응하는 앱 테마(시스템, 라이트, 다크, OLED)를 선택합니다(OLED 제외).</string>
+    <string name="settings_language_desc">기기의 시스템 언어와 별개로 앱 언어를 변경합니다.</string>
+    <string name="settings_sort_desc">\"사이트\" 페이지에서 폴더와 사이트의 정렬 순서를 설정합니다.</string>
+    <string name="settings_battery_low_desc">배터리 잔량이 15% 미만으로 떨어지면 사이트 자동 확인을 일시 중지합니다.</string>
+    <string name="settings_battery_unrestricted_desc">사이트 자동 확인이 지연 없이 도착하도록 시스템 절전 없이 앱 실행을 허용합니다.</string>
+    <string name="settings_biometric_desc">생체 인식 또는 기기 PIN으로 앱 접근을 보호합니다.</string>
+    <string name="settings_screen_protection_desc">스크린샷을 차단하고 최근 앱 목록에서 앱 내용을 숨깁니다. 생체 인식 잠금이 켜져 있을 때 작동합니다.</string>
+    <string name="settings_history_retention_desc">기기 저장공간을 아끼기 위해 오래된 사이트 변경 기록을 자동으로 정리합니다.</string>
+    <string name="settings_auto_backup_desc">사이트와 변경 기록을 내부 저장소에 정기적으로 백업합니다(최신 5개 파일 유지).</string>
+    <string name="settings_auto_backup_dialog_hint">Documents/Mutate 백업 주기 및 AES-256 암호화</string>
+
+    <!-- Settings & Integrations -->
+    <string name="settings_bg_monitoring">사이트 자동 확인</string>
+    <string name="settings_battery_open_manual">배터리 설정을 수동으로 열어야 합니다</string>
+    <string name="settings_wifi_only">Wi-Fi 전용</string>
+    <string name="settings_battery_low">절전</string>
+    <string name="settings_battery_unrestricted">제한 없음</string>
+    <string name="settings_biometric">생체 인식</string>
+    <string name="settings_screen_protection">화면 보호</string>
+    <string name="settings_biometric_setup">기기에 생체 인식이 설정되지 않았습니다</string>
+    <string name="settings_biometric_enabled_toast">생체 인식 잠금이 켜졌습니다</string>
+    <string name="settings_biometric_disabled_toast">생체 인식 잠금이 꺼졌습니다</string>
+    <string name="settings_sounds_system_val">시스템</string>
+    <string name="settings_telegram_title">Telegram</string>
+    <string name="settings_webhook_title">Webhook</string>
+    <string name="settings_integration_val">연결됨</string>
+    <string name="settings_telegram_dialog_hint">사이트 변경 알림을 전송할 봇 설정</string>
+    <string name="settings_webhook_dialog_hint">사이트 변경 알림을 전송할 URL 설정</string>
+    <string name="settings_telegram_token">Bot Token</string>
+    <string name="settings_telegram_chat_id">Chat ID</string>
+    <string name="settings_telegram_test_ok">Telegram으로 메시지를 성공적으로 보냈습니다</string>
+    <string name="settings_telegram_test_msg">&lt;b&gt;[Mutate]&lt;/b&gt; 테스트 메시지입니다. Telegram 연동이 성공적으로 설정되었습니다.</string>
+    <string name="settings_telegram_empty">Bot Token과 Chat ID가 필요합니다</string>
+    <string name="settings_telegram_error">Telegram 오류: %1$s</string>
+    <string name="settings_webhook_ok">Webhook 성공</string>
+    <string name="settings_webhook_error">Webhook 오류: %1$s</string>
+    <string name="settings_webhook_empty">Webhook URL이 필요합니다</string>
+    <string name="settings_webhook_test_site">테스트 사이트</string>
+    <string name="settings_webhook_test_summary">Mutate 발신 테스트 Webhook 호출</string>
+    <string name="settings_sleep_mode">수면 모드</string>
+    <string name="settings_history_retention">기록</string>
+    <string name="settings_auto_backup">자동 백업</string>
+    <string name="settings_export_action">내보내기</string>
+    <string name="settings_export_action_sub">사이트와 변경 기록이 포함된 백업 파일을 내부 저장소에 저장합니다.</string>
+    <string name="settings_import_action">가져오기</string>
+    <string name="settings_import_action_sub">이전에 저장한 백업 파일에서 사이트와 변경 기록을 복원합니다.</string>
+    <string name="settings_theme">테마</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_sort">정렬</string>
+    <string name="settings_test_connection">연결 테스트</string>
+    <string name="settings_auto_backup_dialog_title">자동 백업</string>
+    <string name="settings_theme_picker_hint">앱 인터페이스 색상 선택</string>
+    <string name="settings_lang_picker_hint">앱 인터페이스 언어 선택</string>
+    <string name="settings_sort_picker_hint">\"사이트\" 페이지의 폴더 및 사이트 순서 선택</string>
+    <string name="settings_retention_picker_hint">사이트 변경 기록 보관 기간 선택</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_oled">OLED</string>
+    <string name="sort_standard">추가된 순서</string>
+    <string name="sort_by_time">업데이트 시간순</string>
+    <string name="sort_alpha">이름순</string>
+    <string name="settings_widget_background">위젯</string>
+    <string name="settings_widget_bg_desc">홈 화면 위젯 배경의 투명도를 조정합니다.</string>
+    <string name="settings_widget_bg_picker_hint">위젯 배경 선택</string>
+    <string name="widget_bg_standard">표준</string>
+    <string name="widget_bg_translucent">반투명</string>
+    <string name="widget_bg_transparent">투명</string>
+
+    <!-- Two-Line Setting Row Statuses -->
+    <string name="settings_sleep_mode_range">%1$s – %2$s</string>
+    <string name="label_sleep_start">시작</string>
+    <string name="label_sleep_end">종료</string>
+    <string name="settings_sleep_dialog_hint">사이트 자동 확인을 일시 중지할 시간 선택</string>
+    <string name="settings_battery_restore_hint">표준 모드로 복원하려면: \"최적화됨\"</string>
+    <string name="settings_battery_unrestricted_hint">\"백그라운드 사용 허용\" 텍스트(또는 배터리) 탭 → 제한 없음</string>
+    <string name="settings_retention_last_50_val">최근 50개 사본</string>
+
+    <!-- CSV Export & Proxy Settings -->
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="share_csv_history_title">변경 기록: %1$s</string>
+    <string name="share_csv_price_title">가격 기록: %1$s</string>
+    <string name="section_proxy_hint">제한된 접속을 위한 사용자 지정 프록시 서버 설정</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="label_proxy_host">서버 주소 (IP 또는 도메인)</string>
+    <string name="label_proxy_port">포트</string>
+    <string name="label_proxy_username">사용자 이름</string>
+    <string name="label_proxy_password">비밀번호</string>
+    <string name="error_proxy_host_required">프록시 주소가 필요합니다</string>
+    <string name="error_proxy_port_invalid">유효한 포트: 1–65535</string>
+    <string name="error_headers_required">HTTP 헤더가 필요합니다</string>
+    <string name="error_headers_format">형식: 이름: 값</string>
+    <string name="label_webhook_url_placeholder">Webhook URL</string>
+    <string name="settings_webhook_http_warning">암호화되지 않은 HTTP 연결입니다. 로컬 네트워크(LAN)에서만 권장되며 인터넷에서는 HTTPS를 사용하세요.</string>
+
+    <!-- Site Items & Card Actions -->
+    <string name="site_refresh">사이트 확인</string>
+    <string name="site_delete">삭제</string>
+    <string name="site_delete_confirm">삭제할까요?</string>
+    <string name="site_delete_selected_history_desc">이 사이트들의 모든 변경 기록도 함께 삭제됩니다.</string>
+    <string name="site_stop_tracking_confirm">\"%1$s\"과(와) 변경 기록이 삭제됩니다.</string>
+    <string name="site_selected_count">선택됨: %1$d</string>
+    <string name="site_price_analytics">가격 기록</string>
+    <string name="site_inspector">콘텐츠 보기</string>
+    <string name="site_clear_history">기록 지우기</string>
+    <string name="site_clear_history_dialog_title">기록을 지울까요?</string>
+    <string name="site_clear_history_confirm">\"%1$s\"의 저장된 모든 사본이 삭제됩니다.</string>
+    <string name="no_sites">아직 추가된 사이트가 없습니다</string>
+    <string name="no_sites_desc">콘텐츠 업데이트, 가격 인하 및 재고 상태를 추적할 페이지가 여기에 표시됩니다</string>
+    <string name="detail_pane_empty_title">선택된 사이트 없음</string>
+    <string name="detail_pane_empty_desc">변경 내역, 기록 및 확인 통계가 여기에 표시됩니다</string>
+    <string name="status_not_checked_yet">아직 확인 안 됨</string>
+    <string name="status_badge_paused">일시중지</string>
+    <string name="status_offline">오프라인</string>
+    <string name="status_changed">변경됨</string>
+    <string name="status_checked">확인됨</string>
+    <string name="status_paused">일시중지됨</string>
+    <string name="status_checked_at">%1$s 확인됨</string>
+    <string name="status_changed_at">%1$s 변경됨</string>
+    <string name="status_paused_since">%1$s부터 일시중지됨</string>
+    <string name="status_error_since">%2$s부터 %1$s</string>
+    <string name="action_unpin_site">목록에서 고정 해제</string>
+    <string name="action_pin_site">목록에 고정</string>
+    <string name="action_pause_tracking">자동 확인 일시중지</string>
+    <string name="action_resume_tracking">자동 확인 재개</string>
+    <string name="action_edit">수정</string>
+
+    <!-- Diff, Content Triggers & Price Tracking -->
+    <string name="diff_http_304">캐시 (304): 콘텐츠 변경 없음</string>
+    <string name="diff_added_short">추가됨 (+%1$d)</string>
+    <string name="diff_removed_short">제거됨 (-%1$d)</string>
+    <string name="trigger_title">제목 변경</string>
+    <string name="diff_added_content">새 콘텐츠 추가됨 (+%1$d)</string>
+    <string name="diff_removed_content">콘텐츠 업데이트됨 (-%1$d)</string>
+    <string name="diff_changes_detected">페이지에서 변경이 감지되었습니다</string>
+    <string name="history_empty">아직 변경 스냅샷이 없습니다.</string>
+    <string name="history_search_archive">web.archive.org에서 검색</string>
+    <string name="history_internet_archive">Internet Archive</string>
+    <string name="price_not_recorded">페이지의 가격이 아직 기록되지 않았습니다.</string>
+    <string name="price_not_found">가격을 찾을 수 없음</string>
+    <string name="price_detected">찾은 가격: %1$s</string>
+    <string name="price_current">현재 가격</string>
+    <string name="price_current_value">현재 가격: %1$s</string>
+    <string name="price_timeline">가격 기록</string>
+    <string name="price_stable">변동 없음</string>
+    <string name="price_discount">할인</string>
+    <string name="price_increase">가격 인상</string>
+    <string name="price_report_title">가격 기록: %1$s</string>
+    <string name="price_share">가격 공유: %1$s</string>
+    <string name="stock_in_stock">재고 있음</string>
+    <string name="stock_out_of_stock">품절</string>
+    <string name="stock_preorder">예약 주문 / 출시 예정</string>
+    <string name="stock_unknown">재고 상태 알 수 없음</string>
+    <string name="stock_status_label">재고: %1$s</string>
+    <string name="extracted_number">찾은 숫자: %1$s</string>
+    <string name="number_not_found">페이지에서 숫자를 찾을 수 없음</string>
+    <string name="request_error">요청 오류</string>
+    <string name="http_ok">성공 (%1$d)</string>
+    <string name="status_code_ok">성공 (%1$d)</string>
+    <string name="status_code_error_generic">오류 (%1$d)</string>
+    <string name="status_code_400">잘못된 요청 (400)</string>
+    <string name="status_code_401">로그인 필요 (401)</string>
+    <string name="status_code_403">접근 거부됨 (403)</string>
+    <string name="status_code_404">찾을 수 없음 (404)</string>
+    <string name="status_code_408">시간 초과 (408)</string>
+    <string name="status_code_429">요청 과다 (429)</string>
+    <string name="status_code_500">서버 오류 (500)</string>
+    <string name="status_code_502">서버 오류 (502)</string>
+    <string name="status_code_503">사용 불가 (503)</string>
+    <string name="status_code_504">시간 초과 (504)</string>
+    <string name="status_tile_ok">OK (%1$d)</string>
+    <string name="status_tile_error">실패 (%1$d)</string>
+    <string name="list_items_found">목록 항목: %1$d개</string>
+    <string name="files_found_count">찾은 파일: %1$d개</string>
+    <string name="files_not_found">다운로드 가능한 파일을 찾을 수 없음</string>
+    <string name="history_filter_all">전체</string>
+    <string name="history_filter_7d">7일</string>
+    <string name="history_filter_30d">30일</string>
+    <string name="history_filter_90d">90일</string>
+    <string name="history_empty_filter">선택한 기간의 변경 기록이 없습니다</string>
+    <string name="history_empty_desc">페이지에 변경 사항이 나타나면 스냅샷이 여기에 자동으로 저장됩니다.</string>
+    <string name="history_archive_copy">아카이브 스냅샷</string>
+    <string name="history_added_title">추가됨 +%1$d</string>
+    <string name="history_removed_title">제거됨 -%1$d</string>
+
+    <!-- Analytics & Diagnostics -->
+    <string name="time_min_ago">%1$d분 전</string>
+    <string name="time_hr_ago">%1$d시간 전</string>
+    <string name="report_date">보고서 날짜: %1$s</string>
+    <string name="widget_no_new_changes">감지된 새 변경 없음</string>
+    <string name="widget_monitoring_disabled">확인 꺼짐</string>
+    <string name="status_service_sleep">%1$02d:00까지 수면 모드</string>
+    <string name="status_service_disabled">꺼짐</string>
+    <string name="status_service_wifi_only">Wi-Fi 전용</string>
+    <string name="status_service_waiting_wifi">Wi-Fi 대기 중</string>
+    <string name="summary_unchanged_304">캐시 (304)</string>
+
+    <!-- Notification Channels & Alerts -->
+    <string name="notif_channel_deals">할인 및 상품 재고</string>
+    <string name="notif_channel_deals_desc">가격 인하 및 재입고 알림</string>
+    <string name="notif_channel_updates">사이트 및 뉴스 업데이트</string>
+    <string name="notif_channel_updates_desc">새 콘텐츠 및 페이지 변경 알림</string>
+    <string name="notif_channel_errors">연결 및 모니터링 오류</string>
+    <string name="notif_channel_errors_desc">네트워크 장애 또는 서버 가용성 정보</string>
+    <string name="notif_mutate_site_changes">Mutate: 사이트 변경</string>
+    <string name="notif_locked_public_text">새 활동 (세부 내용 숨겨짐)</string>
+    <string name="notif_error_page">오류: %1$s</string>
+
+    <!-- Biometrics & App Security -->
+    <string name="lock_sign_in">로그인</string>
+    <string name="lock_confirm_identity">앱을 열려면 본인 확인을 진행하세요</string>
+    <string name="lock_biometric_unavailable">이 기기에서는 화면 잠금 또는 생체 인식을 사용할 수 없습니다. 잠금을 해제하기 전에 보안 설정을 구성해야 합니다.</string>
+    <string name="lock_open_security_settings">보안 설정</string>
+
+    <!-- Backup, Restore & Archive -->
+    <string name="backup_save_failed">파일을 저장하지 못했습니다</string>
+    <string name="error_encryption_failed">민감한 데이터를 암호화하지 못했습니다</string>
+    <string name="error_decryption_failed">저장된 자격 증명을 복호화하지 못했습니다</string>
+    <string name="backup_invalid_format">잘못된 파일 형식입니다</string>
+    <string name="share_generated_by">Mutate에서 생성됨</string>
+    <string name="share_could_not_open">공유 메뉴를 열 수 없습니다</string>
+    <string name="share_could_not_open_link">링크를 열 수 없습니다</string>
+    <string name="share_could_not_open_browser">브라우저를 열 수 없습니다</string>
+    <string name="share_history">기록 공유: %1$s</string>
+    <string name="share_changes">변경 공유: %1$s</string>
+    <string name="share_analytics">통계 공유: %1$s</string>
+    <string name="share_history_report_title">변경 기록: %1$s</string>
+    <string name="share_changes_report_title">사이트 변경: %1$s</string>
+    <string name="share_link_line">링크: %1$s</string>
+    <string name="alert_change_details">&lt;b&gt;변경 세부 정보:&lt;/b&gt;</string>
+
+    <string name="action_export_database">내보내기</string>
+    <string name="backup_export_dialog_title">내보내기</string>
+    <string name="backup_export_dialog_hint">Documents/Mutate에 저장 및 AES-256 암호화</string>
+    <string name="backup_protect_password">비밀번호 보호</string>
+    <string name="backup_unencrypted_warning">비밀번호가 없으면 파일이 공용 저장소에 암호화 없이 저장되며 보안을 위해 프록시 자격 증명과 HTTP 헤더는 제외됩니다.</string>
+    <string name="backup_password_placeholder">비밀번호</string>
+    <string name="backup_error_empty_password">비밀번호가 필요합니다</string>
+    <string name="backup_import_password_title">비밀번호</string>
+    <string name="backup_import_password_hint">이 파일은 AES-256으로 암호화되어 있습니다</string>
+    <string name="backup_action_decrypt_import">가져오기</string>
+    <string name="backup_error_wrong_password">비밀번호가 잘못되었거나 파일이 손상되었습니다</string>
+    <string name="backup_saved_title">백업 저장됨</string>
+    <string name="backup_saved_to_folder">내부 저장소 ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_exporting">백업 생성 중…</string>
+
+    <!-- ViewModel UI Events -->
+    <string name="event_history_cleared">기록 지워짐</string>
+    <string name="event_page_activated">확인 재개됨</string>
+    <string name="event_page_paused">확인 일시중지됨</string>
+    <string name="event_page_pinned">목록에 고정됨</string>
+    <string name="event_page_unpinned">목록에서 고정 해제됨</string>
+    <string name="event_no_active_pages">활성 사이트 없음</string>
+    <string name="event_page_changed">변경 발견</string>
+    <string name="event_page_error">확인 오류: %1$s</string>
+    <string name="event_batch_result_changed">변경 발견: %1$d</string>
+    <string name="event_batch_result_no_changes">확인 완료: 변경 없음</string>
+    <string name="event_batch_result_failed">확인 오류: %1$d</string>
+    <string name="event_batch_result_mixed">변경: %1$d, 오류: %2$d</string>
+    <string name="event_page_checked_ok">변경 없음</string>
+    <string name="event_connection_error">연결 오류</string>
+
+    <!-- JS Render Delay & Sensitivity -->
+    <string name="js_delay_picker_hint">페이지 로딩 대기 시간 선택</string>
+    <string name="js_delay_sub_val">대기: %1$d초</string>
+    <string name="js_delay_seconds">%1$d초</string>
+    <string name="sensitivity_words_5">5단어부터</string>
+    <string name="sensitivity_words_20">20단어부터</string>
+    <string name="trigger_name_any_change_words_5">5단어부터 변경</string>
+    <string name="trigger_name_any_change_words_20">20단어부터 변경</string>
+
+    <!-- URL Validation -->
+    <string name="error_enter_valid_url">사이트 주소가 필요합니다</string>
+    <string name="error_invalid_url_format">잘못된 사이트 주소입니다</string>
+
+    <!-- Network Errors -->
+    <string name="error_dns">호스트를 확인할 수 없습니다 (DNS/오프라인): %1$s</string>
+    <string name="error_timeout">서버가 제시간에 응답하지 않았습니다 (연결 시간 초과)</string>
+    <string name="error_cloudflare">봇 보호 활성화됨 (Cloudflare / CAPTCHA)</string>
+    <string name="error_ssl">SSL 인증서 보안 오류</string>
+    <string name="error_http">HTTP 서버 오류 %1$d: %2$s</string>
+    <string name="error_http_code">HTTP 서버 오류 (%1$d)</string>
+    <string name="error_empty_page">빈 페이지 수신됨</string>
+    <string name="error_http_400">잘못된 요청 (400)</string>
+    <string name="error_http_401">로그인 필요 (401)</string>
+    <string name="error_http_403">접근 거부됨 (403)</string>
+    <string name="error_http_404">페이지를 찾을 수 없음 (404)</string>
+    <string name="error_http_408">요청 시간 초과 (408)</string>
+    <string name="error_http_429">요청 과다, 속도 제한됨 (429)</string>
+    <string name="error_http_500">내부 서버 오류 (500)</string>
+    <string name="error_http_502">서버 사용 불가 (Bad Gateway 502)</string>
+    <string name="error_http_503">서비스 과부하 (503)</string>
+    <string name="error_http_504">게이트웨이 시간 초과 (504)</string>
+    <string name="error_page_too_large">페이지 크기가 5 MB 제한을 초과합니다</string>
+    <string name="error_unsupported_content_type">지원되지 않는 콘텐츠 형식 (텍스트 아님)</string>
+    <string name="error_connection_reset">서버에 의해 연결이 중단되었습니다</string>
+    <string name="error_network_io">네트워크 연결 오류</string>
+    <string name="error_failed_to_load">페이지를 불러오지 못했습니다</string>
+    <string name="error_unknown_network">알 수 없는 네트워크 오류</string>
+    <string name="error_local_network_permission">이 주소에 대해 로컬 네트워크 접근 권한이 필요합니다</string>
+
+    <!-- Plurals (Korean) -->
+    <plurals name="plurals_pages_deleted">
+        <item quantity="other">%1$d개 사이트 삭제됨</item>
+    </plurals>
+    <plurals name="plurals_pages_activated">
+        <item quantity="other">%1$d개 사이트 재개됨</item>
+    </plurals>
+    <plurals name="plurals_pages_paused">
+        <item quantity="other">%1$d개 사이트 일시중지됨</item>
+    </plurals>
+    <plurals name="plurals_pages_updated">
+        <item quantity="other">%1$d개 사이트 매개변수 업데이트됨</item>
+    </plurals>
+    <plurals name="plurals_backup_import_ok">
+        <item quantity="other">%1$d개 사이트 가져옴</item>
+    </plurals>
+    <plurals name="plurals_site_delete_selected_title">
+        <item quantity="other">%1$d개 사이트를 삭제할까요?</item>
+    </plurals>
+    <plurals name="plurals_records_count">
+        <item quantity="other">%1$d개 기록</item>
+    </plurals>
+    <plurals name="plurals_ignore_css_blocks">
+        <item quantity="other">%1$d개 블록</item>
+    </plurals>
+    <plurals name="plurals_ignore_phrase_count">
+        <item quantity="other">%1$d개 일치</item>
+    </plurals>
+
+    <!-- New Navigation, Search Hub & Group Defaults -->
+    <string name="tab_search">검색</string>
+    <string name="settings_blocks">블록</string>
+    <string name="settings_blocks_desc">화면을 열 때 폴더와 섹션의 초기 상태(접힘, 펼쳐짐 또는 도움말 포함)를 설정합니다.</string>
+    <string name="settings_blocks_picker_hint">폴더 및 섹션의 초기 상태 선택</string>
+    <string name="blocks_state_collapsed">접힘</string>
+    <string name="blocks_state_expanded">펼쳐짐</string>
+    <string name="blocks_state_expanded_with_help">도움말과 함께 펼쳐짐</string>
+    <string name="status_hint_sleep">%1$02d:00까지 수면 모드</string>
+    <string name="status_hint_disabled">확인이 꺼져 있습니다</string>
+    <string name="status_hint_wifi_only">자동 확인은 Wi-Fi에서만 실행됩니다</string>
+    <string name="status_hint_waiting_wifi">자동 확인을 실행하려면 Wi-Fi를 기다리는 중입니다</string>
+
+    <!-- Page Diff Inspector & Content Viewer -->
+    <string name="diff_tab_new_only">신규</string>
+    <string name="diff_tab_full_text">본문</string>
+    <string name="diff_tab_changes">변경</string>
+    <string name="diff_unchanged_title">변경이 감지되지 않았습니다</string>
+    <string name="diff_unchanged_304_desc">내용이 그대로입니다. 데이터 사용 없이 서버 캐시(304)로 확인되었습니다.</string>
+    <string name="diff_unchanged_desc">이전 확인 이후 페이지 내용이 변경되지 않았습니다.</string>
+    <plurals name="plurals_words_count">
+        <item quantity="other">%1$d단어</item>
+    </plurals>
+    <plurals name="plurals_chars_count">
+        <item quantity="other">%1$d자</item>
+    </plurals>
+    <string name="diff_content_empty">이 페이지에서 텍스트를 읽을 수 없습니다. 사이트 설정에서 \"필터\" 섹션을 확인하거나 \"브라우저 모드\"를 켜세요.</string>
+    <string name="toast_text_copied">텍스트가 클립보드에 복사되었습니다</string>
+
+    <!-- Diff Inspector Formatted Metadata -->
+    <string name="diff_summary_changes_format">변경 +%1$d / -%2$d</string>
+    <string name="diff_summary_no_changes">변경 없음</string>
+    <string name="inspector_tab_info">정보</string>
+    <string name="inspector_tab_actions">작업</string>
+    <string name="inspector_event_result">결과</string>
+    <string name="inspector_first_baseline">기준 저장됨</string>
+    <string name="inspector_server_response">응답</string>
+    <string name="inspector_enabled">켜짐</string>
+    <string name="inspector_smart_disabled">꺼짐</string>
+    <string name="inspector_smart_multiplied">%1$s (×%2$d)</string>
+    <string name="inspector_refreshing">확인 중…</string>
+
+    <!-- Trigger Attribution & Smart Filtering -->
+    <string name="tag_keyword">키워드</string>
+    <string name="tag_price">가격</string>
+    <string name="toast_fragment_ignored">조각이 무시 목록에 추가되었습니다</string>
+    <string name="action_do_not_track">무시</string>
+    <string name="dialog_do_not_track_title">이 조각을 무시할까요?</string>
+    <string name="dialog_do_not_track_msg">\"%1$s\" 조각이 무시 목록에 추가됩니다.</string>
+    <string name="dialog_unsaved_shared_title">저장되지 않은 데이터</string>
+    <string name="dialog_unsaved_shared_msg">현재 매개변수를 새 링크로 바꿀까요?</string>
+    <string name="dialog_unsaved_keep">유지</string>
+    <string name="dialog_unsaved_replace">바꾸기</string>
+    <string name="diff_empty_changes_title">기록된 변경 없음</string>
+    <string name="diff_empty_changes_desc">초기 스냅샷이 저장되었습니다. 페이지에서 첫 번째 변경이 발생하면 비교가 표시됩니다.</string>
+    <string name="diff_empty_new_title">새 콘텐츠 없음</string>
+    <string name="diff_empty_new_desc">최근 확인 중에 페이지에 추가된 새 텍스트가 없습니다.</string>
+    <string name="diff_content_empty_title">콘텐츠를 찾을 수 없음</string>
+    <string name="history_empty_title">변경 로그가 비어 있습니다</string>
+    <string name="price_empty_title">아직 가격이 감지되지 않음</string>
+    <string name="price_empty_desc">향후 확인에서 가격이 감지되면 가격 차트와 기록이 자동으로 표시됩니다.</string>
+    <string name="keyword_found_in_text">페이지에서 찾음: \"%1$s\"</string>
+    <string name="keyword_not_found_in_text">페이지에서 찾을 수 없음: \"%1$s\"</string>
+    <string name="price_metric_min">최저</string>
+    <string name="price_metric_max">최고</string>
+    <string name="price_metric_initial">초기</string>
+
+    <string name="action_stay">머무르기</string>
+    <string name="dialog_cancel_add_title">추가를 취소할까요?</string>
+    <string name="dialog_cancel_add_msg">입력한 모든 데이터가 손실됩니다</string>
+    <string name="dialog_cancel_edit_title">수정을 취소할까요?</string>
+    <string name="dialog_cancel_edit_msg">저장되지 않은 모든 변경 사항이 손실됩니다</string>
+
+    <string name="share_records_count">기록: %1$d</string>
+    <string name="share_history_truncated">… [전체 기록은 앱에 저장되어 있습니다]</string>
+    <string name="share_last_checked">마지막 확인: %1$s</string>
+    <string name="share_last_changed">마지막 변경: %1$s</string>
+
+    <string name="settings_telegram_hint_botfather">\@BotFather로 봇 만들기 ↗</string>
+    <string name="settings_telegram_hint_userinfobot">\@userinfobot으로 Chat ID 찾기 ↗</string>
+    <string name="settings_webhook_hint_discord">Discord Webhook 만드는 방법 ↗</string>
+
+    <!-- Site Analytics Strings -->
+    <string name="site_analytics">확인 통계</string>
+    <string name="site_analytics_activity_title">활동</string>
+    <string name="site_analytics_total_short">전체</string>
+    <string name="site_analytics_7d_short">7일</string>
+    <string name="site_analytics_30d_short">30일</string>
+    <string name="site_analytics_status_label">상태</string>
+    <string name="site_analytics_latency_label">응답</string>
+    <string name="site_analytics_size_label">용량</string>
+    <string name="site_analytics_rhythm">업데이트 빈도</string>
+    <string name="site_analytics_tracking_since">추적 기간</string>
+    <string name="site_analytics_today">오늘 (1일차)</string>
+    <string name="site_analytics_check_interval">자동 확인</string>
+    <string name="site_analytics_mode_adaptive">스마트</string>
+    <string name="site_analytics_mode_custom">맞춤 일정</string>
+    <string name="site_analytics_never">아직 데이터 없음</string>
+    <string name="site_analytics_frequency_rare">드문 확인</string>
+    <string name="site_analytics_health_title">연결</string>
+    <string name="share_analytics_title">확인 통계: %1$s</string>
+    <string name="site_analytics_timeline_title">타임라인 및 일정</string>
+    <string name="site_analytics_last_check">마지막 확인</string>
+    <string name="site_analytics_last_change">마지막 변경</string>
+    <string name="site_analytics_cache_label">트래픽 절약</string>
+    <string name="site_analytics_cache_supported">지원됨 (304)</string>
+    <string name="site_analytics_cache_not_supported">지원 안 됨</string>
+
+    <plurals name="plurals_analytics_rhythm_daily">
+        <item quantity="other">~%1$d회 변경 / 일</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_weekly">
+        <item quantity="other">~%1$d회 변경 / 주</item>
+    </plurals>
+    <plurals name="plurals_analytics_rhythm_monthly">
+        <item quantity="other">~%1$d회 변경 / 월</item>
+    </plurals>
+    <plurals name="plurals_analytics_days_count">
+        <item quantity="other">%1$d일 (%2$s)</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">건너뛰기</string>
+    <string name="onboarding_next">다음</string>
+    <string name="onboarding_start">시작하기</string>
+    <string name="onboarding_step1_title">Mutate에 오신 것을 환영합니다</string>
+    <string name="onboarding_step1_subtitle">웹사이트 변경, 가격 및 재고 자동 추적</string>
+    <string name="onboarding_feature_open_title">오픈소스 &amp; 구독 없음</string>
+    <string name="onboarding_feature_open_desc">소스 코드는 GitHub에서 공개되어 있습니다. 광고, 트래커 또는 유료 요금제가 없습니다.</string>
+    <string name="onboarding_feature_pro_title">전문가용 도구</string>
+    <string name="onboarding_feature_pro_desc">사이트 영역 선택, HTTP/SOCKS5 프록시, HTTP 헤더 및 Regex 패턴을 지원합니다.</string>
+    <string name="onboarding_feature_privacy_title" formatted="false">100% 로컬 &amp; 프라이빗</string>
+    <string name="onboarding_feature_privacy_desc">타사 서버 없이 기기에서 직접 요청합니다. AES-256 암호화 백업을 지원합니다.</string>
+    <string name="onboarding_step2_title">시스템 권한</string>
+    <string name="onboarding_step2_subtitle">정시 사이트 자동 확인 및 알림 전달을 위해 필요합니다</string>
+    <string name="onboarding_action_allow">허용</string>
+    <string name="onboarding_status_allowed">허용됨</string>
+    <string name="onboarding_perm_notif_title">알림</string>
+    <string name="onboarding_perm_notif_desc">감지된 업데이트 및 가격 인하에 대한 알림을 표시할 권한입니다.</string>
+    <string name="onboarding_perm_battery_title">제한 없음</string>
+    <string name="onboarding_perm_battery_desc">사이트 자동 확인이 제시간에 이루어지도록 시스템 배터리 절전 없이 앱을 실행합니다.</string>
+    <string name="onboarding_step3_title">추적 준비 완료</string>
+    <string name="onboarding_step3_subtitle">모두 설정되었습니다 — 첫 번째 웹사이트를 추적할 준비가 되었습니다</string>
+    <string name="onboarding_tip_add_title">빠른 추가</string>
+    <string name="onboarding_tip_add_desc">추가 탭에 링크를 붙여넣거나 어떤 브라우저에서든 공유 메뉴로 바로 보낼 수 있습니다.</string>
+    <string name="onboarding_tip_precision_title">정밀 타겟팅</string>
+    <string name="onboarding_tip_precision_desc">페이지에서 특정 블록(가격 또는 재고 등)을 강조하거나 노이즈 요소를 무시하고 맞춤 일정을 설정할 수 있습니다.</string>
+
+    <!-- Section About & Diagnostics -->
+    <string name="section_about">정보</string>
+    <string name="about_version">버전</string>
+    <string name="about_version_desc">현재 릴리스 • GitHub 릴리스 페이지</string>
+    <string name="about_author_manifest_title">개발자의 말</string>
+    <string name="about_author_manifest_sub">이야기, 사명, 그리고 Mutate가 무료인 이유.</string>
+    <string name="about_author_manifest_action">이야기</string>
+    <string name="about_author_manifest_sheet_title">개발자의 말</string>
+    <string name="about_author_manifest_sheet_subtitle">이야기, 사명, 그리고 Mutate가 무료인 이유</string>
+    <string name="about_author_manifest_text">저는 우크라이나 중부에 사는 51세 세르히(Serhii)입니다.\n\n제한이나 인위적인 장벽 없이 웹사이트 변경을 모니터링할 간단한 도구가 필요했습니다. 찾아봐도 마음에 드는 것이 없어 직접 만들기로 했습니다. 아주 미니멀한 것을 만들려다가 푹 빠져버렸고 — 그렇게 Mutate가 태어났습니다. 인공지능의 도움을 받아 개발했습니다. 처음에는 도끼로 거칠게 깎아낸 듯 투박했습니다. 하지만 한 걸음씩 더 매끄럽고 빠르며 믿음직한 앱으로 자랐습니다. 진심으로 애정이 생겼습니다.\n\n제 자신을 위해 만들었고, 이제 여러분과 기쁘게 나눕니다. Mutate는 전적으로 기기에서 실행되며 완전히 오픈소스로 공개되어 있으며, 이는 제게 매우 중요합니다.\n\n구독이나 유료 장벽, 어떠한 상업적 의도도 없이 자유롭게 사용하세요. 그저 좋은 일에 쓰이길 바랍니다!\n\n미사일 공격과 정전 속에서도 기쁘게 나눌 수 있는 이 뜻깊은 도구를 만들 힘과 인내를 주신 주 예수 그리스도의 이름으로 구원자 하나님께 깊이 감사드립니다.\n\n평안이 함께하기를 바랍니다!\n\n체르카시, 2026년 12월</string>
+    <string name="about_how_it_works">작동 원리</string>
+    <string name="guide_privacy_title">개인정보 보호 &amp; 오픈소스</string>
+    <string name="guide_privacy_desc">광고, 트래커 또는 숨겨진 구독이 없습니다. 모든 요청은 타사 서버 없이 기기에서 직접 실행되며, 소스 코드는 GitHub에 완전히 투명하게 공개되어 있습니다.</string>
+    <string name="about_how_it_works_desc">정확한 사이트 추적을 위한 개인정보 보호 원칙과 명확한 팁.</string>
+    <string name="about_how_it_works_sheet_hint">개인정보 보호 및 사이트 추적에 유용한 팁</string>
+    <string name="guide_adaptive_title">스마트 확인</string>
+    <string name="guide_adaptive_desc">사이트에 오랫동안 업데이트가 없으면 배터리를 절약하기 위해 더 드물게(최대 하루 1회) 확인합니다. 업데이트가 나타나면 곧바로 원래 간격으로 돌아옵니다.</string>
+    <string name="guide_selector_title">사이트 영역 선택</string>
+    <string name="guide_selector_desc">가격이나 재고 배지만 중요할 때는 전체 페이지를 감시할 필요가 없습니다. 필터 → 추적 → 사이트에서 선택에서 추가로 하나 이상의 블록을 대기열에 넣고 한 세션에 저장하면 주변 배너를 무시할 수 있습니다.</string>
+    <string name="guide_ignore_title">동적 노이즈 무시</string>
+    <string name="guide_ignore_desc">시계나 카운터(\"5분 전\" 등)에 알림이 울린다면, 신규 탭의 무시 버튼으로 이후 확인에서 해당 조각을 건너뛰거나 필터 → 무시 → 사이트에서 선택에서 여러 노이즈 블록을 한 번에 제외할 수 있습니다.</string>
+    <string name="guide_js_title">동적 사이트 &amp; 브라우저 모드</string>
+    <string name="guide_js_desc">많은 쇼핑몰이 페이지를 연 뒤 가격을 서서히 불러옵니다. 페이지가 비어 있는 것으로 읽힌다면 연결 → 브라우저 모드에서 대기 시간을 3~5초로 늘리면 콘텐츠 로딩을 마치는 데 도움이 됩니다.</string>
+    <string name="guide_triggers_title">가격, 재고 &amp; 조건</string>
+    <string name="guide_triggers_desc">조건 섹션에서는 차트와 함께 가격 인하 알림, 재입고 확인, 지정 키워드 또는 새 다운로드 파일 감지를 설정합니다.</string>
+    <string name="guide_cache_title">트래픽 절약</string>
+    <string name="guide_cache_desc">사이트가 지원할 경우 전체 페이지를 다운로드하는 대신 작은 업데이트 표시만 확인하여 모바일 데이터를 아낍니다.</string>
+    <string name="about_action_overview">개요</string>
+    <string name="about_contact_dev">개발자에게 문의</string>
+    <string name="about_contact_dev_desc">질문, 소감 및 앱 개선 아이디어를 전할 채널입니다.</string>
+    <string name="about_contact_sheet_hint">앱 작성자와 연락할 채널 선택</string>
+    <string name="about_send_report">문제 신고</string>
+    <string name="about_send_report_desc">자동 기기 진단 정보가 포함된 이메일을 개발자에게 보냅니다.</string>
+    <string name="about_privacy_policy">개인정보 처리방침</string>
+    <string name="about_privacy_policy_desc">모든 데이터는 분석이나 추적 없이 오직 기기에만 저장됩니다.</string>
+    <string name="about_report_email_subject">[Mutate Bug Report] v%1$s - %2$s</string>
+    <string name="about_action_contact">문의</string>
+    <string name="about_action_report">신고</string>
+    <string name="about_action_view">보기</string>
+    <string name="about_feedback_email_subject">[Mutate Feedback &amp; 아이디어] v%1$s - %2$s</string>
+    <string name="about_email_prompt_bug_report">안녕하세요! 발생한 문제와 재현 방법을 적어 주세요:\n&gt; \n\n</string>
+    <string name="about_email_prompt_feedback">안녕하세요! Mutate에 대한 의견, 소감 또는 개선 아이디어를 공유해 주세요:\n&gt; \n\n</string>
+    <string name="about_email_section_diagnostics">시스템 진단 (문제를 더 빠르게 해결하는 데 도움이 됩니다):</string>
+    <string name="about_email_section_app_info">앱 정보:</string>
+    <string name="about_email_battery_unrestricted">제한 없음</string>
+    <string name="about_email_battery_optimized">표준 / 최적화됨</string>
+    <!-- Rule Health & Diagnostic Empty States -->
+    <string name="rule_miss_selector_short">선택자를 찾을 수 없음</string>
+    <string name="rule_miss_regex_no_match_short">일치하는 패턴 없음</string>
+    <string name="rule_miss_regex_invalid_short">잘못된 Regex 구문</string>
+    <string name="rule_miss_with_checked">%1$s • %2$s</string>
+    <string name="event_selector_not_found">선택자를 찾을 수 없습니다 — 페이지 구조가 변경되었을 수 있습니다</string>
+    <string name="event_regex_no_match">페이지에서 Regex 패턴과 일치하는 항목을 찾지 못했습니다</string>
+    <string name="event_regex_invalid">Regex 패턴 구문이 올바르지 않습니다</string>
+    <string name="diff_empty_not_checked_title">아직 확인하지 않음</string>
+    <string name="diff_empty_not_checked_desc">위에서 확인을 누르거나 다음 예약된 자동 확인을 기다려 주세요.</string>
+    <string name="diff_empty_offline_title">연결 없음</string>
+    <string name="diff_empty_offline_desc">사이트에 연결할 수 없습니다. 인터넷 연결, DNS 또는 사이트 주소를 확인하고 다시 시도해 주세요.</string>
+    <string name="diff_empty_blocked_title">접근 차단 또는 제한됨</string>
+    <string name="diff_empty_blocked_desc">봇 차단(Cloudflare / CAPTCHA) 또는 요청 제한으로 인해 차단되었습니다. 브라우저 모드 사용, 확인 간격 늘리기 또는 프록시 설정을 시도해 보세요.</string>
+    <string name="diff_empty_http_error_title">로드 오류: %1$s</string>
+    <string name="diff_empty_http_error_desc">서버가 오류를 반환했습니다. 브라우저에서 링크를 확인하거나 나중에 다시 시도해 주세요.</string>
+    <string name="diff_empty_selector_title">선택한 영역을 찾을 수 없음</string>
+    <string name="diff_empty_selector_desc">CSS 선택자가 더 이상 페이지와 일치하지 않습니다. 레이아웃이 변경되었거나 브라우저 모드가 필요할 수 있습니다 — 필터에서 선택자를 업데이트하세요.</string>
+    <string name="diff_empty_regex_title">일치하는 패턴 없음</string>
+    <string name="diff_empty_regex_desc">Regex 패턴이 페이지의 텍스트와 일치하지 않았습니다. 필터에서 패턴을 수정하거나 브라우저 모드를 활성화하세요.</string>
+    <string name="extraction_full_page_empty">페이지에서 읽을 수 있는 텍스트를 찾지 못했습니다 — 브라우저 모드(대기 3–5초) 또는 필터를 확인해 보세요</string>
+    <string name="site_analytics_24h_short">24시간</string>
+    <string name="site_analytics_collecting">데이터가 아직 부족함</string>
+</resources>

@@ -1,0 +1,5 @@
+Rilis perdana Mutate!
+• Pantau penurunan harga (grafik & CSV), stok, teks, kata kunci, angka, daftar, dan file baru
+• Pemilih visual langsung di situs (Pilih & Jelajah) + mode Browser (JS)
+• Pemeriksaan Cerdas, jadwal khusus, mode tidur, dan penghemat kuota ETag/304
+• Proxy HTTP/SOCKS5, Telegram, Webhook, Wayback Machine, biometrik, dan cadangan AES-256

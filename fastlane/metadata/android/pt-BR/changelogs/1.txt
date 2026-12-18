@@ -1,0 +1,5 @@
+Primeiro lançamento do Mutate!
+• Acompanhe preços (gráfico e CSV), estoque, textos, palavras, números, listas e novos arquivos
+• Seletor visual na página (Selecionar e Navegar) + modo Navegador (JS)
+• Verificação inteligente, agenda por site, modo soneca e economia ETag/304
+• Proxies HTTP/SOCKS5, Telegram, Webhooks, Wayback Machine, biometria e backups AES-256

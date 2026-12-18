@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PageMonitor" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#121316</item>
+        <item name="android:colorBackground">#22252B</item>
+        <item name="android:colorBackgroundFloating">@color/action_mode_bg</item>
+        <item name="android:actionModeBackground">@color/action_mode_bg</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+    </style>
+</resources>

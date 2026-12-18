@@ -1,0 +1,5 @@
+Prima versione di Mutate!
+• Monitora prezzi (con grafico e CSV), disponibilità, testi, parole, numeri, liste e nuovi file
+• Selettore visivo sulla pagina (Seleziona e Naviga) + modalità Browser (JS)
+• Controllo smart, orari dedicati, modalità sonno e risparmio dati ETag/304
+• Proxy HTTP/SOCKS5, Telegram, Webhook, Wayback Machine, biometria e backup AES-256

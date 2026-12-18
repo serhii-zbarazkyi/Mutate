@@ -1,0 +1,20 @@
+Smetti di ricaricare manualmente le stesse schede ogni ora. Mutate controlla in silenzio le pagine che ti interessano dal tuo telefono e ti avvisa appena cambia qualcosa di importante.
+
+Utile ogni giorno:
+• Offerte e acquisti — cogli al volo i cali di prezzo e scopri subito quando un articolo torna disponibile.
+• Annunci, lavoro e biglietti — ricevi un avviso quando compaiono nuovi elementi in una lista o parole chiave.
+• Rilasci e file — ottieni una notifica appena vengono pubblicati nuovi download, firmware o testi aggiornati.
+• Valori e stato online — controlla soglie numeriche o il momento in cui un sito torna raggiungibile.
+
+Privata, gratuita e open source:
+Mutate lavora direttamente sul tuo dispositivo — senza account, pubblicità, tracciamenti, abbonamenti o server dello sviluppatore. Le richieste partono dal tuo telefono verso i siti scelti (Telegram, Webhook e Wayback Machine restano disattivati finché non li abiliti tu).
+
+Precisione avanzata quando serve:
+• Selettore visivo — tocca il prezzo o il blocco esatto nel browser integrato (modalità Seleziona e Naviga).
+• Filtro antirumore — escludi banner, contatori o frasi dinamiche ed estrai valori esatti con Regex.
+• Pagine dinamiche — la modalità Browser (JS) con attesa regolabile gestisce prezzi caricati in ritardo.
+• Cronologia e grafici prezzi — grafici sparkline automatici, min/max/iniziale ed esportazione CSV.
+• Attenta a batteria e dati — Controllo Smart adattivo, orari per singolo sito, modalità Sonno, solo Wi-Fi e cache HTTP ETag / 304.
+• Rete avanzata — versione desktop, header HTTP/cookie personalizzati e proxy HTTP/SOCKS5 per sito.
+• Sicurezza e backup — blocco biometrico con protezione schermo, Android Keystore (AES-256-GCM) e backup cifrati AES-256.
+• Interfaccia moderna — Material 3 Expressive, temi Chiaro, Scuro e OLED puro, layout per tablet e widget.
