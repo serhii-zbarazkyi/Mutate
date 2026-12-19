@@ -230,7 +230,8 @@ fun SiteDetailTopControls(
                 isActive = page.isActive,
                 containerSize = faviconSize,
                 iconSize = faviconIconSize,
-                shape = MutateShapes.small
+                shape = MutateShapes.small,
+                allowNetworkFetch = page.proxyType == 0 || page.proxyHost.isBlank()
             )
 
             Spacer(modifier = Modifier.width(if (compactHeader) 12.dp else 14.dp))

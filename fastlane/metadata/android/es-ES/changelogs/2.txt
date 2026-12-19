@@ -1,0 +1,5 @@
+Novedades en v2026.12.19:
+• Carga directa de favicons desde cada sitio web (sin peticiones a Google, mayor privacidad en F-Droid)
+• Mejor detección de precios y lectura de páginas dinámicas JS/SPA
+• Avisos claros si un selector CSS o Regex deja de coincidir, sin conexión o con bloqueos
+• Estadísticas 24h/7d/30d más precisas, tarjetas de historial más fluidas y activación automática de ajustes

@@ -5,6 +5,7 @@ import android.util.Log
 import com.serhiizbarazkyi.mutate.data.NetworkClient
 import com.serhiizbarazkyi.mutate.data.NetworkError
 import com.serhiizbarazkyi.mutate.util.ContentFilterDictionary
+import com.serhiizbarazkyi.mutate.util.FaviconStore
 import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
 import com.serhiizbarazkyi.mutate.util.generateDiff
 import kotlinx.coroutines.CancellationException
@@ -35,7 +36,8 @@ sealed class FetchResult {
         val pageTitle: String? = null,
         val regexMatched: Boolean? = null,
         val regexInvalid: Boolean = false,
-        val selectorMatched: Boolean? = null
+        val selectorMatched: Boolean? = null,
+        val faviconUrl: String? = null
     ) : FetchResult()
 
     data class NotModified(
@@ -355,7 +357,8 @@ object WebPageContentFetcher {
                         pageTitle = rendered.pageTitle ?: lastSuccessResult?.pageTitle,
                         regexMatched = regexResult.matched,
                         regexInvalid = regexResult.isInvalidPattern,
-                        selectorMatched = true
+                        selectorMatched = true,
+                        faviconUrl = rendered.faviconUrl ?: lastSuccessResult?.faviconUrl
                     )
                 }
             } catch (e: Exception) {
@@ -1070,6 +1073,7 @@ object WebPageContentFetcher {
                 val doc: Document = parseDocumentFromBytes(rawBytes, httpResult.headerCharset, finalRedirectedUrl)
                 val pageTitle = doc.title().trim().takeIf { it.isNotBlank() }
                     ?: doc.select("h1").first()?.text()?.trim()?.takeIf { it.isNotBlank() }
+                val faviconUrl = FaviconStore.extractFaviconUrlFromDocument(doc, finalRedirectedUrl)
 
                 // SAMSUNG DOCS AUTO-RESOLVER (locale-independent to avoid false diffs on UI language changes)
                 if (page.url.contains("doc.samsungmobile.com", ignoreCase = true)) {
@@ -1116,7 +1120,8 @@ object WebPageContentFetcher {
                                                 finalUrl = finalRedirectedUrl,
                                                 pageTitle = resolvedTitle ?: pageTitle,
                                                 regexMatched = regexResult.matched,
-                                                regexInvalid = regexResult.isInvalidPattern
+                                                regexInvalid = regexResult.isInvalidPattern,
+                                                faviconUrl = faviconUrl
                                             )
                                         }
                                     }
@@ -1143,7 +1148,8 @@ object WebPageContentFetcher {
                             finalUrl = finalRedirectedUrl,
                             pageTitle = pageTitle,
                             regexMatched = regexResult.matched,
-                            regexInvalid = regexResult.isInvalidPattern
+                            regexInvalid = regexResult.isInvalidPattern,
+                            faviconUrl = faviconUrl
                         )
                     }
                 }
@@ -1161,7 +1167,8 @@ object WebPageContentFetcher {
                     pageTitle = extracted.pageTitle,
                     regexMatched = regexResult.matched,
                     regexInvalid = regexResult.isInvalidPattern,
-                    selectorMatched = extracted.selectorMatched
+                    selectorMatched = extracted.selectorMatched,
+                    faviconUrl = extracted.faviconUrl ?: faviconUrl
                 )
             }
         }
@@ -1170,7 +1177,8 @@ object WebPageContentFetcher {
     internal data class ExtractedHtmlContent(
         val content: String,
         val pageTitle: String?,
-        val selectorMatched: Boolean
+        val selectorMatched: Boolean,
+        val faviconUrl: String? = null
     )
 
     internal fun extractContentFromHtml(
@@ -1190,6 +1198,10 @@ object WebPageContentFetcher {
         pageTitle: String?
     ): ExtractedHtmlContent {
         val activeTriggers = page.getActiveTriggerTypes().ifEmpty { setOf(page.triggerType) }
+        val faviconUrl = FaviconStore.extractFaviconUrlFromDocument(
+            doc,
+            doc.location().ifBlank { page.url }
+        )
 
         doc.select("script, style, noscript, iframe").remove()
 
@@ -1219,7 +1231,8 @@ object WebPageContentFetcher {
             return ExtractedHtmlContent(
                 content = detectedFiles.joinToString("\n"),
                 pageTitle = pageTitle,
-                selectorMatched = areaMatched
+                selectorMatched = areaMatched,
+                faviconUrl = faviconUrl
             )
         }
 
@@ -1329,7 +1342,8 @@ object WebPageContentFetcher {
         return ExtractedHtmlContent(
             content = sanitizeText(rawResult, page.ignoreSelector),
             pageTitle = pageTitle,
-            selectorMatched = selectorMatched
+            selectorMatched = selectorMatched,
+            faviconUrl = faviconUrl
         )
     }
 

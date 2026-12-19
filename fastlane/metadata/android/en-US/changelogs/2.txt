@@ -1,0 +1,5 @@
+What's new in v2026.12.19:
+• Direct favicon loading straight from monitored websites (removed Google favicon requests for full F-Droid privacy)
+• Improved price detection and dynamic JS/SPA page parsing
+• Clear alerts and hints when CSS selectors or Regex stop matching, offline, or blocked
+• Smarter 24h/7d/30d activity stats, smoother history cards, and auto-enabling setting toggles

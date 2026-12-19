@@ -1,0 +1,5 @@
+Nouveautés de la v2026.12.19 :
+• Chargement direct des favicons depuis les sites suivis (suppression des requêtes Google pour F-Droid)
+• Détection des prix et lecture des pages dynamiques JS/SPA améliorées
+• Alertes claires lorsqu'un sélecteur CSS ou Regex ne correspond plus, hors ligne ou bloqué
+• Statistiques 24h/7j/30j plus justes, cartes d'historique plus fluides et activation auto des options

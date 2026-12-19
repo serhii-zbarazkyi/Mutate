@@ -1,0 +1,5 @@
+Neu in v2026.12.19:
+• Direktes Laden von Favicons von überwachten Websites (keine Google-Anfragen mehr für F-Droid-Datenschutz)
+• Verbesserte Preiserkennung und zuverlässigeres Auslesen dynamischer JS/SPA-Seiten
+• Klare Hinweise bei geänderten CSS-Selektoren/Regex, Offline-Zustand oder Blockierungen
+• Präzisere 24h/7T/30T-Statistik, flüssigere Verlaufskarten und automatisches Aktivieren geänderter Schalter

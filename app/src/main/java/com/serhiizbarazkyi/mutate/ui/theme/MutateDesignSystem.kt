@@ -167,6 +167,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -257,6 +258,8 @@ import coil.request.CachePolicy
 import coil.request.ImageRequest
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.SiteColorTag
+import com.serhiizbarazkyi.mutate.util.FaviconStore
+import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
 import com.serhiizbarazkyi.mutate.util.getDomain
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -4680,7 +4683,8 @@ fun MutateFavicon(
     containerSize: Dp = 36.dp,
     iconSize: Dp = 20.dp,
     shape: Shape = MutateShapes.extraSmall,
-    isActive: Boolean = true
+    isActive: Boolean = true,
+    allowNetworkFetch: Boolean = true
 ) {
     val domain = remember(url) { getDomain(url) }
     val letter = remember(name, domain) {
@@ -4701,25 +4705,37 @@ fun MutateFavicon(
     val context = LocalContext.current
     val density = LocalDensity.current
     val iconSizePx = remember(iconSize, density) { with(density) { iconSize.roundToPx() } }
-    val isLocalHost = remember(url, domain) {
-        com.serhiizbarazkyi.mutate.util.LocalNetworkHelper.isLocalNetworkHost(url) ||
-                domain.equals("localhost", ignoreCase = true) ||
-                domain.startsWith("127.") ||
-                domain == "::1"
+    val faviconUrls by FaviconStore.observeUrls(context).collectAsState()
+    val originKey = remember(url) { FaviconStore.normalizeOrigin(url) }
+    val storedIconUrl = originKey?.let { faviconUrls[it] }
+
+    val iconUrl = remember(url, storedIconUrl, context) {
+        val candidate = storedIconUrl ?: FaviconStore.buildDefaultFaviconUrl(url)
+        when {
+            candidate == null -> null
+            !FaviconStore.isSupportedFaviconUrl(candidate) -> null
+            !FaviconStore.isSafeIconTarget(pageUrl = url, iconUrl = candidate) -> null
+            LocalNetworkHelper.isBlockedByLocalNetworkPermission(context, url) -> null
+            LocalNetworkHelper.isBlockedByLocalNetworkPermission(context, candidate) -> null
+            FaviconStore.isTemporarilyFailed(candidate) -> null
+            else -> candidate
+        }
     }
-    val imageRequest = remember(domain, context, iconSizePx, isLocalHost) {
-        if (isLocalHost) {
-            null
-        } else {
+
+    val imageRequest = remember(iconUrl, context, iconSizePx, allowNetworkFetch) {
+        iconUrl?.let { targetUrl ->
             ImageRequest.Builder(context)
-                .data("https://www.google.com/s2/favicons?sz=64&domain=$domain")
+                .data(targetUrl)
                 .size(iconSizePx)
                 .memoryCachePolicy(CachePolicy.ENABLED)
                 .diskCachePolicy(CachePolicy.ENABLED)
+                .networkCachePolicy(
+                    if (allowNetworkFetch) CachePolicy.ENABLED else CachePolicy.DISABLED
+                )
                 .build()
         }
     }
-    var isFaviconLoaded by remember(domain, isLocalHost) { mutableStateOf(false) }
+    var isFaviconLoaded by remember(iconUrl) { mutableStateOf(false) }
 
     Surface(
         shape = shape,
@@ -4737,7 +4753,7 @@ fun MutateFavicon(
                 )
             }
 
-            if (imageRequest != null) {
+            if (imageRequest != null && iconUrl != null) {
                 AsyncImage(
                     model = imageRequest,
                     contentDescription = null,
@@ -4745,7 +4761,10 @@ fun MutateFavicon(
                     colorFilter = if (isActive) null else GrayscaleColorFilter,
                     onLoading = { isFaviconLoaded = false },
                     onSuccess = { isFaviconLoaded = true },
-                    onError = { isFaviconLoaded = false },
+                    onError = { state ->
+                        isFaviconLoaded = false
+                        FaviconStore.markFailed(iconUrl, state.result.throwable)
+                    },
                     modifier = Modifier
                         .size(iconSize)
                         .clip(shape)
@@ -4764,7 +4783,8 @@ fun MutateBadgedFavicon(
     name: String = "",
     containerSize: Dp = 36.dp,
     iconSize: Dp = 20.dp,
-    shape: Shape = MutateShapes.extraSmall
+    shape: Shape = MutateShapes.extraSmall,
+    allowNetworkFetch: Boolean = true
 ) {
     val tagColor = remember(colorTag) { SiteColorTag.fromId(colorTag).color }
     val dotSize = if (containerSize >= 44.dp) 11.dp else 10.dp
@@ -4780,7 +4800,8 @@ fun MutateBadgedFavicon(
             containerSize = containerSize,
             iconSize = iconSize,
             shape = shape,
-            isActive = isActive
+            isActive = isActive,
+            allowNetworkFetch = allowNetworkFetch
         )
 
         if (colorTag != 0) {

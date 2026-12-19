@@ -7,6 +7,7 @@ import androidx.room.withTransaction
 import com.serhiizbarazkyi.mutate.data.UserPreferences
 import com.serhiizbarazkyi.mutate.data.UserPreferencesRepository
 import com.serhiizbarazkyi.mutate.util.ExternalAlertDispatcher
+import com.serhiizbarazkyi.mutate.util.FaviconStore
 import com.serhiizbarazkyi.mutate.util.PageCheckLocks
 import com.serhiizbarazkyi.mutate.util.WaybackArchiver
 import com.serhiizbarazkyi.mutate.util.WaybackArchiverWorker
@@ -186,6 +187,14 @@ class PageChecker(
                     fetchResult.content
                 }
                 val resolvedUrl = resolveUpdatedUrl(page.url, fetchResult.finalUrl)
+                if (!fetchResult.faviconUrl.isNullOrBlank()) {
+                    FaviconStore.saveFaviconUrl(
+                        context = context,
+                        pageUrl = page.url,
+                        iconUrl = fetchResult.faviconUrl,
+                        finalPageUrl = fetchResult.finalUrl
+                    )
+                }
 
                 val activeTriggers = page.getActiveTriggerTypes()
                 val isPageBecameAvailable = (TriggerType.PAGE_AVAILABLE in activeTriggers || page.triggerType == TriggerType.PAGE_AVAILABLE) &&

@@ -118,7 +118,8 @@ fun SiteOptionsBottomSheet(
                     isActive = page.isActive,
                     containerSize = 44.dp,
                     iconSize = 26.dp,
-                    shape = MutateShapes.small
+                    shape = MutateShapes.small,
+                    allowNetworkFetch = page.proxyType == 0 || page.proxyHost.isBlank()
                 )
 
                 Spacer(modifier = Modifier.width(16.dp))

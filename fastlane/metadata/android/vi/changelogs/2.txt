@@ -1,0 +1,5 @@
+Điểm mới ở v2026.12.19:
+• Tải trực tiếp favicon từ trang web đang theo dõi (bỏ yêu cầu tới Google để tối ưu quyền riêng tư F-Droid)
+• Cải thiện nhận diện giá và đọc nội dung trang động JS/SPA
+• Cảnh báo và gợi ý rõ ràng khi bộ chọn CSS hoặc Regex không còn khớp, mất mạng hoặc bị chặn
+• Thống kê 24g/7n/30n chính xác hơn, thẻ lịch sử mượt hơn và tự động bật công tắc khi sửa tùy chọn

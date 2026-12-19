@@ -7,6 +7,5 @@
     <domain-config cleartextTrafficPermitted="false">
         <domain includeSubdomains="true">api.telegram.org</domain>
         <domain includeSubdomains="true">web.archive.org</domain>
-        <domain includeSubdomains="false">www.google.com</domain>
     </domain-config>
 </network-security-config>

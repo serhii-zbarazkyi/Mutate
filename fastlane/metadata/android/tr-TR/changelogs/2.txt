@@ -1,0 +1,5 @@
+v2026.12.19 yenilikleri:
+• İzlenen sitelerden doğrudan favicon yükleme (F-Droid gizliliği için Google istekleri kaldırıldı)
+• Gelişmiş fiyat algılama ve dinamik JS/SPA sayfa okuma
+• CSS seçici veya Regex artık eşleşmediğinde, çevrimdışı veya engellendiğinde net uyarılar ve ipuçları
+• Daha doğru 24s/7g/30g istatistikleri, daha akıcı geçmiş kartları ve ayar değiştiğinde otomatik etkinleştirme

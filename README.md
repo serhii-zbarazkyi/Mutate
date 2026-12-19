@@ -83,7 +83,7 @@
 
 ## Privacy
 
-Mutate runs directly on your device with zero analytics, tracking, or proprietary backend servers (optional user-configured integrations and domain favicon lookups are documented in [PRIVACY.md](PRIVACY.md)). See [PRIVACY.md](PRIVACY.md) for full details.
+Mutate runs directly on your device with zero analytics, tracking, or proprietary backend servers (optional user-configured integrations and direct favicon loading are documented in [PRIVACY.md](PRIVACY.md)). See [PRIVACY.md](PRIVACY.md) for full details.
 
 ## Support
 

@@ -1,0 +1,5 @@
+Yang baru di v2026.12.19:
+• Muat favicon langsung dari situs yang dipantau (tanpa permintaan ke Google untuk privasi penuh F-Droid)
+• Deteksi harga dan pembacaan halaman dinamis JS/SPA lebih akurat
+• Peringatan jelas saat selektor CSS atau Regex tidak cocok lagi, offline, atau diblokir
+• Statistik aktivitas 24j/7h/30h lebih tepat, animasi riwayat lebih halus, dan sakelar aktif otomatis

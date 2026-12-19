@@ -34,7 +34,8 @@ import kotlin.time.Duration.Companion.milliseconds
 
 data class WebViewFetchResult(
     val content: String,
-    val pageTitle: String? = null
+    val pageTitle: String? = null,
+    val faviconUrl: String? = null
 )
 
 object WebViewContentFetcher {
@@ -82,7 +83,8 @@ object WebViewContentFetcher {
         if (extracted != null && extracted.selectorMatched && extracted.content.isNotBlank()) {
             return WebViewFetchResult(
                 content = extracted.content,
-                pageTitle = extracted.pageTitle ?: rawPayload.pageTitle
+                pageTitle = extracted.pageTitle ?: rawPayload.pageTitle,
+                faviconUrl = extracted.faviconUrl
             )
         }
         val canUseLiveTextFallback = page.cssSelector.isBlank() &&
@@ -93,7 +95,8 @@ object WebViewContentFetcher {
         if (canUseLiveTextFallback) {
             return WebViewFetchResult(
                 content = rawPayload.text,
-                pageTitle = extracted?.pageTitle ?: rawPayload.pageTitle
+                pageTitle = extracted?.pageTitle ?: rawPayload.pageTitle,
+                faviconUrl = extracted?.faviconUrl
             )
         }
         return null

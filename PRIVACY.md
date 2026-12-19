@@ -4,7 +4,7 @@
 
 Mutate is a free, open-source Android application designed for local-first web page monitoring. Your privacy is a core design principle of the app.
 
-> **In short:** Mutate runs entirely on your device with **no ads, no analytics, no telemetry, and no developer servers**. Your monitored pages, history, and settings stay local (with sensitive credentials encrypted via Android Keystore). Network requests go directly from your device only to the websites you track and domain-only favicon lookups, while Telegram, Webhooks, and Wayback Machine archiving remain disabled unless you turn them on.
+> **In short:** Mutate runs entirely on your device with **no ads, no analytics, no telemetry, and no developer servers**. Your monitored pages, history, and settings stay local (with sensitive credentials encrypted via Android Keystore). Network requests go directly from your device only to the websites you track (including their favicons), while Telegram, Webhooks, and Wayback Machine archiving remain disabled unless you turn them on.
 
 ## 1. Telemetry and Developer Data Collection
 - Mutate does **not** collect, store, or sell any telemetry or personal data to the developer or any analytics provider.
@@ -21,7 +21,7 @@ Mutate is a free, open-source Android application designed for local-first web p
 ## 3. Direct Network Requests and Optional User-Configured Integrations
 Because Mutate runs directly on your device without a proprietary backend server, certain network communications are initiated directly from your device to third-party endpoints:
 - **Monitored Websites:** Requests are sent directly from your device (or through an HTTP/SOCKS5 proxy configured by you) to the URLs you choose to monitor.
-- **Website Favicons:** To display site icons in your list, Mutate requests favicons from `https://www.google.com/s2/favicons` using only the site's domain name (without cookies; local network/LAN hostnames are excluded).
+- **Website Favicons:** To display site icons in your list, Mutate fetches favicons directly from the monitored website (using the icon URL declared in its HTML or `/favicon.ico`, without cookies). Icons are cached locally on your device. Local network favicon lookups respect the Android `ACCESS_LOCAL_NETWORK` permission, and direct favicon network fetches are skipped for sites configured with a proxy.
 - **Telegram Alerts (Optional):** Only if you explicitly enable Telegram notifications and provide your own Bot Token and Chat ID, Mutate transmits the site name, monitored URL, and extracted change summary directly to `https://api.telegram.org`.
 - **Webhooks (Optional):** Only if you explicitly enable and configure a Webhook URL, Mutate posts the site name, monitored URL, and extracted change summary directly to that endpoint.
 - **Internet Archive / Wayback Machine (Optional):** Only if you explicitly enable auto-archiving for a site or tap an archive link, Mutate interacts with `https://web.archive.org`. Local network, credentialed, and tokenized URLs are automatically excluded from auto-archiving.

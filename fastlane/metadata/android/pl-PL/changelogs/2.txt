@@ -1,0 +1,5 @@
+Nowości w v2026.12.19:
+• Bezpośrednie pobieranie ikon favicon z witryn (usunięto zapytania do Google dla prywatności F-Droid)
+• Lepsze wykrywanie cen i odczyt dynamicznych stron JS/SPA
+• Czytelne alerty i podpowiedzi, gdy selektor CSS lub Regex przestanie pasować, przy braku sieci lub blokadzie
+• Dokładniejsze statystyki 24h/7d/30d, płynniejsze karty historii i automatyczne włączanie zmienionych opcji
