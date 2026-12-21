@@ -390,9 +390,27 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun ignoreFragmentForPage(webPage: WebPage, newIgnoreSelector: String) {
+    fun addIgnoredFragment(webPage: WebPage, textToIgnore: String) {
+        val newPhrases = textToIgnore.lines()
+            .map { it.trim().take(400) }
+            .filter { it.length >= 2 }
+            .map { WebPageContentFetcher.formatTextIgnoreRule(it) }
+        val existingNormalized = webPage.ignoreSelector.lines()
+            .map { WebPageContentFetcher.stripTextIgnorePrefix(it) }
+            .filter { it.isNotBlank() }
+            .toSet()
+        val toAdd = newPhrases.filter {
+            WebPageContentFetcher.stripTextIgnorePrefix(it) !in existingNormalized
+        }
+        if (toAdd.isEmpty()) return
+
+        val updatedIgnore = if (webPage.ignoreSelector.isBlank()) {
+            toAdd.joinToString("\n")
+        } else {
+            "${webPage.ignoreSelector.trim()}\n${toAdd.joinToString("\n")}"
+        }
         viewModelScope.launch {
-            repository.updatePageIgnoreSelector(webPage.id, newIgnoreSelector)
+            repository.updatePageIgnoreSelector(webPage.id, updatedIgnore)
         }
     }
 

@@ -1072,21 +1072,30 @@ fun SettingsScreenContent(
         val focusRequester = remember { FocusRequester() }
 
         fun saveAndDismiss() {
+            val intervalChanged = selectedInterval != userPreferences.autoBackupIntervalDays
             if (isPasswordProtected && userPreferences.autoBackupPasswordDecryptionFailed && autoBackupPassword.isBlank()) {
-                onUpdateAutoBackupInterval(selectedInterval)
+                if (intervalChanged) {
+                    onUpdateAutoBackupInterval(selectedInterval)
+                }
                 showBackupIntervalBottomSheet = false
                 return
             }
             val hasValidPassword = isPasswordProtected && autoBackupPassword.trim().isNotBlank()
             val effectiveProtected = isPasswordProtected && hasValidPassword
             val effectivePassword = if (effectiveProtected) autoBackupPassword.trim() else ""
+            val securityChanged = effectiveProtected != userPreferences.autoBackupPasswordProtected ||
+                    effectivePassword != userPreferences.autoBackupPassword
             val passwordConfigured = effectiveProtected && (
                     !userPreferences.autoBackupPasswordProtected ||
                             effectivePassword != userPreferences.autoBackupPassword
                     )
 
-            onUpdateAutoBackupInterval(selectedInterval)
-            onUpdateAutoBackupSecurity(effectiveProtected, effectivePassword)
+            if (intervalChanged) {
+                onUpdateAutoBackupInterval(selectedInterval)
+            }
+            if (securityChanged) {
+                onUpdateAutoBackupSecurity(effectiveProtected, effectivePassword)
+            }
             if (passwordConfigured) {
                 onUpdateAutoBackupEnabled(true)
             }
@@ -1332,13 +1341,20 @@ fun SettingsScreenContent(
                 showTelegramBottomSheet = false
                 return
             }
-            val changed = finalToken != userPreferences.telegramBotToken ||
-                    finalChatId != userPreferences.telegramChatId
-            onUpdateTelegramBotToken(finalToken)
-            onUpdateTelegramChatId(finalChatId)
+            val tokenChanged = finalToken != userPreferences.telegramBotToken
+            val chatIdChanged = finalChatId != userPreferences.telegramChatId
+            val changed = tokenChanged || chatIdChanged
+            if (tokenChanged) {
+                onUpdateTelegramBotToken(finalToken)
+            }
+            if (chatIdChanged) {
+                onUpdateTelegramChatId(finalChatId)
+            }
 
             if (!finalToken.contains(":") || finalChatId.isBlank()) {
-                onUpdateTelegramEnabled(false)
+                if (userPreferences.telegramEnabled) {
+                    onUpdateTelegramEnabled(false)
+                }
             } else if (changed) {
                 onUpdateTelegramEnabled(true)
             }
@@ -1397,10 +1413,14 @@ fun SettingsScreenContent(
                 return
             }
             val changed = finalUrl != userPreferences.webhookUrl
-            onUpdateWebhookUrl(finalUrl)
+            if (changed) {
+                onUpdateWebhookUrl(finalUrl)
+            }
 
             if (!isValidWebhookHttpUrl(finalUrl)) {
-                onUpdateWebhookEnabled(false)
+                if (userPreferences.webhookEnabled) {
+                    onUpdateWebhookEnabled(false)
+                }
             } else if (changed) {
                 onUpdateWebhookEnabled(true)
             }
@@ -1461,8 +1481,12 @@ fun SettingsScreenContent(
             }
             val effectiveProtected = isPasswordProtected && exportPassword.trim().isNotBlank()
             val effectivePassword = if (effectiveProtected) exportPassword.trim() else ""
+            val securityChanged = effectiveProtected != userPreferences.exportPasswordProtected ||
+                    effectivePassword != userPreferences.exportPassword
 
-            onUpdateExportSecurity(effectiveProtected, effectivePassword)
+            if (securityChanged) {
+                onUpdateExportSecurity(effectiveProtected, effectivePassword)
+            }
             showExportConfigSheet = false
         }
 
@@ -1612,12 +1636,17 @@ fun SettingsScreenContent(
 
                         Button(
                             onClick = {
-                                if (isPasswordProtected && exportPassword.trim().isBlank()) {
+                                val trimmedPassword = if (isPasswordProtected) exportPassword.trim() else ""
+                                if (isPasswordProtected && trimmedPassword.isBlank()) {
                                     exportPasswordError = true
                                     return@Button
                                 }
-                                onUpdateExportSecurity(isPasswordProtected, exportPassword.trim())
-                                val pass = if (isPasswordProtected) exportPassword.trim() else null
+                                val securityChanged = isPasswordProtected != userPreferences.exportPasswordProtected ||
+                                        trimmedPassword != userPreferences.exportPassword
+                                if (securityChanged) {
+                                    onUpdateExportSecurity(isPasswordProtected, trimmedPassword)
+                                }
+                                val pass = if (isPasswordProtected) trimmedPassword else null
                                 onExportToDocuments(pass)
                                 showExportConfigSheet = false
                             },

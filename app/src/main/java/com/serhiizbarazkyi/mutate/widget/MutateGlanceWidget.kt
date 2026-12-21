@@ -85,6 +85,7 @@ import com.serhiizbarazkyi.mutate.util.PageStatusTone
 import com.serhiizbarazkyi.mutate.util.buildPageStatusDisplay
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
@@ -385,6 +386,7 @@ class MutateGlanceWidget : GlanceAppWidget() {
         const val EXTRA_WIDGET_OPEN_SITES = "extra_widget_open_sites"
         private val FORCE_UPDATE_TICK_KEY = longPreferencesKey("force_update_tick")
         private val wallpaperListenerRegistered = AtomicBoolean(false)
+        private val widgetScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
         fun ensureWallpaperListener(context: Context) {
             if (wallpaperListenerRegistered.compareAndSet(false, true)) {
@@ -429,7 +431,7 @@ class MutateGlanceWidget : GlanceAppWidget() {
                                 val next = isUnmeteredWifiConnected(appContext)
                                 val prev = lastUnmetered.getAndSet(next)
                                 if (prev != next) {
-                                    CoroutineScope(Dispatchers.IO).launch {
+                                    widgetScope.launch {
                                         val prefs = UserPreferencesRepository(appContext).userPreferencesFlow.first()
                                         if (prefs.masterMonitoringEnabled &&
                                             prefs.onlyWifiEnabled &&
@@ -489,7 +491,7 @@ class MutateGlanceWidget : GlanceAppWidget() {
         }
 
         fun updateAllWidgets(context: Context) {
-            CoroutineScope(Dispatchers.IO).launch {
+            widgetScope.launch {
                 updateAllWidgetsSuspend(context)
             }
         }

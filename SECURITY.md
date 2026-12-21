@@ -16,7 +16,7 @@ If you discover a security vulnerability in **Mutate**, please **do not** open a
 Instead, report it privately using one of the following methods:
 
 1. **GitHub Private Vulnerability Reporting** (preferred): Go to the **Security** tab of this repository and click **Report a vulnerability**.
-2. **Email**: Send details to `mutate.app.dev@gmail.com`.
+2. **Email**: Send details to `mutate.app.support@gmail.com`.
 
 Please include a clear description of the issue, steps to reproduce it, and (if possible) the app version and Android version.
 

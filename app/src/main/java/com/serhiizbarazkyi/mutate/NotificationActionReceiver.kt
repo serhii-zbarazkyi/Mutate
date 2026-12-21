@@ -27,6 +27,7 @@ class NotificationActionReceiver : BroadcastReceiver() {
                         val appContext = context.applicationContext
                         val dao = AppDatabase.getDatabase(appContext).webPageDao()
                         dao.markPageAsRead(pageId)
+                        PageChecker.markRuleWarningRead(appContext, pageId)
 
                         // Dismiss both change and error notifications for this page
                         NotificationHelper(context).cancelAllNotificationsForPage(pageId)

@@ -1252,25 +1252,7 @@ fun WebPageTrackerScreen(
                                         onEdit = { page -> state.pageToEditId = page.id },
                                         onDelete = { page -> state.pageToDeleteId = page.id },
                                         onIgnoreFragment = { target, textToIgnore ->
-                                            val newPhrases = textToIgnore.lines()
-                                                .map { it.trim().take(400) }
-                                                .filter { it.length >= 2 }
-                                                .map { com.serhiizbarazkyi.mutate.WebPageContentFetcher.formatTextIgnoreRule(it) }
-                                            val existingNormalized = target.ignoreSelector.lines()
-                                                .map { com.serhiizbarazkyi.mutate.WebPageContentFetcher.stripTextIgnorePrefix(it) }
-                                                .filter { it.isNotBlank() }
-                                                .toSet()
-                                            val toAdd = newPhrases.filter {
-                                                com.serhiizbarazkyi.mutate.WebPageContentFetcher.stripTextIgnorePrefix(it) !in existingNormalized
-                                            }
-                                            val updatedIgnore = if (toAdd.isEmpty()) {
-                                                target.ignoreSelector
-                                            } else if (target.ignoreSelector.isBlank()) {
-                                                toAdd.joinToString("\n")
-                                            } else {
-                                                "${target.ignoreSelector.trim()}\n${toAdd.joinToString("\n")}"
-                                            }
-                                            viewModel.ignoreFragmentForPage(target, updatedIgnore)
+                                            viewModel.addIgnoredFragment(target, textToIgnore)
                                             mutateSnackbarState.showMessage(fragmentIgnoredMsg)
                                         },
                                         modifier = Modifier.weight(0.55f)
@@ -1428,25 +1410,7 @@ fun WebPageTrackerScreen(
                         state.pageToDeleteId = page.id
                     },
                     onIgnoreFragment = { targetPage, textToIgnore ->
-                        val newPhrases = textToIgnore.lines()
-                            .map { it.trim().take(400) }
-                            .filter { it.length >= 2 }
-                            .map { com.serhiizbarazkyi.mutate.WebPageContentFetcher.formatTextIgnoreRule(it) }
-                        val existingNormalized = targetPage.ignoreSelector.lines()
-                            .map { com.serhiizbarazkyi.mutate.WebPageContentFetcher.stripTextIgnorePrefix(it) }
-                            .filter { it.isNotBlank() }
-                            .toSet()
-                        val toAdd = newPhrases.filter {
-                            com.serhiizbarazkyi.mutate.WebPageContentFetcher.stripTextIgnorePrefix(it) !in existingNormalized
-                        }
-                        val updatedIgnore = if (toAdd.isEmpty()) {
-                            targetPage.ignoreSelector
-                        } else if (targetPage.ignoreSelector.isBlank()) {
-                            toAdd.joinToString("\n")
-                        } else {
-                            "${targetPage.ignoreSelector.trim()}\n${toAdd.joinToString("\n")}"
-                        }
-                        viewModel.ignoreFragmentForPage(targetPage, updatedIgnore)
+                        viewModel.addIgnoredFragment(targetPage, textToIgnore)
                         mutateSnackbarState.showMessage(fragmentIgnoredMsg)
                     }
                 )

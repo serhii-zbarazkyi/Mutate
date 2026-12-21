@@ -23,8 +23,8 @@
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" width="215" alt="Sites overview" />
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" width="215" alt="Visual selector picker" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="215" alt="Page diff inspector" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="215" alt="Price history chart" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" width="215" alt="Price history chart" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" width="215" alt="Page diff inspector" />
 </p>
 
 <p align="center">

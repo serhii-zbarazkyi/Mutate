@@ -89,11 +89,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -501,6 +504,8 @@ fun SiteTrackFilterSheet(
     val resources = LocalResources.current
     val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val inputFocusRequester = remember { FocusRequester() }
     val coroutineScope = rememberCoroutineScope()
     val snackbarState = LocalMutateSnackbarState.current
     val filterTrackTitle = stringResource(R.string.label_filter_track)
@@ -629,7 +634,9 @@ fun SiteTrackFilterSheet(
                                 focusManager.clearFocus()
                             }
                         ),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .focusRequester(inputFocusRequester)
                     )
 
                     FilterRuleActionRow(
@@ -830,6 +837,13 @@ fun SiteTrackFilterSheet(
                                         rulesList = rulesList - rule
                                         inspectionResultsByRule = inspectionResultsByRule - rule
                                         if (expandedRule == rule) expandedRule = null
+                                        coroutineScope.launch {
+                                            if (isCompactHeight) {
+                                                listState.animateScrollToItem(0)
+                                            }
+                                            runCatching { inputFocusRequester.requestFocus() }
+                                            keyboardController?.show()
+                                        }
                                     },
                                     onCopy = {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -954,6 +968,8 @@ fun SiteIgnoreFilterSheet(
     val resources = LocalResources.current
     val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val inputFocusRequester = remember { FocusRequester() }
     val coroutineScope = rememberCoroutineScope()
     val snackbarState = LocalMutateSnackbarState.current
     val filterIgnoreTitle = stringResource(R.string.label_filter_ignore)
@@ -1084,7 +1100,9 @@ fun SiteIgnoreFilterSheet(
                                 focusManager.clearFocus()
                             }
                         ),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .focusRequester(inputFocusRequester)
                     )
 
                     FilterRuleActionRow(
@@ -1229,6 +1247,13 @@ fun SiteIgnoreFilterSheet(
                                         rulesList = rulesList - rule
                                         inspectionResultsByRule = inspectionResultsByRule - rule
                                         if (expandedRule == rule) expandedRule = null
+                                        coroutineScope.launch {
+                                            if (isCompactHeight) {
+                                                listState.animateScrollToItem(0)
+                                            }
+                                            runCatching { inputFocusRequester.requestFocus() }
+                                            keyboardController?.show()
+                                        }
                                     },
                                     onCopy = {
                                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)

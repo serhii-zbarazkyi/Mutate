@@ -59,7 +59,6 @@ class WebPageRepository(private val context: Context) {
             }
         }
         PageChecker.markRuleWarningRead(context, pageId)
-        PageChecker.markRuleWarningRead(context, pageId)
         notificationHelper.cancelAllNotificationsForPage(pageId)
     }
 
@@ -483,6 +482,7 @@ class WebPageRepository(private val context: Context) {
         try {
             val database = AppDatabase.getDatabase(context)
             val oldToNewPageId = mutableMapOf<Long, Long>()
+            val pageIdsToResetRuleHealth = mutableSetOf<Long>()
 
             database.withTransaction {
                 // Match existing monitors by composite key (URL + selector + regex + triggers)
@@ -507,10 +507,10 @@ class WebPageRepository(private val context: Context) {
 
                     val effectivePageId = if (existing != null) {
                         val preservedCreatedAt = if (page.createdAt > 0L) page.createdAt else existing.createdAt
+                        val existingUser = SecretCipher.decryptDetailed(existing.proxyUsername)
+                        val existingPass = SecretCipher.decryptDetailed(existing.proxyPassword)
+                        val existingHeaders = SecretCipher.decryptDetailed(existing.customHeaders)
                         val pageToUpdate = if (imported.secretsExcluded) {
-                            val existingUser = SecretCipher.decryptDetailed(existing.proxyUsername)
-                            val existingPass = SecretCipher.decryptDetailed(existing.proxyPassword)
-                            val existingHeaders = SecretCipher.decryptDetailed(existing.customHeaders)
                             page.copy(
                                 id = existing.id,
                                 proxyUsername = page.proxyUsername.ifBlank {
@@ -534,6 +534,27 @@ class WebPageRepository(private val context: Context) {
                                 createdAt = preservedCreatedAt,
                                 lastChangedAt = resolvedLastChangedAt
                             )
+                        }
+                        val proxyOrHeadersChanged = !imported.secretsExcluded && run {
+                            val decryptedExistingUser = (existingUser as? SecretCipher.DecryptResult.Success)?.value.orEmpty()
+                            val decryptedExistingPass = (existingPass as? SecretCipher.DecryptResult.Success)?.value.orEmpty()
+                            val decryptedExistingHeaders = (existingHeaders as? SecretCipher.DecryptResult.Success)?.value.orEmpty()
+                            decryptedExistingUser.trim() != pageToUpdate.proxyUsername.trim() ||
+                                    decryptedExistingPass.trim() != pageToUpdate.proxyPassword.trim() ||
+                                    decryptedExistingHeaders.trim() != pageToUpdate.customHeaders.trim()
+                        }
+                        val extractionPipelineChanged =
+                            existing.url.trim() != pageToUpdate.url.trim() ||
+                                    existing.isDesktopMode != pageToUpdate.isDesktopMode ||
+                                    existing.useJsRender != pageToUpdate.useJsRender ||
+                                    existing.jsRenderDelaySeconds != pageToUpdate.jsRenderDelaySeconds ||
+                                    existing.minChangeWords != pageToUpdate.minChangeWords ||
+                                    existing.proxyType != pageToUpdate.proxyType ||
+                                    existing.proxyHost.trim() != pageToUpdate.proxyHost.trim() ||
+                                    existing.proxyPort != pageToUpdate.proxyPort ||
+                                    proxyOrHeadersChanged
+                        if (extractionPipelineChanged) {
+                            pageIdsToResetRuleHealth.add(existing.id)
                         }
                         dao.updateWebPage(pageToUpdate.withEncryptedSecrets())
                         existing.id
@@ -582,6 +603,10 @@ class WebPageRepository(private val context: Context) {
                         dao.insertSnapshots(chunk)
                     }
                 }
+            }
+
+            pageIdsToResetRuleHealth.forEach { id ->
+                PageChecker.resetSelectorMissCount(context, id)
             }
 
             PageMonitorWorker.schedulePeriodicMonitoring(context)
