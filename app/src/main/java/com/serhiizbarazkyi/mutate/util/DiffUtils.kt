@@ -1,7 +1,9 @@
 package com.serhiizbarazkyi.mutate.util
 
 import android.content.Context
+import android.content.Intent
 import android.content.res.Resources
+import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.TriggerType
@@ -274,6 +276,37 @@ fun ensureHttpScheme(rawUrl: String): String {
         "https://$cleaned"
     } else {
         cleaned
+    }
+}
+
+fun isHttpOrHttpsUrl(rawUrl: String): Boolean {
+    val parsed = rawUrl.trim().toHttpUrlOrNull() ?: return false
+    return parsed.scheme == "http" || parsed.scheme == "https"
+}
+
+fun openExternalHttpUrl(
+    context: Context,
+    rawUrl: String,
+    onError: () -> Unit
+) {
+    val trimmed = rawUrl.trim()
+    if (!isHttpOrHttpsUrl(trimmed)) {
+        onError()
+        return
+    }
+    try {
+        val uri = trimmed.toUri()
+        val scheme = uri.scheme?.lowercase(Locale.ROOT)
+        if (scheme != "http" && scheme != "https") {
+            onError()
+            return
+        }
+        val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        context.startActivity(intent)
+    } catch (_: Exception) {
+        onError()
     }
 }
 

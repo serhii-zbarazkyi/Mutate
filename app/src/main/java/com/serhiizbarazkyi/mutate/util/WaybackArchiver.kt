@@ -1,10 +1,8 @@
 package com.serhiizbarazkyi.mutate.util
 
 import android.content.Context
-import android.content.Intent
 import android.util.Log
 import android.widget.Toast
-import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.data.NetworkClient
 import kotlinx.coroutines.CancellationException
@@ -116,13 +114,6 @@ object WaybackArchiver {
             Toast.makeText(context, context.getString(R.string.share_could_not_open_browser), Toast.LENGTH_SHORT).show()
         }
     ) {
-        try {
-            val intent = Intent(Intent.ACTION_VIEW, url.toUri()).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
-            context.startActivity(intent)
-        } catch (_: Exception) {
-            onError()
-        }
+        openExternalHttpUrl(context, url, onError)
     }
 }

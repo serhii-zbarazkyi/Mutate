@@ -16,6 +16,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
+import com.serhiizbarazkyi.mutate.util.isHttpOrHttpsUrl
 
 class NotificationHelper(private val context: Context) {
 
@@ -176,7 +177,7 @@ class NotificationHelper(private val context: Context) {
                 .setPublicVersion(publicNotification)
         }
 
-        if (!pageUrl.isNullOrBlank()) {
+        if (!pageUrl.isNullOrBlank() && isHttpOrHttpsUrl(pageUrl)) {
             val browserIntent = Intent(Intent.ACTION_VIEW, pageUrl.toUri()).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
             }

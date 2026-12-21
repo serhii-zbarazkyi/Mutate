@@ -71,7 +71,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.PageChecker
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.TriggerType
@@ -98,6 +97,8 @@ import com.serhiizbarazkyi.mutate.util.buildPageStatusDisplay
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.formatStatusCodeLabel
 import com.serhiizbarazkyi.mutate.util.generateDiff
+import com.serhiizbarazkyi.mutate.util.isHttpOrHttpsUrl
+import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
 import kotlinx.coroutines.launch
 
@@ -107,32 +108,25 @@ private fun openTextFragmentInBrowser(
     textSnippet: String,
     onError: () -> Unit
 ) {
-    try {
-        val cleanWords = textSnippet.replace(Regex("[^\\p{L}\\p{N}\\s]"), " ")
-            .split(Regex("\\s+"))
-            .filter { it.length > 2 }
-            .take(5)
-            .joinToString(" ")
+    if (!isHttpOrHttpsUrl(pageUrl)) {
+        onError()
+        return
+    }
+    val cleanWords = textSnippet.replace(Regex("[^\\p{L}\\p{N}\\s]"), " ")
+        .split(Regex("\\s+"))
+        .filter { it.length > 2 }
+        .take(5)
+        .joinToString(" ")
 
-        val baseUrl = pageUrl.substringBefore('#')
-        val targetUrl = if (cleanWords.isNotBlank()) {
-            "$baseUrl#:~:text=${Uri.encode(cleanWords)}"
-        } else {
-            pageUrl
-        }
+    val baseUrl = pageUrl.substringBefore('#')
+    val targetUrl = if (cleanWords.isNotBlank()) {
+        "$baseUrl#:~:text=${Uri.encode(cleanWords)}"
+    } else {
+        pageUrl
+    }
 
-        val intent = Intent(Intent.ACTION_VIEW, targetUrl.toUri()).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(intent)
-    } catch (_: Exception) {
-        try {
-            context.startActivity(Intent(Intent.ACTION_VIEW, pageUrl.toUri()).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            })
-        } catch (_: Exception) {
-            onError()
-        }
+    openExternalHttpUrl(context, targetUrl) {
+        openExternalHttpUrl(context, pageUrl, onError)
     }
 }
 

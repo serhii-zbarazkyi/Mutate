@@ -25,7 +25,18 @@ import kotlin.time.Duration.Companion.seconds
 object ExternalAlertDispatcher {
 
     private const val TAG = "ExternalAlertDispatcher"
+    private const val MAX_ERROR_RESPONSE_BYTES = 64L * 1024L
+    private const val MAX_ERROR_BODY_CHARS = 160
     private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
+
+    private fun truncateErrorDetail(text: String): String {
+        val singleLine = text.replace(Regex("""\s+"""), " ").trim()
+        return if (singleLine.length > MAX_ERROR_BODY_CHARS) {
+            singleLine.take(MAX_ERROR_BODY_CHARS).trimEnd() + "\u2026"
+        } else {
+            singleLine
+        }
+    }
     private val alertClient by lazy {
         NetworkClient.plainNoCookieClient.newBuilder()
             .callTimeout(20, TimeUnit.SECONDS)
@@ -79,17 +90,21 @@ object ExternalAlertDispatcher {
 
             alertClient.newCall(request).execute().use { response ->
                 val statusCode = response.code
-                val body = response.body.string()
+                val body = response.peekBody(MAX_ERROR_RESPONSE_BYTES).string()
 
                 if (response.isSuccessful && body.contains("\"ok\":true")) {
                     Log.i(TAG, "Message sent to Telegram successfully")
                     Result.success(true)
                 } else {
                     val errorDesc = try {
-                        JSONObject(body).optString("description").takeIf { it.isNotBlank() }
-                            ?: if (body.isNotBlank()) "HTTP $statusCode: $body" else "HTTP $statusCode"
+                        val apiDesc = JSONObject(body).optString("description").trim()
+                        when {
+                            apiDesc.isNotEmpty() -> truncateErrorDetail(apiDesc)
+                            body.isNotBlank() -> "HTTP $statusCode: ${truncateErrorDetail(body)}"
+                            else -> "HTTP $statusCode"
+                        }
                     } catch (_: Exception) {
-                        if (body.isNotBlank()) "HTTP $statusCode: $body" else "HTTP $statusCode"
+                        if (body.isNotBlank()) "HTTP $statusCode: ${truncateErrorDetail(body)}" else "HTTP $statusCode"
                     }
                     Log.e(TAG, "Telegram API error: $errorDesc")
                     Result.failure(Exception(errorDesc))

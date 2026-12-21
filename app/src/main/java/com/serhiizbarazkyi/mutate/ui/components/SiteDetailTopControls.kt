@@ -3,7 +3,6 @@ package com.serhiizbarazkyi.mutate.ui.components
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -104,7 +103,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.PageChecker
 import com.serhiizbarazkyi.mutate.PageMonitorWorker
 import com.serhiizbarazkyi.mutate.R
@@ -129,6 +127,7 @@ import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.formatScheduleDays
 import com.serhiizbarazkyi.mutate.util.formatStatusCodeLabel
 import com.serhiizbarazkyi.mutate.util.generateDiff
+import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
 import java.util.Locale
 
 private fun formatDurationMinutes(minutes: Long, hoursUnit: String, minutesUnit: String): String {
@@ -296,12 +295,7 @@ fun SiteDetailTopControls(
             expandedPanel = if (expandedPanel == 2) 0 else 2
         }
         val onOpenSite: () -> Unit = {
-            try {
-                val intent = Intent(Intent.ACTION_VIEW, page.url.toUri()).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                context.startActivity(intent)
-            } catch (_: Exception) {
+            openExternalHttpUrl(context, page.url) {
                 snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
             }
         }

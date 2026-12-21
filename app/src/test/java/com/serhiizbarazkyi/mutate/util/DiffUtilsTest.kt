@@ -319,4 +319,18 @@ class DiffUtilsTest {
         assertEquals("example.com", getDomain("https://user:pass@www.example.com:8443/path"))
         assertEquals("2001:db8::1", getDomain("http://[2001:db8::1]:8080/status"))
     }
+
+    @Test
+    fun isHttpOrHttpsUrl_allowsOnlyHttpAndHttpsSchemes() {
+        assertTrue(isHttpOrHttpsUrl("https://example.com/deals"))
+        assertTrue(isHttpOrHttpsUrl("http://192.168.1.1:8080/status"))
+        assertTrue(isHttpOrHttpsUrl("https://example.com/page#:~:text=hello"))
+
+        assertFalse(isHttpOrHttpsUrl(""))
+        assertFalse(isHttpOrHttpsUrl("javascript:alert(1)"))
+        assertFalse(isHttpOrHttpsUrl("file:///etc/passwd"))
+        assertFalse(isHttpOrHttpsUrl("intent://scan"))
+        assertFalse(isHttpOrHttpsUrl("ftp://example.com/file"))
+        assertFalse(isHttpOrHttpsUrl("tel:+123456"))
+    }
 }

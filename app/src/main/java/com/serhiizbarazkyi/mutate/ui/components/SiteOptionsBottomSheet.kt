@@ -56,7 +56,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
@@ -67,6 +66,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.WaybackArchiver
+import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
 
 @Composable
 fun SiteOptionsBottomSheet(
@@ -166,20 +166,15 @@ fun SiteOptionsBottomSheet(
                     )
                 }
 
-        SiteActionRow(
-            icon = Icons.AutoMirrored.Filled.OpenInNew,
-            text = stringResource(R.string.action_open_site),
-            onClick = {
-                try {
-                    val intent = Intent(Intent.ACTION_VIEW, page.url.toUri()).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                SiteActionRow(
+                    icon = Icons.AutoMirrored.Filled.OpenInNew,
+                    text = stringResource(R.string.action_open_site),
+                    onClick = {
+                        openExternalHttpUrl(context, page.url) {
+                            snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
+                        }
                     }
-                    context.startActivity(intent)
-                } catch (_: Exception) {
-                    snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
-                }
-            }
-        )
+                )
 
                 SiteActionRow(
                     icon = Icons.Default.Refresh,
