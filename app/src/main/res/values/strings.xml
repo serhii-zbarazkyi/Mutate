@@ -501,6 +501,7 @@
     <string name="backup_error_wrong_password">Incorrect password or corrupted file</string>
     <string name="backup_saved_title">Backup saved</string>
     <string name="backup_saved_to_folder">Internal storage ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">App storage ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">Creating backup…</string>
 
     <!-- ViewModel UI Events -->

@@ -13,7 +13,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import okhttp3.FormBody
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -136,8 +135,7 @@ object ExternalAlertDispatcher {
             return@withContext Result.failure(IllegalArgumentException(err))
         }
 
-        val parsedWebhookUrl = trimmedUrl.toHttpUrlOrNull()
-        if (parsedWebhookUrl == null || (parsedWebhookUrl.scheme != "http" && parsedWebhookUrl.scheme != "https")) {
+        if (!isHttpOrHttpsUrl(trimmedUrl)) {
             val err = context?.getString(R.string.error_invalid_url_format) ?: "Invalid URL format"
             return@withContext Result.failure(IllegalArgumentException(err))
         }

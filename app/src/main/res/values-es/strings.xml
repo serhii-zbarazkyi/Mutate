@@ -499,6 +499,7 @@
     <string name="backup_error_wrong_password">Contraseña incorrecta o archivo dañado</string>
     <string name="backup_saved_title">Copia de seguridad guardada</string>
     <string name="backup_saved_to_folder">Almacenamiento interno ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">Almacenamiento de la app ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">Creando copia de seguridad…</string>
 
     <!-- ViewModel UI Events -->

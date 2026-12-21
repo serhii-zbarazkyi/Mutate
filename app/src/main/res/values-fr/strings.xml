@@ -499,6 +499,7 @@
     <string name="backup_error_wrong_password">Mot de passe incorrect ou fichier endommagé</string>
     <string name="backup_saved_title">Sauvegarde enregistrée</string>
     <string name="backup_saved_to_folder">Stockage interne ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">Stockage de l\'application ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">Création de la sauvegarde…</string>
 
     <!-- ViewModel UI Events -->

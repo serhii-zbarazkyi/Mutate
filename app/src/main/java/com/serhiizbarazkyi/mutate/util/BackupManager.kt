@@ -12,7 +12,6 @@ import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.decryptSecretsDetailed
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.BufferedWriter
@@ -1085,8 +1084,7 @@ object BackupManager {
 
     private fun validateHttpUrlOrThrow(rawUrl: String): String {
         val trimmed = rawUrl.trim().take(4096)
-        val parsed = trimmed.toHttpUrlOrNull()
-        if (parsed == null || (parsed.scheme != "http" && parsed.scheme != "https")) {
+        if (!isHttpOrHttpsUrl(trimmed)) {
             throw IllegalArgumentException("INVALID_BACKUP_URL")
         }
         return trimmed
@@ -1094,9 +1092,7 @@ object BackupManager {
 
     private fun validateOptionalHttpUrl(rawUrl: String): String {
         val trimmed = rawUrl.trim().take(4096)
-        if (trimmed.isEmpty()) return ""
-        val parsed = trimmed.toHttpUrlOrNull() ?: return ""
-        return if (parsed.scheme == "http" || parsed.scheme == "https") trimmed else ""
+        return if (trimmed.isNotEmpty() && isHttpOrHttpsUrl(trimmed)) trimmed else ""
     }
 
     private fun parseWebPageAndContent(reader: JsonReader): Triple<WebPage, Long, WebPageContent> {

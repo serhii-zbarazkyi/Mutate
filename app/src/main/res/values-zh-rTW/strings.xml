@@ -498,6 +498,7 @@
     <string name="backup_error_wrong_password">密碼錯誤或檔案已損毀</string>
     <string name="backup_saved_title">備份已儲存</string>
     <string name="backup_saved_to_folder">內部儲存空間 ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">應用程式儲存空間 ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">正在建立備份…</string>
 
     <!-- ViewModel UI Events -->

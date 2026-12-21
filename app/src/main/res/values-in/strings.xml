@@ -499,6 +499,7 @@
     <string name="backup_error_wrong_password">Kata sandi salah atau file rusak</string>
     <string name="backup_saved_title">Cadangan tersimpan</string>
     <string name="backup_saved_to_folder">Penyimpanan internal ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">Penyimpanan aplikasi ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">Membuat cadangan…</string>
 
     <!-- ViewModel UI Events -->

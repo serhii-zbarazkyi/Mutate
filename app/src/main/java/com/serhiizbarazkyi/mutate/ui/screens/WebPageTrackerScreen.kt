@@ -120,6 +120,7 @@ private val ALL_SEARCH_SECTIONS = setOf("site", "organization", "schedule", "fil
 @Stable
 class WebPageTrackerState(
     initialScreen: AppScreen = AppScreen.SiteList,
+    initialBackStack: List<AppScreen> = emptyList(),
     initialSettingsExpandedSections: Set<String> = emptySet(),
     initialAddSiteExpandedSections: Set<String> = emptySet(),
     initialSearchExpandedSections: Set<String> = emptySet(),
@@ -127,7 +128,7 @@ class WebPageTrackerState(
 ) {
     var currentScreen by mutableStateOf(initialScreen)
     var isPopNavigation by mutableStateOf(false)
-    val backStack = mutableListOf<AppScreen>()
+    val backStack = initialBackStack.toMutableList()
     var isSearchInputExpanded by mutableStateOf(false)
     var searchAutoFocusNonce by mutableIntStateOf(0)
 
@@ -274,6 +275,22 @@ class WebPageTrackerState(
 
     companion object {
         private const val KEY_SCREEN = "key_nav_screen"
+        private const val KEY_BACK_STACK = "key_nav_back_stack"
+
+        private fun screenToKey(screen: AppScreen): String = when (screen) {
+            is AppScreen.SiteList -> "SiteList"
+            is AppScreen.Search -> "Search"
+            is AppScreen.AddSite -> "AddSite"
+            is AppScreen.Settings -> "Settings"
+        }
+
+        private fun keyToScreenOrNull(key: String?): AppScreen? = when (key) {
+            "SiteList" -> AppScreen.SiteList
+            "Search" -> AppScreen.Search
+            "AddSite" -> AppScreen.AddSite
+            "Settings" -> AppScreen.Settings
+            else -> null
+        }
         private const val KEY_SETTINGS_SECTIONS = "key_settings_sections"
         private const val KEY_ADD_SITE_SECTIONS = "key_add_site_sections"
         private const val KEY_SEARCH_SECTIONS = "key_search_sections"
@@ -298,12 +315,8 @@ class WebPageTrackerState(
                 val expandedOverrides = state.sitesGroupOverrides.filterValues { it }.keys
                 val collapsedOverrides = state.sitesGroupOverrides.filterValues { !it }.keys
                 mapOf(
-                    KEY_SCREEN to when (state.currentScreen) {
-                        is AppScreen.SiteList -> "SiteList"
-                        is AppScreen.Search -> "Search"
-                        is AppScreen.AddSite -> "AddSite"
-                        is AppScreen.Settings -> "Settings"
-                    },
+                    KEY_SCREEN to screenToKey(state.currentScreen),
+                    KEY_BACK_STACK to ArrayList(state.backStack.map(::screenToKey)),
                     KEY_SETTINGS_SECTIONS to ArrayList(state.settingsExpandedSections),
                     KEY_ADD_SITE_SECTIONS to ArrayList(state.addSiteExpandedSections),
                     KEY_SEARCH_SECTIONS to ArrayList(state.searchExpandedSections),
@@ -325,12 +338,12 @@ class WebPageTrackerState(
                 )
             },
             restore = { map ->
-                val screen = when (map[KEY_SCREEN] as? String) {
-                    "Search" -> AppScreen.Search
-                    "AddSite" -> AppScreen.AddSite
-                    "Settings" -> AppScreen.Settings
-                    else -> AppScreen.SiteList
-                }
+                val screen = keyToScreenOrNull(map[KEY_SCREEN] as? String) ?: AppScreen.SiteList
+                val backStack = (map[KEY_BACK_STACK] as? List<*>)
+                    ?.filterIsInstance<String>()
+                    ?.mapNotNull(::keyToScreenOrNull)
+                    ?.filter { it != screen }
+                    .orEmpty()
                 val settingsSections = (map[KEY_SETTINGS_SECTIONS] as? List<*>)?.filterIsInstance<String>()?.toSet() ?: emptySet()
                 val addSiteSections = (map[KEY_ADD_SITE_SECTIONS] as? List<*>)?.filterIsInstance<String>()?.toSet() ?: emptySet()
                 val searchSections = (map[KEY_SEARCH_SECTIONS] as? List<*>)?.filterIsInstance<String>()?.toSet() ?: emptySet()
@@ -343,6 +356,7 @@ class WebPageTrackerState(
 
                 WebPageTrackerState(
                     initialScreen = screen,
+                    initialBackStack = backStack,
                     initialSettingsExpandedSections = settingsSections,
                     initialAddSiteExpandedSections = addSiteSections,
                     initialSearchExpandedSections = searchSections,

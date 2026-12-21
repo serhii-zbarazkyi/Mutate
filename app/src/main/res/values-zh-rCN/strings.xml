@@ -498,6 +498,7 @@
     <string name="backup_error_wrong_password">密码错误或文件已损坏</string>
     <string name="backup_saved_title">备份已保存</string>
     <string name="backup_saved_to_folder">内部存储 ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">应用存储 ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">正在创建备份…</string>
 
     <!-- ViewModel UI Events -->

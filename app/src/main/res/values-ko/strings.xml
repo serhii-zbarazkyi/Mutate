@@ -498,6 +498,7 @@
     <string name="backup_error_wrong_password">비밀번호가 잘못되었거나 파일이 손상되었습니다</string>
     <string name="backup_saved_title">백업 저장됨</string>
     <string name="backup_saved_to_folder">내부 저장소 ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">앱 저장소 ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">백업 생성 중…</string>
 
     <!-- ViewModel UI Events -->

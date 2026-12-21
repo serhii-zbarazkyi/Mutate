@@ -146,7 +146,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import com.serhiizbarazkyi.mutate.util.isHttpOrHttpsUrl
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -469,7 +469,7 @@ fun SettingsScreenContent(
                     else -> notSelectedText
                 }
 
-                val hasWebhookConfig = isValidWebhookHttpUrl(userPreferences.webhookUrl)
+                val hasWebhookConfig = isHttpOrHttpsUrl(userPreferences.webhookUrl)
                 val webhookDisplayText = when {
                     userPreferences.webhookUrlDecryptionFailed -> stringResource(R.string.error_decryption_failed)
                     hasWebhookConfig -> stringResource(R.string.settings_integration_val)
@@ -1386,7 +1386,7 @@ fun SettingsScreenContent(
                 onUpdateWebhookUrl(finalUrl)
             }
 
-            if (!isValidWebhookHttpUrl(finalUrl)) {
+            if (!isHttpOrHttpsUrl(finalUrl)) {
                 if (userPreferences.webhookEnabled) {
                     onUpdateWebhookEnabled(false)
                 }
@@ -2216,7 +2216,7 @@ private fun WebhookConfigBottomSheetContent(
         }
     }
     val trimmedUrl = urlInput.trim()
-    val isValidUrl = isValidWebhookHttpUrl(trimmedUrl)
+    val isValidUrl = isHttpOrHttpsUrl(trimmedUrl)
     val isBlankError = showValidationError && trimmedUrl.isBlank()
     val isInvalidUrlError = showValidationError && trimmedUrl.isNotBlank() && !isValidUrl
     val isInsecureHttp = trimmedUrl.startsWith("http://", ignoreCase = true)
@@ -2458,11 +2458,6 @@ private fun sendFeedbackEmail(
     } catch (_: Exception) {
         onError()
     }
-}
-
-private fun isValidWebhookHttpUrl(rawUrl: String): Boolean {
-    val parsed = rawUrl.trim().toHttpUrlOrNull() ?: return false
-    return parsed.scheme == "http" || parsed.scheme == "https"
 }
 
 @Composable

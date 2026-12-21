@@ -26,7 +26,7 @@ object BiometricAuthHelper {
 
     fun authenticate(
         activity: FragmentActivity,
-        title: String = "Unlock Mutate",
+        title: String,
         subtitle: String = "",
         onSuccess: () -> Unit,
         onError: (String) -> Unit

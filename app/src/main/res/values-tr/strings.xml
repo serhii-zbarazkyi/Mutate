@@ -499,6 +499,7 @@
     <string name="backup_error_wrong_password">Yanlış parola veya bozuk dosya</string>
     <string name="backup_saved_title">Yedek kaydedildi</string>
     <string name="backup_saved_to_folder">Dahili depolama ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">Uygulama depolaması ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">Yedek oluşturuluyor…</string>
 
     <!-- ViewModel UI Events -->

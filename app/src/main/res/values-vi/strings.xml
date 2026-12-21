@@ -498,6 +498,7 @@
     <string name="backup_error_wrong_password">Mật khẩu không đúng hoặc tệp bị hỏng</string>
     <string name="backup_saved_title">Đã lưu bản sao lưu</string>
     <string name="backup_saved_to_folder">Bộ nhớ trong ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">Bộ nhớ ứng dụng ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">Đang tạo bản sao lưu…</string>
 
     <!-- ViewModel UI Events -->

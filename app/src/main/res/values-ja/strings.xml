@@ -498,6 +498,7 @@
     <string name="backup_error_wrong_password">パスワードが違うかファイルが破損しています</string>
     <string name="backup_saved_title">バックアップを保存しました</string>
     <string name="backup_saved_to_folder">内部ストレージ ➔ Documents/Mutate/%1$s</string>
+    <string name="backup_saved_to_app_folder">アプリ内ストレージ ➔ Android/data/%1$s/files/Documents/Mutate/%2$s</string>
     <string name="backup_exporting">バックアップを作成中…</string>
 
     <!-- ViewModel UI Events -->

@@ -739,7 +739,7 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
             val result = repository.exportBackupToDocuments(password)
             result.onSuccess { file ->
                 val savedLocationMessage = if (BackupManager.isAppPrivateFallbackFile(app, file)) {
-                    "Android/data/${app.packageName}/files/Documents/Mutate/${file.name}"
+                    app.getString(R.string.backup_saved_to_app_folder, app.packageName, file.name)
                 } else {
                     app.getString(R.string.backup_saved_to_folder, file.name)
                 }
