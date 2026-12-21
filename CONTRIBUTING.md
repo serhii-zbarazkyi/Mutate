@@ -41,5 +41,5 @@ Mutate currently supports the languages listed in `app/src/main/res/xml/locales_
 
 - `app/src/main/res/values/strings.xml` (English) is the source of truth.
 - To improve an existing translation, edit the corresponding `app/src/main/res/values-<lang>/strings.xml` file.
-- To add a new language, create `app/src/main/res/values-<lang>/strings.xml`, register it in `locales_config.xml`, and add it to the language picker in `SettingsScreenContent.kt` and `OnboardingScreen.kt` (plus `LanguageHelper.SUPPORTED_LANGUAGES`).
+- To add a new language, create `app/src/main/res/values-<lang>/strings.xml`, register it in `locales_config.xml`, and add it to `LanguageHelper.LANGUAGE_OPTIONS`.
 - Run `./gradlew lintDebug` to verify there are no missing format specifiers or extra/broken translations.

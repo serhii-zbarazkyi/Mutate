@@ -1097,7 +1097,7 @@ object WebPageContentFetcher {
                                 .get()
                                 .build()
 
-                            client.newCall(subReq).execute().use { subResp ->
+                            client.newCall(subReq).awaitResponse().use { subResp ->
                                 if (subResp.isSuccessful) {
                                     val subBody = subResp.body
                                     val subHeaderCharset = subBody.contentType()?.charset()?.name()
@@ -1127,6 +1127,8 @@ object WebPageContentFetcher {
                                     }
                                 }
                             }
+                        } catch (e: CancellationException) {
+                            throw e
                         } catch (e: Exception) {
                             Log.w(TAG, "Failed to resolve Samsung sub-language doc: ${e.message}")
                         }

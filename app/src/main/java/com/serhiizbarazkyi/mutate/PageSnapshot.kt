@@ -15,7 +15,7 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index(value = ["pageId"])]
+    indices = [Index(value = ["pageId", "timestamp"])]
 )
 data class PageSnapshot(
     @PrimaryKey(autoGenerate = true)

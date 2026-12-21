@@ -56,14 +56,21 @@ data class WebPage(
     val hasUnreadError: Boolean = false
 ) {
     fun getActiveTriggerTypes(): Set<TriggerType> {
-        if (triggerTypes.isNotBlank()) {
-            val parsed = triggerTypes.split(",")
-                .mapNotNull { it.trim().toIntOrNull() }
-                .map { TriggerType.fromCode(it) }
-                .toSet()
-            if (parsed.isNotEmpty()) return parsed
+        if (triggerTypes.isBlank()) return setOf(triggerType)
+        val result = LinkedHashSet<TriggerType>()
+        var start = 0
+        val len = triggerTypes.length
+        while (start <= len) {
+            val comma = triggerTypes.indexOf(',', start)
+            val end = if (comma == -1) len else comma
+            val code = triggerTypes.substring(start, end).trim().toIntOrNull()
+            if (code != null) {
+                result.add(TriggerType.fromCode(code))
+            }
+            if (comma == -1) break
+            start = comma + 1
         }
-        return setOf(triggerType)
+        return result.ifEmpty { setOf(triggerType) }
     }
 }
 

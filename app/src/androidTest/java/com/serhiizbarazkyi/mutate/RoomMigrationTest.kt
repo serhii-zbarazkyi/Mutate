@@ -31,7 +31,7 @@ class RoomMigrationTest {
     }
 
     @Test
-    fun testAllMigrations_from1To22_dataPreserved() {
+    fun testAllMigrations_from1To23_dataPreserved() {
         // 1. Create a real database at initial version 1
         val config = SupportSQLiteOpenHelper.Configuration.builder(context)
             .name(testDbName)
@@ -61,7 +61,7 @@ class RoomMigrationTest {
         // 2. Insert a test site at version 1
         db.execSQL("INSERT INTO `web_pages` (`id`, `url`, `name`, `lastContent`, `lastChecked`, `hasChanges`) VALUES (1, 'https://example.com', 'Initial site', 'Text v1', 1000, 0)")
 
-        // 3. Run migration 1->2, seed a snapshot at v2, then migrate 2->22
+        // 3. Run migration 1->2, seed a snapshot at v2, then migrate 2->23
         AppDatabase.MIGRATION_1_2.migrate(db)
         db.execSQL(
             """
@@ -73,9 +73,9 @@ class RoomMigrationTest {
             migration.migrate(db)
         }
 
-        // 4. Verify that web_pages survived table recreation and has all v22 columns with correct defaults
+        // 4. Verify that web_pages survived table recreation and has all v23 columns with correct defaults
         val pageCursor = db.query("SELECT * FROM `web_pages` WHERE `id` = 1")
-        assertTrue("Row must survive all 21 migrations", pageCursor.moveToFirst())
+        assertTrue("Row must survive all 22 migrations", pageCursor.moveToFirst())
 
         val nameIndex = pageCursor.getColumnIndex("name")
         val isCustomScheduleIndex = pageCursor.getColumnIndex("isCustomSchedule")
@@ -144,6 +144,71 @@ class RoomMigrationTest {
         assertEquals("Snapshot v2", snapshotCursor.getString(1))
         assertEquals("", snapshotCursor.getString(2))
         snapshotCursor.close()
+
+        // 7. Verify composite index replaced the old single-column index in migration 22->23
+        val indexNames = mutableSetOf<String>()
+        db.query("PRAGMA index_list('page_snapshots')").use { idxCursor ->
+            val nameIdx = idxCursor.getColumnIndex("name")
+            while (idxCursor.moveToNext()) {
+                indexNames.add(idxCursor.getString(nameIdx))
+            }
+        }
+        assertTrue("Composite index must exist", "index_page_snapshots_pageId_timestamp" in indexNames)
+        assertTrue("Legacy single-column index must be dropped", "index_page_snapshots_pageId" !in indexNames)
+
+        db.close()
+    }
+
+    @Test
+    fun testMigration22To23_isolated_replacesPageIdIndexWithComposite() {
+        val config = SupportSQLiteOpenHelper.Configuration.builder(context)
+            .name(testDbName)
+            .callback(object : SupportSQLiteOpenHelper.Callback(22) {
+                override fun onCreate(db: SupportSQLiteDatabase) {
+                    db.execSQL(
+                        """
+                        CREATE TABLE IF NOT EXISTS `page_snapshots` (
+                            `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            `pageId` INTEGER NOT NULL,
+                            `timestamp` INTEGER NOT NULL,
+                            `addedCount` INTEGER NOT NULL,
+                            `removedCount` INTEGER NOT NULL,
+                            `addedText` TEXT NOT NULL,
+                            `removedText` TEXT NOT NULL,
+                            `archiveUrl` TEXT NOT NULL DEFAULT ''
+                        )
+                        """.trimIndent()
+                    )
+                    db.execSQL("CREATE INDEX IF NOT EXISTS `index_page_snapshots_pageId` ON `page_snapshots` (`pageId`)")
+                }
+
+                override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+            })
+            .build()
+
+        val helper = FrameworkSQLiteOpenHelperFactory().create(config)
+        val db = helper.writableDatabase
+
+        AppDatabase.MIGRATION_22_23.migrate(db)
+
+        val indexNames = mutableSetOf<String>()
+        db.query("PRAGMA index_list('page_snapshots')").use { idxCursor ->
+            val nameIdx = idxCursor.getColumnIndex("name")
+            while (idxCursor.moveToNext()) {
+                indexNames.add(idxCursor.getString(nameIdx))
+            }
+        }
+        assertTrue("index_page_snapshots_pageId_timestamp" in indexNames)
+        assertTrue("index_page_snapshots_pageId" !in indexNames)
+
+        val indexedColumns = mutableListOf<String>()
+        db.query("PRAGMA index_info('index_page_snapshots_pageId_timestamp')").use { infoCursor ->
+            val colNameIdx = infoCursor.getColumnIndex("name")
+            while (infoCursor.moveToNext()) {
+                indexedColumns.add(infoCursor.getString(colNameIdx))
+            }
+        }
+        assertEquals(listOf("pageId", "timestamp"), indexedColumns)
 
         db.close()
     }

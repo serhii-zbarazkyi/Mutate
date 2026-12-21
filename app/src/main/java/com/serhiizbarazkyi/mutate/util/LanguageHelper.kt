@@ -7,17 +7,54 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
+import androidx.annotation.StringRes
 import androidx.core.content.edit
+import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.widget.MutateGlanceWidget
 import java.util.Locale
+
+data class LanguageOption(
+    val tag: String,
+    @get:StringRes val labelRes: Int
+)
 
 object LanguageHelper {
 
     private const val PREFS_NAME = "mutate_language_prefs"
     private const val KEY_LANGUAGE_TAG = "app_language_tag"
 
+    val LANGUAGE_OPTIONS: List<LanguageOption> = listOf(
+        LanguageOption("", R.string.theme_system),
+        LanguageOption("id", R.string.lang_indonesian),
+        LanguageOption("de", R.string.lang_german),
+        LanguageOption("en", R.string.lang_english),
+        LanguageOption("es", R.string.lang_spanish),
+        LanguageOption("fr", R.string.lang_french),
+        LanguageOption("it", R.string.lang_italian),
+        LanguageOption("pl", R.string.lang_polish),
+        LanguageOption("pt-BR", R.string.lang_portuguese_br),
+        LanguageOption("vi", R.string.lang_vietnamese),
+        LanguageOption("tr", R.string.lang_turkish),
+        LanguageOption("ko", R.string.lang_korean),
+        LanguageOption("zh-TW", R.string.lang_chinese_traditional),
+        LanguageOption("zh-CN", R.string.lang_chinese_simplified),
+        LanguageOption("ja", R.string.lang_japanese),
+        LanguageOption("uk", R.string.lang_ukrainian)
+    )
+
     // Central registry of supported language codes
-    val SUPPORTED_LANGUAGES = listOf("de", "en", "es", "fr", "id", "it", "ja", "ko", "pl", "pt-BR", "tr", "uk", "vi", "zh-CN", "zh-TW")
+    val SUPPORTED_LANGUAGES: List<String> = LANGUAGE_OPTIONS
+        .map { it.tag }
+        .filter { it.isNotEmpty() }
+
+    @StringRes
+    fun resolveLanguageLabelRes(tag: String): Int {
+        if (tag.isBlank()) return R.string.theme_system
+        val normalized = normalizeTag(Locale.forLanguageTag(tag))
+        return LANGUAGE_OPTIONS.firstOrNull {
+            it.tag.equals(normalized, ignoreCase = true)
+        }?.labelRes ?: R.string.theme_system
+    }
 
     private fun getSystemDefaultLocale(): Locale {
         val sysLocales = Resources.getSystem().configuration.locales

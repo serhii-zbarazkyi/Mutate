@@ -600,7 +600,7 @@ class PageChecker(
         when {
             retentionDays > 0 -> {
                 val cutoff = now - (retentionDays * 24L * 60 * 60 * 1000L)
-                dao.deleteSnapshotsOlderThan(cutoff)
+                dao.deleteSnapshotsForPageOlderThan(pageId, cutoff)
             }
             retentionDays == UserPreferences.RETENTION_LAST_50_COPIES -> {
                 dao.keepLastNSnapshotsForPage(pageId, UserPreferences.RETENTION_LAST_50_LIMIT)

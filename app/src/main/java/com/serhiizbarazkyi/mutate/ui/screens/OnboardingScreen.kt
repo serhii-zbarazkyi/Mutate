@@ -302,24 +302,9 @@ fun OnboardingScreen(
 
         if (showLanguageBottomSheet) {
             val currentLang = com.serhiizbarazkyi.mutate.util.LanguageHelper.getCurrentLanguageTag(context)
-            val languageOptions = listOf(
-                "" to stringResource(R.string.theme_system),
-                "id" to stringResource(R.string.lang_indonesian),
-                "de" to stringResource(R.string.lang_german),
-                "en" to stringResource(R.string.lang_english),
-                "es" to stringResource(R.string.lang_spanish),
-                "fr" to stringResource(R.string.lang_french),
-                "it" to stringResource(R.string.lang_italian),
-                "pl" to stringResource(R.string.lang_polish),
-                "pt-BR" to stringResource(R.string.lang_portuguese_br),
-                "vi" to stringResource(R.string.lang_vietnamese),
-                "tr" to stringResource(R.string.lang_turkish),
-                "ko" to stringResource(R.string.lang_korean),
-                "zh-TW" to stringResource(R.string.lang_chinese_traditional),
-                "zh-CN" to stringResource(R.string.lang_chinese_simplified),
-                "ja" to stringResource(R.string.lang_japanese),
-                "uk" to stringResource(R.string.lang_ukrainian)
-            )
+            val languageOptions = com.serhiizbarazkyi.mutate.util.LanguageHelper.LANGUAGE_OPTIONS.map { option ->
+                option.tag to stringResource(option.labelRes)
+            }
 
             com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet(
                 onDismissRequest = { showLanguageBottomSheet = false }

@@ -156,6 +156,9 @@ interface WebPageDao {
     @Query("DELETE FROM page_snapshots WHERE timestamp < :cutoffTimestamp")
     suspend fun deleteSnapshotsOlderThan(cutoffTimestamp: Long)
 
+    @Query("DELETE FROM page_snapshots WHERE pageId = :pageId AND timestamp < :cutoffTimestamp")
+    suspend fun deleteSnapshotsForPageOlderThan(pageId: Long, cutoffTimestamp: Long)
+
     @Query("DELETE FROM page_snapshots WHERE pageId = :pageId AND id NOT IN (SELECT id FROM page_snapshots WHERE pageId = :pageId ORDER BY timestamp DESC LIMIT :limit)")
     suspend fun keepLastNSnapshotsForPage(pageId: Long, limit: Int)
 

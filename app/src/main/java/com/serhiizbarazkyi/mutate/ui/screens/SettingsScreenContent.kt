@@ -549,25 +549,9 @@ fun SettingsScreenContent(
                 )
 
                 val currentLang = com.serhiizbarazkyi.mutate.util.LanguageHelper.getCurrentLanguageTag(context)
-
-                val currentLangDisplayText = when {
-                    currentLang.startsWith("id", ignoreCase = true) -> stringResource(R.string.lang_indonesian)
-                    currentLang.startsWith("de", ignoreCase = true) -> stringResource(R.string.lang_german)
-                    currentLang.startsWith("en", ignoreCase = true) -> stringResource(R.string.lang_english)
-                    currentLang.startsWith("es", ignoreCase = true) -> stringResource(R.string.lang_spanish)
-                    currentLang.startsWith("fr", ignoreCase = true) -> stringResource(R.string.lang_french)
-                    currentLang.startsWith("it", ignoreCase = true) -> stringResource(R.string.lang_italian)
-                    currentLang.startsWith("ja", ignoreCase = true) -> stringResource(R.string.lang_japanese)
-                    currentLang.startsWith("ko", ignoreCase = true) -> stringResource(R.string.lang_korean)
-                    currentLang.startsWith("pl", ignoreCase = true) -> stringResource(R.string.lang_polish)
-                    currentLang.startsWith("pt", ignoreCase = true) -> stringResource(R.string.lang_portuguese_br)
-                    currentLang.startsWith("tr", ignoreCase = true) -> stringResource(R.string.lang_turkish)
-                    currentLang.startsWith("vi", ignoreCase = true) -> stringResource(R.string.lang_vietnamese)
-                    currentLang.equals("zh-TW", ignoreCase = true) || currentLang.contains("Hant", ignoreCase = true) || currentLang.contains("TW", ignoreCase = true) || currentLang.contains("HK", ignoreCase = true) -> stringResource(R.string.lang_chinese_traditional)
-                    currentLang.startsWith("zh", ignoreCase = true) -> stringResource(R.string.lang_chinese_simplified)
-                    currentLang.startsWith("uk", ignoreCase = true) -> stringResource(R.string.lang_ukrainian)
-                    else -> stringResource(R.string.theme_system)
-                }
+                val currentLangDisplayText = stringResource(
+                    com.serhiizbarazkyi.mutate.util.LanguageHelper.resolveLanguageLabelRes(currentLang)
+                )
 
                 MutateTwoLinePickerRow(
                     title = stringResource(R.string.settings_language),
@@ -931,24 +915,9 @@ fun SettingsScreenContent(
     // Modal BottomSheet for Language
     if (showLanguageBottomSheet) {
         val currentLang = com.serhiizbarazkyi.mutate.util.LanguageHelper.getCurrentLanguageTag(context)
-        val languageOptions = listOf(
-            "" to stringResource(R.string.theme_system),
-            "id" to stringResource(R.string.lang_indonesian),
-            "de" to stringResource(R.string.lang_german),
-            "en" to stringResource(R.string.lang_english),
-            "es" to stringResource(R.string.lang_spanish),
-            "fr" to stringResource(R.string.lang_french),
-            "it" to stringResource(R.string.lang_italian),
-            "pl" to stringResource(R.string.lang_polish),
-            "pt-BR" to stringResource(R.string.lang_portuguese_br),
-            "vi" to stringResource(R.string.lang_vietnamese),
-            "tr" to stringResource(R.string.lang_turkish),
-            "ko" to stringResource(R.string.lang_korean),
-            "zh-TW" to stringResource(R.string.lang_chinese_traditional),
-            "zh-CN" to stringResource(R.string.lang_chinese_simplified),
-            "ja" to stringResource(R.string.lang_japanese),
-            "uk" to stringResource(R.string.lang_ukrainian)
-        )
+        val languageOptions = com.serhiizbarazkyi.mutate.util.LanguageHelper.LANGUAGE_OPTIONS.map { option ->
+            option.tag to stringResource(option.labelRes)
+        }
 
         MutateModalBottomSheet(onDismissRequest = { showLanguageBottomSheet = false }) {
             MutatePickerBottomSheetContent(
