@@ -1,5 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-
 package com.serhiizbarazkyi.mutate.ui.theme
 
 import androidx.compose.animation.AnimatedVisibility
