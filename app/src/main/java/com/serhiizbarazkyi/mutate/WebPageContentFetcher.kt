@@ -4,10 +4,8 @@ import android.content.Context
 import android.util.Log
 import com.serhiizbarazkyi.mutate.data.NetworkClient
 import com.serhiizbarazkyi.mutate.data.NetworkError
-import com.serhiizbarazkyi.mutate.util.ContentFilterDictionary
 import com.serhiizbarazkyi.mutate.util.FaviconStore
 import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
-import com.serhiizbarazkyi.mutate.util.generateDiff
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -53,13 +51,6 @@ sealed class FetchResult {
     ) : FetchResult()
 }
 
-enum class StockStatus {
-    IN_STOCK,
-    PRE_ORDER,
-    OUT_OF_STOCK,
-    UNKNOWN
-}
-
 data class TriggerAttribution(
     val triggerType: TriggerType,
     val title: String,
@@ -89,178 +80,30 @@ object WebPageContentFetcher {
 
     private const val TAG = "WebPageContentFetcher"
     private const val MAX_RESPONSE_BODY_BYTES = 5 * 1024 * 1024L // 5 MB ceiling to prevent OOM
-    private const val TITLE_LINE_PREFIX = "Title:"
-    const val TEXT_IGNORE_PREFIX = "text:"
 
     private val FILE_EXTENSIONS_REGEX = Regex(
         """(?i)\.(apk|bin|trx|zip|pdf|exe|tar\.gz|tgz|gz|7z|rar|dmg|pkg|iso|msi|img|ipk|deb|rpm)(\?|#|$)"""
     )
-
-    private val PRICE_NUMBER_REGEX = Regex(
-        """(?<!\d)(\d{1,3}(?:[ \t\u00A0\u202F\u2009.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?!\d)"""
-    )
-    private val CURRENCY_NEARBY_REGEX = Regex(
-        """[€$£₴₽¥₹₺₩]|(?<!\p{L})(?:грн(?!\p{L})\.?|руб(?!\p{L})\.?|uah|usd|eur|злотих|zł|pln|gbp|czk|kč|jpy|inr|try|krw|chf)(?!\p{L})""",
-        RegexOption.IGNORE_CASE
-    )
-    private val KEYWORD_NEARBY_REGEX = Regex(
-        """(?<!\p{L})(?:цін[аиуе]|price|cost|зараз|now|всього|разом|до\s+сплати|amount)(?!\p{L})""",
-        RegexOption.IGNORE_CASE
-    )
-    private val DIRECT_CURRENCY_PREFIX_REGEX = Regex(
-        """(?:[€$£₴₽¥₹₺₩]|(?<!\p{L})(?:uah|usd|eur|pln|gbp|czk|jpy|inr|try|krw|chf))[ \t\u00A0\u202F\u2009]*[:\-]?[ \t\u00A0\u202F\u2009]*$""",
-        RegexOption.IGNORE_CASE
-    )
-    private val DIRECT_CURRENCY_SUFFIX_REGEX = Regex(
-        """^[ \t\u00A0\u202F\u2009]*(?:[€$£₴₽¥₹₺₩]|(?:\u0433\u0440\u043D(?!\p{L})\.?|\u0440\u0443\u0431(?!\p{L})\.?|uah|usd|eur|\u0437\u043B\u043E\u0442\u0438\u0445|z\u0142|pln|gbp|czk|k\u010D|jpy|inr|try|krw|chf)(?!\p{L}))""",
-        RegexOption.IGNORE_CASE
-    )
-    private val DIRECT_KEYWORD_PREFIX_REGEX = Regex(
-        """(?<!\p{L})(?:\u0446\u0456\u043D[\u0430\u0438\u0443\u0435]|price|cost|\u0437\u0430\u0440\u0430\u0437|now|\u0432\u0441\u044C\u043E\u0433\u043E|\u0440\u0430\u0437\u043E\u043C|\u0434\u043E\s+\u0441\u043F\u043B\u0430\u0442\u0438|amount)[ \t\u00A0\u202F\u2009]*[:=\-]?[ \t\u00A0\u202F\u2009]*$""",
-        RegexOption.IGNORE_CASE
-    )
-    private val DELIVERY_LINE_REGEX = Regex(
-        """(?<!\p{L})(?:delivery|shipping|postage|freight|\u0434\u043E\u0441\u0442\u0430\u0432\u043A[\u0430\u0438\u0443]|\u043F\u0435\u0440\u0435\u0441\u0438\u043B\u043A[\u0430\u0438])(?!\p{L})""",
-        RegexOption.IGNORE_CASE
-    )
-    private val NUMBER_EXTRACT_REGEX = Regex(
-        """(?<![\d-])(-?(?:\d{1,3}(?:[ \t\u00A0\u202F\u2009.,]\d{3})*(?:[.,]\d+)?|\d+(?:[.,]\d+)?))(?!\d)"""
-    )
-    private val VALID_SIMPLE_CSS_PREFIX_REGEX = Regex("""^(?:\.[A-Za-z_-]|#[A-Za-z_-]|\[[^]]+])""")
-    val ITEM_COUNT_REGEX = Regex("""(?i)Items found:\s*(\d+)""")
+    val ITEM_COUNT_REGEX: Regex = TriggerEvaluator.ITEM_COUNT_REGEX
 
     private val DOWNLOAD_KEYWORDS = listOf(
         "download", "завантажити", "скачать", "firmware", "driver", "прошивка", "драйвер", "release"
     )
 
-    data class ParsedIgnoreRules(
-        val cssSelectors: List<String>,
-        val textPhrases: List<String>
-    )
+    fun formatTextIgnoreRule(phrase: String): String =
+        RuleParsers.formatTextIgnoreRule(phrase)
 
-    fun formatTextIgnoreRule(phrase: String): String {
-        val cleaned = phrase.trim()
-        return if (cleaned.startsWith(TEXT_IGNORE_PREFIX, ignoreCase = true)) {
-            cleaned
-        } else {
-            "$TEXT_IGNORE_PREFIX$cleaned"
-        }
-    }
+    fun stripTextIgnorePrefix(rule: String): String =
+        RuleParsers.stripTextIgnorePrefix(rule)
 
-    fun stripTextIgnorePrefix(rule: String): String {
-        val trimmed = rule.trim()
-        return if (trimmed.startsWith(TEXT_IGNORE_PREFIX, ignoreCase = true)) {
-            trimmed.substring(TEXT_IGNORE_PREFIX.length).trim()
-        } else {
-            trimmed
-        }
-    }
+    fun parseIgnoreRules(rules: String): ParsedIgnoreRules =
+        RuleParsers.parseIgnoreRules(rules)
 
-    fun parseIgnoreRules(rules: String): ParsedIgnoreRules {
-        if (rules.isBlank()) return ParsedIgnoreRules(emptyList(), emptyList())
+    fun isLikelyCssSelector(rule: String): Boolean =
+        RuleParsers.isLikelyCssSelector(rule)
 
-        val cssList = mutableListOf<String>()
-        val phraseList = mutableListOf<String>()
-
-        for (rawLine in rules.lines()) {
-            val line = rawLine.trim()
-            if (line.isBlank()) continue
-
-            if (line.startsWith(TEXT_IGNORE_PREFIX, ignoreCase = true)) {
-                val phrase = line.substring(TEXT_IGNORE_PREFIX.length).trim()
-                if (phrase.isNotEmpty()) {
-                    phraseList.add(phrase)
-                }
-            } else if (isLikelyCssSelector(line)) {
-                cssList.add(line)
-            } else {
-                phraseList.add(line)
-            }
-        }
-
-        return ParsedIgnoreRules(cssList, phraseList)
-    }
-
-    private val KNOWN_HTML_TAGS = setOf(
-        "a", "abbr", "address", "article", "aside", "audio", "b", "bdi", "bdo", "blockquote",
-        "body", "br", "button", "canvas", "caption", "cite", "code", "col", "colgroup",
-        "data", "datalist", "dd", "del", "details", "dfn", "dialog", "div", "dl", "dt",
-        "em", "embed", "fieldset", "figcaption", "figure", "footer", "form",
-        "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html",
-        "i", "iframe", "img", "input", "ins", "kbd", "label", "legend", "li", "link",
-        "main", "map", "mark", "menu", "meta", "meter", "nav", "noscript", "object", "ol",
-        "optgroup", "option", "output", "p", "picture", "pre", "progress", "q", "rp", "rt",
-        "ruby", "s", "samp", "script", "search", "section", "select", "slot", "small",
-        "source", "span", "strong", "style", "sub", "summary", "sup", "svg",
-        "table", "tbody", "td", "template", "textarea", "tfoot", "th", "thead", "time",
-        "title", "tr", "track", "u", "ul", "var", "video", "wbr"
-    )
-
-    private val CUSTOM_ELEMENT_TAG_REGEX = Regex("""^[a-z][a-z0-9]*-[a-z0-9-]+$""")
-
-    fun isLikelyCssSelector(rule: String): Boolean {
-        val trimmed = rule.trim()
-        if (trimmed.isEmpty()) return false
-        if (trimmed.startsWith(TEXT_IGNORE_PREFIX, ignoreCase = true)) return false
-
-        if (trimmed.any { it in '\u0400'..'\u04FF' }) return false
-
-        if (trimmed.contains("!") || trimmed.contains("?") || trimmed.contains(";") ||
-            trimmed.contains("\u2026")
-        ) {
-            return false
-        }
-
-        val hasCssSymbols = trimmed.any { it in setOf('.', '#', '[', ']', '>', ':', '~', '+', ',', '=') }
-        val tokens = trimmed.split(Regex("""\s+"""))
-
-        if ((trimmed.startsWith(".") || trimmed.startsWith("#") || trimmed.startsWith("[")) &&
-            !VALID_SIMPLE_CSS_PREFIX_REGEX.containsMatchIn(trimmed)
-        ) {
-            return false
-        }
-
-        if (!hasCssSymbols && (trimmed.contains("\"") || trimmed.contains("'"))) {
-            return false
-        }
-
-        return try {
-            org.jsoup.select.QueryParser.parse(trimmed)
-            hasCssSymbols || (
-                    tokens.size == 1 && (
-                            trimmed in KNOWN_HTML_TAGS ||
-                                    CUSTOM_ELEMENT_TAG_REGEX.matches(trimmed)
-                            )
-                    )
-        } catch (_: Exception) {
-            false
-        }
-    }
-
-    fun sanitizeText(rawText: String, ignoreRules: String = ""): String {
-        val ignorePhrases = parseIgnoreRules(ignoreRules).textPhrases
-
-        return rawText.lines()
-            .map { line ->
-                var text = line
-
-                for (phrase in ignorePhrases) {
-                    if (phrase.length >= 2) {
-                        text = text.replace(phrase, "", ignoreCase = true)
-                        val trimmedPunctuation = phrase.trimEnd('.', '!', '?', ';', ',')
-                        if (trimmedPunctuation != phrase && trimmedPunctuation.length >= 2) {
-                            text = text.replace(trimmedPunctuation, "", ignoreCase = true)
-                        }
-                    }
-                }
-                text.replace(Regex("""\s*\.\s*\."""), ".")
-                    .replace(Regex("""\s+"""), " ")
-                    .trim()
-            }
-            .filter { it.isNotBlank() }
-            .joinToString("\n")
-            .trim()
-    }
+    fun sanitizeText(rawText: String, ignoreRules: String = ""): String =
+        RuleParsers.sanitizeText(rawText, ignoreRules)
 
     suspend fun fetchContent(
         page: WebPage,
@@ -458,39 +301,8 @@ object WebPageContentFetcher {
         }
     }
 
-    fun parseTrackSelectors(cssSelector: String): List<String> {
-        if (cssSelector.isBlank()) return emptyList()
-        val result = mutableListOf<String>()
-        for (rawLine in cssSelector.lines()) {
-            val line = rawLine.trim()
-            if (line.isBlank()) continue
-            val current = StringBuilder()
-            var parenDepth = 0
-            var bracketDepth = 0
-            var inSingleQuote = false
-            var inDoubleQuote = false
-            for (ch in line) {
-                when (ch) {
-                    '\'' -> if (!inDoubleQuote) inSingleQuote = !inSingleQuote
-                    '"' -> if (!inSingleQuote) inDoubleQuote = !inDoubleQuote
-                    '(' -> if (!inSingleQuote && !inDoubleQuote) parenDepth++
-                    ')' -> if (!inSingleQuote && !inDoubleQuote && parenDepth > 0) parenDepth--
-                    '[' -> if (!inSingleQuote && !inDoubleQuote) bracketDepth++
-                    ']' -> if (!inSingleQuote && !inDoubleQuote && bracketDepth > 0) bracketDepth--
-                }
-                if (ch == ',' && !inSingleQuote && !inDoubleQuote && parenDepth == 0 && bracketDepth == 0) {
-                    val token = current.toString().trim()
-                    if (token.isNotEmpty()) result.add(token)
-                    current.clear()
-                } else {
-                    current.append(ch)
-                }
-            }
-            val tail = current.toString().trim()
-            if (tail.isNotEmpty()) result.add(tail)
-        }
-        return result.distinct()
-    }
+    fun parseTrackSelectors(cssSelector: String): List<String> =
+        RuleParsers.parseTrackSelectors(cssSelector)
 
     private fun selectTrackElementsWithFallback(doc: Document, singleSelector: String): org.jsoup.select.Elements {
         if (singleSelector.isBlank()) return org.jsoup.select.Elements()
@@ -1271,7 +1083,7 @@ object WebPageContentFetcher {
                 val h1Text = doc.select("h1").first()?.text().orEmpty()
                 val titleText = doc.title()
                 val combined = listOf(h1Text, titleText).filter { it.isNotBlank() }.joinToString(" | ")
-                val titleLine = "$TITLE_LINE_PREFIX $combined".trim()
+                val titleLine = "${TriggerEvaluator.TITLE_LINE_PREFIX} $combined".trim()
                 if (titleLine.isNotBlank()) {
                     parts.add(titleLine)
                 }
@@ -1498,545 +1310,25 @@ object WebPageContentFetcher {
         }.joinToString("\n")
     }
 
-    fun hasContentChanged(page: WebPage, previousContent: String, newContent: String): Boolean {
-        val activeTriggers = page.getActiveTriggerTypes().ifEmpty { setOf(TriggerType.ANY_CHANGE) }
-        val isPageBecameAvailable = TriggerType.PAGE_AVAILABLE in activeTriggers &&
-                page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
-        if (isPageBecameAvailable) return true
+    fun hasContentChanged(page: WebPage, previousContent: String, newContent: String): Boolean =
+        TriggerEvaluator.hasContentChanged(page, previousContent, newContent)
 
-        val cleanOld = sanitizeText(previousContent, page.ignoreSelector)
-        val cleanNew = sanitizeText(newContent, page.ignoreSelector)
+    fun extractNumber(text: String): Double? = PriceParser.extractNumber(text)
 
-        if (cleanOld.isEmpty() || cleanNew.isEmpty()) return false
-        if (cleanOld == cleanNew) return false
+    fun extractStockStatus(text: String): StockStatus = StockParser.extractStockStatus(text)
 
-        // Returns true if ANY of the selected triggers fired (OR-logic)
-        return activeTriggers.any { trigger ->
-            when (trigger) {
-                TriggerType.ANY_CHANGE -> {
-                    page.minChangeWords <= 0 || run {
-                        val diff = generateDiff(page, cleanOld, cleanNew)
-                        val totalWords: Int = (diff.added + diff.removed).sumOf { fragment: String ->
-                            fragment.split(Regex("""\s+""")).count { it.isNotBlank() }
-                        }
-                        totalWords >= page.minChangeWords
-                    }
-                }
-                TriggerType.TITLE -> hasTitleTriggerChanged(
-                    cleanOld = cleanOld,
-                    cleanNew = cleanNew,
-                    singleTitleMode = activeTriggers.size == 1
-                )
-                TriggerType.KEYWORD_APPEARED -> {
-                    val keywordsList = page.keywords.split(",", ";")
-                        .map { it.trim() }
-                        .filter { it.isNotBlank() }
-                    keywordsList.any { kw ->
-                        cleanNew.contains(kw, ignoreCase = true) &&
-                                !cleanOld.contains(kw, ignoreCase = true)
-                    }
-                }
-                TriggerType.KEYWORD_DISAPPEARED -> {
-                    val searchWord = page.keywordDisappeared.ifBlank { page.keywords }
-                    val wordsList = searchWord.split(",", ";")
-                        .map { it.trim() }
-                        .filter { it.isNotBlank() }
-                    wordsList.any { kw ->
-                        !cleanNew.contains(kw, ignoreCase = true) &&
-                                cleanOld.contains(kw, ignoreCase = true)
-                    }
-                }
-                TriggerType.PRICE_DROP -> {
-                    val oldPrice = extractPrice(cleanOld)
-                    val newPrice = extractPrice(cleanNew)
-                    oldPrice != null && newPrice != null && newPrice < oldPrice
-                }
-                TriggerType.PRICE_INCREASE -> {
-                    val oldPrice = extractPrice(cleanOld)
-                    val newPrice = extractPrice(cleanNew)
-                    oldPrice != null && newPrice != null && newPrice > oldPrice
-                }
-                TriggerType.PRICE_ANY_CHANGE -> {
-                    val oldPrice = extractPrice(cleanOld)
-                    val newPrice = extractPrice(cleanNew)
-                    oldPrice != null && newPrice != null && newPrice != oldPrice
-                }
-                TriggerType.STOCK_STATUS -> {
-                    val oldStock = extractStockStatus(cleanOld)
-                    val newStock = extractStockStatus(cleanNew)
-                    oldStock != newStock && oldStock != StockStatus.UNKNOWN && newStock != StockStatus.UNKNOWN
-                }
-                TriggerType.NEW_FILE -> {
-                    val oldFiles = cleanOld.lines().filter { it.isNotBlank() }
-                    val newFiles = cleanNew.lines().filter { it.isNotBlank() }
-                    newFiles.any { it !in oldFiles }
-                }
-                TriggerType.ITEM_COUNT -> {
-                    val oldCount = ITEM_COUNT_REGEX.find(cleanOld)?.groupValues?.getOrNull(1)?.toIntOrNull()
-                    val newCount = ITEM_COUNT_REGEX.find(cleanNew)?.groupValues?.getOrNull(1)?.toIntOrNull()
-                    if (oldCount != null && newCount != null) {
-                        oldCount != newCount
-                    } else if (oldCount == null && newCount == null) {
-                        cleanOld.lines().count { it.isNotBlank() } != cleanNew.lines().count { it.isNotBlank() }
-                    } else {
-                        true
-                    }
-                }
-                TriggerType.NUMERIC_LESS_THAN -> {
-                    val thresholdStr = page.numericThreshold.ifBlank { page.keywords }
-                    val threshold = thresholdStr.replace(',', '.').trim().toDoubleOrNull()
-                    val newNum = extractNumber(cleanNew)
-                    val oldNum = extractNumber(cleanOld)
-                    threshold != null && newNum != null && newNum < threshold && (oldNum == null || oldNum >= threshold || newNum != oldNum)
-                }
-                TriggerType.NUMERIC_GREATER_THAN -> {
-                    val thresholdStr = page.numericGreaterThan.ifBlank { page.numericThreshold }.ifBlank { page.keywords }
-                    val threshold = thresholdStr.replace(',', '.').trim().toDoubleOrNull()
-                    val newNum = extractNumber(cleanNew)
-                    val oldNum = extractNumber(cleanOld)
-                    threshold != null && newNum != null && newNum > threshold && (oldNum == null || oldNum <= threshold || newNum != oldNum)
-                }
-                TriggerType.NUMERIC_INCREASED -> {
-                    val newNum = extractNumber(cleanNew)
-                    val oldNum = extractNumber(cleanOld)
-                    newNum != null && oldNum != null && newNum > oldNum
-                }
-                TriggerType.PAGE_AVAILABLE -> {
-                    page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
-                }
-            }
-        }
-    }
+    fun extractPrice(text: String): Double? = PriceParser.extractPrice(text)
 
-    private fun extractTitleLine(cleanText: String, singleTitleMode: Boolean): String? {
-        if (singleTitleMode) return cleanText
-        val firstLine = cleanText.lineSequence().firstOrNull()?.trim().orEmpty()
-        return if (firstLine.startsWith(TITLE_LINE_PREFIX)) {
-            firstLine.removePrefix(TITLE_LINE_PREFIX).trim()
-        } else {
-            null
-        }
-    }
+    fun extractCurrencySymbol(text: String): String = PriceParser.extractCurrencySymbol(text)
 
-    private fun hasTitleTriggerChanged(
-        cleanOld: String,
-        cleanNew: String,
-        singleTitleMode: Boolean
-    ): Boolean {
-        val oldTitle = extractTitleLine(cleanOld, singleTitleMode)
-        val newTitle = extractTitleLine(cleanNew, singleTitleMode)
-        return when {
-            oldTitle != null && newTitle != null -> oldTitle != newTitle
-            !singleTitleMode && newTitle != null -> {
-                val legacyFirstLine = cleanOld.lineSequence().firstOrNull()?.trim().orEmpty()
-                legacyFirstLine != newTitle
-            }
-            else -> cleanOld != cleanNew
-        }
-    }
-
-    fun extractNumber(text: String): Double? {
-        val price = extractPrice(text)
-        if (price != null) return price
-
-        val cleaned = text
-            .replace('\u00A0', ' ')
-            .replace('\u202F', ' ')
-            .replace('\u2009', ' ')
-
-        val match = NUMBER_EXTRACT_REGEX.find(cleaned) ?: return null
-        val raw = match.value.trim()
-        val isNegative = raw.startsWith("-")
-        val unsigned = if (isNegative) raw.substring(1) else raw
-        val parsed = parsePriceNumber(unsigned) ?: return null
-        return if (isNegative) -parsed else parsed
-    }
-
-    fun extractStockStatus(text: String): StockStatus {
-        if (text.isBlank()) return StockStatus.UNKNOWN
-
-        val explicitMatches = listOfNotNull(
-            ContentFilterDictionary.STOCK_PRE_ORDER_EXPLICIT_REGEX.find(text)?.let {
-                StockStatus.PRE_ORDER to it.range.first
-            },
-            ContentFilterDictionary.STOCK_OUT_OF_STOCK_EXPLICIT_REGEX.find(text)?.let {
-                StockStatus.OUT_OF_STOCK to it.range.first
-            },
-            ContentFilterDictionary.STOCK_IN_STOCK_EXPLICIT_REGEX.find(text)?.let {
-                StockStatus.IN_STOCK to it.range.first
-            }
-        )
-        if (explicitMatches.isNotEmpty()) {
-            return explicitMatches.minBy { it.second }.first
-        }
-
-        val secondaryMatches = listOfNotNull(
-            ContentFilterDictionary.STOCK_PRE_ORDER_SECONDARY_REGEX.find(text)?.let {
-                StockStatus.PRE_ORDER to it.range.first
-            },
-            ContentFilterDictionary.STOCK_IN_STOCK_SECONDARY_REGEX.find(text)?.let {
-                StockStatus.IN_STOCK to it.range.first
-            }
-        )
-        if (secondaryMatches.isNotEmpty()) {
-            return secondaryMatches.minBy { it.second }.first
-        }
-
-        return StockStatus.UNKNOWN
-    }
-
-    fun extractPrice(text: String): Double? {
-        val candidates = extractPriceCandidates(text)
-        if (candidates.isEmpty()) return null
-        val bestScore = candidates.maxOf { it.score }
-        val top = candidates.filter { it.score == bestScore }.map { it.value }
-        return top.minOrNull()
-    }
-
-    fun extractCurrencySymbol(text: String): String {
-        if (text.isBlank()) return ""
-        val cleaned = text
-            .replace('\u00A0', ' ')
-            .replace('\u202F', ' ')
-            .replace('\u2009', ' ')
-
-        val match = CURRENCY_NEARBY_REGEX.find(cleaned)?.value?.lowercase() ?: return ""
-        return when {
-            match.contains("$") || match.contains("usd") -> "$"
-            match.contains("\u20AC") || match.contains("eur") -> "\u20AC"
-            match.contains("\u00A3") || match.contains("gbp") -> "\u00A3"
-            match.contains("z\u0142") || match.contains("\u0437\u043B\u043E\u0442\u0438\u0445") || match.contains("pln") -> "z\u0142"
-            match.contains("k\u010D") || match.contains("czk") -> "K\u010D"
-            match.contains("\u20B4") || match.contains("\u0433\u0440\u043D") || match.contains("uah") -> "\u20B4"
-            match.contains("\u20BD") || match.contains("\u0440\u0443\u0431") -> "\u20BD"
-            match.contains("\u00A5") || match.contains("jpy") -> "\u00A5"
-            match.contains("\u20B9") || match.contains("inr") -> "\u20B9"
-            match.contains("\u20BA") || match.contains("try") -> "\u20BA"
-            match.contains("\u20A9") || match.contains("krw") -> "\u20A9"
-            match.contains("chf") -> "CHF"
-            else -> ""
-        }
-    }
-
-    fun formatPrice(price: Double?, currency: String = ""): String {
-        if (price == null) return "0"
-        val symbols = java.text.DecimalFormatSymbols(Locale.US).apply {
-            groupingSeparator = ' '
-            decimalSeparator = '.'
-        }
-        val df = java.text.DecimalFormat("#,##0.##", symbols)
-        val formatted = df.format(price)
-        return when {
-            currency.isBlank() -> formatted
-            currency == "$" || currency == "£" || currency == "€" -> "$currency$formatted"
-            else -> "$formatted $currency"
-        }
-    }
-
-    internal fun extractPriceCandidates(text: String): List<PriceCandidate> {
-        if (text.isBlank()) return emptyList()
-
-        val cleaned = text
-            .replace('\u00A0', ' ')
-            .replace('\u202F', ' ')
-            .replace('\u2009', ' ')
-
-        val results = mutableListOf<PriceCandidate>()
-
-        for (match in PRICE_NUMBER_REGEX.findAll(cleaned)) {
-            val raw = match.value
-            val start = match.range.first
-            val endExclusive = match.range.last + 1
-
-            val after = cleaned.substring(endExclusive, minOf(cleaned.length, endExclusive + 4)).trimStart()
-            if (after.startsWith("%")) continue
-
-            val value = parsePriceNumber(raw) ?: continue
-            if (value <= 0.0) continue
-
-            val lineStart = if (start == 0) {
-                0
-            } else {
-                cleaned.lastIndexOf('\n', startIndex = start - 1) + 1
-            }
-            val lineEnd = cleaned.indexOf('\n', startIndex = endExclusive).let { idx ->
-                if (idx == -1) cleaned.length else idx
-            }
-            val lineBefore = cleaned.substring(lineStart, start)
-            val lineAfter = cleaned.substring(endExclusive, lineEnd)
-            val lineText = cleaned.substring(lineStart, lineEnd)
-
-            val hasDirectCurrency = DIRECT_CURRENCY_PREFIX_REGEX.containsMatchIn(lineBefore) ||
-                    DIRECT_CURRENCY_SUFFIX_REGEX.containsMatchIn(lineAfter)
-
-            val ctxStart = maxOf(lineStart, start - 20)
-            val ctxEnd = minOf(lineEnd, endExclusive + 20)
-            val context = cleaned.substring(ctxStart, ctxEnd)
-            val hasDirectKeyword = DIRECT_KEYWORD_PREFIX_REGEX.containsMatchIn(lineBefore)
-            val hasKeyword = hasDirectKeyword || KEYWORD_NEARBY_REGEX.containsMatchIn(context)
-
-            // Ignore candidate if neither an adjacent currency symbol nor a price keyword is present
-            if (!hasDirectCurrency && !hasKeyword) {
-                continue
-            }
-
-            // Reject calendar years (e.g. 2024, 2025) and bare article/SKU numbers
-            // unless an explicit currency symbol is directly attached.
-            if (!hasDirectCurrency && value in 1900.0..2099.0 && value == value.toInt().toDouble()) continue
-            if (!hasDirectCurrency && value >= 1_000_000.0) continue
-
-            var score = 0
-            if (hasDirectCurrency) score += 5
-            if (hasDirectKeyword) {
-                score += 3
-            } else if (hasKeyword) {
-                score += 1
-            }
-            if (value in 1.0..500_000.0) score += 1
-            if (DELIVERY_LINE_REGEX.containsMatchIn(lineText)) score -= 2
-
-            results += PriceCandidate(value, score, raw)
-        }
-
-        return results
-    }
-
-    internal fun parsePriceNumber(raw: String): Double? {
-        var s = raw.replace(Regex("""[\s\u00A0\u202F\u2009]"""), "")
-        val hasComma = s.contains(',')
-        val hasDot = s.contains('.')
-
-        s = when {
-            hasComma && hasDot -> {
-                // Both comma and dot are present: the last one is the decimal separator
-                if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
-                    // EU format: 1.250.000,50 -> 1250000.50
-                    s.replace(".", "").replace(",", ".")
-                } else {
-                    // US format: 1,250,000.50 -> 1250000.50
-                    s.replace(",", "")
-                }
-            }
-            hasComma -> {
-                val parts = s.split(',')
-                if (parts.size > 1 && parts.drop(1).all { it.length == 3 } && parts[0] != "0") {
-                    // Thousands separator: 1,299 or 1,250,000 (excluding 0,005)
-                    s.replace(",", "")
-                } else if (parts.size == 2) {
-                    // Decimal separator: 12,99 or 0,005
-                    s.replace(",", ".")
-                } else {
-                    // Fallback for irregular comma placement
-                    s.replace(",", "")
-                }
-            }
-            hasDot -> {
-                val parts = s.split('.')
-                if (parts.size > 2 && parts.drop(1).all { it.length == 3 }) {
-                    // Multiple dots as thousands separator: 1.250.000 -> 1250000
-                    s.replace(".", "")
-                } else if (parts.size == 2 && parts[1].length == 3 && parts[0].length in 1..3 && parts[0] != "0") {
-                    // Single dot with exactly 3 digits after it (excluding leading 0): 1.299 -> 1299
-                    s.replace(".", "")
-                } else {
-                    // Standard decimal dot: 1299.50, 45.5, or 0.005
-                    s
-                }
-            }
-            else -> s
-        }
-
-        return s.toDoubleOrNull()
-    }
-
-    data class PriceCandidate(
-        val value: Double,
-        val score: Int,
-        val raw: String
-    )
+    fun formatPrice(price: Double?, currency: String = ""): String =
+        PriceParser.formatPrice(price, currency)
 
     fun detectFiredTriggers(
         page: WebPage,
         oldContent: String,
         newContent: String,
         resources: android.content.res.Resources
-    ): List<TriggerAttribution> {
-        val cleanOld = sanitizeText(oldContent, page.ignoreSelector)
-        val cleanNew = sanitizeText(newContent, page.ignoreSelector)
-        if (cleanOld.isEmpty() || cleanNew.isEmpty() || cleanOld == cleanNew) return emptyList()
-
-        val results = mutableListOf<TriggerAttribution>()
-        val activeTriggers = page.getActiveTriggerTypes().ifEmpty { setOf(page.triggerType) }
-
-        // 1. Keyword appeared
-        if (TriggerType.KEYWORD_APPEARED in activeTriggers || page.triggerType == TriggerType.KEYWORD_APPEARED) {
-            val keywordsList = page.keywords.split(",", ";").map { it.trim() }.filter { it.isNotBlank() }
-            for (kw in keywordsList) {
-                if (cleanNew.contains(kw, ignoreCase = true) && !cleanOld.contains(kw, ignoreCase = true)) {
-                    results.add(TriggerAttribution(
-                        triggerType = TriggerType.KEYWORD_APPEARED,
-                        title = resources.getString(R.string.trigger_name_keyword_appeared),
-                        detail = kw
-                    ))
-                }
-            }
-        }
-
-        // 2. Keyword disappeared
-        if (TriggerType.KEYWORD_DISAPPEARED in activeTriggers || page.triggerType == TriggerType.KEYWORD_DISAPPEARED) {
-            val searchWord = page.keywordDisappeared.ifBlank { page.keywords }
-            val wordsList = searchWord.split(",", ";").map { it.trim() }.filter { it.isNotBlank() }
-            for (kw in wordsList) {
-                if (!cleanNew.contains(kw, ignoreCase = true) && cleanOld.contains(kw, ignoreCase = true)) {
-                    results.add(TriggerAttribution(
-                        triggerType = TriggerType.KEYWORD_DISAPPEARED,
-                        title = resources.getString(R.string.trigger_name_keyword_disappeared),
-                        detail = kw
-                    ))
-                }
-            }
-        }
-
-        // 3. Price changes
-        val oldPrice = extractPrice(cleanOld)
-        val newPrice = extractPrice(cleanNew)
-        val currency = extractCurrencySymbol(cleanNew.takeIf { it.isNotBlank() } ?: cleanOld)
-        if (oldPrice != null && newPrice != null && oldPrice != newPrice) {
-            val oldFmt = formatPrice(oldPrice, currency)
-            val newFmt = formatPrice(newPrice, currency)
-            if (newPrice < oldPrice && (TriggerType.PRICE_DROP in activeTriggers || page.triggerType == TriggerType.PRICE_DROP)) {
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.PRICE_DROP,
-                    title = resources.getString(R.string.trigger_name_price_drop),
-                    detail = "$oldFmt ➔ $newFmt"
-                ))
-            } else if (newPrice > oldPrice && (TriggerType.PRICE_INCREASE in activeTriggers || page.triggerType == TriggerType.PRICE_INCREASE)) {
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.PRICE_INCREASE,
-                    title = resources.getString(R.string.trigger_name_price_increase),
-                    detail = "$oldFmt ➔ $newFmt"
-                ))
-            } else if (TriggerType.PRICE_ANY_CHANGE in activeTriggers || page.triggerType == TriggerType.PRICE_ANY_CHANGE) {
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.PRICE_ANY_CHANGE,
-                    title = resources.getString(R.string.trigger_name_price_any_change),
-                    detail = "$oldFmt ➔ $newFmt"
-                ))
-            }
-        }
-
-        // 4. Stock status
-        if (TriggerType.STOCK_STATUS in activeTriggers || page.triggerType == TriggerType.STOCK_STATUS) {
-            val oldStock = extractStockStatus(cleanOld)
-            val newStock = extractStockStatus(cleanNew)
-            if (oldStock != newStock && oldStock != StockStatus.UNKNOWN && newStock != StockStatus.UNKNOWN) {
-                val label = when (newStock) {
-                    StockStatus.IN_STOCK -> resources.getString(R.string.stock_in_stock)
-                    StockStatus.PRE_ORDER -> resources.getString(R.string.stock_preorder)
-                    else -> resources.getString(R.string.stock_out_of_stock)
-                }
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.STOCK_STATUS,
-                    title = resources.getString(R.string.trigger_name_stock),
-                    detail = label
-                ))
-            }
-        }
-
-        // 5. Item count
-        if (TriggerType.ITEM_COUNT in activeTriggers || page.triggerType == TriggerType.ITEM_COUNT) {
-            val oldCount = ITEM_COUNT_REGEX.find(cleanOld)?.groupValues?.getOrNull(1)?.toIntOrNull()
-            val newCount = ITEM_COUNT_REGEX.find(cleanNew)?.groupValues?.getOrNull(1)?.toIntOrNull()
-            val resolvedOld = oldCount ?: cleanOld.lines().count { it.isNotBlank() }
-            val resolvedNew = newCount ?: cleanNew.lines().count { it.isNotBlank() }
-            if (resolvedOld != resolvedNew) {
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.ITEM_COUNT,
-                    title = resources.getString(R.string.trigger_name_item_count),
-                    detail = "$resolvedOld \u2794 $resolvedNew"
-                ))
-            }
-        }
-
-        // 6. Numeric triggers
-        val oldNum = extractNumber(cleanOld)
-        val newNum = extractNumber(cleanNew)
-        if (newNum != null) {
-            if (TriggerType.NUMERIC_LESS_THAN in activeTriggers || page.triggerType == TriggerType.NUMERIC_LESS_THAN) {
-                val threshold = page.numericThreshold.ifBlank { page.keywords }
-                    .replace(',', '.').trim().toDoubleOrNull()
-                if (threshold != null && newNum < threshold && (oldNum == null || oldNum >= threshold || newNum != oldNum)) {
-                    results.add(TriggerAttribution(
-                        triggerType = TriggerType.NUMERIC_LESS_THAN,
-                        title = resources.getString(R.string.trigger_name_numeric_less),
-                        detail = if (oldNum != null) "$oldNum ➔ $newNum" else "$newNum"
-                    ))
-                }
-            }
-            if (TriggerType.NUMERIC_GREATER_THAN in activeTriggers || page.triggerType == TriggerType.NUMERIC_GREATER_THAN) {
-                val threshold = page.numericGreaterThan.ifBlank { page.numericThreshold }.ifBlank { page.keywords }
-                    .replace(',', '.').trim().toDoubleOrNull()
-                if (threshold != null && newNum > threshold && (oldNum == null || oldNum <= threshold || newNum != oldNum)) {
-                    results.add(TriggerAttribution(
-                        triggerType = TriggerType.NUMERIC_GREATER_THAN,
-                        title = resources.getString(R.string.trigger_name_numeric_greater),
-                        detail = if (oldNum != null) "$oldNum ➔ $newNum" else "$newNum"
-                    ))
-                }
-            }
-            if ((TriggerType.NUMERIC_INCREASED in activeTriggers || page.triggerType == TriggerType.NUMERIC_INCREASED) &&
-                oldNum != null && newNum > oldNum
-            ) {
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.NUMERIC_INCREASED,
-                    title = resources.getString(R.string.trigger_name_numeric_increased),
-                    detail = "$oldNum ➔ $newNum"
-                ))
-            }
-        }
-
-        // 7. New file
-        if (TriggerType.NEW_FILE in activeTriggers || page.triggerType == TriggerType.NEW_FILE) {
-            val oldFiles = cleanOld.lines().filter { it.isNotBlank() }.toHashSet()
-            val addedFiles = cleanNew.lines().filter { it.isNotBlank() && it !in oldFiles }
-            if (addedFiles.isNotEmpty()) {
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.NEW_FILE,
-                    title = resources.getString(R.string.trigger_name_new_file),
-                    detail = "+${addedFiles.size}"
-                ))
-            }
-        }
-
-        // 8. Title change
-        if (TriggerType.TITLE in activeTriggers || page.triggerType == TriggerType.TITLE) {
-            val singleTitleMode = activeTriggers.size == 1
-            if (hasTitleTriggerChanged(cleanOld, cleanNew, singleTitleMode)) {
-                val detailText = if (singleTitleMode) {
-                    generateDiff(page, cleanOld, cleanNew).added.firstOrNull().orEmpty()
-                } else {
-                    extractTitleLine(cleanNew, singleTitleMode = false).orEmpty()
-                }
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.TITLE,
-                    title = resources.getString(R.string.trigger_name_title),
-                    detail = detailText
-                ))
-            }
-        }
-
-        // 9. Base changes
-        if (results.isEmpty() && (TriggerType.ANY_CHANGE in activeTriggers || page.triggerType == TriggerType.ANY_CHANGE)) {
-            val diff = generateDiff(page, cleanOld, cleanNew)
-            if (!diff.isUnchanged && !diff.isFirstRun) {
-                results.add(TriggerAttribution(
-                    triggerType = TriggerType.ANY_CHANGE,
-                    title = resources.getString(R.string.trigger_name_any_change),
-                    detail = "+${diff.added.size} / -${diff.removed.size}"
-                ))
-            }
-        }
-
-        return results
-    }
+    ): List<TriggerAttribution> =
+        TriggerEvaluator.detectFiredTriggers(page, oldContent, newContent, resources)
 }

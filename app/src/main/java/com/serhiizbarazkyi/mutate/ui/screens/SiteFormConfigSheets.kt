@@ -841,7 +841,9 @@ fun SiteTrackFilterSheet(
                                             if (isCompactHeight) {
                                                 listState.animateScrollToItem(0)
                                             }
-                                            runCatching { inputFocusRequester.requestFocus() }
+                                            try {
+                                                inputFocusRequester.requestFocus()
+                                            } catch (_: Exception) {}
                                             keyboardController?.show()
                                         }
                                     },
@@ -1251,7 +1253,9 @@ fun SiteIgnoreFilterSheet(
                                             if (isCompactHeight) {
                                                 listState.animateScrollToItem(0)
                                             }
-                                            runCatching { inputFocusRequester.requestFocus() }
+                                            try {
+                                                inputFocusRequester.requestFocus()
+                                            } catch (_: Exception) {}
                                             keyboardController?.show()
                                         }
                                     },
