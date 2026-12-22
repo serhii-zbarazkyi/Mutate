@@ -267,7 +267,9 @@ fun VisualSelectorPickerDialog(
                     wv.stopLoading()
                     (wv.parent as? ViewGroup)?.removeView(wv)
                     if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
-                        runCatching { WebViewCompat.removeWebMessageListener(wv, PICKER_WEB_MESSAGE_LISTENER_NAME) }
+                        try {
+                            WebViewCompat.removeWebMessageListener(wv, PICKER_WEB_MESSAGE_LISTENER_NAME)
+                        } catch (_: Exception) {}
                     }
                     wv.removeJavascriptInterface("AndroidInterface")
                     wv.removeAllViews()
@@ -444,9 +446,9 @@ fun VisualSelectorPickerDialog(
                             if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
                                 val originRules = buildAllowedOriginRules(pageUrl)
                                 if (originRules.isEmpty()) return
-                                runCatching {
+                                try {
                                     WebViewCompat.removeWebMessageListener(wv, PICKER_WEB_MESSAGE_LISTENER_NAME)
-                                }
+                                } catch (_: Exception) {}
                                 WebViewCompat.addWebMessageListener(
                                     wv,
                                     PICKER_WEB_MESSAGE_LISTENER_NAME,

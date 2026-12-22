@@ -1,5 +1,3 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
-
 package com.serhiizbarazkyi.mutate.ui.theme
 
 import androidx.compose.animation.core.LinearEasing
