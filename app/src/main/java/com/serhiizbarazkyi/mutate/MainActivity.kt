@@ -117,8 +117,11 @@ class MainActivity : FragmentActivity() {
 
     companion object {
         private const val AUTO_LOCK_TIMEOUT_MS = 120 * 1000L
+        private val URL_REGEX = Regex("""https?://[^\s<>"']+""")
         // Global state tied to the application process, immune to Activity recreation
+        @Volatile
         var globalAppUnlocked = false
+        @Volatile
         var globalLastBackgroundTimestamp = 0L
         @Volatile
         var ignoreNextAutoLock = false
@@ -600,8 +603,7 @@ class MainActivity : FragmentActivity() {
                 ?: intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT)?.toString()
 
             if (!extraText.isNullOrBlank()) {
-                val urlRegex = Regex("""https?://[^\s<>"']+""")
-                val rawMatch = urlRegex.find(extraText)?.value
+                val rawMatch = URL_REGEX.find(extraText)?.value
                     ?: if (extraText.trimStart().startsWith("http", ignoreCase = true)) extraText.trim() else null
                 val matchedUrl = rawMatch?.trimEnd('.', ',', ';', ':', '!', '?')
 

@@ -13,6 +13,10 @@ import com.serhiizbarazkyi.mutate.data.UserPreferences
 import com.serhiizbarazkyi.mutate.data.UserPreferencesRepository
 import com.serhiizbarazkyi.mutate.util.FaviconStore
 import com.serhiizbarazkyi.mutate.util.IcoDecoder
+import okhttp3.ResponseBody.Companion.asResponseBody
+import okio.Buffer
+import okio.ForwardingSource
+import okio.buffer
 import java.io.IOException
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -120,7 +124,28 @@ class MutateApplication : Application(), ImageLoaderFactory {
                     response.close()
                     throw IOException("Unsupported favicon content type: $contentType")
                 }
-                response
+                if (contentLength < 0L) {
+                    val originalBody = response.body
+                    val boundedSource = object : ForwardingSource(originalBody.source()) {
+                        private var totalRead = 0L
+
+                        override fun read(sink: Buffer, byteCount: Long): Long {
+                            val bytesRead = super.read(sink, byteCount)
+                            if (bytesRead > 0L) {
+                                totalRead += bytesRead
+                                if (totalRead > FaviconStore.MAX_FAVICON_BYTES) {
+                                    throw IOException("Favicon exceeds size limit")
+                                }
+                            }
+                            return bytesRead
+                        }
+                    }.buffer()
+                    response.newBuilder()
+                        .body(boundedSource.asResponseBody(originalBody.contentType(), -1L))
+                        .build()
+                } else {
+                    response
+                }
             }
             .build()
 

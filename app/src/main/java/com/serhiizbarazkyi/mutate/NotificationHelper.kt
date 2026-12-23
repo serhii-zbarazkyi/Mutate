@@ -26,9 +26,11 @@ class NotificationHelper(private val context: Context) {
         const val CHANNEL_MONITORING_ERRORS = "channel_monitoring_errors"
 
         const val EXTRA_PAGE_ID = "extra_page_id"
+        private const val TAG_CHANGE = "mutate_change"
+        private const val TAG_ERROR = "mutate_error"
 
         fun getChangeNotificationId(pageId: Long): Int = (pageId and 0x7FFFFFFF).toInt()
-        fun getErrorNotificationId(pageId: Long): Int = ("error_$pageId".hashCode() and 0x7FFFFFFF)
+        fun getErrorNotificationId(pageId: Long): Int = (pageId and 0x7FFFFFFF).toInt()
 
         private const val MIN_INTERVAL_MS = 60 * 1000L
         private const val PREFS_NAME = "mutate_notification_rate"
@@ -113,7 +115,8 @@ class NotificationHelper(private val context: Context) {
             return
         }
 
-        if (!shouldShow(notificationId)) {
+        val tag = if (isError) TAG_ERROR else TAG_CHANGE
+        if (!shouldShow(tag, notificationId)) {
             return
         }
 
@@ -144,9 +147,10 @@ class NotificationHelper(private val context: Context) {
             null
         }
 
+        val requestCodeBase = ((notificationId and 0x00FFFFFF) shl 3) or (if (isError) 4 else 0)
         val mainPendingIntent = PendingIntent.getActivity(
             context,
-            notificationId,
+            requestCodeBase,
             mainIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             splashOptions
@@ -183,7 +187,7 @@ class NotificationHelper(private val context: Context) {
             }
             val browserPendingIntent = PendingIntent.getActivity(
                 context,
-                (notificationId * 31 + 1),
+                requestCodeBase + 1,
                 browserIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
@@ -201,7 +205,7 @@ class NotificationHelper(private val context: Context) {
             }
             val markReadPendingIntent = PendingIntent.getBroadcast(
                 context,
-                (notificationId * 31 + 2),
+                requestCodeBase + 2,
                 markReadIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
@@ -213,34 +217,35 @@ class NotificationHelper(private val context: Context) {
         }
 
         with(NotificationManagerCompat.from(context)) {
-            notify(notificationId, builder.build())
+            notify(tag, notificationId, builder.build())
         }
 
-        markShown(notificationId)
+        markShown(tag, notificationId)
     }
 
-    fun cancelNotification(notificationId: Int) {
+    fun cancelNotification(notificationId: Int, isError: Boolean = false) {
+        val tag = if (isError) TAG_ERROR else TAG_CHANGE
         try {
             val notificationManager = NotificationManagerCompat.from(context)
-            notificationManager.cancel(notificationId)
-            ratePrefs.edit { remove(KEY_PREFIX + notificationId) }
+            notificationManager.cancel(tag, notificationId)
+            ratePrefs.edit { remove("${KEY_PREFIX}${tag}_$notificationId") }
         } catch (_: Exception) {}
     }
 
     fun cancelAllNotificationsForPage(pageId: Long) {
-        cancelNotification(getChangeNotificationId(pageId))
-        cancelNotification(getErrorNotificationId(pageId))
+        cancelNotification(getChangeNotificationId(pageId), isError = false)
+        cancelNotification(getErrorNotificationId(pageId), isError = true)
     }
 
-    private fun shouldShow(notificationId: Int): Boolean {
-        val key = KEY_PREFIX + notificationId
+    private fun shouldShow(tag: String, notificationId: Int): Boolean {
+        val key = "${KEY_PREFIX}${tag}_$notificationId"
         val last = ratePrefs.getLong(key, 0L)
         return last == 0L || (System.currentTimeMillis() - last) >= MIN_INTERVAL_MS
     }
 
-    private fun markShown(notificationId: Int) {
+    private fun markShown(tag: String, notificationId: Int) {
         ratePrefs.edit {
-            putLong(KEY_PREFIX + notificationId, System.currentTimeMillis())
+            putLong("${KEY_PREFIX}${tag}_$notificationId", System.currentTimeMillis())
         }
     }
 }

@@ -30,7 +30,7 @@ class NotificationActionReceiver : BroadcastReceiver() {
                         PageChecker.markRuleWarningRead(appContext, pageId)
 
                         // Dismiss both change and error notifications for this page
-                        NotificationHelper(context).cancelAllNotificationsForPage(pageId)
+                        NotificationHelper(appContext).cancelAllNotificationsForPage(pageId)
 
                         // Immediately refresh home screen widgets before releasing goAsync()
                         MutateGlanceWidget.updateAllWidgetsSuspend(appContext)

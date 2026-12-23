@@ -99,7 +99,7 @@ class PageMonitorWorker(
 
             val workManager = WorkManager.getInstance(appContext)
             val periodicInfos = try {
-                workManager.getWorkInfosForUniqueWork(WORK_NAME).get()
+                workManager.getWorkInfosForUniqueWorkFlow(WORK_NAME).first()
             } catch (_: Exception) {
                 null
             }
@@ -195,6 +195,12 @@ class PageMonitorWorker(
             return (baseIntervalMin * multiplier).coerceAtMost(1440L)
         }
 
+        internal fun computeWorkerIntervalMinutes(activePages: List<WebPage>): Long {
+            val minSiteInterval = activePages.minOfOrNull { it.checkIntervalMin } ?: MIN_SYSTEM_INTERVAL_MIN
+            val targetInterval = if (activePages.size > 1) minSiteInterval / 2L else minSiteInterval
+            return maxOf(MIN_SYSTEM_INTERVAL_MIN, targetInterval)
+        }
+
         suspend fun schedulePeriodicMonitoring(context: Context, force: Boolean = false) = withContext(Dispatchers.IO) {
             val appContext = context.applicationContext
             val repository = UserPreferencesRepository(appContext)
@@ -213,8 +219,7 @@ class PageMonitorWorker(
                 return@withContext
             }
 
-            val minSiteInterval = activePages.minOfOrNull { it.checkIntervalMin } ?: 15L
-            val effectiveIntervalMin = maxOf(MIN_SYSTEM_INTERVAL_MIN, minSiteInterval)
+            val effectiveIntervalMin = computeWorkerIntervalMinutes(activePages)
 
             val signature = "$effectiveIntervalMin:${prefs.onlyWifiEnabled}:${prefs.batteryNotLowEnabled}"
             val lastSignature = schedulePrefs.getString(KEY_LAST_SCHEDULE_SIGNATURE, null)
@@ -222,7 +227,7 @@ class PageMonitorWorker(
             // Avoid redundant DB writes and scheduler resets if interval & constraints haven't changed
             if (!force && signature == lastSignature) {
                 val workInfos = try {
-                    workManager.getWorkInfosForUniqueWork(WORK_NAME).get()
+                    workManager.getWorkInfosForUniqueWorkFlow(WORK_NAME).first()
                 } catch (_: Exception) {
                     null
                 }
@@ -288,7 +293,7 @@ class PageMonitorWorker(
                     return@withLock Result.success()
                 }
 
-                val activePages = dao.getActiveWebPages().map { it.withDecryptedSecrets() }
+                val activePages = dao.getActiveWebPages()
 
                 // Fetch latest change timestamps only if at least one active page uses adaptive polling
                 val latestSnapshotTimestamps = if (activePages.any { it.isAdaptivePolling }) {

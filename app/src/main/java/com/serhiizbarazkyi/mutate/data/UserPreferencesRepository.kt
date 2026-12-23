@@ -12,9 +12,11 @@ import java.util.concurrent.atomic.AtomicReference
 import com.serhiizbarazkyi.mutate.util.SecretCipher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.LocalTime
+import java.util.concurrent.ConcurrentHashMap
 
 private val appContextForCorruption = AtomicReference<Context?>(null)
 
@@ -120,6 +122,22 @@ class UserPreferencesRepository(context: Context) {
         const val MIRROR_SCREEN_PROTECTION = "mirror_screen_protection"
         const val MIRROR_AUTO_BACKUP_PROTECTED = "mirror_auto_backup_protected"
         const val MIRROR_EXPORT_PROTECTED = "mirror_export_protected"
+
+        val secretCache = ConcurrentHashMap<String, Pair<String, String>>()
+
+        fun decryptSecretCached(slot: String, rawCipherText: String): String? {
+            if (rawCipherText.isEmpty()) {
+                secretCache.remove(slot)
+                return ""
+            }
+            val cached = secretCache[slot]
+            if (cached != null && cached.first == rawCipherText) {
+                return cached.second
+            }
+            val decrypted = SecretCipher.decryptOrNull(rawCipherText) ?: return null
+            secretCache[slot] = rawCipherText to decrypted
+            return decrypted
+        }
     }
 
     object PreferencesKeys {
@@ -158,19 +176,21 @@ class UserPreferencesRepository(context: Context) {
     val userPreferencesFlow: Flow<UserPreferences> = dataStore.data
         .map { prefs ->
             val autoBackupProtected = prefs[PreferencesKeys.AUTO_BACKUP_PASSWORD_PROTECTED] ?: false
-            val decryptedAutoBackupPassword = SecretCipher.decryptOrNull(
+            val decryptedAutoBackupPassword = decryptSecretCached(
+                "auto_backup_password",
                 prefs[PreferencesKeys.AUTO_BACKUP_PASSWORD] ?: ""
             )
 
             val exportProtected = prefs[PreferencesKeys.EXPORT_PASSWORD_PROTECTED] ?: false
-            val decryptedExportPassword = SecretCipher.decryptOrNull(
+            val decryptedExportPassword = decryptSecretCached(
+                "export_password",
                 prefs[PreferencesKeys.EXPORT_PASSWORD] ?: ""
             )
 
             val rawTelegramToken = prefs[PreferencesKeys.TELEGRAM_BOT_TOKEN] ?: ""
-            val decryptedTelegramToken = SecretCipher.decryptOrNull(rawTelegramToken)
+            val decryptedTelegramToken = decryptSecretCached("telegram_bot_token", rawTelegramToken)
             val rawWebhookUrl = prefs[PreferencesKeys.WEBHOOK_URL] ?: ""
-            val decryptedWebhookUrl = SecretCipher.decryptOrNull(rawWebhookUrl)
+            val decryptedWebhookUrl = decryptSecretCached("webhook_url", rawWebhookUrl)
 
             val mapped = UserPreferences(
                 masterMonitoringEnabled = prefs[PreferencesKeys.MASTER_ENABLED] ?: true,
@@ -240,6 +260,7 @@ class UserPreferencesRepository(context: Context) {
                 throw exception
             }
         }
+        .distinctUntilChanged()
 
     private fun syncSecurityMirror(prefs: UserPreferences) {
         val alreadySynced = securityMirrorPrefs.getBoolean(MIRROR_INITIALIZED, false) &&

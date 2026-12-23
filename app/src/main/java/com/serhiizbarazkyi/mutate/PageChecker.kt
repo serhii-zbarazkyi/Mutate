@@ -95,7 +95,7 @@ class PageChecker(
 
             when (fetchResult) {
                 is FetchResult.NotModified -> {
-                    notificationHelper?.cancelNotification(NotificationHelper.getErrorNotificationId(page.id))
+                    notificationHelper?.cancelNotification(NotificationHelper.getErrorNotificationId(page.id), isError = true)
                     val activeTriggers = page.getActiveTriggerTypes()
                     val isPageBecameAvailable = TriggerType.PAGE_AVAILABLE in activeTriggers &&
                             page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
@@ -180,7 +180,7 @@ class PageChecker(
 
             is FetchResult.Success -> {
                 // Dismiss any previously active error notification since the page fetched successfully
-                notificationHelper?.cancelNotification(NotificationHelper.getErrorNotificationId(page.id))
+                notificationHelper?.cancelNotification(NotificationHelper.getErrorNotificationId(page.id), isError = true)
 
                 // Limit content size to 100,000 chars to avoid Android SQLite CursorWindow 2MB overflow
                 val currentContent = if (fetchResult.content.length > MAX_STORED_CONTENT_CHARS) {
