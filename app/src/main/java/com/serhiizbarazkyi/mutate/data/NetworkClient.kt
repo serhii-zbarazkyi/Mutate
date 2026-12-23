@@ -374,7 +374,6 @@ object NetworkClient {
                     )
                     SocksThreadAuth(useAuth = true, username = user, password = pass)
                 } else {
-                    clearProxyCredentials(trimmedHost, page.proxyPort)
                     SocksThreadAuth(useAuth = false)
                 }
 

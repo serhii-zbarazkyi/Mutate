@@ -149,9 +149,13 @@ internal object HtmlContentExtractor {
         val cssSelectors = RuleParsers.parseIgnoreRules(page.ignoreSelector).cssSelectors
         for (selector in cssSelectors) {
             try {
-                doc.select(selector).remove()
-                val flexible = selector.replace(" > ", " ")
-                doc.select(flexible).remove()
+                val matched = doc.select(selector)
+                if (matched.isNotEmpty()) {
+                    matched.remove()
+                } else {
+                    val flexible = selector.replace(" > ", " ")
+                    doc.select(flexible).remove()
+                }
             } catch (_: Exception) {}
         }
 
@@ -224,7 +228,7 @@ internal object HtmlContentExtractor {
                     safeSelect(doc, fallbackSel)
                 } else {
                     val combined = trackSelectors.flatMap { sel ->
-                        safeSelect(doc, sel).ifEmpty { safeSelect(doc, sel.replace(" > ", " ")) }
+                        selectTrackElementsWithFallback(doc, sel)
                     }.distinct()
                     Elements(combined)
                 }

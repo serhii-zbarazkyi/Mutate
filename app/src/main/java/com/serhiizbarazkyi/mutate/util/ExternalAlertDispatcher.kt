@@ -9,8 +9,12 @@ import com.serhiizbarazkyi.mutate.data.NetworkError
 import com.serhiizbarazkyi.mutate.data.UserPreferencesRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 import okhttp3.FormBody
 import okhttp3.MediaType.Companion.toMediaType
@@ -27,6 +31,7 @@ object ExternalAlertDispatcher {
     private const val MAX_ERROR_RESPONSE_BYTES = 64L * 1024L
     private const val MAX_ERROR_BODY_CHARS = 160
     private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
+    private val TELEGRAM_TOKEN_REGEX = Regex("""^\d+:[A-Za-z0-9_-]+$""")
 
     private fun truncateErrorDetail(text: String): String {
         val singleLine = text.replace(Regex("""\s+"""), " ").trim()
@@ -73,6 +78,10 @@ object ExternalAlertDispatcher {
             }
 
             val cleanToken = botToken.trim().removePrefix("bot")
+            if (!TELEGRAM_TOKEN_REGEX.matches(cleanToken)) {
+                val err = context?.getString(R.string.settings_telegram_empty) ?: "Invalid bot token format"
+                return@withContext Result.failure(IllegalArgumentException(err))
+            }
             val url = "https://api.telegram.org/bot$cleanToken/sendMessage"
 
             val formBody = FormBody.Builder()
@@ -91,7 +100,10 @@ object ExternalAlertDispatcher {
                 val statusCode = response.code
                 val body = response.peekBody(MAX_ERROR_RESPONSE_BYTES).string()
 
-                if (response.isSuccessful && body.contains("\"ok\":true")) {
+                val isOk = response.isSuccessful && runCatching {
+                    JSONObject(body).optBoolean("ok", false)
+                }.getOrDefault(false)
+                if (isOk) {
                     Log.i(TAG, "Message sent to Telegram successfully")
                     Result.success(true)
                 } else {
@@ -203,55 +215,77 @@ object ExternalAlertDispatcher {
                 val prefsRepo = UserPreferencesRepository(context)
                 val prefs = prefsRepo.userPreferencesFlow.first()
 
-                // 1. Send to Telegram
-                if (prefs.telegramEnabled && prefs.telegramBotToken.isNotBlank() && prefs.telegramChatId.isNotBlank()) {
-                    val safeDisplayName = if (page.name.length > 200) {
-                        page.name.take(200).trimEnd() + "\u2026"
-                    } else {
-                        page.name
-                    }
-                    val escapedUrl = escapeTelegramHtmlAttr(page.url.take(1500))
-                    val escapedName = escapeTelegramHtml(safeDisplayName)
-                    val alertTitle = context.getString(R.string.notif_mutate_site_changes)
-                    val changeDetailsLabel = context.getString(R.string.alert_change_details)
-                    val siteLabel = context.getString(R.string.section_site)
-                    val timestampText = formatReadableTimestamp(System.currentTimeMillis(), context)
+                supervisorScope {
+                    val jobs = mutableListOf<Job>()
 
-                    val overheadChars = alertTitle.length + siteLabel.length + changeDetailsLabel.length +
-                            escapedUrl.length + escapedName.length + timestampText.length + 64
-                    val maxSummaryChars = ((3900 - overheadChars) / 2).coerceIn(100, 1000)
-                    val truncatedSummary = if (changeSummary.length > maxSummaryChars) {
-                        changeSummary.take(maxSummaryChars).trimEnd() + "\u2026"
-                    } else {
-                        changeSummary
-                    }
-                    val escapedSummary = escapeTelegramHtml(truncatedSummary)
+                    // 1. Send to Telegram
+                    if (prefs.telegramEnabled && prefs.telegramBotToken.isNotBlank() && prefs.telegramChatId.isNotBlank()) {
+                        jobs += launch {
+                            val safeDisplayName = if (page.name.length > 200) {
+                                page.name.take(200).trimEnd() + "\u2026"
+                            } else {
+                                page.name
+                            }
+                            val validPageUrl = page.url.take(1500).takeIf { isHttpOrHttpsUrl(it) }
+                            val escapedUrl = validPageUrl?.let(::escapeTelegramHtmlAttr).orEmpty()
+                            val escapedName = escapeTelegramHtml(safeDisplayName)
+                            val alertTitle = context.getString(R.string.notif_mutate_site_changes)
+                            val changeDetailsLabel = context.getString(R.string.alert_change_details)
+                            val siteLabel = context.getString(R.string.section_site)
+                            val timestampText = formatReadableTimestamp(System.currentTimeMillis(), context)
 
-                    val messageHtml = buildString {
-                        appendLine("<b>[$alertTitle]</b>")
-                        appendLine("<b>$siteLabel:</b> <a href=\"$escapedUrl\">$escapedName</a>")
-                        appendLine(changeDetailsLabel)
-                        appendLine("<code>$escapedSummary</code>")
-                        appendLine("<i>$timestampText</i>")
-                    }
-                    sendWithRetry("Telegram") {
-                        sendTelegramMessage(prefs.telegramBotToken, prefs.telegramChatId, messageHtml, context)
-                    }
-                }
+                            val overheadChars = alertTitle.length + siteLabel.length + changeDetailsLabel.length +
+                                    escapedUrl.length + escapedName.length + timestampText.length + 64
+                            val maxSummaryChars = ((3900 - overheadChars) / 2).coerceIn(100, 1000)
+                            val truncatedSummary = if (changeSummary.length > maxSummaryChars) {
+                                changeSummary.take(maxSummaryChars).trimEnd() + "\u2026"
+                            } else {
+                                changeSummary
+                            }
+                            val escapedSummary = escapeTelegramHtml(truncatedSummary)
 
-                // 2. Send to Webhook / Discord
-                if (prefs.webhookEnabled && prefs.webhookUrl.isNotBlank()) {
-                    // Keep the combined message safely below Discord's 2000-char content limit
-                    val wrapperOverhead = "**[Mutate Alert]** \n\n".length + page.name.length + page.url.length
-                    val maxSummaryChars = (1980 - wrapperOverhead).coerceAtLeast(100)
-                    val webhookSummary = if (changeSummary.length > maxSummaryChars) {
-                        changeSummary.take(maxSummaryChars).trimEnd() + "…"
-                    } else {
-                        changeSummary
+                            val siteValueHtml = if (escapedUrl.isNotEmpty()) {
+                                "<a href=\"$escapedUrl\">$escapedName</a>"
+                            } else {
+                                escapedName
+                            }
+                            val messageHtml = buildString {
+                                appendLine("<b>[$alertTitle]</b>")
+                                appendLine("<b>$siteLabel:</b> $siteValueHtml")
+                                appendLine(changeDetailsLabel)
+                                appendLine("<code>$escapedSummary</code>")
+                                appendLine("<i>$timestampText</i>")
+                            }
+                            sendWithRetry("Telegram") {
+                                sendTelegramMessage(prefs.telegramBotToken, prefs.telegramChatId, messageHtml, context)
+                            }
+                        }
                     }
-                    sendWithRetry("Webhook") {
-                        sendWebhook(prefs.webhookUrl, page.name, page.url, webhookSummary, context)
+
+                    // 2. Send to Webhook / Discord
+                    if (prefs.webhookEnabled && prefs.webhookUrl.isNotBlank()) {
+                        jobs += launch {
+                            // Keep the combined message safely below Discord's 2000-char content limit
+                            val safeSiteName = if (page.name.length > 200) {
+                                page.name.take(200).trimEnd() + "\u2026"
+                            } else {
+                                page.name
+                            }
+                            val safeSiteUrl = page.url.take(1500)
+                            val wrapperOverhead = "**[Mutate Alert]** \n\n".length + safeSiteName.length + safeSiteUrl.length
+                            val maxSummaryChars = (1980 - wrapperOverhead).coerceAtLeast(20)
+                            val webhookSummary = if (changeSummary.length > maxSummaryChars) {
+                                changeSummary.take(maxSummaryChars).trimEnd() + "\u2026"
+                            } else {
+                                changeSummary
+                            }
+                            sendWithRetry("Webhook") {
+                                sendWebhook(prefs.webhookUrl, safeSiteName, safeSiteUrl, webhookSummary, context)
+                            }
+                        }
                     }
+
+                    jobs.joinAll()
                 }
             } catch (e: CancellationException) {
                 throw e

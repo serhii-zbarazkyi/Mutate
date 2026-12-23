@@ -252,6 +252,13 @@ object WebPageContentFetcher {
         return trimmed.length < 40
     }
 
+    private val NON_RETRYABLE_GENERAL_ERROR_RES_IDS = setOf(
+        R.string.error_invalid_url_format,
+        R.string.error_headers_format,
+        R.string.error_page_too_large,
+        R.string.error_unsupported_content_type
+    )
+
     private fun isRetryable(error: NetworkError?): Boolean = when (error) {
         null,
         is NetworkError.CloudflareBlocked,
@@ -259,8 +266,8 @@ object WebPageContentFetcher {
         is NetworkError.EmptyContent,
         is NetworkError.LocalNetworkPermissionRequired -> false
         is NetworkError.Timeout,
-        is NetworkError.DnsFailure,
-        is NetworkError.General -> true
+        is NetworkError.DnsFailure -> true
+        is NetworkError.General -> error.messageResId !in NON_RETRYABLE_GENERAL_ERROR_RES_IDS
         is NetworkError.HttpError -> error.statusCode in listOf(408, 429, 500, 502, 503, 504)
     }
 
@@ -746,8 +753,12 @@ object WebPageContentFetcher {
         val ignoreCssSelectors = parseIgnoreRules(page.ignoreSelector).cssSelectors
         for (ignoreSel in ignoreCssSelectors) {
             try {
-                activeDoc.select(ignoreSel).remove()
-                activeDoc.select(ignoreSel.replace(" > ", " ")).remove()
+                val matched = activeDoc.select(ignoreSel)
+                if (matched.isNotEmpty()) {
+                    matched.remove()
+                } else {
+                    activeDoc.select(ignoreSel.replace(" > ", " ")).remove()
+                }
             } catch (_: Exception) {}
         }
 

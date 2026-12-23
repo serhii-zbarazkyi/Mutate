@@ -41,6 +41,11 @@ class PageChecker(
         val hasUnreadWarning: Boolean
     )
 
+    private data class PendingAlert(
+        val page: WebPage,
+        val summary: String
+    )
+
     sealed class CheckResult {
         data object BaselineSaved : CheckResult()
         data object Changed : CheckResult()
@@ -49,10 +54,10 @@ class PageChecker(
         data class Failed(val message: String?) : CheckResult()
     }
 
-    suspend fun checkPage(inputPage: WebPage, notify: Boolean = true): CheckResult =
-        PageCheckLocks.withPageLock(inputPage.id) {
+    suspend fun checkPage(inputPage: WebPage, notify: Boolean = true): CheckResult {
+        val [result, pendingAlert] = PageCheckLocks.withPageLock(inputPage.id) {
             val rawPage = if (inputPage.id > 0L) {
-                dao.getPageById(inputPage.id) ?: return@withPageLock CheckResult.Unchanged
+                dao.getPageById(inputPage.id) ?: return@withPageLock CheckResult.Unchanged to null
             } else {
                 inputPage
             }
@@ -72,28 +77,28 @@ class PageChecker(
                         }
                     }
                 }
-                return@withPageLock CheckResult.Failed(errorMsg)
+                return@withPageLock CheckResult.Failed(errorMsg) to null
             }
             val page = decryptedResult.page
             if (!isManualCheck && !page.isActive) {
-                return@withPageLock CheckResult.Unchanged
+                return@withPageLock CheckResult.Unchanged to null
             }
 
             val startTime = System.currentTimeMillis()
-            val now = System.currentTimeMillis()
             val userPrefs = preloadedPrefs ?: preferencesRepository.userPreferencesFlow.first()
             val retentionDays = userPrefs.historyRetentionDays
 
             val existingContent = dao.getContentForPage(page.id) ?: WebPageContent(pageId = page.id)
             val fetchResult = WebPageContentFetcher.fetchContent(page, context.applicationContext)
-            val latencyMs = System.currentTimeMillis() - startTime
+            val now = System.currentTimeMillis()
+            val latencyMs = now - startTime
 
             when (fetchResult) {
-            is FetchResult.NotModified -> {
-                notificationHelper?.cancelNotification(NotificationHelper.getErrorNotificationId(page.id))
-                val activeTriggers = page.getActiveTriggerTypes()
-                val isPageBecameAvailable = (TriggerType.PAGE_AVAILABLE in activeTriggers || page.triggerType == TriggerType.PAGE_AVAILABLE) &&
-                        page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
+                is FetchResult.NotModified -> {
+                    notificationHelper?.cancelNotification(NotificationHelper.getErrorNotificationId(page.id))
+                    val activeTriggers = page.getActiveTriggerTypes()
+                    val isPageBecameAvailable = TriggerType.PAGE_AVAILABLE in activeTriggers &&
+                            page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
 
                 if (isPageBecameAvailable) {
                     val recoveryMessage = context.getString(R.string.notif_page_available)
@@ -133,7 +138,7 @@ class PageChecker(
                         true
                     }
 
-                    if (!recovered) return@withPageLock CheckResult.Unchanged
+                    if (!recovered) return@withPageLock CheckResult.Unchanged to null
 
                     if (notify && userPrefs.deviceNotificationsEnabled) {
                         notificationHelper?.showNotification(
@@ -149,13 +154,10 @@ class PageChecker(
                         )
                     }
 
-                    ExternalAlertDispatcher.dispatchAlertsIfEnabled(
-                        context = context,
+                    CheckResult.Changed to PendingAlert(
                         page = page.copy(name = resolvedName, url = resolvedUrl),
-                        changeSummary = recoveryMessage
+                        summary = recoveryMessage
                     )
-
-                    CheckResult.Changed
                 } else {
                     AppDatabase.getDatabase(context).withTransaction {
                         val freshPage = dao.getPageById(page.id) ?: return@withTransaction
@@ -172,7 +174,7 @@ class PageChecker(
                             )
                         )
                     }
-                    CheckResult.Unchanged
+                    CheckResult.Unchanged to null
                 }
             }
 
@@ -197,7 +199,7 @@ class PageChecker(
                 }
 
                 val activeTriggers = page.getActiveTriggerTypes()
-                val isPageBecameAvailable = (TriggerType.PAGE_AVAILABLE in activeTriggers || page.triggerType == TriggerType.PAGE_AVAILABLE) &&
+                val isPageBecameAvailable = TriggerType.PAGE_AVAILABLE in activeTriggers &&
                         page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
 
                 val isSoleNewFileTrigger = TriggerType.NEW_FILE in activeTriggers && activeTriggers.size == 1
@@ -237,8 +239,6 @@ class PageChecker(
                                     name = resolvedName,
                                     url = resolvedUrl,
                                     lastChecked = now,
-                                    lastEtag = fetchResult.etag,
-                                    lastModifiedHeader = fetchResult.lastModified,
                                     lastStatusCode = fetchResult.statusCode,
                                     lastResponseTimeMs = latencyMs,
                                     lastContentLengthBytes = fetchResult.contentLengthBytes,
@@ -272,9 +272,9 @@ class PageChecker(
                                     isPrivate = userPrefs.biometricLockEnabled
                                 )
                             }
-                            CheckResult.RuleNotMatched(ruleMissStatus)
+                            CheckResult.RuleNotMatched(ruleMissStatus) to null
                         } else {
-                            CheckResult.Unchanged
+                            CheckResult.Unchanged to null
                         }
                     }
 
@@ -298,7 +298,7 @@ class PageChecker(
                                     )
                                 )
                             }
-                            return@withPageLock CheckResult.Unchanged
+                            return@withPageLock CheckResult.Unchanged to null
                         }
                         AppDatabase.getDatabase(context).withTransaction {
                             val freshPage = dao.getPageById(page.id) ?: return@withTransaction
@@ -326,7 +326,7 @@ class PageChecker(
                                 )
                             )
                         }
-                        CheckResult.BaselineSaved
+                        CheckResult.BaselineSaved to null
                     }
 
                     isPageBecameAvailable || isNewFileAppearedAfterEmptyBaseline || WebPageContentFetcher.hasContentChanged(page, existingContent.lastContent, currentContent) -> {
@@ -379,7 +379,7 @@ class PageChecker(
                                     )
                                 )
                             }
-                            return@withPageLock CheckResult.Unchanged
+                            return@withPageLock CheckResult.Unchanged to null
                         }
 
                         val useRecoverySummary = isPageBecameAvailable && diff.added.isEmpty() && diff.removed.isEmpty()
@@ -450,7 +450,7 @@ class PageChecker(
                                 )
                             )
                             id to resolvedName
-                        } ?: return@withPageLock CheckResult.Unchanged
+                        } ?: return@withPageLock CheckResult.Unchanged to null
 
                         val snapshotId = txResult.first
                         val resolvedName = txResult.second
@@ -484,13 +484,10 @@ class PageChecker(
                             )
                         }
 
-                        ExternalAlertDispatcher.dispatchAlertsIfEnabled(
-                            context = context,
+                        CheckResult.Changed to PendingAlert(
                             page = page.copy(name = resolvedName, url = resolvedUrl),
-                            changeSummary = changeMessage
+                            summary = changeMessage
                         )
-
-                        CheckResult.Changed
                     }
 
                     else -> {
@@ -519,43 +516,53 @@ class PageChecker(
                                 )
                             )
                         }
-                        CheckResult.Unchanged
+                        CheckResult.Unchanged to null
                     }
                 }
             }
 
-            is FetchResult.Failure -> {
-                val networkError = fetchResult.error
-                val localizedErrorMessage = networkError.localizedMessage(context)
+                is FetchResult.Failure -> {
+                    val networkError = fetchResult.error
+                    val localizedErrorMessage = networkError.localizedMessage(context)
 
-                val pageStillExists = AppDatabase.getDatabase(context).withTransaction {
-                    val existing = dao.getPageById(page.id) ?: return@withTransaction null
-                    dao.updateCheckFailureStatus(
-                        pageId = page.id,
-                        lastChecked = now,
-                        statusCode = fetchResult.statusCode,
-                        responseTimeMs = latencyMs,
-                        forceUnread = isManualCheck
-                    )
-                    existing
-                }
+                    val pageStillExists = AppDatabase.getDatabase(context).withTransaction {
+                        val existing = dao.getPageById(page.id) ?: return@withTransaction null
+                        dao.updateCheckFailureStatus(
+                            pageId = page.id,
+                            lastChecked = now,
+                            statusCode = fetchResult.statusCode,
+                            responseTimeMs = latencyMs,
+                            forceUnread = isManualCheck
+                        )
+                        existing
+                    }
 
-                Log.e(TAG, "Update error ${page.url}: $localizedErrorMessage")
-                if (pageStillExists != null && notify && pageStillExists.notifyOnErrors && userPrefs.deviceNotificationsEnabled) {
-                    notificationHelper?.showNotification(
-                        title = context.getString(R.string.notif_error_page, pageStillExists.name),
-                        message = localizedErrorMessage,
-                        notificationId = NotificationHelper.getErrorNotificationId(page.id),
-                        pageId = page.id,
-                        pageUrl = pageStillExists.url,
-                        isError = true,
-                        isPrivate = userPrefs.biometricLockEnabled
-                    )
+                    Log.e(TAG, "Update error ${page.url}: $localizedErrorMessage")
+                    if (pageStillExists != null && notify && pageStillExists.notifyOnErrors && userPrefs.deviceNotificationsEnabled) {
+                        notificationHelper?.showNotification(
+                            title = context.getString(R.string.notif_error_page, pageStillExists.name),
+                            message = localizedErrorMessage,
+                            notificationId = NotificationHelper.getErrorNotificationId(page.id),
+                            pageId = page.id,
+                            pageUrl = pageStillExists.url,
+                            isError = true,
+                            isPrivate = userPrefs.biometricLockEnabled
+                        )
+                    }
+                    CheckResult.Failed(localizedErrorMessage) to null
                 }
-                CheckResult.Failed(localizedErrorMessage)
             }
         }
+
+        if (pendingAlert != null) {
+            ExternalAlertDispatcher.dispatchAlertsIfEnabled(
+                context = context,
+                page = pendingAlert.page,
+                changeSummary = pendingAlert.summary
+            )
         }
+        return result
+    }
 
     private fun resolveFreshPageName(freshPage: WebPage, fetchedTitle: String?): String {
         val isDefaultOrEmptyName = freshPage.name.isBlank() ||
