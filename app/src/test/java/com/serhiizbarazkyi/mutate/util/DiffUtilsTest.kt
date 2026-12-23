@@ -333,4 +333,19 @@ class DiffUtilsTest {
         assertFalse(isHttpOrHttpsUrl("ftp://example.com/file"))
         assertFalse(isHttpOrHttpsUrl("tel:+123456"))
     }
+
+    @Test
+    fun sanitizeUrl_unwrapsGoogleRedirectsAndStripsNestedTrackers() {
+        val googleQ = "https://www.google.com/url?q=https%3A%2F%2Fexample.com%2Fitem%3Futm_source%3Dtest&sa=U&ved=abc"
+        assertEquals("https://example.com/item", sanitizeUrl(googleQ))
+
+        val googleUrlParam = "https://www.google.com.ua/url?url=https%3A%2F%2Fexample.com%2Fpage%3Ffbclid%3D123%23top&usg=xyz"
+        assertEquals("https://example.com/page#top", sanitizeUrl(googleUrlParam))
+
+        val unsafeTarget = "https://www.google.com/url?q=javascript:alert(1)&sa=U"
+        assertEquals(unsafeTarget, sanitizeUrl(unsafeTarget))
+
+        val lookalikeHost = "https://not-google.com/url?q=https%3A%2F%2Fexample.com"
+        assertEquals(lookalikeHost, sanitizeUrl(lookalikeHost))
+    }
 }

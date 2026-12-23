@@ -310,9 +310,29 @@ fun openExternalHttpUrl(
     }
 }
 
+private val GOOGLE_REDIRECT_HOST_REGEX = Regex(
+    """^(?:www\.)?google\.(?:com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$"""
+)
+
+private fun unwrapGoogleRedirectUrl(rawUrl: String): String? {
+    val parsed = rawUrl.toHttpUrlOrNull() ?: return null
+    if (parsed.scheme != "http" && parsed.scheme != "https") return null
+    if (parsed.encodedPath != "/url") return null
+    if (!GOOGLE_REDIRECT_HOST_REGEX.matches(parsed.host.lowercase(Locale.ROOT))) return null
+
+    val target = parsed.queryParameter("q")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: parsed.queryParameter("url")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: return null
+
+    return target.takeIf { isHttpOrHttpsUrl(it) }
+}
+
 fun sanitizeUrl(rawUrl: String): String {
-    val trimmed = rawUrl.trim()
-    if (trimmed.isBlank() || !trimmed.contains("?")) return trimmed
+    val initial = rawUrl.trim()
+    if (initial.isBlank() || !initial.contains("?")) return initial
+
+    val trimmed = unwrapGoogleRedirectUrl(initial) ?: initial
+    if (!trimmed.contains("?")) return trimmed
 
     val base = trimmed.substringBefore("?")
     val queryStringAndHash = trimmed.substringAfter("?")
