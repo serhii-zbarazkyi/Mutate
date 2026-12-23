@@ -17,8 +17,6 @@ import okhttp3.Request
 import okio.Buffer
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
-import org.jsoup.nodes.Element
-import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
@@ -81,14 +79,7 @@ object WebPageContentFetcher {
     private const val TAG = "WebPageContentFetcher"
     private const val MAX_RESPONSE_BODY_BYTES = 5 * 1024 * 1024L // 5 MB ceiling to prevent OOM
 
-    private val FILE_EXTENSIONS_REGEX = Regex(
-        """(?i)\.(apk|bin|trx|zip|pdf|exe|tar\.gz|tgz|gz|7z|rar|dmg|pkg|iso|msi|img|ipk|deb|rpm)(\?|#|$)"""
-    )
     val ITEM_COUNT_REGEX: Regex = TriggerEvaluator.ITEM_COUNT_REGEX
-
-    private val DOWNLOAD_KEYWORDS = listOf(
-        "download", "завантажити", "скачать", "firmware", "driver", "прошивка", "драйвер", "release"
-    )
 
     fun formatTextIgnoreRule(phrase: String): String =
         RuleParsers.formatTextIgnoreRule(phrase)
@@ -227,27 +218,8 @@ object WebPageContentFetcher {
         )
     }
 
-    internal fun isChallengeOrSpaPlaceholder(content: String): Boolean {
-        val trimmed = content.trim()
-        if (trimmed.isEmpty()) return false
-        val lower = trimmed.lowercase()
-
-        val hasCloudflareSignature = trimmed.length <= 1500 && (
-                (lower.contains("cloudflare") && lower.contains("ray id")) ||
-                        lower.contains("attention required! | cloudflare")
-                )
-        if (hasCloudflareSignature) return true
-
-        // Generic challenge/noscript phrases in long articles must not trigger WebView or CloudflareBlocked
-        if (trimmed.length > 600) return false
-
-        return lower.contains("just a moment") ||
-                lower.contains("checking your browser") ||
-                lower.contains("verify you are human") ||
-                lower.contains("enable javascript") ||
-                lower.contains("javascript is required") ||
-                lower.contains("\u0443\u0432\u0456\u043c\u043a\u043d\u0456\u0442\u044c javascript")
-    }
+    internal fun isChallengeOrSpaPlaceholder(content: String): Boolean =
+        HtmlContentExtractor.isChallengeOrSpaPlaceholder(content)
 
     internal fun needsJsRenderFallback(content: String, page: WebPage): Boolean {
         val trimmed = content.trim()
@@ -292,68 +264,8 @@ object WebPageContentFetcher {
         is NetworkError.HttpError -> error.statusCode in listOf(408, 429, 500, 502, 503, 504)
     }
 
-    private fun safeSelect(root: Element, selector: String): org.jsoup.select.Elements {
-        if (selector.isBlank()) return org.jsoup.select.Elements()
-        return try {
-            root.select(selector)
-        } catch (_: Exception) {
-            org.jsoup.select.Elements()
-        }
-    }
-
     fun parseTrackSelectors(cssSelector: String): List<String> =
         RuleParsers.parseTrackSelectors(cssSelector)
-
-    private fun selectTrackElementsWithFallback(doc: Document, singleSelector: String): org.jsoup.select.Elements {
-        if (singleSelector.isBlank()) return org.jsoup.select.Elements()
-        var elements = safeSelect(doc, singleSelector)
-        if (elements.isEmpty()) {
-            val flexible = singleSelector.replace(" > ", " ")
-            elements = safeSelect(doc, flexible)
-        }
-        if (elements.isEmpty()) {
-            val cleanSelector = singleSelector
-                .replace(Regex(""":nth-of-type\(\d+\)"""), "")
-                .replace(" > ", " ")
-                .trim()
-            if (cleanSelector.isNotBlank()) {
-                elements = safeSelect(doc, cleanSelector)
-            }
-        }
-        if (elements.isEmpty()) {
-            val lastSegment = singleSelector.split(">", " ").lastOrNull()
-                ?.replace(Regex(""":nth-of-type\(\d+\)"""), "")?.trim().orEmpty()
-            // Only fall back to the final segment if it carries an ID or class qualifier,
-            // never a bare HTML tag like "div" or "span".
-            if (lastSegment.isNotBlank() && (lastSegment.contains('#') || lastSegment.contains('.'))) {
-                elements = safeSelect(doc, lastSegment)
-            }
-        }
-        return elements
-    }
-
-    private fun extractStandardTextDetailed(doc: Document, cssSelector: String): Pair<String, Boolean> {
-        val selectors = parseTrackSelectors(cssSelector)
-        if (selectors.isEmpty()) return doc.body().text() to true
-
-        val extractedBlocks = mutableListOf<String>()
-        var matchedAny = false
-        for (sel in selectors) {
-            val elements = selectTrackElementsWithFallback(doc, sel)
-            if (elements.isNotEmpty()) {
-                matchedAny = true
-                val blockText = elements.text().trim()
-                if (blockText.isNotEmpty()) {
-                    extractedBlocks.add(blockText)
-                }
-            }
-        }
-        return if (matchedAny) {
-            extractedBlocks.joinToString("\n") to true
-        } else {
-            "" to false
-        }
-    }
 
     private sealed class RawHttpResponse {
         class Html(
@@ -430,14 +342,6 @@ object WebPageContentFetcher {
             }
             buffer.readByteArray()
         }
-    }
-
-    private fun parseDocumentFromBytes(
-        rawBytes: ByteArray,
-        headerCharset: String?,
-        baseUrl: String
-    ): Document = ByteArrayInputStream(rawBytes).use { stream ->
-        Jsoup.parse(stream, headerCharset, baseUrl)
     }
 
     private suspend fun okhttp3.Call.awaitResponse(): okhttp3.Response =
@@ -637,7 +541,7 @@ object WebPageContentFetcher {
 
         when (httpResponse) {
             is RawHttpResponse.Html -> {
-                val parsed = parseDocumentFromBytes(
+                val parsed = HtmlContentExtractor.parseDocumentFromBytes(
                     rawBytes = httpResponse.rawBytes,
                     headerCharset = httpResponse.headerCharset,
                     baseUrl = httpResponse.finalUrl
@@ -725,8 +629,8 @@ object WebPageContentFetcher {
         val cssRules = rawRules.filter { isLikelyCssSelector(it) }
         val loaded = loadDocumentForInspection(page, context) { parsed ->
             cssRules.any { selector ->
-                safeSelect(parsed, selector).isEmpty() &&
-                        safeSelect(parsed, selector.replace(" > ", " ")).isEmpty()
+                HtmlContentExtractor.safeSelect(parsed, selector).isEmpty() &&
+                        HtmlContentExtractor.safeSelect(parsed, selector.replace(" > ", " ")).isEmpty()
             }
         }
         if (loaded.error != null) {
@@ -747,9 +651,9 @@ object WebPageContentFetcher {
                 if (activeDoc == null) {
                     RuleCheckItem(rule = rule, isCss = true, matchCount = 0, previewText = "")
                 } else {
-                    var elements = safeSelect(activeDoc, rule)
+                    var elements = HtmlContentExtractor.safeSelect(activeDoc, rule)
                     if (elements.isEmpty()) {
-                        elements = safeSelect(activeDoc, rule.replace(" > ", " "))
+                        elements = HtmlContentExtractor.safeSelect(activeDoc, rule.replace(" > ", " "))
                     }
                     val preview = sanitizeText(
                         elements.eachText().filter { it.isNotBlank() }.joinToString("\n"),
@@ -808,7 +712,7 @@ object WebPageContentFetcher {
         val rawRules = parseTrackSelectors(rulesText)
         val loaded = loadDocumentForInspection(page, context) { parsed ->
             rawRules.any { selector ->
-                selectTrackElementsWithFallback(parsed, selector).isEmpty()
+                HtmlContentExtractor.selectTrackElementsWithFallback(parsed, selector).isEmpty()
             }
         }
         if (loaded.error != null) {
@@ -822,7 +726,7 @@ object WebPageContentFetcher {
             val fullPreview = if (feedPlainText != null) {
                 sanitizeText(feedPlainText, page.ignoreSelector)
             } else {
-                extractContentFromDocument(activeDoc!!, page.copy(cssSelector = ""), pageTitle).content
+                HtmlContentExtractor.extractContentFromDocument(activeDoc!!, page.copy(cssSelector = ""), pageTitle).content
             }
             return@withContext TrackRulesInspectionResult(
                 items = emptyList(),
@@ -848,7 +752,7 @@ object WebPageContentFetcher {
         }
 
         val items = rawRules.map { selector ->
-            val elements = selectTrackElementsWithFallback(activeDoc, selector)
+            val elements = HtmlContentExtractor.selectTrackElementsWithFallback(activeDoc, selector)
             val preview = sanitizeText(
                 elements.eachText().filter { it.isNotBlank() }.joinToString("\n"),
                 page.ignoreSelector
@@ -882,7 +786,7 @@ object WebPageContentFetcher {
                 val newLastMod = httpResult.lastModified
                 val statusCode = httpResult.statusCode
 
-                val doc: Document = parseDocumentFromBytes(rawBytes, httpResult.headerCharset, finalRedirectedUrl)
+                val doc: Document = HtmlContentExtractor.parseDocumentFromBytes(rawBytes, httpResult.headerCharset, finalRedirectedUrl)
                 val pageTitle = doc.title().trim().takeIf { it.isNotBlank() }
                     ?: doc.select("h1").first()?.text()?.trim()?.takeIf { it.isNotBlank() }
                 val faviconUrl = FaviconStore.extractFaviconUrlFromDocument(doc, finalRedirectedUrl)
@@ -915,7 +819,7 @@ object WebPageContentFetcher {
                                     val subHeaderCharset = subBody.contentType()?.charset()?.name()
                                     val subBytes = readBoundedBodyBytes(subBody)
                                     if (subBytes.isNotEmpty()) {
-                                        val subDoc = parseDocumentFromBytes(subBytes, subHeaderCharset, subUrl)
+                                        val subDoc = HtmlContentExtractor.parseDocumentFromBytes(subBytes, subHeaderCharset, subUrl)
                                         subDoc.select("script, style, noscript, iframe, header, footer").remove()
                                         val extractedChangelog = sanitizeText(subDoc.body().text(), page.ignoreSelector)
                                         if (extractedChangelog.isNotBlank()) {
@@ -968,7 +872,7 @@ object WebPageContentFetcher {
                     }
                 }
 
-                val extracted = extractContentFromDocument(doc, page, pageTitle)
+                val extracted = HtmlContentExtractor.extractContentFromDocument(doc, page, pageTitle)
                 val regexResult = applyRegexFilterDetailed(extracted.content, page.regexPattern)
 
                 FetchResult.Success(
@@ -988,178 +892,12 @@ object WebPageContentFetcher {
         }
     }
 
-    internal data class ExtractedHtmlContent(
-        val content: String,
-        val pageTitle: String?,
-        val selectorMatched: Boolean,
-        val faviconUrl: String? = null
-    )
-
     internal fun extractContentFromHtml(
         html: String,
         baseUrl: String,
         page: WebPage
-    ): ExtractedHtmlContent {
-        val doc: Document = Jsoup.parse(html, baseUrl)
-        val pageTitle = doc.title().trim().takeIf { it.isNotBlank() }
-            ?: doc.select("h1").first()?.text()?.trim()?.takeIf { it.isNotBlank() }
-        return extractContentFromDocument(doc, page, pageTitle)
-    }
-
-    private fun extractContentFromDocument(
-        doc: Document,
-        page: WebPage,
-        pageTitle: String?
-    ): ExtractedHtmlContent {
-        val activeTriggers = page.getActiveTriggerTypes().ifEmpty { setOf(page.triggerType) }
-        val faviconUrl = FaviconStore.extractFaviconUrlFromDocument(
-            doc,
-            doc.location().ifBlank { page.url }
-        )
-
-        doc.select("script, style, noscript, iframe").remove()
-
-        val cssSelectors = parseIgnoreRules(page.ignoreSelector).cssSelectors
-        for (selector in cssSelectors) {
-            try {
-                doc.select(selector).remove()
-                val flexible = selector.replace(" > ", " ")
-                doc.select(flexible).remove()
-            } catch (_: Exception) {}
-        }
-
-        val detectedFiles = if (TriggerType.NEW_FILE in activeTriggers) {
-            extractDownloadFiles(doc, page.cssSelector)
-        } else {
-            emptyList()
-        }
-        if (TriggerType.NEW_FILE in activeTriggers && activeTriggers.size == 1) {
-            val trackCssSelectors = parseTrackSelectors(page.cssSelector)
-            val areaMatched = if (trackCssSelectors.isEmpty()) {
-                val bodyText = doc.body().text().trim()
-                detectedFiles.isNotEmpty() ||
-                        (bodyText.length >= 40 && !isChallengeOrSpaPlaceholder(bodyText))
-            } else {
-                trackCssSelectors.any { selectTrackElementsWithFallback(doc, it).isNotEmpty() }
-            }
-            return ExtractedHtmlContent(
-                content = detectedFiles.joinToString("\n"),
-                pageTitle = pageTitle,
-                selectorMatched = areaMatched,
-                faviconUrl = faviconUrl
-            )
-        }
-
-        val fullPageFallbackText = if (page.cssSelector.isBlank()) {
-            doc.body().text().trim()
-        } else {
-            ""
-        }
-
-        // Avoid broad substring wildcards like '[class*=footer]' or '[class*=privacy]'
-        // because root SPA wrappers often carry classes such as 'page-footer-layout' or 'privacy-ready'.
-        if (page.cssSelector.isBlank()) {
-            doc.select("header, footer, nav, aside").remove()
-            doc.select("#footer, .footer, #subfooter, .subfooter, #copyright, .copyright, #privacy-banner, .privacy-banner, #cookie-banner, .cookie-banner").remove()
-            doc.select("[class*='-ad-'], [class^='ad-'], [class$='-ad'], [class*='_ad_'], [class^='ad_'], [class$='_ad'], .advertisement, .ads, [id*='-ad-'], [id^='ad-'], [id$='-ad'], [id*='_ad_'], [id^='ad_'], [id$='_ad'], .banner, .social, .counter, .views, .comments, .timer, .timestamp").remove()
-        }
-
-        val hasTitleTrigger = TriggerType.TITLE in activeTriggers
-        val hasItemCountTrigger = TriggerType.ITEM_COUNT in activeTriggers
-        val needsStandardText = activeTriggers.any {
-            it != TriggerType.TITLE && it != TriggerType.ITEM_COUNT && it != TriggerType.NEW_FILE
-        }
-
-        var selectorMatched = true
-        val baseRawResult = if (hasTitleTrigger && activeTriggers.size == 1) {
-            val h1Text = doc.select("h1").first()?.text().orEmpty()
-            val titleText = doc.title()
-            val combined = listOf(h1Text, titleText).filter { it.isNotBlank() }.joinToString(" | ")
-            combined.ifBlank { doc.body().text() }
-        } else {
-            val parts = mutableListOf<String>()
-
-            if (hasTitleTrigger) {
-                val h1Text = doc.select("h1").first()?.text().orEmpty()
-                val titleText = doc.title()
-                val combined = listOf(h1Text, titleText).filter { it.isNotBlank() }.joinToString(" | ")
-                val titleLine = "${TriggerEvaluator.TITLE_LINE_PREFIX} $combined".trim()
-                if (titleLine.isNotBlank()) {
-                    parts.add(titleLine)
-                }
-            }
-
-            var itemCountMatched = true
-            if (hasItemCountTrigger) {
-                val trackSelectors = parseTrackSelectors(page.cssSelector)
-                val elements = if (trackSelectors.isEmpty()) {
-                    val fallbackSel = "[data-cy*='card'], .card, article, li, [class*='item']"
-                    safeSelect(doc, fallbackSel)
-                } else {
-                    val combined = trackSelectors.flatMap { sel ->
-                        safeSelect(doc, sel).ifEmpty { safeSelect(doc, sel.replace(" > ", " ")) }
-                    }.distinct()
-                    org.jsoup.select.Elements(combined)
-                }
-                val count = elements.size
-                if (trackSelectors.isNotEmpty() && count == 0) {
-                    itemCountMatched = false
-                }
-                val prefix = "Items found: $count"
-                val itemCountSummary = if (!needsStandardText) {
-                    val sampleTitles = elements.take(5).mapNotNull { el ->
-                        val t = el.select("h2, h3, h4, a, strong, [class*='title']").first()?.text()?.trim()
-                            ?: el.text().take(50).trim()
-                        t.takeIf { it.isNotBlank() }
-                    }
-                    if (sampleTitles.isNotEmpty()) {
-                        "$prefix\n" + sampleTitles.joinToString("\n") { "\u2022 $it" }
-                    } else {
-                        prefix
-                    }
-                } else {
-                    prefix
-                }
-                parts.add(itemCountSummary)
-            }
-
-            if (needsStandardText || !hasItemCountTrigger) {
-                val [extractedText, textMatched] = extractStandardTextDetailed(doc, page.cssSelector)
-                val effectiveText = if (extractedText.isBlank() && page.cssSelector.isBlank() && fullPageFallbackText.isNotBlank()) {
-                    fullPageFallbackText
-                } else {
-                    extractedText
-                }
-                if (effectiveText.isNotBlank()) {
-                    parts.add(effectiveText)
-                }
-                selectorMatched = if (hasItemCountTrigger) {
-                    textMatched || itemCountMatched
-                } else {
-                    textMatched
-                }
-            } else {
-                selectorMatched = itemCountMatched
-            }
-
-            parts.joinToString("\n")
-        }
-
-        val rawResult = if (detectedFiles.isNotEmpty()) {
-            listOf(baseRawResult, detectedFiles.joinToString("\n"))
-                .filter { it.isNotBlank() }
-                .joinToString("\n")
-        } else {
-            baseRawResult
-        }
-
-        return ExtractedHtmlContent(
-            content = sanitizeText(rawResult, page.ignoreSelector),
-            pageTitle = pageTitle,
-            selectorMatched = selectorMatched,
-            faviconUrl = faviconUrl
-        )
-    }
+    ): ExtractedHtmlContent =
+        HtmlContentExtractor.extractContentFromHtml(html, baseUrl, page)
 
     internal data class RegexFilterResult(
         val content: String,
@@ -1247,68 +985,11 @@ object WebPageContentFetcher {
     suspend fun applyRegexFilter(text: String, pattern: String): String =
         applyRegexFilterDetailed(text, pattern).content
 
-    fun extractDownloadFiles(doc: Document, cssSelector: String = ""): List<String> {
-        val selectors = parseTrackSelectors(cssSelector)
-        val roots: List<Element> = if (selectors.isNotEmpty()) {
-            selectors.flatMap { safeSelect(doc, it) }.distinct().ifEmpty { listOf(doc) }
-        } else {
-            listOf(doc)
-        }
+    internal fun isRssOrAtomFeed(doc: Document, rawBytes: ByteArray): Boolean =
+        HtmlContentExtractor.isRssOrAtomFeed(doc, rawBytes)
 
-        val links = roots.flatMap { it.select("a[href], button[data-href], a[download]") }.distinct()
-        val results = mutableListOf<String>()
-
-        for (link in links) {
-            val href = link.attr("abs:href").ifBlank { link.attr("href") }
-            val text = link.text().trim()
-
-            val isFileExt = FILE_EXTENSIONS_REGEX.containsMatchIn(href)
-            val isDownloadKeyword = DOWNLOAD_KEYWORDS.any {
-                href.contains(it, ignoreCase = true) || text.contains(it, ignoreCase = true)
-            }
-
-            if (isFileExt || (isDownloadKeyword && href.length > 8)) {
-                val fileNameFromUrl = href.substringBefore('?').substringBefore('#').substringAfterLast('/')
-                val displayName = when {
-                    text.isNotBlank() && text.length in 3..60 -> text
-                    fileNameFromUrl.isNotBlank() -> fileNameFromUrl
-                    else -> href
-                }
-                results.add("$displayName ($href)")
-            }
-        }
-
-        return results.distinct()
-    }
-
-    internal fun isRssOrAtomFeed(doc: Document, rawBytes: ByteArray): Boolean {
-        val head = String(rawBytes, 0, minOf(rawBytes.size, 1024), Charsets.ISO_8859_1).trimStart()
-        val hasXmlFeedRoot = (head.startsWith("<?xml", ignoreCase = true) &&
-                (head.contains("<rss", ignoreCase = true) || head.contains("<feed", ignoreCase = true))) ||
-                head.startsWith("<rss", ignoreCase = true) ||
-                head.startsWith("<feed", ignoreCase = true)
-        return hasXmlFeedRoot || (doc.select("rss, channel, feed").isNotEmpty() && doc.select("item, entry").isNotEmpty())
-    }
-
-    internal fun parseRssOrAtom(rawBytes: ByteArray, headerCharset: String?, baseUrl: String): String {
-        val xmlDoc = ByteArrayInputStream(rawBytes).use { stream ->
-            Jsoup.parse(stream, headerCharset, baseUrl, org.jsoup.parser.Parser.xmlParser())
-        }
-        val items = xmlDoc.select("item, entry")
-        if (items.isEmpty()) return ""
-
-        return items.take(40).mapNotNull { item ->
-            val title = item.select("title").first()?.text()?.trim()
-            val desc = item.select("description, summary").first()?.text()?.trim()
-            if (!title.isNullOrBlank()) {
-                if (!desc.isNullOrBlank() && desc.length in 10..140 && !desc.contains(title, ignoreCase = true)) {
-                    "$title \u2014 $desc"
-                } else {
-                    title
-                }
-            } else null
-        }.joinToString("\n")
-    }
+    internal fun parseRssOrAtom(rawBytes: ByteArray, headerCharset: String?, baseUrl: String): String =
+        HtmlContentExtractor.parseRssOrAtom(rawBytes, headerCharset, baseUrl)
 
     fun hasContentChanged(page: WebPage, previousContent: String, newContent: String): Boolean =
         TriggerEvaluator.hasContentChanged(page, previousContent, newContent)
