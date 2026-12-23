@@ -1,0 +1,5 @@
+v2026.12.23 yenilikleri:
+• Favicon seçimi düzeltildi (apple-touch-icon yerine rel="icon" öncelikli, ör. Yahoo! Japan)
+• Birleşik veritabanı dizini (Room v23) ve site bazlı temizlikle daha hızlı geçmiş
+• Gezinme yığını korunur, kural düzenlemede otomatik odak ve bildirimden uyarı okundu senkronu
+• Dış bağlantı doğrulaması güçlendirildi, uygulama simgesi ve ekran görüntüleri yenilendi

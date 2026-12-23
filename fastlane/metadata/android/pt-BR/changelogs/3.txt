@@ -1,0 +1,5 @@
+Novidades na v2026.12.23:
+• Seleção de favicons corrigida (prioriza rel="icon" sobre apple-touch-icon, ex.: Yahoo! Japan)
+• Histórico mais rápido com índice composto no BD (Room v23) e limpeza por site
+• Pilha de navegação preservada, foco automático ao editar regras e aviso lido pela notificação
+• Validação reforçada de links externos, ícone do app e capturas atualizados

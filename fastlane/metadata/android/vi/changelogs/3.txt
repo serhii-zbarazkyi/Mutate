@@ -1,0 +1,5 @@
+Điểm mới ở v2026.12.23:
+• Sửa chọn favicon (ưu tiên rel="icon" hơn apple-touch-icon, giữ biểu tượng Y! của Yahoo! Japan)
+• Lịch sử nhanh hơn nhờ chỉ mục tổng hợp DB (Room v23) và dọn dẹp theo từng trang
+• Giữ ngăn xếp điều hướng, tự động focus khi sửa quy tắc và đồng bộ đã đọc từ thông báo
+• Tăng cường kiểm tra liên kết ngoài, cập nhật biểu tượng ứng dụng và ảnh chụp màn hình

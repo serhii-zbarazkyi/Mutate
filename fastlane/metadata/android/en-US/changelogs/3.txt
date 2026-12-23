@@ -1,0 +1,5 @@
+What's new in v2026.12.23:
+• Fixed site favicons preferring standard rel="icon" over apple-touch-icon (keeps Yahoo! Japan Y! icon)
+• Faster change history with composite DB index (Room v23) and per-page cleanup
+• Preserved navigation back stack, auto-focus on rule edit, and synced notification read state for rule warnings
+• Hardened external URL checks, bounded API errors, refreshed app icon and screenshots

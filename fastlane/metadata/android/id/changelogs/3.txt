@@ -1,0 +1,5 @@
+Yang baru di v2026.12.23:
+• Pemilihan favicon diperbaiki (rel="icon" diutamakan di atas apple-touch-icon, mis. Yahoo! Japan)
+• Riwayat lebih cepat dengan indeks gabungan DB (Room v23) dan pembersihan per situs
+• Tumpukan navigasi tersimpan, fokus otomatis saat edit aturan, dan status terbaca dari notifikasi
+• Pemeriksaan tautan eksternal lebih aman, ikon aplikasi dan tangkapan layar diperbarui

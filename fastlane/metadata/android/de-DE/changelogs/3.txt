@@ -1,0 +1,5 @@
+Neu in v2026.12.23:
+• Favicon-Auswahl korrigiert (rel="icon" hat Vorrang vor apple-touch-icon, z. B. Yahoo! Japan)
+• Schnellerer Verlauf durch kombinierten DB-Index (Room v23) und gezielte Bereinigung
+• Navigationsverlauf bleibt erhalten, Autofokus beim Bearbeiten von Regeln, Lesestatus aus Benachrichtigungen
+• Stärkere Prüfung externer Links, aktualisiertes App-Icon und Screenshots
