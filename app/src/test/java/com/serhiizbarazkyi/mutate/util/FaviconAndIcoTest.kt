@@ -204,4 +204,22 @@ class FaviconAndIcoTest {
         out.write((value ushr 16) and 0xFF)
         out.write((value ushr 24) and 0xFF)
     }
+
+    @Test
+    fun extractFaviconUrlFromDocument_prefersStandardIcoOverAppleTouchPng() {
+        val html = """
+            <html>
+              <head>
+                <link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://cdn.example.com/news120.png">
+                <link rel="icon" type="image/vnd.microsoft.icon" href="https://cdn.example.com/favicon.ico">
+              </head>
+              <body></body>
+            </html>
+        """.trimIndent()
+        val doc = Jsoup.parse(html, "https://news.example.com")
+        assertEquals(
+            "https://cdn.example.com/favicon.ico",
+            FaviconStore.extractFaviconUrlFromDocument(doc, "https://news.example.com")
+        )
+    }
 }

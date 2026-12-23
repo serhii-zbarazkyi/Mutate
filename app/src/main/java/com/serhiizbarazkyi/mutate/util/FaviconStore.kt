@@ -231,7 +231,7 @@ object FaviconStore {
         resolvedUrl: String
     ): Int {
         val path = resolvedUrl.toHttpUrlOrNull()?.encodedPath?.lowercase(Locale.ROOT).orEmpty()
-        var score = if (isStandardIcon) 25 else 20
+        var score = if (isStandardIcon) 100 else 20
 
         score += when {
             typeAttr.contains("png") || path.endsWith(".png") -> 30
