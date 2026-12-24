@@ -141,7 +141,7 @@ object WebViewContentFetcher {
 
                     val delaySec = if (page.jsRenderDelaySeconds > 0) page.jsRenderDelaySeconds else 1
                     val waitDelayMs = delaySec * 1000L
-                    val effectiveTimeoutMs = maxOf(timeoutMs, (delaySec * 1000L) + 6_000L)
+                    val effectiveTimeoutMs = maxOf(timeoutMs, (delaySec * 1000L) + 7_000L)
 
                     withTimeoutOrNull(effectiveTimeoutMs.milliseconds) {
                         suspendCancellableCoroutine<RawWebViewPayload?> { cont ->
@@ -180,11 +180,12 @@ object WebViewContentFetcher {
                             }
 
                             val hasExplicitCookie = WebViewRequestHelper.hasExplicitCookieHeader(page.customHeaders)
+                            val skipCookieFlush = hasExplicitCookie || proxyConfig.isActive
 
                             fun complete(value: RawWebViewPayload?) {
                                 if (!finished.compareAndSet(false, true)) return
                                 mainHandler.removeCallbacksAndMessages(null)
-                                if (!hasExplicitCookie) {
+                                if (!skipCookieFlush) {
                                     try {
                                         CookieManager.getInstance().flush()
                                     } catch (_: Exception) {}
@@ -261,17 +262,21 @@ object WebViewContentFetcher {
                                         return@evaluateJavascript
                                     }
 
-                                    if (WebPageContentFetcher.isChallengeOrSpaPlaceholder(parsed.text)) {
+                                    val isChallenge = WebPageContentFetcher.isChallengeOrSpaPlaceholder(parsed.text)
+                                    if (isChallenge || mainFrameChallengeStatus != null) {
                                         extractRunnable?.let { mainHandler.removeCallbacks(it) }
+                                        val initialText = parsed.text
                                         val retryRunnable = Runnable {
                                             if (finished.get()) return@Runnable
                                             webView.evaluateJavascript(js) { secondRaw ->
                                                 if (finished.get()) return@evaluateJavascript
                                                 val secondParsed = parseJsPayload(secondRaw)
-                                                if (secondParsed != null &&
-                                                    hasUsableContent(secondParsed) &&
-                                                    !WebPageContentFetcher.isChallengeOrSpaPlaceholder(secondParsed.text)
-                                                ) {
+                                                val solvedInPlace = secondParsed != null &&
+                                                        hasUsableContent(secondParsed) &&
+                                                        !WebPageContentFetcher.isChallengeOrSpaPlaceholder(secondParsed.text) &&
+                                                        (mainFrameChallengeStatus == null || secondParsed.text != initialText)
+                                                if (solvedInPlace) {
+                                                    mainFrameChallengeStatus = null
                                                     complete(secondParsed)
                                                 } else {
                                                     complete(null)
@@ -279,8 +284,8 @@ object WebViewContentFetcher {
                                             }
                                         }
                                         extractRunnable = retryRunnable
-                                        mainHandler.postDelayed(retryRunnable, 2000L)
-                                    } else if (mainFrameChallengeStatus != null || !hasUsableContent(parsed)) {
+                                        mainHandler.postDelayed(retryRunnable, 3000L)
+                                    } else if (!hasUsableContent(parsed)) {
                                         complete(null)
                                     } else {
                                         complete(parsed)

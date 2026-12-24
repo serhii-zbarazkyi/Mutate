@@ -150,10 +150,12 @@ object BackupManager {
                     android.provider.MediaStore.MediaColumns.DATE_MODIFIED
                 )
                 val selection = "${android.provider.MediaStore.MediaColumns.DISPLAY_NAME} LIKE ? AND " +
-                        "${android.provider.MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?"
+                        "(${android.provider.MediaStore.MediaColumns.RELATIVE_PATH} = ? OR " +
+                        "${android.provider.MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?)"
                 val selectionArgs = arrayOf(
                     "mutate_auto_%.json",
-                    "%${Environment.DIRECTORY_DOCUMENTS}/$PUBLIC_DIR_NAME%"
+                    "${Environment.DIRECTORY_DOCUMENTS}/$PUBLIC_DIR_NAME/",
+                    "${Environment.DIRECTORY_DOCUMENTS}/$PUBLIC_DIR_NAME/%"
                 )
                 val sortOrder = "${android.provider.MediaStore.MediaColumns.DATE_MODIFIED} DESC"
 
@@ -485,8 +487,20 @@ object BackupManager {
         }
     }
 
+    private fun skipUtf8Bom(stream: BufferedInputStream) {
+        stream.mark(3)
+        val b1 = stream.read()
+        val b2 = stream.read()
+        val b3 = stream.read()
+        if (b1 != 0xEF || b2 != 0xBB || b3 != 0xBF) {
+            stream.reset()
+        }
+    }
+
     fun isStreamEncrypted(inputStream: InputStream): Boolean {
-        val reader = JsonReader(InputStreamReader(inputStream, Charsets.UTF_8))
+        val buffered = BufferedInputStream(inputStream, 16 * 1024)
+        skipUtf8Bom(buffered)
+        val reader = JsonReader(InputStreamReader(buffered, Charsets.UTF_8))
         reader.isLenient = true
         try {
             if (reader.peek() == JsonToken.BEGIN_OBJECT) {
@@ -550,6 +564,7 @@ object BackupManager {
         }
         val boundedInput = BoundedInputStream(inputStream, MAX_IMPORT_STREAM_BYTES)
         val buffered = BufferedInputStream(boundedInput, 64 * 1024)
+        skipUtf8Bom(buffered)
         buffered.mark(16 * 1024)
         val envelope = peekEncryptedEnvelopeHeader(buffered, cacheDir)
         var tempDecryptedFile: File? = null
