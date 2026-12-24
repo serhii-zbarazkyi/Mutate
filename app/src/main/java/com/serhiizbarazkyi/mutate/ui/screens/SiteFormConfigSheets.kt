@@ -1,14 +1,12 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.SnackbarDuration
-import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -27,13 +25,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -69,6 +67,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -87,10 +86,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -108,10 +107,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.FetchResult
 import com.serhiizbarazkyi.mutate.IgnoreRulesInspectionResult
-import com.serhiizbarazkyi.mutate.RuleCheckItem
-import com.serhiizbarazkyi.mutate.TrackRulesInspectionResult
 import com.serhiizbarazkyi.mutate.R
+import com.serhiizbarazkyi.mutate.RuleCheckItem
 import com.serhiizbarazkyi.mutate.SiteColorTag
+import com.serhiizbarazkyi.mutate.TrackRulesInspectionResult
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import com.serhiizbarazkyi.mutate.data.NetworkClient
@@ -128,23 +127,48 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateSegmentedControl
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetHeader
+import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetPinnedBody
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTextField
-import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
-import com.serhiizbarazkyi.mutate.ui.theme.mutateCardExpandTransition
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTimeRangeSelectionBlock
+import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
 import com.serhiizbarazkyi.mutate.ui.theme.MutateUtilityActionButton
 import com.serhiizbarazkyi.mutate.ui.theme.ProvideMutateTextToolbar
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
-import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetPinnedBody
+import com.serhiizbarazkyi.mutate.ui.theme.mutateCardExpandTransition
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
+import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
 import com.serhiizbarazkyi.mutate.util.isValidSiteUrlInput
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Request
 import java.io.IOException
+
+@Composable
+internal fun mutateClearTrailingIcon(
+    visible: Boolean,
+    onClear: () -> Unit
+): (@Composable () -> Unit)? = if (visible) {
+    {
+        val haptic = LocalHapticFeedback.current
+        IconButton(
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onClear()
+            },
+            shapes = IconButtonDefaults.shapes()
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Close,
+                contentDescription = stringResource(R.string.action_clear),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+    }
+} else null
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -154,7 +178,6 @@ fun SiteGroupPickerSheet(
     onSelectCategory: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
     val generalCategoryText = stringResource(R.string.general_category)
     var isCreatingNewGroup by rememberSaveable { mutableStateOf(false) }
@@ -252,24 +275,9 @@ fun SiteGroupPickerSheet(
                             value = tempGroupInput,
                             onValueChange = { tempGroupInput = it },
                             label = stringResource(R.string.label_group_name),
-                            trailingIcon = if (tempGroupInput.isNotEmpty()) {
-                                {
-                                    IconButton(
-                                        onClick = {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                            tempGroupInput = ""
-                                        },
-                                        shapes = IconButtonDefaults.shapes()
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Outlined.Close,
-                                            contentDescription = stringResource(R.string.action_clear),
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                }
-                            } else null,
+                            trailingIcon = mutateClearTrailingIcon(tempGroupInput.isNotEmpty()) {
+                                tempGroupInput = ""
+                            },
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                             keyboardActions = KeyboardActions(onDone = {
                                 focusManager.clearFocus()
@@ -1895,7 +1903,6 @@ fun SiteRegexFilterSheet(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val haptic = LocalHapticFeedback.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
 
@@ -1925,25 +1932,10 @@ fun SiteRegexFilterSheet(
                 onValueChange = { tempRegexInput = it },
                 label = stringResource(R.string.label_filter_regex),
                 placeholder = stringResource(R.string.label_regex_placeholder),
-                trailingIcon = if (tempRegexInput.isNotEmpty()) {
-                    {
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                tempRegexInput = ""
-                                inlineTestResult = null
-                            },
-                            shapes = IconButtonDefaults.shapes()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.action_clear),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                } else null,
+                trailingIcon = mutateClearTrailingIcon(tempRegexInput.isNotEmpty()) {
+                    tempRegexInput = ""
+                    inlineTestResult = null
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
@@ -2081,7 +2073,6 @@ fun SiteHeadersSheet(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
@@ -2132,26 +2123,11 @@ fun SiteHeadersSheet(
                     isInvalidHeadersFormatError -> stringResource(R.string.error_headers_format)
                     else -> null
                 },
-                trailingIcon = if (tempHeadersInput.isNotEmpty()) {
-                    {
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                tempHeadersInput = ""
-                                showHeadersValidationError = false
-                                inlineTestResult = null
-                            },
-                            shapes = IconButtonDefaults.shapes()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.action_clear),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                } else null,
+                trailingIcon = mutateClearTrailingIcon(tempHeadersInput.isNotEmpty()) {
+                    tempHeadersInput = ""
+                    showHeadersValidationError = false
+                    inlineTestResult = null
+                },
                 singleLine = false,
                 minLines = 1,
                 maxLines = 4,
@@ -2293,7 +2269,6 @@ fun SiteProxySheet(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
@@ -2415,26 +2390,11 @@ fun SiteProxySheet(
                     label = stringResource(R.string.label_proxy_host),
                     isError = isHostError,
                     supportingText = if (isHostError) stringResource(R.string.error_proxy_host_required) else null,
-                    trailingIcon = if (tempProxyHost.isNotEmpty()) {
-                        {
-                            IconButton(
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    tempProxyHost = ""
-                                    inlineTestStatusCode = null
-                                    inlineTestErrorText = null
-                                },
-                                shapes = IconButtonDefaults.shapes()
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Close,
-                                    contentDescription = stringResource(R.string.action_clear),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    } else null,
+                    trailingIcon = mutateClearTrailingIcon(tempProxyHost.isNotEmpty()) {
+                        tempProxyHost = ""
+                        inlineTestStatusCode = null
+                        inlineTestErrorText = null
+                    },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -2448,26 +2408,11 @@ fun SiteProxySheet(
                     label = stringResource(R.string.label_proxy_port),
                     isError = isPortError,
                     supportingText = if (isPortError) stringResource(R.string.error_proxy_port_invalid) else null,
-                    trailingIcon = if (tempProxyPort.isNotEmpty()) {
-                        {
-                            IconButton(
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    tempProxyPort = ""
-                                    inlineTestStatusCode = null
-                                    inlineTestErrorText = null
-                                },
-                                shapes = IconButtonDefaults.shapes()
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Close,
-                                    contentDescription = stringResource(R.string.action_clear),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    } else null,
+                    trailingIcon = mutateClearTrailingIcon(tempProxyPort.isNotEmpty()) {
+                        tempProxyPort = ""
+                        inlineTestStatusCode = null
+                        inlineTestErrorText = null
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -2480,26 +2425,11 @@ fun SiteProxySheet(
                         inlineTestErrorText = null
                     },
                     label = stringResource(R.string.label_proxy_username),
-                    trailingIcon = if (tempProxyUsername.isNotEmpty()) {
-                        {
-                            IconButton(
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    tempProxyUsername = ""
-                                    inlineTestStatusCode = null
-                                    inlineTestErrorText = null
-                                },
-                                shapes = IconButtonDefaults.shapes()
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Close,
-                                    contentDescription = stringResource(R.string.action_clear),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    } else null,
+                    trailingIcon = mutateClearTrailingIcon(tempProxyUsername.isNotEmpty()) {
+                        tempProxyUsername = ""
+                        inlineTestStatusCode = null
+                        inlineTestErrorText = null
+                    },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -2511,26 +2441,11 @@ fun SiteProxySheet(
                         inlineTestErrorText = null
                     },
                     label = stringResource(R.string.label_proxy_password),
-                    trailingIcon = if (tempProxyPassword.isNotEmpty()) {
-                        {
-                            IconButton(
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    tempProxyPassword = ""
-                                    inlineTestStatusCode = null
-                                    inlineTestErrorText = null
-                                },
-                                shapes = IconButtonDefaults.shapes()
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Close,
-                                    contentDescription = stringResource(R.string.action_clear),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    } else null,
+                    trailingIcon = mutateClearTrailingIcon(tempProxyPassword.isNotEmpty()) {
+                        tempProxyPassword = ""
+                        inlineTestStatusCode = null
+                        inlineTestErrorText = null
+                    },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     modifier = Modifier.fillMaxWidth()
                 )

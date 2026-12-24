@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.database.ContentObserver
-import android.hardware.display.DisplayManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -17,7 +16,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.view.Display
 import android.window.SplashScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -49,8 +47,8 @@ import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.LazyColumn
-import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.lazy.LazyListScope
+import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
@@ -82,6 +80,7 @@ import com.serhiizbarazkyi.mutate.data.UserPreferencesRepository
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.util.LanguageHelper
 import com.serhiizbarazkyi.mutate.util.PageStatusTone
+import com.serhiizbarazkyi.mutate.util.WallpaperPaletteHelper
 import com.serhiizbarazkyi.mutate.util.buildPageStatusDisplay
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -110,21 +109,11 @@ private data class WidgetPalette(
 private fun fixedColorProvider(color: Color): ColorProvider =
     dayNightColorProvider(day = color, night = color)
 
-private fun resolveDisplayContext(context: Context): Context {
-    return try {
-        val displayManager = context.getSystemService(DisplayManager::class.java)
-        val display = displayManager?.getDisplay(Display.DEFAULT_DISPLAY)
-        if (display != null) context.createDisplayContext(display) else context
-    } catch (_: Throwable) {
-        context
-    }
-}
-
 private fun isWallpaperLight(context: Context): Boolean {
     // 1. Standard Android WallpaperColors API (AOSP / Pixel / etc.)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
         try {
-            val displayContext = resolveDisplayContext(context)
+            val displayContext = WallpaperPaletteHelper.resolveDisplayContext(context)
             val wm = WallpaperManager.getInstance(displayContext)
             val colors = wm.getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
             if (colors != null) {
@@ -152,7 +141,7 @@ private fun isWallpaperLight(context: Context): Boolean {
 
     // 3. Samsung SemWallpaperColors reflection fallback
     try {
-        val wm = WallpaperManager.getInstance(resolveDisplayContext(context))
+        val wm = WallpaperManager.getInstance(WallpaperPaletteHelper.resolveDisplayContext(context))
         val semMethod = wm.javaClass.getMethod("semGetWallpaperColors", Int::class.javaPrimitiveType)
         val semColors = semMethod.invoke(wm, WallpaperManager.FLAG_SYSTEM)
         if (semColors != null) {
@@ -183,27 +172,6 @@ private fun isWallpaperLight(context: Context): Boolean {
     return nightMask != Configuration.UI_MODE_NIGHT_YES
 }
 
-private fun resolveWallpaperSeedColor(context: Context): Color? {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-        try {
-            val wm = WallpaperManager.getInstance(resolveDisplayContext(context))
-            val colors = wm.getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
-            if (colors != null) {
-                return Color(colors.primaryColor.toArgb())
-            }
-            // Samsung One UI exposes the wallpaper seed via WallpaperManager.getSeedColors(int)
-            val seedMethod = wm.javaClass.getMethod("getSeedColors", Int::class.javaPrimitiveType)
-            val result = seedMethod.invoke(wm, WallpaperManager.FLAG_SYSTEM)
-            val firstSeed = (result as? IntArray)?.firstOrNull()
-                ?: (result as? List<*>)?.firstOrNull() as? Int
-            if (firstSeed != null) {
-                return Color(firstSeed)
-            }
-        } catch (_: Throwable) {}
-    }
-    return null
-}
-
 private fun ensureDarkBgContrast(color: Color): Color {
     val lum = ColorUtils.calculateLuminance(color.toArgb())
     return when {
@@ -228,10 +196,11 @@ private fun buildWallpaperAdaptivePalette(
 ): WidgetPalette {
     val isLightBg = isWallpaperLight(context)
     val isApi31 = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val oneUiPaletteState = runCatching {
-        Settings.System.getInt(context.contentResolver, "wallpapertheme_state", 1)
-    }.getOrDefault(1)
-    val wallpaperSeed = if (oneUiPaletteState == 0) resolveWallpaperSeedColor(context) else null
+    val wallpaperSeed = if (!WallpaperPaletteHelper.isSystemColorPaletteEnabled(context)) {
+        WallpaperPaletteHelper.resolveWallpaperSeedColor(context)
+    } else {
+        null
+    }
 
     return if (isLightBg) {
         val primaryAccentColor = when {
@@ -395,7 +364,7 @@ class MutateGlanceWidget : GlanceAppWidget() {
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
                     try {
-                        val wm = WallpaperManager.getInstance(resolveDisplayContext(appContext))
+                        val wm = WallpaperManager.getInstance(WallpaperPaletteHelper.resolveDisplayContext(appContext))
                         wm.addOnColorsChangedListener(
                             { _, which ->
                                 if ((which and WallpaperManager.FLAG_SYSTEM) != 0) {

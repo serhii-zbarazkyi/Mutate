@@ -124,21 +124,12 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
 import com.serhiizbarazkyi.mutate.util.DiffResult
 import com.serhiizbarazkyi.mutate.util.WaybackArchiver
 import com.serhiizbarazkyi.mutate.util.formatDataSize
+import com.serhiizbarazkyi.mutate.util.formatDurationMinutes
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.formatScheduleDays
 import com.serhiizbarazkyi.mutate.util.formatStatusCodeLabel
 import com.serhiizbarazkyi.mutate.util.generateDiff
 import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
-
-private fun formatDurationMinutes(minutes: Long, hoursUnit: String, minutesUnit: String): String {
-    val h = minutes / 60L
-    val m = minutes % 60L
-    return when {
-        h > 0L && m > 0L -> "$h $hoursUnit $m $minutesUnit"
-        h > 0L -> "$h $hoursUnit"
-        else -> "$m $minutesUnit"
-    }
-}
 
 @Composable
 fun SiteDetailTopControls(

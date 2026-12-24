@@ -163,4 +163,16 @@ class PageMonitorScheduleTest {
         assertEquals("", result.content)
         assertTrue("ReDoS guard took too long: ${elapsedMs}ms", elapsedMs < 1500L)
     }
+
+    @Test
+    fun computeWorkerIntervalMinutes_halvesForMultipleActivePagesAndRespectsFloor() {
+        val page15 = WebPage(name = "A", url = "https://a.example.com", lastChecked = 0L, checkIntervalMin = 15L)
+        val page60 = WebPage(name = "B", url = "https://b.example.com", lastChecked = 0L, checkIntervalMin = 60L)
+        val pageDaily = WebPage(name = "C", url = "https://c.example.com", lastChecked = 0L, checkIntervalMin = 1440L)
+
+        assertEquals(60L, PageMonitorWorker.computeWorkerIntervalMinutes(listOf(page60)))
+        assertEquals(30L, PageMonitorWorker.computeWorkerIntervalMinutes(listOf(page60, pageDaily)))
+        assertEquals(720L, PageMonitorWorker.computeWorkerIntervalMinutes(listOf(pageDaily, pageDaily.copy(url = "https://d.example.com"))))
+        assertEquals(15L, PageMonitorWorker.computeWorkerIntervalMinutes(listOf(page15, page60)))
+    }
 }

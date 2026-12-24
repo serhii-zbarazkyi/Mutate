@@ -63,6 +63,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.formatDataSize
+import com.serhiizbarazkyi.mutate.util.formatDurationMinutes
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.formatScheduleDays
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
@@ -271,21 +272,11 @@ fun SiteAnalyticsSheetContent(
         (effectiveIntervalMin / safeBaseIntervalMin).toInt().coerceAtLeast(1)
     }
 
-    fun formatDuration(minutes: Long): String {
-        val h = minutes / 60L
-        val m = minutes % 60L
-        return when {
-            h > 0L && m > 0L -> "$h $hoursUnit $m $minutesUnit"
-            h > 0L -> "$h $hoursUnit"
-            else -> "$m $minutesUnit"
-        }
-    }
-
     val baseIntervalText = remember(safeBaseIntervalMin, hoursUnit, minutesUnit) {
-        formatDuration(safeBaseIntervalMin)
+        formatDurationMinutes(safeBaseIntervalMin, hoursUnit, minutesUnit)
     }
     val smartDisabledText = stringResource(R.string.inspector_smart_disabled)
-    val formattedEffectiveInterval = formatDuration(effectiveIntervalMin)
+    val formattedEffectiveInterval = formatDurationMinutes(effectiveIntervalMin, hoursUnit, minutesUnit)
     val smartMultipliedText = stringResource(
         R.string.inspector_smart_multiplied,
         formattedEffectiveInterval,

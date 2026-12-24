@@ -1,5 +1,6 @@
 package com.serhiizbarazkyi.mutate.util
 
+import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import com.serhiizbarazkyi.mutate.data.NetworkClient
@@ -111,5 +112,21 @@ class NetworkAndAlertUnitTest {
         val lastToken = VisualPickerRequestStore.put(VisualPickerRequest(url = "https://last.example.com", title = "Last"))
         assertEquals("https://last.example.com", VisualPickerRequestStore.get(lastToken)?.url)
         VisualPickerRequestStore.remove(lastToken)
+    }
+
+    @Test
+    fun externalAlertDispatcher_rejectsMalformedTelegramTokens() = runBlocking {
+        assertTrue(ExternalAlertDispatcher.sendTelegramMessage("123:abc/evil", "456", "hi").isFailure)
+        assertTrue(ExternalAlertDispatcher.sendTelegramMessage("not-a-token", "456", "hi").isFailure)
+        assertTrue(ExternalAlertDispatcher.sendTelegramMessage("123:abc?x=1", "456", "hi").isFailure)
+    }
+
+    @Test
+    fun webPageIsPriceTracking_handlesSingleAndCombinedTriggers() {
+        val base = WebPage(name = "Shop", url = "https://example.com", lastChecked = 0L)
+        assertTrue(base.copy(triggerType = TriggerType.PRICE_DROP).isPriceTracking())
+        assertTrue(base.copy(triggerTypes = "${TriggerType.STOCK_STATUS.code},${TriggerType.PRICE_INCREASE.code}").isPriceTracking())
+        assertTrue(base.copy(triggerTypes = "${TriggerType.PRICE_ANY_CHANGE.code}").isPriceTracking())
+        assertTrue(!base.copy(triggerType = TriggerType.STOCK_STATUS).isPriceTracking())
     }
 }

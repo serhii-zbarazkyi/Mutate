@@ -5,8 +5,8 @@ import android.content.Intent
 import android.content.res.Resources
 import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.R
-import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.TriggerType
+import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -524,4 +524,14 @@ fun formatStatusCodeLabel(statusCode: Int, resources: Resources): String = when 
     503 -> resources.getString(R.string.status_code_503)
     504 -> resources.getString(R.string.status_code_504)
     else -> resources.getString(R.string.status_code_error_generic, statusCode)
+}
+
+fun formatDurationMinutes(minutes: Long, hoursUnit: String, minutesUnit: String): String {
+    val h = minutes / 60L
+    val m = minutes % 60L
+    return when {
+        h > 0L && m > 0L -> "$h $hoursUnit $m $minutesUnit"
+        h > 0L -> "$h $hoursUnit"
+        else -> "$m $minutesUnit"
+    }
 }

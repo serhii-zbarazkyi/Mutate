@@ -62,4 +62,11 @@ class UserPreferencesTest {
         assertFalse(prefs.isQuietHoursActive(15))
         assertFalse(prefs.isQuietHoursActive(23))
     }
+
+    @Test
+    fun addSiteDraft_treatsGeneralCategoryAsEmptyContent() {
+        assertFalse(AddSiteDraft(category = "General").hasAnyContent())
+        assertFalse(AddSiteDraft(category = "general").hasAnyContent())
+        assertTrue(AddSiteDraft(category = "Shopping").hasAnyContent())
+    }
 }

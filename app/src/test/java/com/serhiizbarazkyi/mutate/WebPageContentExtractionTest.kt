@@ -508,4 +508,33 @@ class WebPageContentExtractionTest {
         val parsedXhtml = org.jsoup.Jsoup.parse(xhtmlPage)
         assertFalse(WebPageContentFetcher.isRssOrAtomFeed(parsedXhtml, xhtmlBytes))
     }
+
+    @Test
+    fun extractContentFromHtml_exactIgnoreSelectorDoesNotRemoveUnmatchedDescendants() {
+        val html = """
+            <html>
+                <body>
+                    <div class="card">
+                        <span class="ad">Direct ad</span>
+                        <div class="body">
+                            <span class="ad">Important nested text</span>
+                        </div>
+                    </div>
+                </body>
+            </html>
+        """.trimIndent()
+
+        val page = WebPage(
+            name = "Card",
+            url = "https://example.com/card",
+            lastChecked = 0L,
+            cssSelector = "div.card",
+            ignoreSelector = "div.card > span.ad"
+        )
+
+        val extracted = WebPageContentFetcher.extractContentFromHtml(html, page.url, page)
+        assertTrue(extracted.selectorMatched)
+        assertFalse(extracted.content.contains("Direct ad"))
+        assertTrue(extracted.content.contains("Important nested text"))
+    }
 }

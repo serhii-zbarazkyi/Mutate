@@ -1,20 +1,17 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,10 +25,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -68,7 +63,6 @@ fun SiteBaseConditionsSheet(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
 
@@ -76,12 +70,6 @@ fun SiteBaseConditionsSheet(
     var inlineTestResult by remember { mutableStateOf<FetchResult?>(null) }
     var testedPage by remember { mutableStateOf<WebPage?>(null) }
     var inlineTestLatency by remember { mutableLongStateOf(0L) }
-
-    LaunchedEffect(inlineTestResult) {
-        if (inlineTestResult != null) {
-            scrollState.animateScrollTo(scrollState.maxValue)
-        }
-    }
 
     val isAnyChangeSelected = TriggerType.ANY_CHANGE in selectedTriggerTypes
     val isTitleSelected = TriggerType.TITLE in selectedTriggerTypes
@@ -162,15 +150,11 @@ fun SiteBaseConditionsSheet(
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
-
-            MutateUtilityActionButton(
-                text = stringResource(R.string.action_test_extraction_short),
-                icon = Icons.Outlined.Visibility,
-                isLoading = isInlineTesting,
-                fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
-                onClick = {
+            InlineConditionTestSection(
+                isTesting = isInlineTesting,
+                testResult = inlineTestResult,
+                scrollState = scrollState,
+                onTestClick = {
                     val formattedUrl = onRequireValidUrl()
                     if (formattedUrl != null && !isInlineTesting) {
                         onRunWithLocalNetwork(formattedUrl) {
@@ -189,73 +173,33 @@ fun SiteBaseConditionsSheet(
                         }
                     }
                 }
-            )
-
-            if (inlineTestResult != null) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Surface(
-                    shape = MutateShapes.small,
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        when (val res = inlineTestResult) {
-                            is FetchResult.Success -> {
-                                Text(
-                                    text = stringResource(R.string.http_ok, res.statusCode) +
-                                            " • $inlineTestLatency " + stringResource(R.string.ms_unit),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MutateStatusColors.active()
-                                )
-                                if (!res.pageTitle.isNullOrBlank()) {
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                    Text(
-                                        text = stringResource(R.string.label_site_name) + ": ${res.pageTitle}",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                }
-                                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
-                                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = if (hasValidContent) res.content else emptyFallback,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
-                                    maxLines = 4,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            is FetchResult.NotModified -> {
-                                Text(
-                                    text = stringResource(R.string.diff_http_304),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            is FetchResult.Failure -> {
-                                Text(
-                                    text = stringResource(R.string.request_error),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = res.error.localizedMessage(resources),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                            null -> {}
-                        }
-                    }
+            ) { res ->
+                Text(
+                    text = stringResource(R.string.http_ok, res.statusCode) +
+                            " • $inlineTestLatency " + stringResource(R.string.ms_unit),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MutateStatusColors.active()
+                )
+                if (!res.pageTitle.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.label_site_name) + ": ${res.pageTitle}",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
+                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
+                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = if (hasValidContent) res.content else emptyFallback,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }
@@ -272,19 +216,12 @@ fun SiteGoodsConditionsSheet(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
 
     var isInlineTesting by remember { mutableStateOf(false) }
     var inlineTestResult by remember { mutableStateOf<FetchResult?>(null) }
     var testedPage by remember { mutableStateOf<WebPage?>(null) }
-
-    LaunchedEffect(inlineTestResult) {
-        if (inlineTestResult != null) {
-            scrollState.animateScrollTo(scrollState.maxValue)
-        }
-    }
 
     val goodsItems = listOf(
         TriggerType.STOCK_STATUS to stringResource(R.string.trigger_name_stock),
@@ -330,15 +267,11 @@ fun SiteGoodsConditionsSheet(
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
-
-            MutateUtilityActionButton(
-                text = stringResource(R.string.action_test_extraction_short),
-                icon = Icons.Outlined.Visibility,
-                isLoading = isInlineTesting,
-                fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
-                onClick = {
+            InlineConditionTestSection(
+                isTesting = isInlineTesting,
+                testResult = inlineTestResult,
+                scrollState = scrollState,
+                onTestClick = {
                     val formattedUrl = onRequireValidUrl()
                     if (formattedUrl != null && !isInlineTesting) {
                         onRunWithLocalNetwork(formattedUrl) {
@@ -355,108 +288,68 @@ fun SiteGoodsConditionsSheet(
                         }
                     }
                 }
-            )
+            ) { res ->
+                val hasPriceTrigger = TriggerType.PRICE_DROP in selectedTriggerTypes ||
+                        TriggerType.PRICE_INCREASE in selectedTriggerTypes ||
+                        TriggerType.PRICE_ANY_CHANGE in selectedTriggerTypes
+                val hasStockTrigger = TriggerType.STOCK_STATUS in selectedTriggerTypes
+                val showPriceLine = hasPriceTrigger || !hasStockTrigger
+                val showStockLine = hasStockTrigger || !hasPriceTrigger
 
-            if (inlineTestResult != null) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Surface(
-                    shape = MutateShapes.small,
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        when (val res = inlineTestResult) {
-                            is FetchResult.Success -> {
-                                val hasPriceTrigger = TriggerType.PRICE_DROP in selectedTriggerTypes ||
-                                        TriggerType.PRICE_INCREASE in selectedTriggerTypes ||
-                                        TriggerType.PRICE_ANY_CHANGE in selectedTriggerTypes
-                                val hasStockTrigger = TriggerType.STOCK_STATUS in selectedTriggerTypes
-                                val showPriceLine = hasPriceTrigger || !hasStockTrigger
-                                val showStockLine = hasStockTrigger || !hasPriceTrigger
+                if (showPriceLine) {
+                    val detectedPrice = WebPageContentFetcher.extractPrice(res.content)
+                    val detectedCurrency = WebPageContentFetcher.extractCurrencySymbol(res.content)
 
-                                if (showPriceLine) {
-                                    val detectedPrice = WebPageContentFetcher.extractPrice(res.content)
-                                    val detectedCurrency = WebPageContentFetcher.extractCurrencySymbol(res.content)
-
-                                    Text(
-                                        text = if (detectedPrice != null) {
-                                            stringResource(
-                                                R.string.price_detected,
-                                                WebPageContentFetcher.formatPrice(detectedPrice, detectedCurrency)
-                                            )
-                                        } else {
-                                            stringResource(R.string.price_not_found)
-                                        },
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (detectedPrice != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-
-                                if (showPriceLine && showStockLine) {
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                }
-
-                                if (showStockLine) {
-                                    val detectedStock = WebPageContentFetcher.extractStockStatus(res.content)
-                                    val stockLabel = when (detectedStock) {
-                                        StockStatus.IN_STOCK -> stringResource(R.string.stock_in_stock)
-                                        StockStatus.OUT_OF_STOCK -> stringResource(R.string.stock_out_of_stock)
-                                        StockStatus.PRE_ORDER -> stringResource(R.string.stock_preorder)
-                                        StockStatus.UNKNOWN -> stringResource(R.string.stock_unknown)
-                                    }
-
-                                    Text(
-                                        text = stringResource(R.string.stock_status_label, stockLabel),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = when (detectedStock) {
-                                            StockStatus.IN_STOCK -> MutateStatusColors.active()
-                                            StockStatus.OUT_OF_STOCK -> MaterialTheme.colorScheme.error
-                                            else -> MaterialTheme.colorScheme.onSurfaceVariant
-                                        }
-                                    )
-                                }
-
-                                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
-                                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = if (hasValidContent) res.content else emptyFallback,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
-                                    maxLines = 4,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            is FetchResult.NotModified -> {
-                                Text(
-                                    text = stringResource(R.string.diff_http_304),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            is FetchResult.Failure -> {
-                                Text(
-                                    text = stringResource(R.string.request_error),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = res.error.localizedMessage(resources),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                            null -> {}
-                        }
-                    }
+                    Text(
+                        text = if (detectedPrice != null) {
+                            stringResource(
+                                R.string.price_detected,
+                                WebPageContentFetcher.formatPrice(detectedPrice, detectedCurrency)
+                            )
+                        } else {
+                            stringResource(R.string.price_not_found)
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (detectedPrice != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
+
+                if (showPriceLine && showStockLine) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
+
+                if (showStockLine) {
+                    val detectedStock = WebPageContentFetcher.extractStockStatus(res.content)
+                    val stockLabel = when (detectedStock) {
+                        StockStatus.IN_STOCK -> stringResource(R.string.stock_in_stock)
+                        StockStatus.OUT_OF_STOCK -> stringResource(R.string.stock_out_of_stock)
+                        StockStatus.PRE_ORDER -> stringResource(R.string.stock_preorder)
+                        StockStatus.UNKNOWN -> stringResource(R.string.stock_unknown)
+                    }
+
+                    Text(
+                        text = stringResource(R.string.stock_status_label, stockLabel),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = when (detectedStock) {
+                            StockStatus.IN_STOCK -> MutateStatusColors.active()
+                            StockStatus.OUT_OF_STOCK -> MaterialTheme.colorScheme.error
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
+                }
+
+                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
+                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = if (hasValidContent) res.content else emptyFallback,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }
@@ -473,8 +366,6 @@ fun SiteKeywordsConditionsSheet(
     onApplyAndDismiss: (appeared: String, disappeared: String) -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
-    val haptic = LocalHapticFeedback.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
 
@@ -483,12 +374,6 @@ fun SiteKeywordsConditionsSheet(
     var isInlineTesting by remember { mutableStateOf(false) }
     var inlineTestResult by remember { mutableStateOf<FetchResult?>(null) }
     var testedPage by remember { mutableStateOf<WebPage?>(null) }
-
-    LaunchedEffect(inlineTestResult) {
-        if (inlineTestResult != null) {
-            scrollState.animateScrollTo(scrollState.maxValue)
-        }
-    }
 
     MutateModalBottomSheet(
         onDismissRequest = {
@@ -508,25 +393,10 @@ fun SiteKeywordsConditionsSheet(
                 value = tempKeywordAppeared,
                 onValueChange = { tempKeywordAppeared = it },
                 label = stringResource(R.string.trigger_name_keyword_appeared),
-                trailingIcon = if (tempKeywordAppeared.isNotEmpty()) {
-                    {
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                tempKeywordAppeared = ""
-                                inlineTestResult = null
-                            },
-                            shapes = IconButtonDefaults.shapes()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.action_clear),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                } else null,
+                trailingIcon = mutateClearTrailingIcon(tempKeywordAppeared.isNotEmpty()) {
+                    tempKeywordAppeared = ""
+                    inlineTestResult = null
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
@@ -538,39 +408,20 @@ fun SiteKeywordsConditionsSheet(
                 value = tempKeywordDisappeared,
                 onValueChange = { tempKeywordDisappeared = it },
                 label = stringResource(R.string.trigger_name_keyword_disappeared),
-                trailingIcon = if (tempKeywordDisappeared.isNotEmpty()) {
-                    {
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                tempKeywordDisappeared = ""
-                                inlineTestResult = null
-                            },
-                            shapes = IconButtonDefaults.shapes()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.action_clear),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                } else null,
+                trailingIcon = mutateClearTrailingIcon(tempKeywordDisappeared.isNotEmpty()) {
+                    tempKeywordDisappeared = ""
+                    inlineTestResult = null
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
-
-            MutateUtilityActionButton(
-                text = stringResource(R.string.action_test_extraction_short),
-                icon = Icons.Outlined.Visibility,
-                isLoading = isInlineTesting,
-                fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
-                onClick = {
+            InlineConditionTestSection(
+                isTesting = isInlineTesting,
+                testResult = inlineTestResult,
+                scrollState = scrollState,
+                onTestClick = {
                     val formattedUrl = onRequireValidUrl()
                     if (formattedUrl != null && !isInlineTesting) {
                         onRunWithLocalNetwork(formattedUrl) {
@@ -591,79 +442,48 @@ fun SiteKeywordsConditionsSheet(
                         }
                     }
                 }
-            )
-
-            if (inlineTestResult != null) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Surface(
-                    shape = MutateShapes.small,
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        when (val res = inlineTestResult) {
-                            is FetchResult.Success -> {
-                                val appearedList = tempKeywordAppeared.split(",", ";")
-                                    .map { it.trim() }
-                                    .filter { it.isNotBlank() }
-                                appearedList.forEach { kw ->
-                                    val found = res.content.contains(kw, ignoreCase = true)
-                                    Text(
-                                        text = stringResource(
-                                            if (found) R.string.keyword_found_in_text else R.string.keyword_not_found_in_text,
-                                            kw
-                                        ),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (found) MutateStatusColors.active() else MaterialTheme.colorScheme.error
-                                    )
-                                }
-
-                                val disappearedList = tempKeywordDisappeared.split(",", ";")
-                                    .map { it.trim() }
-                                    .filter { it.isNotBlank() }
-                                disappearedList.forEach { kw ->
-                                    val found = res.content.contains(kw, ignoreCase = true)
-                                    Text(
-                                        text = stringResource(
-                                            if (found) R.string.keyword_found_in_text else R.string.keyword_not_found_in_text,
-                                            kw
-                                        ),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (found) MutateStatusColors.active() else MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
-                                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = if (hasValidContent) res.content else emptyFallback,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
-                                    maxLines = 4,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            is FetchResult.NotModified -> {
-                                Text(
-                                    text = stringResource(R.string.diff_http_304),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            is FetchResult.Failure -> {
-                                Text(
-                                    text = res.error.localizedMessage(resources),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                            null -> {}
-                        }
-                    }
+            ) { res ->
+                val appearedList = tempKeywordAppeared.split(",", ";")
+                    .map { it.trim() }
+                    .filter { it.isNotBlank() }
+                appearedList.forEach { kw ->
+                    val found = res.content.contains(kw, ignoreCase = true)
+                    Text(
+                        text = stringResource(
+                            if (found) R.string.keyword_found_in_text else R.string.keyword_not_found_in_text,
+                            kw
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (found) MutateStatusColors.active() else MaterialTheme.colorScheme.error
+                    )
                 }
+
+                val disappearedList = tempKeywordDisappeared.split(",", ";")
+                    .map { it.trim() }
+                    .filter { it.isNotBlank() }
+                disappearedList.forEach { kw ->
+                    val found = res.content.contains(kw, ignoreCase = true)
+                    Text(
+                        text = stringResource(
+                            if (found) R.string.keyword_found_in_text else R.string.keyword_not_found_in_text,
+                            kw
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (found) MutateStatusColors.active() else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
+                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = if (hasValidContent) res.content else emptyFallback,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }
@@ -682,8 +502,6 @@ fun SiteNumericConditionsSheet(
     onApplyAndDismiss: (less: String, greater: String) -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
-    val haptic = LocalHapticFeedback.current
     val focusManager = LocalFocusManager.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
@@ -693,12 +511,6 @@ fun SiteNumericConditionsSheet(
     var isInlineTesting by remember { mutableStateOf(false) }
     var inlineTestResult by remember { mutableStateOf<FetchResult?>(null) }
     var testedPage by remember { mutableStateOf<WebPage?>(null) }
-
-    LaunchedEffect(inlineTestResult) {
-        if (inlineTestResult != null) {
-            scrollState.animateScrollTo(scrollState.maxValue)
-        }
-    }
 
     MutateModalBottomSheet(
         onDismissRequest = {
@@ -736,25 +548,10 @@ fun SiteNumericConditionsSheet(
                 onValueChange = { tempNumericLessThan = it.replace(',', '.') },
                 label = stringResource(R.string.trigger_name_numeric_less),
                 placeholder = stringResource(R.string.threshold_less_placeholder),
-                trailingIcon = if (tempNumericLessThan.isNotEmpty()) {
-                    {
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                tempNumericLessThan = ""
-                                inlineTestResult = null
-                            },
-                            shapes = IconButtonDefaults.shapes()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.action_clear),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                } else null,
+                trailingIcon = mutateClearTrailingIcon(tempNumericLessThan.isNotEmpty()) {
+                    tempNumericLessThan = ""
+                    inlineTestResult = null
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -768,40 +565,21 @@ fun SiteNumericConditionsSheet(
                 onValueChange = { tempNumericGreaterThan = it.replace(',', '.') },
                 label = stringResource(R.string.trigger_name_numeric_greater),
                 placeholder = stringResource(R.string.threshold_greater_placeholder),
-                trailingIcon = if (tempNumericGreaterThan.isNotEmpty()) {
-                    {
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                tempNumericGreaterThan = ""
-                                inlineTestResult = null
-                            },
-                            shapes = IconButtonDefaults.shapes()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Close,
-                                contentDescription = stringResource(R.string.action_clear),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                } else null,
+                trailingIcon = mutateClearTrailingIcon(tempNumericGreaterThan.isNotEmpty()) {
+                    tempNumericGreaterThan = ""
+                    inlineTestResult = null
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
-
-            MutateUtilityActionButton(
-                text = stringResource(R.string.action_test_extraction_short),
-                icon = Icons.Outlined.Visibility,
-                isLoading = isInlineTesting,
-                fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
-                onClick = {
+            InlineConditionTestSection(
+                isTesting = isInlineTesting,
+                testResult = inlineTestResult,
+                scrollState = scrollState,
+                onTestClick = {
                     val formattedUrl = onRequireValidUrl()
                     if (formattedUrl != null && !isInlineTesting) {
                         onRunWithLocalNetwork(formattedUrl) {
@@ -822,59 +600,28 @@ fun SiteNumericConditionsSheet(
                         }
                     }
                 }
-            )
-
-            if (inlineTestResult != null) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Surface(
-                    shape = MutateShapes.small,
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        when (val res = inlineTestResult) {
-                            is FetchResult.Success -> {
-                                val num = WebPageContentFetcher.extractNumber(res.content)
-                                Text(
-                                    text = if (num != null) {
-                                        stringResource(R.string.extracted_number, num.toString())
-                                    } else {
-                                        stringResource(R.string.number_not_found)
-                                    },
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (num != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
-                                )
-                                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
-                                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = if (hasValidContent) res.content else emptyFallback,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
-                                    maxLines = 4,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            is FetchResult.NotModified -> {
-                                Text(
-                                    text = stringResource(R.string.diff_http_304),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            is FetchResult.Failure -> {
-                                Text(
-                                    text = res.error.localizedMessage(resources),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                            null -> {}
-                        }
-                    }
-                }
+            ) { res ->
+                val num = WebPageContentFetcher.extractNumber(res.content)
+                Text(
+                    text = if (num != null) {
+                        stringResource(R.string.extracted_number, num.toString())
+                    } else {
+                        stringResource(R.string.number_not_found)
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (num != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                )
+                val emptyFallback = resolveInlineTestEmptyMessage(testedPage, res)
+                val hasValidContent = res.content.isNotBlank() && !res.regexInvalid && res.regexMatched != false
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = if (hasValidContent) res.content else emptyFallback,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
     }
@@ -891,19 +638,12 @@ fun SiteElementsConditionsSheet(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val coroutineScope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
 
     var isInlineTesting by remember { mutableStateOf(false) }
     var inlineTestResult by remember { mutableStateOf<FetchResult?>(null) }
     var testedPage by remember { mutableStateOf<WebPage?>(null) }
-
-    LaunchedEffect(inlineTestResult) {
-        if (inlineTestResult != null) {
-            scrollState.animateScrollTo(scrollState.maxValue)
-        }
-    }
 
     val elementItems = listOf(
         TriggerType.ITEM_COUNT to stringResource(R.string.trigger_name_item_count),
@@ -938,15 +678,11 @@ fun SiteElementsConditionsSheet(
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
 
-            Spacer(modifier = Modifier.height(14.dp))
-
-            MutateUtilityActionButton(
-                text = stringResource(R.string.action_test_extraction_short),
-                icon = Icons.Outlined.Visibility,
-                isLoading = isInlineTesting,
-                fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
-                onClick = {
+            InlineConditionTestSection(
+                isTesting = isInlineTesting,
+                testResult = inlineTestResult,
+                scrollState = scrollState,
+                onTestClick = {
                     val formattedUrl = onRequireValidUrl()
                     if (formattedUrl != null && !isInlineTesting) {
                         onRunWithLocalNetwork(formattedUrl) {
@@ -963,95 +699,131 @@ fun SiteElementsConditionsSheet(
                         }
                     }
                 }
-            )
+            ) { res ->
+                val hasItemCount = TriggerType.ITEM_COUNT in selectedTriggerTypes
+                val hasNewFile = TriggerType.NEW_FILE in selectedTriggerTypes
+                val showItemLine = hasItemCount || !hasNewFile
 
-            if (inlineTestResult != null) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Surface(
-                    shape = MutateShapes.small,
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        when (val res = inlineTestResult) {
-                            is FetchResult.Success -> {
-                                val hasItemCount = TriggerType.ITEM_COUNT in selectedTriggerTypes
-                                val hasNewFile = TriggerType.NEW_FILE in selectedTriggerTypes
-                                val showItemLine = hasItemCount || !hasNewFile
+                val itemCount = if (showItemLine) {
+                    WebPageContentFetcher.ITEM_COUNT_REGEX
+                        .find(res.content)?.groupValues?.getOrNull(1)?.toIntOrNull()
+                } else {
+                    null
+                }
 
-                                val itemCount = if (showItemLine) {
-                                    WebPageContentFetcher.ITEM_COUNT_REGEX
-                                        .find(res.content)?.groupValues?.getOrNull(1)?.toIntOrNull()
-                                } else {
-                                    null
-                                }
+                if (itemCount != null) {
+                    Text(
+                        text = stringResource(R.string.list_items_found, itemCount),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
 
-                                if (itemCount != null) {
-                                    Text(
-                                        text = stringResource(R.string.list_items_found, itemCount),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
-                                }
+                if (hasNewFile) {
+                    val fileLines = res.content.lines().filter { line ->
+                        line.isNotBlank() &&
+                                (!hasItemCount || (!line.startsWith("Items found:") && !line.startsWith("• ")))
+                    }
+                    if (itemCount != null) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
+                    Text(
+                        text = if (fileLines.isNotEmpty()) {
+                            stringResource(R.string.files_found_count, fileLines.size)
+                        } else {
+                            stringResource(R.string.files_not_found)
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (fileLines.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
 
-                                if (hasNewFile) {
-                                    val fileLines = res.content.lines().filter { line ->
-                                        line.isNotBlank() &&
-                                                (!hasItemCount || (!line.startsWith("Items found:") && !line.startsWith("• ")))
-                                    }
-                                    if (itemCount != null) {
-                                        Spacer(modifier = Modifier.height(4.dp))
-                                    }
-                                    Text(
-                                        text = if (fileLines.isNotEmpty()) {
-                                            stringResource(R.string.files_found_count, fileLines.size)
-                                        } else {
-                                            stringResource(R.string.files_not_found)
-                                        },
-                                        style = MaterialTheme.typography.labelMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = if (fileLines.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
+                if (itemCount != null || hasNewFile) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                }
 
-                                if (itemCount != null || hasNewFile) {
-                                    Spacer(modifier = Modifier.height(4.dp))
-                                }
+                if (res.content.isNotBlank()) {
+                    Text(
+                        text = res.content,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                } else if (!hasNewFile) {
+                    Text(
+                        text = resolveInlineTestEmptyMessage(testedPage, res),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+        }
+    }
+}
 
-                                if (res.content.isNotBlank()) {
-                                    Text(
-                                        text = res.content,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 4,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                } else if (!hasNewFile) {
-                                    Text(
-                                        text = resolveInlineTestEmptyMessage(testedPage, res),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.error
-                                    )
-                                }
-                            }
-                            is FetchResult.NotModified -> {
-                                Text(
-                                    text = stringResource(R.string.diff_http_304),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            is FetchResult.Failure -> {
-                                Text(
-                                    text = res.error.localizedMessage(resources),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                            null -> {}
-                        }
+@Composable
+private fun InlineConditionTestSection(
+    isTesting: Boolean,
+    testResult: FetchResult?,
+    scrollState: ScrollState,
+    onTestClick: () -> Unit,
+    successContent: @Composable ColumnScope.(FetchResult.Success) -> Unit
+) {
+    val resources = LocalResources.current
+
+    LaunchedEffect(testResult) {
+        if (testResult != null) {
+            scrollState.animateScrollTo(scrollState.maxValue)
+        }
+    }
+
+    Spacer(modifier = Modifier.height(14.dp))
+
+    MutateUtilityActionButton(
+        text = stringResource(R.string.action_test_extraction_short),
+        icon = Icons.Outlined.Visibility,
+        isLoading = isTesting,
+        fillMaxWidth = true,
+        modifier = Modifier.padding(horizontal = 24.dp),
+        onClick = onTestClick
+    )
+
+    if (testResult != null) {
+        Spacer(modifier = Modifier.height(12.dp))
+        Surface(
+            shape = MutateShapes.small,
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+        ) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                when (testResult) {
+                    is FetchResult.Success -> successContent(testResult)
+                    is FetchResult.NotModified -> {
+                        Text(
+                            text = stringResource(R.string.diff_http_304),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    is FetchResult.Failure -> {
+                        Text(
+                            text = stringResource(R.string.request_error),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = testResult.error.localizedMessage(resources),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
                     }
                 }
             }

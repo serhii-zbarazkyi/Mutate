@@ -1,14 +1,11 @@
 package com.serhiizbarazkyi.mutate.ui.theme
 
 import android.app.WallpaperManager
-import android.content.Context
 import android.database.ContentObserver
-import android.hardware.display.DisplayManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.view.Display
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
@@ -37,6 +34,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
+import com.serhiizbarazkyi.mutate.util.WallpaperPaletteHelper
 
 enum class MutateSnackbarTone {
     UPDATE,
@@ -230,44 +228,6 @@ private data class DerivedDynamicAccents(
 
 private fun Color.chroma(): Float = maxOf(red, green, blue) - minOf(red, green, blue)
 
-private fun resolveDisplayContext(context: Context): Context {
-    return try {
-        val displayManager = context.getSystemService(DisplayManager::class.java)
-        val display = displayManager?.getDisplay(Display.DEFAULT_DISPLAY)
-        if (display != null) context.createDisplayContext(display) else context
-    } catch (_: Throwable) {
-        context
-    }
-}
-
-private fun isSystemColorPaletteEnabled(context: Context): Boolean {
-    return try {
-        // Samsung One UI writes 0 when Color Palette is disabled in Wallpaper & Style; defaults to 1 on AOSP/Pixel
-        Settings.System.getInt(context.contentResolver, "wallpapertheme_state", 1) != 0
-    } catch (_: Throwable) {
-        true
-    }
-}
-
-private fun resolveWallpaperSeedColorSafe(context: Context): Color? {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return null
-    return try {
-        val wm = WallpaperManager.getInstance(resolveDisplayContext(context))
-        val wallpaperColors = wm.getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
-        if (wallpaperColors != null) {
-            return Color(wallpaperColors.primaryColor.toArgb())
-        }
-        // Samsung One UI may return null from getWallpaperColors while still exposing getSeedColors(FLAG_SYSTEM)
-        val seedMethod = wm.javaClass.getMethod("getSeedColors", Int::class.javaPrimitiveType)
-        val rawResult = seedMethod.invoke(wm, WallpaperManager.FLAG_SYSTEM)
-        val seedInt = (rawResult as? IntArray)?.firstOrNull()
-            ?: (rawResult as? List<*>)?.firstOrNull() as? Int
-        seedInt?.let(::Color)
-    } catch (_: Throwable) {
-        null
-    }
-}
-
 private fun deriveAccentsFromWallpaperSeed(seedColor: Color, isDark: Boolean): DerivedDynamicAccents? {
     return try {
         val hsl = FloatArray(3)
@@ -331,7 +291,7 @@ fun MutateTheme(
                 }
             }
 
-            val wm = runCatching { WallpaperManager.getInstance(resolveDisplayContext(context)) }.getOrNull()
+            val wm = runCatching { WallpaperManager.getInstance(WallpaperPaletteHelper.resolveDisplayContext(context)) }.getOrNull()
             val colorListener = WallpaperManager.OnColorsChangedListener { _, which ->
                 if ((which and WallpaperManager.FLAG_SYSTEM) != 0) {
                     paletteRevision++
@@ -358,12 +318,12 @@ fun MutateTheme(
     // and reinforcing container tints so pills/chips never wash out to flat grey.
     val colorScheme = if (dynamicColorAvailable && themeMode in 0..2) {
         val isPaletteEnabled = remember(context, paletteRevision) {
-            isSystemColorPaletteEnabled(context)
+            WallpaperPaletteHelper.isSystemColorPaletteEnabled(context)
         }
         val hasSystemChromaticSeed = isPaletteEnabled && baseColorScheme.primary.chroma() >= 0.08f
         val wallpaperDerivedAccents = remember(context, isDark, paletteRevision, hasSystemChromaticSeed, isPaletteEnabled) {
             if (isPaletteEnabled && !hasSystemChromaticSeed) {
-                resolveWallpaperSeedColorSafe(context)?.let { seed ->
+                WallpaperPaletteHelper.resolveWallpaperSeedColor(context)?.let { seed ->
                     deriveAccentsFromWallpaperSeed(seed, isDark)
                 }
             } else {
