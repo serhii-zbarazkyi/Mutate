@@ -57,7 +57,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.R
-import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
@@ -90,8 +89,7 @@ fun SiteOptionsBottomSheet(
     val linkCopiedMsg = stringResource(R.string.toast_link_copied)
 
     val isPriceTracking = remember(page.triggerType, page.triggerTypes) {
-        page.triggerType in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) ||
-                page.getActiveTriggerTypes().any { it in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) }
+        page.isPriceTracking()
     }
 
     val navBarPadding = rememberStableNavBarBottomPadding()

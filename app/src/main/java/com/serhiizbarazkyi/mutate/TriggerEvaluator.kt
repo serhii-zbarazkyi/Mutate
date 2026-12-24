@@ -159,7 +159,7 @@ internal object TriggerEvaluator {
         val activeTriggers = page.getActiveTriggerTypes().ifEmpty { setOf(page.triggerType) }
 
         // 1. Keyword appeared
-        if (TriggerType.KEYWORD_APPEARED in activeTriggers || page.triggerType == TriggerType.KEYWORD_APPEARED) {
+        if (TriggerType.KEYWORD_APPEARED in activeTriggers) {
             val keywordsList = page.keywords.split(",", ";").map { it.trim() }.filter { it.isNotBlank() }
             for (kw in keywordsList) {
                 if (cleanNew.contains(kw, ignoreCase = true) && !cleanOld.contains(kw, ignoreCase = true)) {
@@ -173,7 +173,7 @@ internal object TriggerEvaluator {
         }
 
         // 2. Keyword disappeared
-        if (TriggerType.KEYWORD_DISAPPEARED in activeTriggers || page.triggerType == TriggerType.KEYWORD_DISAPPEARED) {
+        if (TriggerType.KEYWORD_DISAPPEARED in activeTriggers) {
             val searchWord = page.keywordDisappeared.ifBlank { page.keywords }
             val wordsList = searchWord.split(",", ";").map { it.trim() }.filter { it.isNotBlank() }
             for (kw in wordsList) {
@@ -194,19 +194,19 @@ internal object TriggerEvaluator {
         if (oldPrice != null && newPrice != null && oldPrice != newPrice) {
             val oldFmt = PriceParser.formatPrice(oldPrice, currency)
             val newFmt = PriceParser.formatPrice(newPrice, currency)
-            if (newPrice < oldPrice && (TriggerType.PRICE_DROP in activeTriggers || page.triggerType == TriggerType.PRICE_DROP)) {
+            if (newPrice < oldPrice && TriggerType.PRICE_DROP in activeTriggers) {
                 results.add(TriggerAttribution(
                     triggerType = TriggerType.PRICE_DROP,
                     title = resources.getString(R.string.trigger_name_price_drop),
                     detail = "$oldFmt \u2794 $newFmt"
                 ))
-            } else if (newPrice > oldPrice && (TriggerType.PRICE_INCREASE in activeTriggers || page.triggerType == TriggerType.PRICE_INCREASE)) {
+            } else if (newPrice > oldPrice && TriggerType.PRICE_INCREASE in activeTriggers) {
                 results.add(TriggerAttribution(
                     triggerType = TriggerType.PRICE_INCREASE,
                     title = resources.getString(R.string.trigger_name_price_increase),
                     detail = "$oldFmt \u2794 $newFmt"
                 ))
-            } else if (TriggerType.PRICE_ANY_CHANGE in activeTriggers || page.triggerType == TriggerType.PRICE_ANY_CHANGE) {
+            } else if (TriggerType.PRICE_ANY_CHANGE in activeTriggers) {
                 results.add(TriggerAttribution(
                     triggerType = TriggerType.PRICE_ANY_CHANGE,
                     title = resources.getString(R.string.trigger_name_price_any_change),
@@ -216,7 +216,7 @@ internal object TriggerEvaluator {
         }
 
         // 4. Stock status
-        if (TriggerType.STOCK_STATUS in activeTriggers || page.triggerType == TriggerType.STOCK_STATUS) {
+        if (TriggerType.STOCK_STATUS in activeTriggers) {
             val oldStock = StockParser.extractStockStatus(cleanOld)
             val newStock = StockParser.extractStockStatus(cleanNew)
             if (oldStock != newStock && oldStock != StockStatus.UNKNOWN && newStock != StockStatus.UNKNOWN) {
@@ -234,7 +234,7 @@ internal object TriggerEvaluator {
         }
 
         // 5. Item count
-        if (TriggerType.ITEM_COUNT in activeTriggers || page.triggerType == TriggerType.ITEM_COUNT) {
+        if (TriggerType.ITEM_COUNT in activeTriggers) {
             val oldCount = ITEM_COUNT_REGEX.find(cleanOld)?.groupValues?.getOrNull(1)?.toIntOrNull()
             val newCount = ITEM_COUNT_REGEX.find(cleanNew)?.groupValues?.getOrNull(1)?.toIntOrNull()
             val resolvedOld = oldCount ?: cleanOld.lines().count { it.isNotBlank() }
@@ -252,7 +252,7 @@ internal object TriggerEvaluator {
         val oldNum = PriceParser.extractNumber(cleanOld)
         val newNum = PriceParser.extractNumber(cleanNew)
         if (newNum != null) {
-            if (TriggerType.NUMERIC_LESS_THAN in activeTriggers || page.triggerType == TriggerType.NUMERIC_LESS_THAN) {
+            if (TriggerType.NUMERIC_LESS_THAN in activeTriggers) {
                 val threshold = page.numericThreshold.ifBlank { page.keywords }
                     .replace(',', '.').trim().toDoubleOrNull()
                 if (threshold != null && newNum < threshold && (oldNum == null || oldNum >= threshold || newNum != oldNum)) {
@@ -263,7 +263,7 @@ internal object TriggerEvaluator {
                     ))
                 }
             }
-            if (TriggerType.NUMERIC_GREATER_THAN in activeTriggers || page.triggerType == TriggerType.NUMERIC_GREATER_THAN) {
+            if (TriggerType.NUMERIC_GREATER_THAN in activeTriggers) {
                 val threshold = page.numericGreaterThan.ifBlank { page.numericThreshold }.ifBlank { page.keywords }
                     .replace(',', '.').trim().toDoubleOrNull()
                 if (threshold != null && newNum > threshold && (oldNum == null || oldNum <= threshold || newNum != oldNum)) {
@@ -274,7 +274,7 @@ internal object TriggerEvaluator {
                     ))
                 }
             }
-            if ((TriggerType.NUMERIC_INCREASED in activeTriggers || page.triggerType == TriggerType.NUMERIC_INCREASED) &&
+            if (TriggerType.NUMERIC_INCREASED in activeTriggers &&
                 oldNum != null && newNum > oldNum
             ) {
                 results.add(TriggerAttribution(
@@ -286,7 +286,7 @@ internal object TriggerEvaluator {
         }
 
         // 7. New file
-        if (TriggerType.NEW_FILE in activeTriggers || page.triggerType == TriggerType.NEW_FILE) {
+        if (TriggerType.NEW_FILE in activeTriggers) {
             val oldFiles = cleanOld.lines().filter { it.isNotBlank() }.toHashSet()
             val addedFiles = cleanNew.lines().filter { it.isNotBlank() && it !in oldFiles }
             if (addedFiles.isNotEmpty()) {
@@ -299,7 +299,7 @@ internal object TriggerEvaluator {
         }
 
         // 8. Title change
-        if (TriggerType.TITLE in activeTriggers || page.triggerType == TriggerType.TITLE) {
+        if (TriggerType.TITLE in activeTriggers) {
             val singleTitleMode = activeTriggers.size == 1
             if (hasTitleTriggerChanged(cleanOld, cleanNew, singleTitleMode)) {
                 val detailText = if (singleTitleMode) {
@@ -316,7 +316,7 @@ internal object TriggerEvaluator {
         }
 
         // 9. Base changes
-        if (results.isEmpty() && (TriggerType.ANY_CHANGE in activeTriggers || page.triggerType == TriggerType.ANY_CHANGE)) {
+        if (results.isEmpty() && TriggerType.ANY_CHANGE in activeTriggers) {
             val diff = generateDiff(page, cleanOld, cleanNew)
             if (!diff.isUnchanged && !diff.isFirstRun) {
                 results.add(TriggerAttribution(

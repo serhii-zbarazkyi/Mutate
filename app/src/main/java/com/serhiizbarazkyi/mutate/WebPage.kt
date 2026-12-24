@@ -72,6 +72,12 @@ data class WebPage(
         }
         return result.ifEmpty { setOf(triggerType) }
     }
+
+    fun isPriceTracking(): Boolean = getActiveTriggerTypes().any {
+        it == TriggerType.PRICE_DROP ||
+                it == TriggerType.PRICE_INCREASE ||
+                it == TriggerType.PRICE_ANY_CHANGE
+    }
 }
 
 private fun encryptSecretIfNeeded(value: String): String {

@@ -52,7 +52,7 @@ data class AddSiteDraft(
     fun hasAnyContent(): Boolean =
         name.isNotBlank() ||
                 url.isNotBlank() ||
-                category.isNotBlank() ||
+                (category.isNotBlank() && !category.equals("General", ignoreCase = true)) ||
                 colorTag != 0 ||
                 selectedInterval != 15L ||
                 isCustomInterval ||

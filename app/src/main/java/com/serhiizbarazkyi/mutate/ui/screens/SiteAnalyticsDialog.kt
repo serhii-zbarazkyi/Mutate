@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -50,7 +51,6 @@ import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.PageMonitorWorker
 import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
-import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
@@ -70,7 +70,6 @@ import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlin.math.roundToInt
 
 private fun shareAnalyticsReport(
@@ -177,6 +176,7 @@ fun SiteAnalyticsSheetContent(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
+    val currentLocale = LocalLocale.current.platformLocale
     val snackbarState = LocalMutateSnackbarState.current
     val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
     val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
@@ -230,8 +230,8 @@ fun SiteAnalyticsSheetContent(
         }
         else -> stringResource(R.string.site_analytics_frequency_rare)
     }
-    val startDateFormatted = remember(effectiveStartTime) {
-        val dateFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
+    val startDateFormatted = remember(effectiveStartTime, currentLocale) {
+        val dateFormatter = DateTimeFormatter.ofPattern("d MMM", currentLocale)
         Instant.ofEpochMilli(effectiveStartTime).atZone(ZoneId.systemDefault()).format(dateFormatter)
     }
     val trackingDurationText = if (daysTracked <= 0) {
@@ -301,30 +301,31 @@ fun SiteAnalyticsSheetContent(
         }
     }
     val customScheduleText = remember(
-        page.isCustomSchedule, page.scheduleDays, page.scheduleStartHour, page.scheduleEndHour, resources
+        page.isCustomSchedule, page.scheduleDays, page.scheduleStartHour, page.scheduleEndHour, resources, currentLocale
     ) {
         if (!page.isCustomSchedule) {
             null
         } else {
             val daysStr = formatScheduleDays(page.scheduleDays, resources)
-            val startStr = String.format(Locale.getDefault(), "%02d:00", page.scheduleStartHour)
-            val endStr = String.format(Locale.getDefault(), "%02d:00", page.scheduleEndHour)
+            val startStr = String.format(currentLocale, "%02d:00", page.scheduleStartHour)
+            val endStr = String.format(currentLocale, "%02d:00", page.scheduleEndHour)
             "$daysStr, $startStr–$endStr"
         }
     }
 
     val secondsUnit = stringResource(R.string.seconds_short)
     val msUnit = stringResource(R.string.ms_unit)
-    val latencyDisplayText = remember(page.lastResponseTimeMs, secondsUnit, msUnit) {
+    val latencyDisplayText = remember(page.lastResponseTimeMs, secondsUnit, msUnit, currentLocale) {
         when {
             page.lastResponseTimeMs <= 0L -> "—"
             page.lastResponseTimeMs < 1000L -> "${page.lastResponseTimeMs} $msUnit"
-            else -> String.format(Locale.US, "%.1f %s", page.lastResponseTimeMs / 1000.0, secondsUnit)
+            else -> String.format(currentLocale, "%.1f %s", page.lastResponseTimeMs / 1000.0, secondsUnit)
         }
     }
 
-    val isPriceTracking = page.triggerType in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) ||
-            page.getActiveTriggerTypes().any { it in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) }
+    val isPriceTracking = remember(page.triggerType, page.triggerTypes) {
+        page.isPriceTracking()
+    }
 
     val analyticsSubtitle = if (isRefreshing) {
         stringResource(R.string.inspector_refreshing)

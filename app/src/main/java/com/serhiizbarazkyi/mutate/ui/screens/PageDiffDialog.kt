@@ -73,7 +73,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.PageChecker
 import com.serhiizbarazkyi.mutate.R
-import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
@@ -260,8 +259,9 @@ fun PageDiffSheetContent(
 
     val currentText = content?.lastContent.orEmpty()
 
-    val isPriceTracking = page.triggerType in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) ||
-            page.getActiveTriggerTypes().any { it in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) }
+    val isPriceTracking = remember(page.triggerType, page.triggerTypes) {
+        page.isPriceTracking()
+    }
 
     val statusDisplay = remember(
         page.lastChecked,

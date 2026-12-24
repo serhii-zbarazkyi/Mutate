@@ -74,7 +74,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
-import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
@@ -194,8 +193,9 @@ fun PageHistorySheetContent(
     val totalSnapshotsCount = snapshots.size
     val latestSnapshotTimestamp = remember(snapshots) { snapshots.maxOfOrNull { it.timestamp } }
 
-    val isPriceTracking = page.triggerType in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) ||
-            page.getActiveTriggerTypes().any { it in setOf(TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) }
+    val isPriceTracking = remember(page.triggerType, page.triggerTypes) {
+        page.isPriceTracking()
+    }
 
     val historySubtitle = when {
         isRefreshing -> stringResource(R.string.inspector_refreshing)

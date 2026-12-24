@@ -30,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -63,7 +65,9 @@ import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.CsvExporter
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 data class PriceRecord(
@@ -105,7 +109,7 @@ private fun sharePriceReport(
                         } else {
                             context.getString(R.string.price_increase)
                         }
-                        appendLine("$label: ${String.format(Locale.US, "%.1f", percentChange)}%")
+                        appendLine("$label: ${String.format(Locale.getDefault(), "%.1f", percentChange)}%")
                     }
                     appendLine("${context.getString(R.string.price_metric_min)}: ${WebPageContentFetcher.formatPrice(minPrice, currency)}")
                     appendLine("${context.getString(R.string.price_metric_max)}: ${WebPageContentFetcher.formatPrice(maxPrice, currency)}")
@@ -232,52 +236,59 @@ fun PriceAnalyticsSheetContent(
     surfaceBackgroundColor: Color? = null
 ) {
     val context = LocalContext.current
+    val currentLocale = LocalLocale.current.platformLocale
     val snackbarState = LocalMutateSnackbarState.current
     val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
     val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
 
-    val priceRecords = remember(page, content, snapshots) {
-        val list = mutableListOf<PriceRecord>()
-        val sortedSnapshots = snapshots.sortedBy { it.timestamp }
+    val priceAnalyticsData by produceState(
+        initialValue = emptyList<PriceRecord>() to "",
+        key1 = page,
+        key2 = content,
+        key3 = snapshots
+    ) {
+        value = withContext(Dispatchers.Default) {
+            val list = mutableListOf<PriceRecord>()
+            val sortedSnapshots = snapshots.sortedBy { it.timestamp }
 
-        // Prepend the baseline price from the earliest snapshot's removed text so the first price change already has a two-point delta and chart.
-        val firstSnap = sortedSnapshots.firstOrNull()
-        if (firstSnap != null) {
-            val firstAddedPrice = WebPageContentFetcher.extractPrice(firstSnap.addedText)
-            val firstRemovedPrice = WebPageContentFetcher.extractPrice(firstSnap.removedText)
-            if (firstAddedPrice != null && firstRemovedPrice != null &&
-                firstRemovedPrice > 0.0 && firstRemovedPrice != firstAddedPrice
-            ) {
-                val initialTs = if (page.createdAt in 1L until firstSnap.timestamp) {
-                    page.createdAt
-                } else {
-                    (firstSnap.timestamp - 1000L).coerceAtLeast(1L)
+            // Prepend the baseline price from the earliest snapshot's removed text so the first price change already has a two-point delta and chart.
+            val firstSnap = sortedSnapshots.firstOrNull()
+            if (firstSnap != null) {
+                val firstAddedPrice = WebPageContentFetcher.extractPrice(firstSnap.addedText)
+                val firstRemovedPrice = WebPageContentFetcher.extractPrice(firstSnap.removedText)
+                if (firstAddedPrice != null && firstRemovedPrice != null &&
+                    firstRemovedPrice > 0.0 && firstRemovedPrice != firstAddedPrice
+                ) {
+                    val initialTs = if (page.createdAt in 1L until firstSnap.timestamp) {
+                        page.createdAt
+                    } else {
+                        (firstSnap.timestamp - 1000L).coerceAtLeast(1L)
+                    }
+                    list.add(PriceRecord(initialTs, firstRemovedPrice))
                 }
-                list.add(PriceRecord(initialTs, firstRemovedPrice))
             }
-        }
 
-        sortedSnapshots.forEach { snap ->
-            val p = WebPageContentFetcher.extractPrice(snap.addedText)
-                ?: WebPageContentFetcher.extractPrice(snap.removedText)
-            if (p != null && p > 0.0) {
-                list.add(PriceRecord(snap.timestamp, p))
+            sortedSnapshots.forEach { snap ->
+                val p = WebPageContentFetcher.extractPrice(snap.addedText)
+                    ?: WebPageContentFetcher.extractPrice(snap.removedText)
+                if (p != null && p > 0.0) {
+                    list.add(PriceRecord(snap.timestamp, p))
+                }
             }
+
+            val currentP = WebPageContentFetcher.extractPrice(content?.lastContent.orEmpty())
+            if (currentP != null && currentP > 0.0 && list.lastOrNull()?.price != currentP) {
+                list.add(PriceRecord(if (page.lastChecked > 0L) page.lastChecked else System.currentTimeMillis(), currentP))
+            }
+
+            val distinctRecords = list.distinctBy { it.price to it.timestamp }
+            val lastText = content?.lastContent?.takeIf { it.isNotBlank() }
+            val snapshotText = snapshots.firstOrNull { it.addedText.isNotBlank() }?.addedText
+            val detectedCurrency = WebPageContentFetcher.extractCurrencySymbol(lastText ?: snapshotText.orEmpty())
+            distinctRecords to detectedCurrency
         }
-
-        val currentP = WebPageContentFetcher.extractPrice(content?.lastContent.orEmpty())
-        if (currentP != null && currentP > 0.0 && list.lastOrNull()?.price != currentP) {
-            list.add(PriceRecord(if (page.lastChecked > 0L) page.lastChecked else System.currentTimeMillis(), currentP))
-        }
-
-        list.distinctBy { it.price to it.timestamp }
     }
-
-    val currency = remember(content?.lastContent, snapshots) {
-        val lastText = content?.lastContent?.takeIf { it.isNotBlank() }
-        val snapshotText = snapshots.firstOrNull { it.addedText.isNotBlank() }?.addedText
-        WebPageContentFetcher.extractCurrencySymbol(lastText ?: snapshotText.orEmpty())
-    }
+    val [priceRecords, currency] = priceAnalyticsData
 
     val currentPrice = priceRecords.lastOrNull()?.price ?: WebPageContentFetcher.extractPrice(content?.lastContent.orEmpty())
     val initialPrice = priceRecords.firstOrNull()?.price ?: currentPrice
@@ -453,7 +464,7 @@ fun PriceAnalyticsSheetContent(
                                                     )
                                                     Spacer(modifier = Modifier.width(4.dp))
                                                     Text(
-                                                        text = "${if (isDiscount) "" else "+"}${String.format(Locale.US, "%.1f", percentChange)}%",
+                                                        text = "${if (isDiscount) "" else "+"}${String.format(currentLocale, "%.1f", percentChange)}%",
                                                         color = trendColor,
                                                         style = MaterialTheme.typography.labelMedium,
                                                         fontWeight = FontWeight.Bold

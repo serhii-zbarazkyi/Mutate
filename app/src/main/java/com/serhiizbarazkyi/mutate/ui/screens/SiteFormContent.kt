@@ -1037,8 +1037,8 @@ fun SiteFormContent(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         MutateTextField(
                             value = urlInput,
-                            onValueChange = {
-                                urlInput = sanitizeUrl(it)
+                            onValueChange = { newText ->
+                                urlInput = if (newText.length - urlInput.length > 5) sanitizeUrl(newText) else newText
                                 if (urlErrorResId != null) {
                                     urlErrorResId = null
                                 }

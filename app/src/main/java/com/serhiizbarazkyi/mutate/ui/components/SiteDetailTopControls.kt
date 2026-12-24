@@ -93,6 +93,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -128,7 +129,6 @@ import com.serhiizbarazkyi.mutate.util.formatScheduleDays
 import com.serhiizbarazkyi.mutate.util.formatStatusCodeLabel
 import com.serhiizbarazkyi.mutate.util.generateDiff
 import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
-import java.util.Locale
 
 private fun formatDurationMinutes(minutes: Long, hoursUnit: String, minutesUnit: String): String {
     val h = minutes / 60L
@@ -626,6 +626,7 @@ private fun SiteDetailInfoCard(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
+    val currentLocale = LocalLocale.current.platformLocale
 
     val hoursUnit = stringResource(R.string.hours_short)
     val minutesUnit = stringResource(R.string.minutes_short)
@@ -657,14 +658,14 @@ private fun SiteDetailInfoCard(
     }
 
     val customScheduleText = remember(
-        page.isCustomSchedule, page.scheduleDays, page.scheduleStartHour, page.scheduleEndHour, resources
+        page.isCustomSchedule, page.scheduleDays, page.scheduleStartHour, page.scheduleEndHour, resources, currentLocale
     ) {
         if (!page.isCustomSchedule) {
             null
         } else {
             val daysStr = formatScheduleDays(page.scheduleDays, resources)
-            val startStr = String.format(Locale.getDefault(), "%02d:00", page.scheduleStartHour)
-            val endStr = String.format(Locale.getDefault(), "%02d:00", page.scheduleEndHour)
+            val startStr = String.format(currentLocale, "%02d:00", page.scheduleStartHour)
+            val endStr = String.format(currentLocale, "%02d:00", page.scheduleEndHour)
             "$daysStr, $startStr–$endStr"
         }
     }
@@ -710,7 +711,7 @@ private fun SiteDetailInfoCard(
         }
     }
 
-    val responseSummaryText = remember(page.lastChecked, page.lastStatusCode, page.lastResponseTimeMs, page.lastContentLengthBytes, statusText, secondsUnit) {
+    val responseSummaryText = remember(page.lastChecked, page.lastStatusCode, page.lastResponseTimeMs, page.lastContentLengthBytes, statusText, secondsUnit, currentLocale) {
         if (page.lastChecked == 0L) {
             "—"
         } else {
@@ -718,7 +719,7 @@ private fun SiteDetailInfoCard(
                 add(statusText)
                 if (page.lastResponseTimeMs > 0L) {
                     val sec = page.lastResponseTimeMs / 1000.0
-                    add(String.format(Locale.US, "%.1f %s", sec, secondsUnit))
+                    add(String.format(currentLocale, "%.1f %s", sec, secondsUnit))
                 }
                 if (page.lastContentLengthBytes > 0L && page.lastStatusCode != 304) {
                     add(formatDataSize(page.lastContentLengthBytes))

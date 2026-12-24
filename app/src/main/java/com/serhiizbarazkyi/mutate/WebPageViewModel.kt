@@ -95,16 +95,19 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
                         SearchFilterType.SELECTOR -> page.cssSelector.isNotBlank()
                         SearchFilterType.IGNORE -> page.ignoreSelector.isNotBlank()
                         SearchFilterType.REGEX -> page.regexPattern.isNotBlank()
-                        SearchFilterType.COND_BASE -> page.triggerType in setOf(TriggerType.ANY_CHANGE, TriggerType.TITLE, TriggerType.PAGE_AVAILABLE) ||
-                                page.getActiveTriggerTypes().any { it in setOf(TriggerType.ANY_CHANGE, TriggerType.TITLE, TriggerType.PAGE_AVAILABLE) }
-                        SearchFilterType.COND_GOODS -> page.triggerType in setOf(TriggerType.STOCK_STATUS, TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) ||
-                                page.getActiveTriggerTypes().any { it in setOf(TriggerType.STOCK_STATUS, TriggerType.PRICE_DROP, TriggerType.PRICE_INCREASE, TriggerType.PRICE_ANY_CHANGE) }
+                        SearchFilterType.COND_BASE -> page.getActiveTriggerTypes().any {
+                            it in setOf(TriggerType.ANY_CHANGE, TriggerType.TITLE, TriggerType.PAGE_AVAILABLE)
+                        }
+                        SearchFilterType.COND_GOODS -> page.isPriceTracking() ||
+                                TriggerType.STOCK_STATUS in page.getActiveTriggerTypes()
                         SearchFilterType.COND_KEYWORDS -> page.keywords.isNotBlank() || page.keywordDisappeared.isNotBlank() ||
                                 page.getActiveTriggerTypes().any { it in setOf(TriggerType.KEYWORD_APPEARED, TriggerType.KEYWORD_DISAPPEARED) }
-                        SearchFilterType.COND_NUMERIC -> page.triggerType in setOf(TriggerType.NUMERIC_LESS_THAN, TriggerType.NUMERIC_GREATER_THAN, TriggerType.NUMERIC_INCREASED) ||
-                                page.getActiveTriggerTypes().any { it in setOf(TriggerType.NUMERIC_LESS_THAN, TriggerType.NUMERIC_GREATER_THAN, TriggerType.NUMERIC_INCREASED) }
-                        SearchFilterType.COND_ELEMENTS -> page.triggerType in setOf(TriggerType.ITEM_COUNT, TriggerType.NEW_FILE) ||
-                                page.getActiveTriggerTypes().any { it in setOf(TriggerType.ITEM_COUNT, TriggerType.NEW_FILE) }
+                        SearchFilterType.COND_NUMERIC -> page.getActiveTriggerTypes().any {
+                            it in setOf(TriggerType.NUMERIC_LESS_THAN, TriggerType.NUMERIC_GREATER_THAN, TriggerType.NUMERIC_INCREASED)
+                        }
+                        SearchFilterType.COND_ELEMENTS -> page.getActiveTriggerTypes().any {
+                            it in setOf(TriggerType.ITEM_COUNT, TriggerType.NEW_FILE)
+                        }
                         SearchFilterType.JS_RENDER -> page.useJsRender
                         SearchFilterType.DESKTOP -> page.isDesktopMode
                         SearchFilterType.AUTO_ARCHIVE -> page.autoArchive

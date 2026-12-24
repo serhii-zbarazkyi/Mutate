@@ -122,7 +122,7 @@ class NotificationHelper(private val context: Context) {
 
         val isDealTrigger = activeTriggers.any {
             it == TriggerType.PRICE_DROP || it == TriggerType.STOCK_STATUS
-        } || triggerType == TriggerType.PRICE_DROP || triggerType == TriggerType.STOCK_STATUS
+        }
 
         val [channelId, priority] = when {
             isError -> CHANNEL_MONITORING_ERRORS to NotificationCompat.PRIORITY_LOW
