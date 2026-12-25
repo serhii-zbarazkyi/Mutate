@@ -1,3 +1,5 @@
+import org.gradle.api.file.RelativePath
+import org.gradle.api.tasks.Sync
 import java.util.Properties
 
 plugins {
@@ -16,6 +18,28 @@ val keystorePropertiesFile = rootProject.file("keystore.properties")
 val keystoreProperties = Properties()
 if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
+
+val generatedChangelogsDir = layout.buildDirectory.dir("generated/assets/changelogs")
+
+val syncFastlaneChangelogs = tasks.register<Sync>("syncFastlaneChangelogs") {
+    group = "build"
+    description = "Copies Fastlane changelogs into generated app assets."
+    from(rootProject.file("fastlane/metadata/android")) {
+        include("*/changelogs/*.txt")
+    }
+    into(generatedChangelogsDir)
+    includeEmptyDirs = false
+    eachFile {
+        val segments = relativePath.segments
+        if (segments.size == 3 && segments[1] == "changelogs") {
+            relativePath = RelativePath(true, "changelogs", segments[0], segments[2])
+        }
+    }
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn(syncFastlaneChangelogs)
 }
 
 android {
@@ -87,6 +111,9 @@ android {
         buildConfig = true
     }
     sourceSets {
+        getByName("main").assets.directories.add(
+            generatedChangelogsDir.get().asFile.absolutePath
+        )
         getByName("androidTest").assets.directories.add("$projectDir/schemas")
     }
     packaging {

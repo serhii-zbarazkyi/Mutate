@@ -89,6 +89,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -135,6 +136,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.ui.theme.shouldShowMonitoringStatusIcon
 import com.serhiizbarazkyi.mutate.util.BatteryOptimizationHelper
 import com.serhiizbarazkyi.mutate.util.BiometricAuthHelper
+import com.serhiizbarazkyi.mutate.util.ChangelogLoader
 import com.serhiizbarazkyi.mutate.util.ExternalAlertDispatcher
 import com.serhiizbarazkyi.mutate.util.isHttpOrHttpsUrl
 import kotlinx.coroutines.Dispatchers
@@ -237,6 +239,7 @@ fun SettingsScreenContent(
     var isSendingTestTelegram by remember { mutableStateOf(false) }
     var isSendingTestWebhook by remember { mutableStateOf(false) }
 
+    var showChangelogSheet by rememberSaveable { mutableStateOf(false) }
     var showHowItWorksSheet by rememberSaveable { mutableStateOf(false) }
     var showAuthorManifestSheet by rememberSaveable { mutableStateOf(false) }
     var showContactBottomSheet by rememberSaveable { mutableStateOf(false) }
@@ -255,6 +258,7 @@ fun SettingsScreenContent(
             showWidgetBgBottomSheet = false
             showRetentionBottomSheet = false
             showBackupIntervalBottomSheet = false
+            showChangelogSheet = false
             showHowItWorksSheet = false
             showAuthorManifestSheet = false
             showContactBottomSheet = false
@@ -781,14 +785,7 @@ fun SettingsScreenContent(
                     description = stringResource(R.string.about_version_desc),
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        try {
-                            val intent = Intent(Intent.ACTION_VIEW, AppConfig.GITHUB_RELEASES_URL.toUri()).apply {
-                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            }
-                            context.startActivity(intent)
-                        } catch (_: Exception) {
-                            snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
-                        }
+                        showChangelogSheet = true
                     }
                 )
 
@@ -1631,6 +1628,149 @@ fun SettingsScreenContent(
                                 fontWeight = FontWeight.Bold
                             )
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    // Bottom Sheet: Version Changelog & GitHub Releases
+    if (showChangelogSheet) {
+        val currentLocale = LocalLocale.current.platformLocale
+        val changelogEntries = remember(context, currentLocale) {
+            ChangelogLoader.loadChangelogs(context)
+        }
+        val appVersionName = remember {
+            val raw = BuildConfig.VERSION_NAME
+            if (raw.startsWith("v")) raw else "v$raw"
+        }
+        val sheetScrollState = rememberScrollState()
+        val navBarPadding = rememberStableNavBarBottomPadding()
+
+        MutateModalBottomSheet(onDismissRequest = { showChangelogSheet = false }) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 10.dp)
+                ) {
+                    MutateSheetHeader(
+                        title = stringResource(R.string.about_version),
+                        subtitle = appVersionName,
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp)
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .padding(bottom = navBarPadding)
+                        .bottomFadingEdge(
+                            bottomFadeLength = 48.dp,
+                            backgroundColor = MaterialTheme.colorScheme.background
+                        )
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(sheetScrollState)
+                            .padding(horizontal = 20.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        changelogEntries.forEach { entry ->
+                            Surface(
+                                shape = MutateShapes.large,
+                                color = MaterialTheme.colorScheme.surface,
+                                border = null,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(20.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = entry.title,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 15.5.sp,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = entry.body,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontSize = 14.sp,
+                                        lineHeight = 21.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+
+                        Surface(
+                            shape = MutateShapes.large,
+                            color = MaterialTheme.colorScheme.surface,
+                            border = null,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(MutateShapes.large)
+                                .clickable(
+                                    interactionSource = remember { MutableInteractionSource() },
+                                    indication = ripple(color = MaterialTheme.colorScheme.primary),
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        showChangelogSheet = false
+                                        try {
+                                            val intent = Intent(
+                                                Intent.ACTION_VIEW,
+                                                AppConfig.GITHUB_RELEASES_URL.toUri()
+                                            ).apply {
+                                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            }
+                                            context.startActivity(intent)
+                                        } catch (_: Exception) {
+                                            snackbarState?.showMessage(
+                                                couldNotOpenLinkMsg,
+                                                tone = MutateSnackbarTone.ERROR
+                                            )
+                                        }
+                                    }
+                                )
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "GitHub Releases",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 15.sp,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = stringResource(R.string.about_version_desc),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontSize = 13.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }
