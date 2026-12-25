@@ -192,7 +192,7 @@ class PageMonitorWorker(
                 else -> 1L
             }
 
-            return (baseIntervalMin * multiplier).coerceAtMost(1440L)
+            return (baseIntervalMin * multiplier).coerceAtMost(maxOf(1440L, baseIntervalMin))
         }
 
         internal fun computeWorkerIntervalMinutes(activePages: List<WebPage>): Long {
@@ -399,6 +399,8 @@ class PageMonitorWorker(
             val backupFile = BackupManager.performAutoBackup(context, dao, password)
             if (backupFile != null) {
                 preferencesRepository.setLastAutoBackupTimestamp(now)
+            } else {
+                Log.w(TAG, "Auto-backup did not produce a file (no sites or storage write failed)")
             }
         }
     }

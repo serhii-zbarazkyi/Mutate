@@ -33,7 +33,8 @@ sealed class FetchResult {
         val regexMatched: Boolean? = null,
         val regexInvalid: Boolean = false,
         val selectorMatched: Boolean? = null,
-        val faviconUrl: String? = null
+        val faviconUrl: String? = null,
+        val isChallengeDetected: Boolean = false
     ) : FetchResult()
 
     data class NotModified(
@@ -78,6 +79,8 @@ object WebPageContentFetcher {
 
     private const val TAG = "WebPageContentFetcher"
     private const val MAX_RESPONSE_BODY_BYTES = 5 * 1024 * 1024L // 5 MB ceiling to prevent OOM
+    private const val MAX_REGEX_MATCHES = 500
+    private const val MAX_REGEX_OUTPUT_CHARS = 100_000
 
     val ITEM_COUNT_REGEX: Regex = TriggerEvaluator.ITEM_COUNT_REGEX
 
@@ -124,10 +127,11 @@ object WebPageContentFetcher {
                     val isSoleNewFile = page.getActiveTriggerTypes().let {
                         TriggerType.NEW_FILE in it && it.size == 1
                     }
+                    val regexUnmatchedOnFoundContent = result.regexMatched == false
                     val needsFallback = !result.regexInvalid && (
-                            result.selectorMatched == false ||
-                                    (!isSoleNewFile && needsJsRenderFallback(result.content, page)) ||
-                                    (isSoleNewFile && isChallengeOrSpaPlaceholder(result.content))
+                            result.isChallengeDetected ||
+                                    result.selectorMatched == false ||
+                                    (!regexUnmatchedOnFoundContent && !isSoleNewFile && needsJsRenderFallback(result.content, page))
                             )
                     if (!needsFallback) {
                         return result
@@ -450,7 +454,7 @@ object WebPageContentFetcher {
                     val cfMitigated = response.header("cf-mitigated").orEmpty()
                     val serverHeader = response.header("Server").orEmpty()
                     val previewBody = if (statusCode == 403 || statusCode == 503) {
-                        runCatching { response.peekBody(8192L).string().lowercase() }.getOrDefault("")
+                        runCatching { response.peekBody(8192L).string().lowercase(Locale.ROOT) }.getOrDefault("")
                     } else {
                         ""
                     }
@@ -481,7 +485,7 @@ object WebPageContentFetcher {
                     )
                 }
 
-                val contentType = response.header("Content-Type").orEmpty().lowercase()
+                val contentType = response.header("Content-Type").orEmpty().lowercase(Locale.ROOT)
                 if (contentType.isNotBlank() &&
                     !contentType.contains("text") &&
                     !contentType.contains("html") &&
@@ -834,6 +838,7 @@ object WebPageContentFetcher {
                                         subDoc.select("script, style, noscript, iframe, header, footer").remove()
                                         val extractedChangelog = sanitizeText(subDoc.body().text(), page.ignoreSelector)
                                         if (extractedChangelog.isNotBlank()) {
+                                            val challengeDetected = isChallengeOrSpaPlaceholder(extractedChangelog)
                                             val regexResult = applyRegexFilterDetailed(extractedChangelog, page.regexPattern)
                                             val resolvedTitle = subDoc.title().trim().takeIf { it.isNotBlank() }
                                                 ?: subDoc.select("h1, h2").first()?.text()?.trim()
@@ -848,7 +853,8 @@ object WebPageContentFetcher {
                                                 pageTitle = resolvedTitle ?: pageTitle,
                                                 regexMatched = regexResult.matched,
                                                 regexInvalid = regexResult.isInvalidPattern,
-                                                faviconUrl = faviconUrl
+                                                faviconUrl = faviconUrl,
+                                                isChallengeDetected = challengeDetected
                                             )
                                         }
                                     }
@@ -867,6 +873,7 @@ object WebPageContentFetcher {
                     val rssContent = parseRssOrAtom(rawBytes, httpResult.headerCharset, finalRedirectedUrl)
                     if (rssContent.isNotBlank()) {
                         val sanitizedRss = sanitizeText(rssContent, page.ignoreSelector)
+                        val challengeDetected = isChallengeOrSpaPlaceholder(sanitizedRss)
                         val regexResult = applyRegexFilterDetailed(sanitizedRss, page.regexPattern)
                         return FetchResult.Success(
                             content = regexResult.content,
@@ -878,12 +885,14 @@ object WebPageContentFetcher {
                             pageTitle = pageTitle,
                             regexMatched = regexResult.matched,
                             regexInvalid = regexResult.isInvalidPattern,
-                            faviconUrl = faviconUrl
+                            faviconUrl = faviconUrl,
+                            isChallengeDetected = challengeDetected
                         )
                     }
                 }
 
                 val extracted = HtmlContentExtractor.extractContentFromDocument(doc, page, pageTitle)
+                val challengeDetected = isChallengeOrSpaPlaceholder(extracted.content)
                 val regexResult = applyRegexFilterDetailed(extracted.content, page.regexPattern)
 
                 FetchResult.Success(
@@ -897,7 +906,8 @@ object WebPageContentFetcher {
                     regexMatched = regexResult.matched,
                     regexInvalid = regexResult.isInvalidPattern,
                     selectorMatched = extracted.selectorMatched,
-                    faviconUrl = extracted.faviconUrl ?: faviconUrl
+                    faviconUrl = extracted.faviconUrl ?: faviconUrl,
+                    isChallengeDetected = challengeDetected
                 )
             }
         }
@@ -965,11 +975,23 @@ object WebPageContentFetcher {
                     val guardedInput = DeadlineCharSequence(text, deadlineNanos)
                     val regex = Regex(pattern, setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE))
                     val matches = mutableListOf<String>()
+                    var totalChars = 0
                     for (match in regex.findAll(guardedInput)) {
                         ensureActive()
                         val value = match.value.trim()
                         if (value.isNotBlank()) {
+                            if (matches.size >= MAX_REGEX_MATCHES) break
+                            val sepLen = if (matches.isEmpty()) 0 else 1
+                            val projected = totalChars + sepLen + value.length
+                            if (projected > MAX_REGEX_OUTPUT_CHARS) {
+                                val remaining = MAX_REGEX_OUTPUT_CHARS - totalChars - sepLen
+                                if (remaining > 0) {
+                                    matches.add(value.take(remaining))
+                                }
+                                break
+                            }
                             matches.add(value)
+                            totalChars = projected
                         }
                     }
                     if (matches.isNotEmpty()) {
@@ -979,15 +1001,21 @@ object WebPageContentFetcher {
                     }
                 }
             } catch (_: RegexTimeoutException) {
-                runCatching { Log.e(TAG, "Regex execution timed out for pattern: $pattern") }
+                try {
+                    Log.e(TAG, "Regex execution timed out for pattern: $pattern")
+                } catch (_: Exception) {}
                 RegexFilterResult(content = "", matched = false)
             } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
-                runCatching { Log.e(TAG, "Regex execution timed out for pattern: $pattern") }
+                try {
+                    Log.e(TAG, "Regex execution timed out for pattern: $pattern")
+                } catch (_: Exception) {}
                 RegexFilterResult(content = "", matched = false)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                runCatching { Log.w(TAG, "Invalid Regex pattern: $pattern", e) }
+                try {
+                    Log.w(TAG, "Invalid Regex pattern: $pattern", e)
+                } catch (_: Exception) {}
                 RegexFilterResult(content = "", matched = false, isInvalidPattern = true)
             }
         }

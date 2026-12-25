@@ -18,6 +18,7 @@ import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.UnknownHostException
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -125,7 +126,7 @@ object NetworkClient {
 
         override fun saveFromResponse(url: HttpUrl, cookies: List<Cookie>) {
             if (cookies.isEmpty()) return
-            val list = store.computeIfAbsent(url.host.lowercase()) {
+            val list = store.computeIfAbsent(url.host.lowercase(Locale.ROOT)) {
                 java.util.Collections.synchronizedList(mutableListOf())
             }
             synchronized(list) {
@@ -160,26 +161,96 @@ object NetworkClient {
 
     private const val PROXY_CREDENTIAL_TTL_MS = 5 * 60 * 1000L
     private const val MAX_PROXY_CREDENTIAL_ENTRIES = 64
+    private const val MAX_PROXY_COOKIE_JARS = 64
 
-    fun clearProxyCredentials(host: String, port: Int) {
+    private data class ProxyCookieJarKey(
+        val pageId: Long,
+        val proxyType: Int,
+        val proxyHost: String,
+        val proxyPort: Int,
+        val proxyUsername: String
+    )
+
+    private val proxyCookieJars = object : LinkedHashMap<ProxyCookieJarKey, InMemoryCookieJar>(16, 0.75f, true) {
+        override fun removeEldestEntry(
+            eldest: MutableMap.MutableEntry<ProxyCookieJarKey, InMemoryCookieJar>?
+        ): Boolean = size > MAX_PROXY_COOKIE_JARS
+    }
+
+    private fun getOrCreateProxyCookieJar(page: WebPage): InMemoryCookieJar {
+        val key = ProxyCookieJarKey(
+            pageId = page.id,
+            proxyType = page.proxyType,
+            proxyHost = page.proxyHost.trim().lowercase(Locale.ROOT),
+            proxyPort = page.proxyPort,
+            proxyUsername = page.proxyUsername.trim()
+        )
+        return synchronized(proxyCookieJars) {
+            proxyCookieJars.getOrPut(key) { InMemoryCookieJar() }
+        }
+    }
+
+    fun clearProxyCookieJar(pageId: Long) {
+        if (pageId <= 0L) return
+        synchronized(proxyCookieJars) {
+            proxyCookieJars.keys.removeAll { it.pageId == pageId }
+        }
+    }
+
+    fun clearProxyCredentials(host: String, port: Int, pageId: Long = 0L) {
         val trimmedHost = host.trim()
         if (trimmedHost.isEmpty()) return
         if (port > 0) {
-            proxyCredentials.remove("$trimmedHost:$port")
+            val key = "$trimmedHost:$port"
+            if (pageId > 0L) {
+                proxyCredentials[key]?.let { byPage ->
+                    byPage.remove(pageId)
+                    if (byPage.isEmpty()) {
+                        proxyCredentials.remove(key, byPage)
+                    }
+                }
+            } else {
+                proxyCredentials.remove(key)
+            }
         } else {
             val prefix = "$trimmedHost:"
-            proxyCredentials.keys.removeAll { it.startsWith(prefix) }
+            if (pageId > 0L) {
+                proxyCredentials.entries.forEach { [key, byPage] ->
+                    if (key.startsWith(prefix)) {
+                        byPage.remove(pageId)
+                        if (byPage.isEmpty()) {
+                            proxyCredentials.remove(key, byPage)
+                        }
+                    }
+                }
+            } else {
+                proxyCredentials.keys.removeAll { it.startsWith(prefix) }
+            }
         }
     }
 
     private fun pruneProxyCredentials(nowMs: Long) {
-        proxyCredentials.entries.removeIf { it.value.expiresAtMs <= nowMs }
-        if (proxyCredentials.size > MAX_PROXY_CREDENTIAL_ENTRIES) {
-            val overflow = proxyCredentials.size - MAX_PROXY_CREDENTIAL_ENTRIES
-            proxyCredentials.entries
-                .sortedBy { it.value.expiresAtMs }
+        proxyCredentials.entries.removeIf { [_, byPage] ->
+            byPage.entries.removeIf { it.value.expiresAtMs <= nowMs }
+            byPage.isEmpty()
+        }
+        val totalEntries = proxyCredentials.values.sumOf { it.size }
+        if (totalEntries > MAX_PROXY_CREDENTIAL_ENTRIES) {
+            val overflow = totalEntries - MAX_PROXY_CREDENTIAL_ENTRIES
+            val oldest = proxyCredentials.entries
+                .flatMap { [hostKey, byPage] ->
+                    byPage.entries.map { [pageId, creds] -> Triple(hostKey, pageId, creds) }
+                }
+                .sortedBy { it.third.expiresAtMs }
                 .take(overflow)
-                .forEach { proxyCredentials.remove(it.key, it.value) }
+            oldest.forEach { [hostKey, pageId, creds] ->
+                proxyCredentials[hostKey]?.let { byPage ->
+                    byPage.remove(pageId, creds)
+                    if (byPage.isEmpty()) {
+                        proxyCredentials.remove(hostKey, byPage)
+                    }
+                }
+            }
         }
     }
 
@@ -195,13 +266,25 @@ object NetworkClient {
         val expiresAtMs: Long
     )
 
-    private val proxyCredentials = java.util.concurrent.ConcurrentHashMap<String, ExpiringCredentials>()
+    private val proxyCredentials = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<Long, ExpiringCredentials>>()
     private val threadSocksAuth = ThreadLocal<SocksThreadAuth?>()
     private val socksAuthenticatorInstalled = AtomicBoolean(false)
 
+    // Return fallback credentials only when a single unambiguous non-expired pair exists for host:port.
+    private fun lookupUniqueFallbackCredentials(hostKey: String, nowMs: Long): ExpiringCredentials? {
+        val byPage = proxyCredentials[hostKey] ?: return null
+        byPage.entries.removeIf { it.value.expiresAtMs <= nowMs }
+        if (byPage.isEmpty()) {
+            proxyCredentials.remove(hostKey, byPage)
+            return null
+        }
+        val distinctPairs = byPage.values.map { it.username to it.password }.distinct()
+        return if (distinctPairs.size == 1) byPage.values.firstOrNull() else null
+    }
+
     // Process-wide Authenticator is required because Android's java.net.SocksSocketImpl
     // does not support per-socket credentials. Primary isolation relies on threadSocksAuth;
-    // proxyCredentials serves only as a short-lived host:port fallback.
+    // proxyCredentials serves only as a short-lived unambiguous host:port fallback.
     private fun ensureSocksAuthenticatorInstalled() {
         if (socksAuthenticatorInstalled.compareAndSet(false, true)) {
             java.net.Authenticator.setDefault(object : java.net.Authenticator() {
@@ -227,14 +310,9 @@ object NetworkClient {
                     if (port !in 1..65535) return null
                     val host = requestingHost.orEmpty().ifBlank { requestingSite?.hostName.orEmpty() }
                     val ip = requestingSite?.hostAddress.orEmpty()
-                    val entry = (if (host.isNotBlank()) proxyCredentials["$host:$port"] else null)
-                        ?: (if (ip.isNotBlank()) proxyCredentials["$ip:$port"] else null)
+                    val entry = (if (host.isNotBlank()) lookupUniqueFallbackCredentials("$host:$port", now) else null)
+                        ?: (if (ip.isNotBlank()) lookupUniqueFallbackCredentials("$ip:$port", now) else null)
                         ?: return null
-                    if (entry.expiresAtMs <= now) {
-                        if (host.isNotBlank()) proxyCredentials.remove("$host:$port", entry)
-                        if (ip.isNotBlank()) proxyCredentials.remove("$ip:$port", entry)
-                        return null
-                    }
                     return java.net.PasswordAuthentication(entry.username, entry.password.toCharArray())
                 }
             })
@@ -342,7 +420,7 @@ object NetworkClient {
             val proxy = Proxy(proxyType, proxyAddress)
             val builder = okHttpClient.newBuilder()
                 .proxy(proxy)
-                .cookieJar(if (bypassGlobalCookieJar) CookieJar.NO_COOKIES else InMemoryCookieJar())
+                .cookieJar(if (bypassGlobalCookieJar) CookieJar.NO_COOKIES else getOrCreateProxyCookieJar(page))
             attachRedirectHeaderGuard(builder)
 
             if (page.proxyType == 1) {
@@ -367,7 +445,11 @@ object NetworkClient {
                     pruneProxyCredentials(now)
                     val user = page.proxyUsername.trim()
                     val pass = page.proxyPassword.trim()
-                    proxyCredentials["$trimmedHost:${page.proxyPort}"] = ExpiringCredentials(
+                    val hostKey = "$trimmedHost:${page.proxyPort}"
+                    val byPage = proxyCredentials.computeIfAbsent(hostKey) {
+                        java.util.concurrent.ConcurrentHashMap()
+                    }
+                    byPage[page.id] = ExpiringCredentials(
                         username = user,
                         password = pass,
                         expiresAtMs = now + PROXY_CREDENTIAL_TTL_MS

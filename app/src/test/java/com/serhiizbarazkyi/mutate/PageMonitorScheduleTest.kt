@@ -175,4 +175,28 @@ class PageMonitorScheduleTest {
         assertEquals(720L, PageMonitorWorker.computeWorkerIntervalMinutes(listOf(pageDaily, pageDaily.copy(url = "https://d.example.com"))))
         assertEquals(15L, PageMonitorWorker.computeWorkerIntervalMinutes(listOf(page15, page60)))
     }
+
+    @Test
+    fun adaptivePolling_doesNotShortenBaseIntervalLongerThanOneDay() {
+        val now = 100 * dayMs
+        val twoDayPage = WebPage(
+            name = "Slow Site",
+            url = "https://example.com",
+            lastChecked = now - 60_000L,
+            checkIntervalMin = 2880L,
+            isAdaptivePolling = true
+        )
+
+        assertEquals(2880L, PageMonitorWorker.computeEffectiveIntervalMinutes(twoDayPage, now - 40 * dayMs, now))
+    }
+
+    @Test
+    fun regexFilterDetailed_capsExcessiveMatches() = runBlocking {
+        val result = WebPageContentFetcher.applyRegexFilterDetailed(
+            text = "a".repeat(2000),
+            pattern = "a"
+        )
+        assertEquals(true, result.matched)
+        assertEquals(500, result.content.lines().size)
+    }
 }

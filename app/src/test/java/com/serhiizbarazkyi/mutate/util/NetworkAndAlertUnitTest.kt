@@ -129,4 +129,32 @@ class NetworkAndAlertUnitTest {
         assertTrue(base.copy(triggerTypes = "${TriggerType.PRICE_ANY_CHANGE.code}").isPriceTracking())
         assertTrue(!base.copy(triggerType = TriggerType.STOCK_STATUS).isPriceTracking())
     }
+
+    @Test
+    fun getClientForPage_reusesCookieJarForSameProxiedPageAndIsolatesDifferentPages() {
+        val pageA = WebPage(
+            id = 101L,
+            name = "Proxy A",
+            url = "https://example.com/a",
+            lastChecked = 0L,
+            proxyType = 1,
+            proxyHost = "127.0.0.1",
+            proxyPort = 8080
+        )
+        val pageB = pageA.copy(id = 102L, url = "https://example.com/b")
+
+        val clientA1 = NetworkClient.getClientForPage(pageA)
+        val clientA2 = NetworkClient.getClientForPage(pageA)
+        val clientB = NetworkClient.getClientForPage(pageB)
+
+        assertSame(clientA1.cookieJar, clientA2.cookieJar)
+        assertNotSame(clientA1.cookieJar, clientB.cookieJar)
+
+        NetworkClient.clearProxyCookieJar(pageA.id)
+        val clientAAfterClear = NetworkClient.getClientForPage(pageA)
+        assertNotSame(clientA1.cookieJar, clientAAfterClear.cookieJar)
+
+        NetworkClient.clearProxyCookieJar(pageA.id)
+        NetworkClient.clearProxyCookieJar(pageB.id)
+    }
 }

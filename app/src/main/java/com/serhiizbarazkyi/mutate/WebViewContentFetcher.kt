@@ -116,7 +116,7 @@ object WebViewContentFetcher {
         val currentJob = currentCoroutineContext()[Job]
         WebViewRequestHelper.registerBackgroundFetchJob(currentJob)
         try {
-            return webViewMutex.withLock<RawWebViewPayload?> {
+            return webViewMutex.withLock {
                 if (WebViewRequestHelper.isVisualPickerActive) {
                     android.util.Log.i(TAG, "Skipping WebView fallback: visual selector picker is active")
                     return@withLock null
@@ -134,17 +134,17 @@ object WebViewContentFetcher {
                     return@withLock null
                 }
 
-                withContext(Dispatchers.Main) {
+                val rawJsonPayload = withContext(Dispatchers.Main) {
                     if (WebViewRequestHelper.isVisualPickerActive) {
                         return@withContext null
                     }
 
                     val delaySec = if (page.jsRenderDelaySeconds > 0) page.jsRenderDelaySeconds else 1
                     val waitDelayMs = delaySec * 1000L
-                    val effectiveTimeoutMs = maxOf(timeoutMs, (delaySec * 1000L) + 7_000L)
+                    val effectiveTimeoutMs = maxOf(timeoutMs, (delaySec * 1000L) + 12_000L)
 
                     withTimeoutOrNull(effectiveTimeoutMs.milliseconds) {
-                        suspendCancellableCoroutine<RawWebViewPayload?> { cont ->
+                        suspendCancellableCoroutine<String?> { cont ->
                             val appContext = context.applicationContext
                             val mainHandler = Handler(Looper.getMainLooper())
                             val finished = AtomicBoolean(false)
@@ -167,7 +167,9 @@ object WebViewContentFetcher {
                                         override fun onRenderProcessGone(
                                             view: WebView?,
                                             detail: RenderProcessGoneDetail?
-                                        ): Boolean = true
+                                        ): Boolean {
+                                            return true
+                                        }
                                     }
                                     (wv.parent as? android.view.ViewGroup)?.removeView(wv)
                                     wv.removeAllViews()
@@ -182,7 +184,7 @@ object WebViewContentFetcher {
                             val hasExplicitCookie = WebViewRequestHelper.hasExplicitCookieHeader(page.customHeaders)
                             val skipCookieFlush = hasExplicitCookie || proxyConfig.isActive
 
-                            fun complete(value: RawWebViewPayload?) {
+                            fun complete(rawValue: String?) {
                                 if (!finished.compareAndSet(false, true)) return
                                 mainHandler.removeCallbacksAndMessages(null)
                                 if (!skipCookieFlush) {
@@ -194,7 +196,7 @@ object WebViewContentFetcher {
                                 safeCleanUp(webView)
 
                                 if (cont.isActive) {
-                                    cont.resume(value)
+                                    cont.resume(rawValue)
                                 }
                             }
 
@@ -207,77 +209,72 @@ object WebViewContentFetcher {
                                 }
                             }
 
-                        webView.settings.apply {
-                            javaScriptEnabled = true
-                            domStorageEnabled = true
-                            loadsImagesAutomatically = false
-                            blockNetworkImage = true
-                            mediaPlaybackRequiresUserGesture = true
+                            webView.settings.apply {
+                                javaScriptEnabled = true
+                                domStorageEnabled = true
+                                loadsImagesAutomatically = false
+                                blockNetworkImage = true
+                                mediaPlaybackRequiresUserGesture = true
 
-                            if (page.isDesktopMode) {
-                                userAgentString = NetworkClient.DESKTOP_USER_AGENT
-                                useWideViewPort = true
-                                loadWithOverviewMode = true
+                                if (page.isDesktopMode) {
+                                    userAgentString = NetworkClient.DESKTOP_USER_AGENT
+                                    useWideViewPort = true
+                                    loadWithOverviewMode = true
+                                }
+
+                                allowFileAccess = false
+                                allowContentAccess = false
                             }
 
-                            allowFileAccess = false
-                            allowContentAccess = false
-                        }
-
-                        try {
-                            CookieManager.getInstance().setAcceptCookie(true)
-                            CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false)
-                        } catch (_: Exception) {}
-
-                        fun parseJsPayload(raw: String?): RawWebViewPayload? {
-                            val unescaped = unescapeJsString(raw) ?: return null
-                            return try {
-                                val json = JSONObject(unescaped)
-                                val rawText = json.optString("text", "")
-                                val rawHtml = json.optString("html", "").takeIf { it.isNotBlank() }
-                                val title = json.optString("title", "").trim().takeIf { it.isNotBlank() }
-                                val sanitized = WebPageContentFetcher.sanitizeText(rawText, page.ignoreSelector)
-                                RawWebViewPayload(text = sanitized, html = rawHtml, pageTitle = title)
-                            } catch (_: Exception) {
-                                val sanitized = WebPageContentFetcher.sanitizeText(unescaped, page.ignoreSelector)
-                                RawWebViewPayload(text = sanitized, html = null, pageTitle = null)
-                            }
-                        }
-
-                        fun hasUsableContent(payload: RawWebViewPayload): Boolean =
-                            payload.html != null || payload.text.isNotBlank()
+                            try {
+                                CookieManager.getInstance().setAcceptCookie(true)
+                                CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false)
+                            } catch (_: Exception) {}
 
                             var extractRunnable: Runnable? = null
                             var mainFrameChallengeStatus: Int? = null
                             var httpAuthAttempts = 0
 
+                            fun captureFullPayload() {
+                                if (finished.get()) return
+                                webView.evaluateJavascript(buildExtractJs()) { raw ->
+                                    if (finished.get()) return@evaluateJavascript
+                                    if (raw.isNullOrBlank() || raw == "null") {
+                                        complete(null)
+                                    } else {
+                                        complete(raw)
+                                    }
+                                }
+                            }
+
+                            fun parseProbeText(raw: String?): String? = unescapeJsString(raw)
+
                             fun extractContent() {
                                 if (finished.get()) return
-                                val js = buildExtractJs()
-                                webView.evaluateJavascript(js) { raw ->
+                                val probeJs = buildProbeJs()
+                                webView.evaluateJavascript(probeJs) { probeRaw ->
                                     if (finished.get()) return@evaluateJavascript
-                                    val parsed = parseJsPayload(raw)
-                                    if (parsed == null) {
+                                    val probeText = parseProbeText(probeRaw)
+                                    if (probeText == null) {
                                         complete(null)
                                         return@evaluateJavascript
                                     }
 
-                                    val isChallenge = WebPageContentFetcher.isChallengeOrSpaPlaceholder(parsed.text)
+                                    val isChallenge = WebPageContentFetcher.isChallengeOrSpaPlaceholder(probeText)
                                     if (isChallenge || mainFrameChallengeStatus != null) {
                                         extractRunnable?.let { mainHandler.removeCallbacks(it) }
-                                        val initialText = parsed.text
                                         val retryRunnable = Runnable {
                                             if (finished.get()) return@Runnable
-                                            webView.evaluateJavascript(js) { secondRaw ->
+                                            webView.evaluateJavascript(probeJs) { secondRaw ->
                                                 if (finished.get()) return@evaluateJavascript
-                                                val secondParsed = parseJsPayload(secondRaw)
-                                                val solvedInPlace = secondParsed != null &&
-                                                        hasUsableContent(secondParsed) &&
-                                                        !WebPageContentFetcher.isChallengeOrSpaPlaceholder(secondParsed.text) &&
-                                                        (mainFrameChallengeStatus == null || secondParsed.text != initialText)
+                                                val secondText = parseProbeText(secondRaw)
+                                                val solvedInPlace = secondText != null &&
+                                                        !WebPageContentFetcher.isChallengeOrSpaPlaceholder(secondText) &&
+                                                        (secondText.isNotBlank() || page.cssSelector.isNotBlank()) &&
+                                                        (mainFrameChallengeStatus == null || secondText != probeText)
                                                 if (solvedInPlace) {
                                                     mainFrameChallengeStatus = null
-                                                    complete(secondParsed)
+                                                    captureFullPayload()
                                                 } else {
                                                     complete(null)
                                                 }
@@ -285,10 +282,8 @@ object WebViewContentFetcher {
                                         }
                                         extractRunnable = retryRunnable
                                         mainHandler.postDelayed(retryRunnable, 3000L)
-                                    } else if (!hasUsableContent(parsed)) {
-                                        complete(null)
                                     } else {
-                                        complete(parsed)
+                                        captureFullPayload()
                                     }
                                 }
                             }
@@ -420,13 +415,49 @@ object WebViewContentFetcher {
                         }
                     }
                 }
-            }
-        } finally {
-            WebViewRequestHelper.clearBackgroundFetchJob(currentJob)
-        }
-    }
 
-    private fun buildExtractJs(): String {
+                if (rawJsonPayload == null) {
+                    null
+                } else {
+                    withContext(Dispatchers.Default) {
+                        parseJsPayload(rawJsonPayload, page.ignoreSelector)
+                    }
+                }
+    }
+} finally {
+    WebViewRequestHelper.clearBackgroundFetchJob(currentJob)
+}
+}
+
+private fun parseJsPayload(raw: String?, ignoreSelector: String): RawWebViewPayload? {
+    val unescaped = unescapeJsString(raw) ?: return null
+    val parsed = try {
+        val json = JSONObject(unescaped)
+        val rawText = json.optString("text", "")
+        val rawHtml = json.optString("html", "").takeIf { it.isNotBlank() }
+        val title = json.optString("title", "").trim().takeIf { it.isNotBlank() }
+        val sanitized = WebPageContentFetcher.sanitizeText(rawText, ignoreSelector)
+        RawWebViewPayload(text = sanitized, html = rawHtml, pageTitle = title)
+    } catch (_: Exception) {
+        val sanitized = WebPageContentFetcher.sanitizeText(unescaped, ignoreSelector)
+        RawWebViewPayload(text = sanitized, html = null, pageTitle = null)
+    }
+    return parsed.takeIf { it.html != null || it.text.isNotBlank() }
+}
+
+private fun buildProbeJs(): String {
+    return """
+        (function() {
+          try {
+            return ((document.body && (document.body.innerText || document.body.textContent)) || "").trim().slice(0, 1600);
+          } catch (e) {
+            return "";
+          }
+        })();
+        """.trimIndent()
+}
+
+private fun buildExtractJs(): String {
         return """
         (function() {
           var title = (document.title || "").trim();
