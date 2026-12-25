@@ -58,6 +58,7 @@ android {
         versionName = "2026.12.26"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["appLabel"] = "@string/app_name"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -98,6 +99,9 @@ android {
             )
         }
         debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            manifestPlaceholders["appLabel"] = "Mutate Debug"
             // Minify off in debug for faster builds
             isMinifyEnabled = false
         }
