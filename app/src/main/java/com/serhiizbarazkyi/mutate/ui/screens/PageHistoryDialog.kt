@@ -96,6 +96,18 @@ import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
+private const val MAX_HISTORY_SHARE_CHARS = 80_000
+private const val MAX_HISTORY_SHARE_LINE_CHARS = 300
+
+private fun clipHistoryLine(line: String): String {
+    val trimmed = line.trim()
+    return if (trimmed.length > MAX_HISTORY_SHARE_LINE_CHARS) {
+        trimmed.take(MAX_HISTORY_SHARE_LINE_CHARS).trimEnd() + "…"
+    } else {
+        trimmed
+    }
+}
+
 private fun shareHistoryReport(
     context: Context,
     page: WebPage,
@@ -105,7 +117,7 @@ private fun shareHistoryReport(
     try {
         val cleanUrl = com.serhiizbarazkyi.mutate.util.sanitizeUrl(page.url)
         val latestSnapshotTime = snapshots.maxOfOrNull { it.timestamp }
-        val report = buildString {
+        val rawReport = buildString {
             appendLine(context.getString(R.string.share_history_report_title, page.name))
             appendLine(context.getString(R.string.share_link_line, cleanUrl))
             if (latestSnapshotTime != null && latestSnapshotTime > 0L) {
@@ -121,29 +133,39 @@ private fun shareHistoryReport(
                 appendLine(context.getString(R.string.history_empty))
             } else {
                 val exportSnapshots = snapshots.sortedByDescending { it.timestamp }.take(25)
-                exportSnapshots.forEach { snap ->
+                var truncatedBySize = false
+                for (snap in exportSnapshots) {
+                    if (length >= MAX_HISTORY_SHARE_CHARS) {
+                        truncatedBySize = true
+                        break
+                    }
                     appendLine()
                     appendLine("${formatReadableTimestamp(snap.timestamp, context)} (+${snap.addedCount} / -${snap.removedCount})")
                     if (snap.addedText.isNotBlank()) {
                         appendLine("[+]")
                         snap.addedText.lines().filter { it.isNotBlank() }.take(10).forEach { line ->
-                            appendLine("  • $line")
+                            appendLine("  • ${clipHistoryLine(line)}")
                         }
                     }
                     if (snap.removedText.isNotBlank()) {
                         appendLine("[-]")
                         snap.removedText.lines().filter { it.isNotBlank() }.take(10).forEach { line ->
-                            appendLine("  • $line")
+                            appendLine("  • ${clipHistoryLine(line)}")
                         }
                     }
                 }
-                if (snapshots.size > 25) {
+                if (snapshots.size > 25 || truncatedBySize) {
                     appendLine()
                     appendLine(context.getString(R.string.share_history_truncated))
                 }
             }
             appendLine()
             appendLine(context.getString(R.string.share_generated_by))
+        }
+        val report = if (rawReport.length > MAX_HISTORY_SHARE_CHARS) {
+            rawReport.take(MAX_HISTORY_SHARE_CHARS).trimEnd() + "\n…"
+        } else {
+            rawReport
         }
 
         val sendIntent = Intent(Intent.ACTION_SEND).apply {

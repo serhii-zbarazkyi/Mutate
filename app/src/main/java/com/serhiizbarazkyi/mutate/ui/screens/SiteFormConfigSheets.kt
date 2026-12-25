@@ -55,6 +55,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.NetworkCheck
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
@@ -2278,6 +2279,7 @@ fun SiteProxySheet(
     var tempProxyPort by rememberSaveable { mutableStateOf(initialProxyPort) }
     var tempProxyUsername by rememberSaveable { mutableStateOf(initialProxyUsername) }
     var tempProxyPassword by rememberSaveable { mutableStateOf(initialProxyPassword) }
+    var proxyPasswordVisible by rememberSaveable { mutableStateOf(false) }
 
     var showProxyValidationErrors by rememberSaveable { mutableStateOf(false) }
     var isInlineTesting by remember { mutableStateOf(false) }
@@ -2433,22 +2435,36 @@ fun SiteProxySheet(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                MutateTextField(
-                    value = tempProxyPassword,
-                    onValueChange = {
-                        tempProxyPassword = it
-                        inlineTestStatusCode = null
-                        inlineTestErrorText = null
-                    },
-                    label = stringResource(R.string.label_proxy_password),
-                    trailingIcon = mutateClearTrailingIcon(tempProxyPassword.isNotEmpty()) {
-                        tempProxyPassword = ""
-                        inlineTestStatusCode = null
-                        inlineTestErrorText = null
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth()
-                )
+                        MutateTextField(
+                            value = tempProxyPassword,
+                            onValueChange = {
+                                tempProxyPassword = it
+                                inlineTestStatusCode = null
+                                inlineTestErrorText = null
+                            },
+                            label = stringResource(R.string.label_proxy_password),
+                            isPasswordMasked = !proxyPasswordVisible,
+                            trailingIcon = if (tempProxyPassword.isNotEmpty()) {
+                                {
+                                    IconButton(
+                                        onClick = { proxyPasswordVisible = !proxyPasswordVisible },
+                                        shapes = IconButtonDefaults.shapes()
+                                    ) {
+                                        Icon(
+                                            imageVector = if (proxyPasswordVisible) {
+                                                Icons.Outlined.VisibilityOff
+                                            } else {
+                                                Icons.Outlined.Visibility
+                                            },
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                            } else null,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            modifier = Modifier.fillMaxWidth()
+                        )
             }
 
             Spacer(modifier = Modifier.height(14.dp))

@@ -33,6 +33,11 @@ object ExternalAlertDispatcher {
     private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
     private val TELEGRAM_TOKEN_REGEX = Regex("""^\d+:[A-Za-z0-9_-]+$""")
 
+    fun isValidTelegramToken(botToken: String): Boolean {
+        val cleanToken = botToken.trim().removePrefix("bot")
+        return TELEGRAM_TOKEN_REGEX.matches(cleanToken)
+    }
+
     private fun truncateErrorDetail(text: String): String {
         val singleLine = text.replace(Regex("""\s+"""), " ").trim()
         return if (singleLine.length > MAX_ERROR_BODY_CHARS) {
@@ -78,7 +83,7 @@ object ExternalAlertDispatcher {
             }
 
             val cleanToken = botToken.trim().removePrefix("bot")
-            if (!TELEGRAM_TOKEN_REGEX.matches(cleanToken)) {
+            if (!isValidTelegramToken(cleanToken)) {
                 val err = context?.getString(R.string.settings_telegram_empty) ?: "Invalid bot token format"
                 return@withContext Result.failure(IllegalArgumentException(err))
             }

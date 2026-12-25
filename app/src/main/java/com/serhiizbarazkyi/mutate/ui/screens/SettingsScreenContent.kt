@@ -460,7 +460,8 @@ fun SettingsScreenContent(
 
                 val notSelectedText = stringResource(R.string.filter_not_selected)
 
-                val hasTelegramConfig = userPreferences.telegramBotToken.contains(":") && userPreferences.telegramChatId.isNotBlank()
+                val hasTelegramConfig = ExternalAlertDispatcher.isValidTelegramToken(userPreferences.telegramBotToken) &&
+                        userPreferences.telegramChatId.isNotBlank()
                 val telegramDisplayText = when {
                     userPreferences.telegramTokenDecryptionFailed -> stringResource(R.string.error_decryption_failed)
                     hasTelegramConfig -> stringResource(R.string.settings_integration_val)
@@ -1311,7 +1312,7 @@ fun SettingsScreenContent(
                 onUpdateTelegramChatId(finalChatId)
             }
 
-            if (!finalToken.contains(":") || finalChatId.isBlank()) {
+            if (!ExternalAlertDispatcher.isValidTelegramToken(finalToken) || finalChatId.isBlank()) {
                 if (userPreferences.telegramEnabled) {
                     onUpdateTelegramEnabled(false)
                 }

@@ -122,6 +122,16 @@ class NetworkAndAlertUnitTest {
     }
 
     @Test
+    fun externalAlertDispatcher_isValidTelegramToken_matchesStrictFormat() {
+        assertTrue(ExternalAlertDispatcher.isValidTelegramToken("123456:ABC-def_123"))
+        assertTrue(ExternalAlertDispatcher.isValidTelegramToken("bot123456:ABC-def_123"))
+        assertTrue(!ExternalAlertDispatcher.isValidTelegramToken(""))
+        assertTrue(!ExternalAlertDispatcher.isValidTelegramToken("foo:bar"))
+        assertTrue(!ExternalAlertDispatcher.isValidTelegramToken("123:abc/evil"))
+        assertTrue(!ExternalAlertDispatcher.isValidTelegramToken("123:abc?x=1"))
+    }
+
+    @Test
     fun webPageIsPriceTracking_handlesSingleAndCombinedTriggers() {
         val base = WebPage(name = "Shop", url = "https://example.com", lastChecked = 0L)
         assertTrue(base.copy(triggerType = TriggerType.PRICE_DROP).isPriceTracking())

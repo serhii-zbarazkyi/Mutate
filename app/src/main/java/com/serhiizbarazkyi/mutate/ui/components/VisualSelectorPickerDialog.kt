@@ -130,6 +130,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONObject
+import java.util.Locale
 import java.util.UUID
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.ui.theme.MutateDotSeparator
@@ -154,15 +155,15 @@ private fun normalizeOriginString(url: String?): String? {
     val isDefaultPort = (httpUrl.scheme == "https" && httpUrl.port == 443) ||
             (httpUrl.scheme == "http" && httpUrl.port == 80)
     return if (isDefaultPort) {
-        "${httpUrl.scheme}://${httpUrl.host}".lowercase()
+        "${httpUrl.scheme}://${httpUrl.host}".lowercase(Locale.ROOT)
     } else {
-        "${httpUrl.scheme}://${httpUrl.host}:${httpUrl.port}".lowercase()
+        "${httpUrl.scheme}://${httpUrl.host}:${httpUrl.port}".lowercase(Locale.ROOT)
     }
 }
 
 private fun resolveBridgeScopeKey(url: String?): String? {
     val httpUrl = url?.trim()?.toHttpUrlOrNull() ?: return null
-    return (httpUrl.topPrivateDomain() ?: httpUrl.host).lowercase()
+    return (httpUrl.topPrivateDomain() ?: httpUrl.host).lowercase(Locale.ROOT)
 }
 
 private fun buildAllowedOriginRules(url: String?): Set<String> {
@@ -435,7 +436,13 @@ fun VisualSelectorPickerDialog(
                             WebSettingsCompat.setAlgorithmicDarkeningAllowed(settings, isDark)
                         }
 
-                        CookieManager.getInstance().setAcceptCookie(true)
+                        val hasExplicitCookie = WebViewRequestHelper.hasExplicitCookieHeader(request.customHeaders)
+                        val skipCookiePersist = proxyConfig.isActive || hasExplicitCookie
+                        // CookieManager is process-wide on Android WebView; avoid re-enabling or flushing
+                        // global cookies for proxied or explicit-Cookie sessions.
+                        if (!skipCookiePersist) {
+                            CookieManager.getInstance().setAcceptCookie(true)
+                        }
                         CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
 
                         val mainHandler = Handler(Looper.getMainLooper())
@@ -502,7 +509,7 @@ fun VisualSelectorPickerDialog(
                                 view: WebView?,
                                 request: WebResourceRequest?
                             ): Boolean {
-                                val scheme = request?.url?.scheme?.lowercase()
+                                val scheme = request?.url?.scheme?.lowercase(Locale.ROOT)
                                 val blocked = scheme != "http" && scheme != "https"
                                 if (!blocked && request.isForMainFrame) {
                                     activeMainUrl = request.url?.toString()
@@ -604,7 +611,7 @@ fun VisualSelectorPickerDialog(
                                 if (url == null || url == "about:blank") return
                                 isLoading = false
                                 isPageCommitted = true
-                                if (!proxyConfig.isActive) {
+                                if (!skipCookiePersist) {
                                     CookieManager.getInstance().flush()
                                 }
 
@@ -975,7 +982,7 @@ fun VisualSelectorPickerDialog(
                             stringResource(R.string.action_save)
                         }
                         val completeSelection: () -> Unit = {
-                            if (!proxyConfig.isActive) {
+                            if (!proxyConfig.isActive && !WebViewRequestHelper.hasExplicitCookieHeader(request.customHeaders)) {
                                 CookieManager.getInstance().flush()
                             }
                             val result = if (allowMultiSelect) {
@@ -1104,7 +1111,7 @@ fun VisualSelectorPickerDialog(
                             stringResource(R.string.action_save)
                         }
                         val onSaveClick: () -> Unit = {
-                            if (!proxyConfig.isActive) {
+                            if (!proxyConfig.isActive && !WebViewRequestHelper.hasExplicitCookieHeader(request.customHeaders)) {
                                 CookieManager.getInstance().flush()
                             }
                             val result = if (allowMultiSelect) {
