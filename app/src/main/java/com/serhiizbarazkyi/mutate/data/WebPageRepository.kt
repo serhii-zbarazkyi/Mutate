@@ -37,50 +37,8 @@ class WebPageRepository(private val context: Context) {
     private val preferencesRepository = UserPreferencesRepository(context.applicationContext)
     private val notificationHelper = NotificationHelper(context)
 
-    private data class CachedPageSecrets(
-        val rawUser: String,
-        val rawPass: String,
-        val rawHeaders: String,
-        val plainUser: String,
-        val plainPass: String,
-        val plainHeaders: String
-    )
-
-    private val decryptedSecretsCache = ConcurrentHashMap<Long, CachedPageSecrets>()
-
-    private fun decryptWithCache(page: WebPage): WebPage {
-        if (page.proxyUsername.isEmpty() && page.proxyPassword.isEmpty() && page.customHeaders.isEmpty()) {
-            decryptedSecretsCache.remove(page.id)
-            return page
-        }
-        val cached = decryptedSecretsCache[page.id]
-        if (cached != null &&
-            cached.rawUser == page.proxyUsername &&
-            cached.rawPass == page.proxyPassword &&
-            cached.rawHeaders == page.customHeaders
-        ) {
-            return page.copy(
-                proxyUsername = cached.plainUser,
-                proxyPassword = cached.plainPass,
-                customHeaders = cached.plainHeaders
-            )
-        }
-        val result = page.decryptSecretsDetailed()
-        if (!result.hasDecryptionFailure) {
-            decryptedSecretsCache[page.id] = CachedPageSecrets(
-                rawUser = page.proxyUsername,
-                rawPass = page.proxyPassword,
-                rawHeaders = page.customHeaders,
-                plainUser = result.page.proxyUsername,
-                plainPass = result.page.proxyPassword,
-                plainHeaders = result.page.customHeaders
-            )
-        }
-        return result.page
-    }
-
     val webPagesFlow: Flow<List<WebPage>> = dao.getAllWebPagesFlow().map { pages ->
-        pages.map(::decryptWithCache)
+        pages.map(::decryptPageWithCache)
     }
 
     fun getSnapshotsForPage(pageId: Long): Flow<List<PageSnapshot>> =
@@ -90,15 +48,17 @@ class WebPageRepository(private val context: Context) {
         dao.getContentFlowForPage(pageId)
 
     suspend fun clearSnapshotsForPage(pageId: Long) = withContext(Dispatchers.IO) {
-        AppDatabase.getDatabase(context).withTransaction {
-            dao.deleteSnapshotsForPage(pageId)
-            dao.updatePageHasChanges(pageId, false)
-            dao.updatePageLastChangedAt(pageId, 0L)
-            val currentContent = dao.getContentForPage(pageId)
-            if (currentContent != null) {
-                dao.insertOrUpdateContent(
-                    currentContent.copy(oldContent = "")
-                )
+        PageCheckLocks.withPageLock(pageId) {
+            AppDatabase.getDatabase(context).withTransaction {
+                dao.deleteSnapshotsForPage(pageId)
+                dao.updatePageHasChanges(pageId, false)
+                dao.updatePageLastChangedAt(pageId, 0L)
+                val currentContent = dao.getContentForPage(pageId)
+                if (currentContent != null) {
+                    dao.insertOrUpdateContent(
+                        currentContent.copy(oldContent = "")
+                    )
+                }
             }
         }
         PageChecker.markRuleWarningRead(context, pageId)
@@ -275,10 +235,13 @@ class WebPageRepository(private val context: Context) {
                 )
 
                 dao.updateWebPage(updatedPage.withEncryptedSecrets())
+                if (proxyChanged) {
+                    NetworkClient.clearProxyCookieJar(latestPage.id)
+                }
                 if (latestPage.proxyType == 2 && latestPage.proxyHost.isNotBlank() &&
                     (proxyChanged || draft.proxyType != 2 || (!preserveUser && draftUser.isEmpty()))
                 ) {
-                    NetworkClient.clearProxyCredentials(latestPage.proxyHost, latestPage.proxyPort)
+                    NetworkClient.clearProxyCredentials(latestPage.proxyHost, latestPage.proxyPort, latestPage.id)
                 }
                 if (pipelineChanged) {
                     PageChecker.resetSelectorMissCount(context, latestPage.id)
@@ -334,6 +297,7 @@ class WebPageRepository(private val context: Context) {
     ) = withContext(Dispatchers.IO) {
         val cleanedNewCategory = newCategoryName.trim().takeIf { it.isNotBlank() }
         val targetOldCategory = oldCategoryName.trim().ifBlank { "General" }
+        var updatedIds: List<Long> = emptyList()
         AppDatabase.getDatabase(context).withTransaction {
             val matchingIds = dao.getAllWebPages()
                 .filter { page ->
@@ -343,6 +307,7 @@ class WebPageRepository(private val context: Context) {
                 .map { it.id }
 
             if (matchingIds.isNotEmpty()) {
+                updatedIds = matchingIds
                 matchingIds.chunked(500).forEach { chunk ->
                     dao.updatePagesCategoryAndInterval(
                         ids = chunk,
@@ -354,6 +319,9 @@ class WebPageRepository(private val context: Context) {
                 }
             }
         }
+        if (newActive == false) {
+            updatedIds.forEach { PageChecker.markRuleWarningRead(context, it) }
+        }
         PageMonitorWorker.schedulePeriodicMonitoring(context)
     }
 
@@ -362,8 +330,9 @@ class WebPageRepository(private val context: Context) {
         decryptedSecretsCache.remove(webPage.id)
         PageCheckLocks.removeLock(webPage.id)
         PageChecker.resetSelectorMissCount(context, webPage.id)
+        NetworkClient.clearProxyCookieJar(webPage.id)
         if (webPage.proxyType == 2 && webPage.proxyHost.isNotBlank()) {
-            NetworkClient.clearProxyCredentials(webPage.proxyHost, webPage.proxyPort)
+            NetworkClient.clearProxyCredentials(webPage.proxyHost, webPage.proxyPort, webPage.id)
         }
         notificationHelper.cancelAllNotificationsForPage(webPage.id)
         PageMonitorWorker.schedulePeriodicMonitoring(context)
@@ -380,10 +349,11 @@ class WebPageRepository(private val context: Context) {
             decryptedSecretsCache.remove(id)
             PageCheckLocks.removeLock(id)
             PageChecker.resetSelectorMissCount(context, id)
+            NetworkClient.clearProxyCookieJar(id)
         }
         deletedPages.forEach { page ->
             if (page.proxyType == 2 && page.proxyHost.isNotBlank()) {
-                NetworkClient.clearProxyCredentials(page.proxyHost, page.proxyPort)
+                NetworkClient.clearProxyCredentials(page.proxyHost, page.proxyPort, page.id)
             }
         }
         PageMonitorWorker.schedulePeriodicMonitoring(context)
@@ -394,6 +364,9 @@ class WebPageRepository(private val context: Context) {
         if (pageIds.isEmpty()) return@withContext 0
         val count = AppDatabase.getDatabase(context).withTransaction {
             pageIds.chunked(500).sumOf { chunk -> dao.updatePagesActiveStatus(chunk, targetActive) }
+        }
+        if (!targetActive) {
+            pageIds.forEach { PageChecker.markRuleWarningRead(context, it) }
         }
         PageMonitorWorker.schedulePeriodicMonitoring(context)
         count
@@ -418,6 +391,9 @@ class WebPageRepository(private val context: Context) {
                     newActive = newActive
                 )
             }
+        }
+        if (newActive == false) {
+            pageIds.forEach { PageChecker.markRuleWarningRead(context, it) }
         }
         PageMonitorWorker.schedulePeriodicMonitoring(context)
         count
@@ -483,6 +459,48 @@ class WebPageRepository(private val context: Context) {
     }
 
     companion object {
+        private data class CachedPageSecrets(
+            val rawUser: String,
+            val rawPass: String,
+            val rawHeaders: String,
+            val plainUser: String,
+            val plainPass: String,
+            val plainHeaders: String
+        )
+
+        private val decryptedSecretsCache = ConcurrentHashMap<Long, CachedPageSecrets>()
+
+        internal fun decryptPageWithCache(page: WebPage): WebPage {
+            if (page.proxyUsername.isEmpty() && page.proxyPassword.isEmpty() && page.customHeaders.isEmpty()) {
+                decryptedSecretsCache.remove(page.id)
+                return page
+            }
+            val cached = decryptedSecretsCache[page.id]
+            if (cached != null &&
+                cached.rawUser == page.proxyUsername &&
+                cached.rawPass == page.proxyPassword &&
+                cached.rawHeaders == page.customHeaders
+            ) {
+                return page.copy(
+                    proxyUsername = cached.plainUser,
+                    proxyPassword = cached.plainPass,
+                    customHeaders = cached.plainHeaders
+                )
+            }
+            val result = page.decryptSecretsDetailed()
+            if (!result.hasDecryptionFailure) {
+                decryptedSecretsCache[page.id] = CachedPageSecrets(
+                    rawUser = page.proxyUsername,
+                    rawPass = page.proxyPassword,
+                    rawHeaders = page.customHeaders,
+                    plainUser = result.page.proxyUsername,
+                    plainPass = result.page.proxyPassword,
+                    plainHeaders = result.page.customHeaders
+                )
+            }
+            return result.page
+        }
+
         internal fun buildPageImportKey(page: WebPage): String {
             val normalizedTriggers = page.getActiveTriggerTypes()
                 .map { it.code }
@@ -528,7 +546,8 @@ class WebPageRepository(private val context: Context) {
             val database = AppDatabase.getDatabase(context)
             val oldToNewPageId = mutableMapOf<Long, Long>()
             val pageIdsToResetRuleHealth = mutableSetOf<Long>()
-            val socksProxiesToClear = mutableSetOf<Pair<String, Int>>()
+            val socksProxiesToClear = mutableSetOf<Triple<String, Int, Long>>()
+            val cookieJarsToClear = mutableSetOf<Long>()
 
             database.withTransaction {
                 // Match existing monitors by composite key (URL + selector + regex + triggers)
@@ -553,6 +572,11 @@ class WebPageRepository(private val context: Context) {
 
                     val effectivePageId = if (existing != null) {
                         val preservedCreatedAt = if (page.createdAt > 0L) page.createdAt else existing.createdAt
+                        val mergedLastChangedAt = if (resolvedLastChangedAt > 0L) {
+                            resolvedLastChangedAt
+                        } else {
+                            existing.lastChangedAt
+                        }
                         val existingUser = SecretCipher.decryptDetailed(existing.proxyUsername)
                         val existingPass = SecretCipher.decryptDetailed(existing.proxyPassword)
                         val existingHeaders = SecretCipher.decryptDetailed(existing.customHeaders)
@@ -572,13 +596,13 @@ class WebPageRepository(private val context: Context) {
                                     else (existingHeaders as? SecretCipher.DecryptResult.Success)?.value.orEmpty()
                                 },
                                 createdAt = preservedCreatedAt,
-                                lastChangedAt = resolvedLastChangedAt
+                                lastChangedAt = mergedLastChangedAt
                             )
                         } else {
                             page.copy(
                                 id = existing.id,
                                 createdAt = preservedCreatedAt,
-                                lastChangedAt = resolvedLastChangedAt
+                                lastChangedAt = mergedLastChangedAt
                             )
                         }
                         val proxyOrHeadersChanged = !imported.secretsExcluded && run {
@@ -589,18 +613,23 @@ class WebPageRepository(private val context: Context) {
                                     decryptedExistingPass.trim() != pageToUpdate.proxyPassword.trim() ||
                                     decryptedExistingHeaders.trim() != pageToUpdate.customHeaders.trim()
                         }
+                        val proxyChanged =
+                            existing.proxyType != pageToUpdate.proxyType ||
+                                    existing.proxyHost.trim() != pageToUpdate.proxyHost.trim() ||
+                                    existing.proxyPort != pageToUpdate.proxyPort ||
+                                    proxyOrHeadersChanged
                         val extractionPipelineChanged =
                             existing.url.trim() != pageToUpdate.url.trim() ||
                                     existing.isDesktopMode != pageToUpdate.isDesktopMode ||
                                     existing.useJsRender != pageToUpdate.useJsRender ||
                                     existing.jsRenderDelaySeconds != pageToUpdate.jsRenderDelaySeconds ||
                                     existing.minChangeWords != pageToUpdate.minChangeWords ||
-                                    existing.proxyType != pageToUpdate.proxyType ||
-                                    existing.proxyHost.trim() != pageToUpdate.proxyHost.trim() ||
-                                    existing.proxyPort != pageToUpdate.proxyPort ||
-                                    proxyOrHeadersChanged
+                                    proxyChanged
                         if (extractionPipelineChanged) {
                             pageIdsToResetRuleHealth.add(existing.id)
+                        }
+                        if (proxyChanged) {
+                            cookieJarsToClear.add(existing.id)
                         }
                         if (existing.proxyType == 2 && existing.proxyHost.isNotBlank() &&
                             (proxyOrHeadersChanged ||
@@ -608,7 +637,7 @@ class WebPageRepository(private val context: Context) {
                                     existing.proxyHost.trim() != pageToUpdate.proxyHost.trim() ||
                                     existing.proxyPort != pageToUpdate.proxyPort)
                         ) {
-                            socksProxiesToClear.add(existing.proxyHost to existing.proxyPort)
+                            socksProxiesToClear.add(Triple(existing.proxyHost, existing.proxyPort, existing.id))
                         }
                         dao.updateWebPage(pageToUpdate.withEncryptedSecrets())
                         existing.id
@@ -659,8 +688,11 @@ class WebPageRepository(private val context: Context) {
                 }
             }
 
-            socksProxiesToClear.forEach { [host, port] ->
-                NetworkClient.clearProxyCredentials(host, port)
+            cookieJarsToClear.forEach { id ->
+                NetworkClient.clearProxyCookieJar(id)
+            }
+            socksProxiesToClear.forEach { [host, port, pageId] ->
+                NetworkClient.clearProxyCredentials(host, port, pageId)
             }
             pageIdsToResetRuleHealth.forEach { id ->
                 PageChecker.resetSelectorMissCount(context, id)

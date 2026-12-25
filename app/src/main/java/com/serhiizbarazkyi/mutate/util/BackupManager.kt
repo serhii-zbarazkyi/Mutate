@@ -336,7 +336,7 @@ object BackupManager {
         val writer = JsonWriter(bufferedWriter)
         // No indent produces compact JSON (30% smaller, 2x faster I/O)
         writer.beginObject()
-        writer.name("version").value(1)
+        writer.name("version").value(BACKUP_FORMAT_VERSION)
         if (!includeSecrets) {
             writer.name("secretsExcluded").value(true)
         }
@@ -458,7 +458,7 @@ object BackupManager {
         val ivBase64 = Base64.getEncoder().encodeToString(iv)
 
         // 1. Write envelope JSON header
-        val header = "{\"version\":1,\"encrypted\":true,\"iterations\":$PBKDF2_ITERATIONS,\"salt\":\"$saltBase64\",\"iv\":\"$ivBase64\",\"cipherText\":\""
+        val header = "{\"version\":$BACKUP_FORMAT_VERSION,\"encrypted\":true,\"iterations\":$PBKDF2_ITERATIONS,\"salt\":\"$saltBase64\",\"iv\":\"$ivBase64\",\"cipherText\":\""
         outputStream.write(header.toByteArray(Charsets.UTF_8))
         outputStream.flush()
 

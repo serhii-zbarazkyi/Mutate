@@ -11,6 +11,7 @@ import com.serhiizbarazkyi.mutate.data.AddSiteDraftStore
 import com.serhiizbarazkyi.mutate.data.NetworkClient
 import com.serhiizbarazkyi.mutate.data.UserPreferences
 import com.serhiizbarazkyi.mutate.data.UserPreferencesRepository
+import com.serhiizbarazkyi.mutate.data.WebPageRepository
 import com.serhiizbarazkyi.mutate.util.FaviconStore
 import com.serhiizbarazkyi.mutate.util.IcoDecoder
 import okhttp3.ResponseBody.Companion.asResponseBody
@@ -68,7 +69,7 @@ class MutateApplication : Application(), ImageLoaderFactory {
                 runCatching {
                     AppDatabase.getDatabase(this@MutateApplication).webPageDao()
                         .getAllWebPagesOrdered()
-                        .map { it.withDecryptedSecrets() }
+                        .map { WebPageRepository.decryptPageWithCache(it) }
                 }.getOrNull()
             }
             launch {

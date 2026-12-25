@@ -150,5 +150,31 @@ class WebPageRepositoryImportTest {
         val snapshots = dao.getSnapshotsForPage(existingId).first()
         assertEquals(2, snapshots.size)
         assertEquals(listOf(3_000L, 2_000L), snapshots.map { it.timestamp })
+
+        val olderBackupWithoutSnapshots = """
+            {
+              "version": 1,
+              "secretsExcluded": true,
+              "pages": [
+                {
+                  "id": 777,
+                  "name": "Updated Again",
+                  "url": "$uniqueTestUrl",
+                  "cssSelector": ".price",
+                  "triggerType": ${TriggerType.PRICE_DROP.code},
+                  "triggerTypes": "${TriggerType.PRICE_DROP.code}",
+                  "lastChangedAt": 0
+                }
+              ],
+              "snapshots": []
+            }
+        """.trimIndent()
+        val secondFile = File.createTempFile("repo_import_preserve_", ".json", context.cacheDir).also {
+            it.writeText(olderBackupWithoutSnapshots, Charsets.UTF_8)
+            tempFiles.add(it)
+        }
+        val secondResult = repository.importBackupFromUri(Uri.fromFile(secondFile), password = null)
+        assertTrue(secondResult.isSuccess)
+        assertEquals(3_000L, dao.getPageById(existingId)!!.lastChangedAt)
     }
 }
