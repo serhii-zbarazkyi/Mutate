@@ -1,0 +1,5 @@
+What's new in v2026.12.26:
+• Much faster batch checks (cached secret decryption, parallel non-blocking Telegram/Webhook alerts)
+• Better Browser mode, exact ignore rules, skipped needless retries, and isolated proxy cookies
+• Background price parsing, Google redirect unwrapping, reactive locale formatting, and cleaner alerts
+• Gradle 9.9.4 security update (SHA-256), UTF-8 BOM backup support, favicon size guard, and new tests

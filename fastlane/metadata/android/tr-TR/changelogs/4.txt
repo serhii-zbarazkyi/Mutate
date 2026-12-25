@@ -1,0 +1,5 @@
+v2026.12.26 yenilikleri:
+• Çok daha hızlı toplu kontrol (Keystore önbelleği, kilitlemeyen paralel Telegram/Webhook uyarıları)
+• Daha kararlı Tarayıcı modu, kesin yok sayma kuralları, gereksiz tekrarların önlenmesi ve izole proxy çerezleri
+• Arka planda fiyat analizi, Google yönlendirme temizliği, yerel sayı biçimi ve etiketli bildirimler
+• Gradle 9.9.4 güvenlik güncellemesi (SHA-256), UTF-8 BOM yedek desteği, favicon boyut sınırı ve yeni testler

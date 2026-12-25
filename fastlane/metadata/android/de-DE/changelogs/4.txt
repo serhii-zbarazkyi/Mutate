@@ -1,0 +1,5 @@
+Neu in v2026.12.26:
+• Viel schnellere Sammelprüfungen (Keystore-Cache, parallele Telegram/Webhook-Alerts ohne Blockieren)
+• Zuverlässigerer Browser-Modus, präzisere Ignorier-Regeln, keine unnötigen Retries und getrennte Proxy-Cookies
+• Preisverlauf im Hintergrund, Google-Redirect-Bereinigung, reaktive Zahlenformate und getaggte Benachrichtigungen
+• Gradle 9.9.4 (SHA-256), UTF-8-BOM-Backups, Favicon-Größenlimit und neue Tests

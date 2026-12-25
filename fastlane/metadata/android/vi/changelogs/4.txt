@@ -1,0 +1,5 @@
+Điểm mới ở v2026.12.26:
+• Kiểm tra hàng loạt nhanh hơn nhiều (cache Keystore, gửi Telegram/Webhook song song không chặn)
+• Chế độ Trình duyệt ổn định hơn, quy tắc bỏ qua chính xác, bỏ thử lại thừa và tách cookie proxy
+• Phân tích giá chạy nền, gỡ chuyển hướng Google, định dạng số theo ngôn ngữ và gắn thẻ thông báo
+• Cập nhật bảo mật Gradle 9.9.4 (SHA-256), hỗ trợ UTF-8 BOM sao lưu, giới hạn favicon và thêm bài test

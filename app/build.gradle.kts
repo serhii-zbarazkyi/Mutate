@@ -30,8 +30,8 @@ android {
         applicationId = "com.serhiizbarazkyi.mutate"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "2026.12.23"
+        versionCode = 4
+        versionName = "2026.12.26"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

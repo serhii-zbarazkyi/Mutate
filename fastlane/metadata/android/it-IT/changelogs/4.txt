@@ -1,0 +1,5 @@
+Novità nella v2026.12.26:
+• Controlli multipli molto più veloci (cache Keystore, avvisi Telegram/Webhook paralleli non bloccanti)
+• Modalità Browser più affidabile, filtri ignora precisi, meno retry inutili e cookie proxy isolati
+• Analisi prezzi in background, pulizia redirect Google, formati locali reattivi e notifiche con tag
+• Gradle 9.9.4 (SHA-256), supporto BOM UTF-8 nei backup, limite dimensione favicon e nuovi test

@@ -40,7 +40,7 @@ body:
     id: app_version
     attributes:
       label: Mutate version
-      placeholder: "e.g. 2026.12.12"
+      placeholder: "e.g. 2026.12.26"
     validations:
       required: true
 

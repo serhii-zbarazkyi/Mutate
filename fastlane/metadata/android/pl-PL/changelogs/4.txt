@@ -1,0 +1,5 @@
+Nowości w v2026.12.26:
+• Znacznie szybsze sprawdzanie zbiorcze (cache Keystore, równoległe alerty Telegram/Webhook bez blokowania)
+• Lepszy tryb Przeglądarki, dokładniejsze reguły ignorowania, mniej zbędnych powtórek i izolacja cookies proxy
+• Analiza cen w tle, rozwijanie linków Google, reaktywne formatowanie lokalne i tagowane powiadomienia
+• Gradle 9.9.4 (SHA-256), obsługa BOM UTF-8 w kopiach, limit rozmiaru favicon i nowe testy

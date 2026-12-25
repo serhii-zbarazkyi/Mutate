@@ -1,0 +1,5 @@
+Novidades na v2026.12.26:
+• Verificações em lote bem mais rápidas (cache Keystore, alertas Telegram/Webhook paralelos sem travar)
+• Modo Navegador mais confiável, regras de ignorar exatas, menos tentativas inúteis e cookies proxy isolados
+• Análise de preços em segundo plano, remoção de redirects do Google, formato local reativo e alertas com tags
+• Gradle 9.9.4 (SHA-256), suporte a BOM UTF-8 em backups, limite de tamanho para favicons e novos testes

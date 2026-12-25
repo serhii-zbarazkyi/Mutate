@@ -1,0 +1,5 @@
+Yang baru di v2026.12.26:
+• Cek massal jauh lebih cepat (cache dekripsi Keystore, alert Telegram/Webhook paralel tanpa blokir)
+• Mode Browser lebih andal, aturan abaikan akurat, tanpa retry sia-sia, dan cookie proxy lebih terisolasi
+• Parsing harga di latar belakang, pembersihan redirect Google, format angka lokal reaktif, dan notifikasi bertag
+• Pembaruan Gradle 9.9.4 (SHA-256), dukungan BOM UTF-8 cadangan, batas ukuran favicon, dan tes baru
