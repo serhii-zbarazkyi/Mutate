@@ -98,6 +98,15 @@ fun formatReadableTimestamp(
     }
 }
 
+fun formatAbsoluteTimestamp(timestamp: Long): String {
+    if (timestamp <= 0L) return "—"
+    val formatters = getFormatters()
+    val dateTime = Instant.ofEpochMilli(timestamp)
+        .atZone(ZoneId.systemDefault())
+        .toLocalDateTime()
+    return dateTime.format(formatters.sinceOtherYear)
+}
+
 fun formatSinceTimestamp(timestamp: Long): String {
     if (timestamp == 0L) return "—"
     val formatters = getFormatters()

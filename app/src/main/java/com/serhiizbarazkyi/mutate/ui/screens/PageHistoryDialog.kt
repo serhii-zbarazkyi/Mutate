@@ -92,6 +92,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.mutateCardExpandTransition
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.CsvExporter
 import com.serhiizbarazkyi.mutate.util.WaybackArchiver
+import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -122,9 +123,9 @@ private fun shareHistoryReport(
             appendLine(reportTitle)
             appendLine(context.getString(R.string.share_link_line, cleanUrl))
             if (latestSnapshotTime != null && latestSnapshotTime > 0L) {
-                appendLine(context.getString(R.string.share_last_changed, formatReadableTimestamp(latestSnapshotTime, context)))
+                appendLine(context.getString(R.string.share_last_changed, formatAbsoluteTimestamp(latestSnapshotTime)))
             } else if (page.lastChecked > 0L) {
-                appendLine(context.getString(R.string.share_last_checked, formatReadableTimestamp(page.lastChecked, context)))
+                appendLine(context.getString(R.string.share_last_checked, formatAbsoluteTimestamp(page.lastChecked)))
             }
             appendLine(context.getString(R.string.share_records_count, snapshots.size))
             appendLine()
@@ -141,7 +142,7 @@ private fun shareHistoryReport(
                         break
                     }
                     appendLine()
-                    appendLine("${formatReadableTimestamp(snap.timestamp, context)} (+${snap.addedCount} / -${snap.removedCount})")
+                    appendLine("${formatAbsoluteTimestamp(snap.timestamp)} (+${snap.addedCount} / -${snap.removedCount})")
                     if (snap.addedText.isNotBlank()) {
                         appendLine("[+]")
                         snap.addedText.lines().filter { it.isNotBlank() }.take(10).forEach { line ->

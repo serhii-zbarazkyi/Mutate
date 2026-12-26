@@ -63,6 +63,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.CsvExporter
+import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
 import kotlinx.coroutines.Dispatchers
@@ -94,7 +95,7 @@ private fun sharePriceReport(
             appendLine(reportTitle)
             appendLine(context.getString(R.string.share_link_line, cleanUrl))
             if (page.lastChecked > 0L) {
-                appendLine(context.getString(R.string.report_date, formatReadableTimestamp(page.lastChecked, context)))
+                appendLine(context.getString(R.string.report_date, formatAbsoluteTimestamp(page.lastChecked)))
             }
             appendLine()
             appendLine("===============================")
@@ -119,7 +120,7 @@ private fun sharePriceReport(
                 appendLine()
                 appendLine(context.getString(R.string.price_timeline))
                 records.reversed().take(25).forEach { r ->
-                    appendLine("  • ${formatReadableTimestamp(r.timestamp, context)} — ${WebPageContentFetcher.formatPrice(r.price, currency)}")
+                    appendLine("  • ${formatAbsoluteTimestamp(r.timestamp)} — ${WebPageContentFetcher.formatPrice(r.price, currency)}")
                 }
             } else {
                 appendLine(context.getString(R.string.price_not_recorded))

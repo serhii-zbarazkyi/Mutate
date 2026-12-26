@@ -64,6 +64,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.formatDataSize
 import com.serhiizbarazkyi.mutate.util.formatDurationMinutes
+import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.formatScheduleDays
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
@@ -123,13 +124,13 @@ private fun shareAnalyticsReport(
             appendLine(context.getString(R.string.site_analytics_timeline_title))
             appendLine("  • ${context.getString(R.string.site_analytics_tracking_since)}: $trackingDurationText")
             val lastCheckStr = if (page.lastChecked > 0L) {
-                formatReadableTimestamp(page.lastChecked, context)
+                formatAbsoluteTimestamp(page.lastChecked)
             } else {
                 context.getString(R.string.status_not_checked_yet)
             }
             appendLine("  • ${context.getString(R.string.site_analytics_last_check)}: $lastCheckStr")
             val lastChangeStr = if (latestChangeTime != null && latestChangeTime > 0L) {
-                formatReadableTimestamp(latestChangeTime, context)
+                formatAbsoluteTimestamp(latestChangeTime)
             } else {
                 context.getString(R.string.site_analytics_never)
             }

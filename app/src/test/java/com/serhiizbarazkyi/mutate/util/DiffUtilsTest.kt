@@ -348,4 +348,15 @@ class DiffUtilsTest {
         val lookalikeHost = "https://not-google.com/url?q=https%3A%2F%2Fexample.com"
         assertEquals(lookalikeHost, sanitizeUrl(lookalikeHost))
     }
+
+    @Test
+    fun formatAbsoluteTimestamp_handlesZeroAndIncludesYear() {
+        assertEquals("—", formatAbsoluteTimestamp(0L))
+        assertEquals("—", formatAbsoluteTimestamp(-100L))
+
+        val formatted = formatAbsoluteTimestamp(System.currentTimeMillis())
+        val currentYear = java.time.LocalDate.now().year.toString()
+        assertTrue(formatted.contains(currentYear))
+        assertTrue(formatted.contains(":"))
+    }
 }

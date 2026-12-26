@@ -94,7 +94,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.DiffResult
 import com.serhiizbarazkyi.mutate.util.PageStatusTone
 import com.serhiizbarazkyi.mutate.util.buildPageStatusDisplay
-import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
+import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatStatusCodeLabel
 import com.serhiizbarazkyi.mutate.util.generateDiff
 import com.serhiizbarazkyi.mutate.util.isHttpOrHttpsUrl
@@ -146,9 +146,9 @@ private fun shareDiffReport(
             appendLine(reportTitle)
             appendLine(context.getString(R.string.share_link_line, cleanUrl))
             if (changeTimestamp != null && changeTimestamp > 0L) {
-                appendLine(context.getString(R.string.share_last_changed, formatReadableTimestamp(changeTimestamp, context)))
+                appendLine(context.getString(R.string.share_last_changed, formatAbsoluteTimestamp(changeTimestamp)))
             } else if (page.lastChecked > 0L) {
-                appendLine(context.getString(R.string.share_last_checked, formatReadableTimestamp(page.lastChecked, context)))
+                appendLine(context.getString(R.string.share_last_checked, formatAbsoluteTimestamp(page.lastChecked)))
             }
             appendLine()
             appendLine("===============================")
