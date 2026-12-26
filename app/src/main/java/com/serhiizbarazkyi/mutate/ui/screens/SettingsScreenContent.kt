@@ -7,68 +7,22 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.automirrored.outlined.Chat
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.AutoMode
 import androidx.compose.material.icons.outlined.BatteryChargingFull
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Security
-import androidx.compose.material.icons.outlined.TouchApp
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonDefaults
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -81,24 +35,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
@@ -119,32 +63,22 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateMonitoringStatusIcon
 import com.serhiizbarazkyi.mutate.ui.theme.MutatePickerBottomSheetContent
 import com.serhiizbarazkyi.mutate.ui.theme.MutateScreenHeader
 import com.serhiizbarazkyi.mutate.ui.theme.MutateScrollableBody
-import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
-import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
-import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetHeader
-import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetPinnedBody
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusBarProtection
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSwitchRow
-import com.serhiizbarazkyi.mutate.ui.theme.MutateTextField
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTopActionIsland
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTwoLinePickerRow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTwoLineSwitchRow
-import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberScrollAutoHideState
-import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.ui.theme.shouldShowMonitoringStatusIcon
 import com.serhiizbarazkyi.mutate.util.BatteryOptimizationHelper
 import com.serhiizbarazkyi.mutate.util.BiometricAuthHelper
-import com.serhiizbarazkyi.mutate.util.ChangelogLoader
 import com.serhiizbarazkyi.mutate.util.ExternalAlertDispatcher
 import com.serhiizbarazkyi.mutate.util.isHttpOrHttpsUrl
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
-import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -1019,258 +953,15 @@ fun SettingsScreenContent(
     }
 
     if (showBackupIntervalBottomSheet) {
-        val backupOptions = listOf(
-            1 to stringResource(R.string.backup_interval_1_day),
-            3 to stringResource(R.string.backup_interval_3_days),
-            7 to stringResource(R.string.backup_interval_7_days),
-            30 to stringResource(R.string.backup_interval_30_days)
+        AutoBackupSettingsBottomSheet(
+            userPreferences = userPreferences,
+            onUpdateAutoBackupEnabled = onUpdateAutoBackupEnabled,
+            onUpdateAutoBackupInterval = onUpdateAutoBackupInterval,
+            onUpdateAutoBackupSecurity = onUpdateAutoBackupSecurity,
+            executeSecureAction = executeSecureAction,
+            togglePasswordVisibility = togglePasswordVisibility,
+            onDismiss = { showBackupIntervalBottomSheet = false }
         )
-
-        var selectedInterval by rememberSaveable(userPreferences.autoBackupIntervalDays) { mutableIntStateOf(userPreferences.autoBackupIntervalDays) }
-        var isPasswordProtected by rememberSaveable(userPreferences.autoBackupPasswordProtected) { mutableStateOf(userPreferences.autoBackupPasswordProtected) }
-        var autoBackupPassword by rememberSaveable(userPreferences.autoBackupPassword) { mutableStateOf(userPreferences.autoBackupPassword) }
-        var passwordVisible by rememberSaveable { mutableStateOf(false) }
-        val focusRequester = remember { FocusRequester() }
-
-        fun saveAndDismiss() {
-            val intervalChanged = selectedInterval != userPreferences.autoBackupIntervalDays
-            if (isPasswordProtected && userPreferences.autoBackupPasswordDecryptionFailed && autoBackupPassword.isBlank()) {
-                if (intervalChanged) {
-                    onUpdateAutoBackupInterval(selectedInterval)
-                }
-                showBackupIntervalBottomSheet = false
-                return
-            }
-            val hasValidPassword = isPasswordProtected && autoBackupPassword.trim().isNotBlank()
-            val effectiveProtected = isPasswordProtected && hasValidPassword
-            val effectivePassword = if (effectiveProtected) autoBackupPassword.trim() else ""
-            val securityChanged = effectiveProtected != userPreferences.autoBackupPasswordProtected ||
-                    effectivePassword != userPreferences.autoBackupPassword
-            val passwordConfigured = effectiveProtected && (
-                    !userPreferences.autoBackupPasswordProtected ||
-                            effectivePassword != userPreferences.autoBackupPassword
-                    )
-
-            if (intervalChanged) {
-                onUpdateAutoBackupInterval(selectedInterval)
-            }
-            if (securityChanged) {
-                onUpdateAutoBackupSecurity(effectiveProtected, effectivePassword)
-            }
-            if (passwordConfigured) {
-                onUpdateAutoBackupEnabled(true)
-            }
-            showBackupIntervalBottomSheet = false
-        }
-
-        LaunchedEffect(isPasswordProtected) {
-            if (isPasswordProtected && autoBackupPassword.isBlank()) {
-                delay(150.milliseconds)
-                try {
-                    focusRequester.requestFocus()
-                } catch (_: Exception) {}
-            }
-        }
-
-        val navBarPadding = rememberStableNavBarBottomPadding()
-
-        MutateModalBottomSheet(onDismissRequest = { saveAndDismiss() }) {
-            val scrollState = rememberScrollState()
-            val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
-            val effectiveBottomPadding = (navBarPadding - imeBottom).coerceAtLeast(0.dp)
-
-            LaunchedEffect(isPasswordProtected, imeBottom) {
-                if (isPasswordProtected && imeBottom > 0.dp) {
-                    delay(120.milliseconds)
-                    scrollState.animateScrollTo(scrollState.maxValue)
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .imePadding()
-            ) {
-                // 1. Pinned Header
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 4.dp)
-                ) {
-                    MutateSheetHeader(
-                        title = stringResource(R.string.settings_auto_backup_dialog_title),
-                        subtitle = stringResource(R.string.settings_auto_backup_dialog_hint)
-                    )
-                }
-
-                // 2. Scrollable Body
-                Box(
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .fillMaxWidth()
-                        .padding(bottom = effectiveBottomPadding)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .verticalScroll(scrollState)
-                            .padding(bottom = MutateSheetDefaults.bottomPadding)
-                    ) {
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp)
-                        ) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                backupOptions.forEach { [days, label] ->
-                                    val isSelected = selectedInterval == days
-
-                                    ToggleButton(
-                                        checked = isSelected,
-                                        onCheckedChange = {
-                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                            val changed = days != selectedInterval
-                                            selectedInterval = days
-                                            onUpdateAutoBackupInterval(days)
-                                            if (changed) {
-                                                onUpdateAutoBackupEnabled(true)
-                                            }
-                                        },
-                                        shapes = ToggleButtonDefaults.shapesFor(52.dp),
-                                        colors = ToggleButtonDefaults.colors(
-                                            containerColor = Color.Transparent,
-                                            contentColor = MaterialTheme.colorScheme.onSurface,
-                                            checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                            checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                        ),
-                                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(52.dp)
-                                            .semantics { role = Role.RadioButton }
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Text(
-                                                text = label,
-                                                style = MaterialTheme.typography.bodyLarge,
-                                                fontSize = 16.sp,
-                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
-                                            )
-
-                                            if (isSelected) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .size(24.dp)
-                                                        .clip(CircleShape)
-                                                        .background(MaterialTheme.colorScheme.primary),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Icon(
-                                                        imageVector = Icons.Default.Check,
-                                                        contentDescription = null,
-                                                        tint = MaterialTheme.colorScheme.onPrimary,
-                                                        modifier = Modifier.size(15.dp)
-                                                    )
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                            MutateSwitchRow(
-                                label = stringResource(R.string.backup_protect_password),
-                                checked = isPasswordProtected,
-                                onCheckedChange = { newValue ->
-                                    executeSecureAction { isPasswordProtected = newValue }
-                                }
-                            )
-
-                            AnimatedVisibility(
-                                visible = !isPasswordProtected,
-                                enter = expandVertically(
-                                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                                ) + fadeIn(
-                                    animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                                ),
-                                exit = shrinkVertically(
-                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                                    shrinkTowards = Alignment.Top
-                                ) + fadeOut(
-                                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                                )
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.backup_unencrypted_warning),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontSize = 12.5.sp,
-                                    lineHeight = 17.sp,
-                                    color = com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors.warning(),
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-
-                            AnimatedVisibility(
-                                visible = isPasswordProtected,
-                        enter = expandVertically(
-                            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                        ) + fadeIn(
-                            animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                        ),
-                        exit = shrinkVertically(
-                            animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                            shrinkTowards = Alignment.Top
-                        ) + fadeOut(
-                            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                        )
-                    ) {
-                        Box(modifier = Modifier.padding(top = 8.dp)) {
-                            MutateTextField(
-                                value = autoBackupPassword,
-                                onValueChange = { autoBackupPassword = it },
-                                label = stringResource(R.string.backup_password_placeholder),
-                                enabled = isPasswordProtected,
-                                isPasswordMasked = !passwordVisible,
-                                trailingIcon = {
-                                    if (autoBackupPassword.isNotEmpty() && isPasswordProtected) {
-                                        IconButton(
-                                            onClick = {
-                                                togglePasswordVisibility(passwordVisible) { passwordVisible = it }
-                                            },
-                                            shapes = IconButtonDefaults.shapes()
-                                        ) {
-                                            Icon(
-                                                imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-                                    }
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .focusRequester(focusRequester)
-                            )
-                        }
-                    }
-                        }
-                    }
-                }
-            }
-        }
     }
 
     // Dual Drum Bottom Sheet for Sleep Mode
@@ -1427,673 +1118,34 @@ fun SettingsScreenContent(
         }
     }
 
-    // Modal BottomSheet for 1-Tap Export directly into Documents/Mutate with persistent password storage
     if (showExportConfigSheet) {
-        var isPasswordProtected by rememberSaveable(userPreferences.exportPasswordProtected) { mutableStateOf(userPreferences.exportPasswordProtected) }
-        var exportPassword by rememberSaveable(userPreferences.exportPassword) { mutableStateOf(userPreferences.exportPassword) }
-        var passwordVisible by rememberSaveable { mutableStateOf(false) }
-        val focusRequester = remember { FocusRequester() }
-        var exportPasswordError by rememberSaveable { mutableStateOf(false) }
-
-        fun saveAndDismiss() {
-            if (isPasswordProtected && userPreferences.exportPasswordDecryptionFailed && exportPassword.isBlank()) {
-                showExportConfigSheet = false
-                return
-            }
-            val effectiveProtected = isPasswordProtected && exportPassword.trim().isNotBlank()
-            val effectivePassword = if (effectiveProtected) exportPassword.trim() else ""
-            val securityChanged = effectiveProtected != userPreferences.exportPasswordProtected ||
-                    effectivePassword != userPreferences.exportPassword
-
-            if (securityChanged) {
-                onUpdateExportSecurity(effectiveProtected, effectivePassword)
-            }
-            showExportConfigSheet = false
-        }
-
-        LaunchedEffect(isPasswordProtected) {
-            if (isPasswordProtected && exportPassword.isBlank()) {
-                delay(150.milliseconds)
-                try {
-                    focusRequester.requestFocus()
-                } catch (_: Exception) {}
-            }
-        }
-
-        val navBarPadding = rememberStableNavBarBottomPadding()
-
-        MutateModalBottomSheet(onDismissRequest = { saveAndDismiss() }) {
-            val scrollState = rememberScrollState()
-            val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
-            val effectiveBottomPadding = (navBarPadding - imeBottom).coerceAtLeast(0.dp)
-
-            LaunchedEffect(isPasswordProtected, imeBottom) {
-                if (isPasswordProtected && imeBottom > 0.dp) {
-                    delay(120.milliseconds)
-                    scrollState.animateScrollTo(scrollState.maxValue)
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .imePadding()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 4.dp)
-                ) {
-                    MutateSheetHeader(
-                        title = stringResource(R.string.backup_export_dialog_title),
-                        subtitle = stringResource(R.string.backup_export_dialog_hint)
-                    )
-                }
-                Box(
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .fillMaxWidth()
-                        .padding(bottom = effectiveBottomPadding)
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .verticalScroll(scrollState)
-                            .padding(bottom = MutateSheetDefaults.bottomPadding)
-                    ) {
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp)
-                        ) {
-                            MutateSwitchRow(
-                                label = stringResource(R.string.backup_protect_password),
-                                checked = isPasswordProtected,
-                                onCheckedChange = { newValue ->
-                                    executeSecureAction { isPasswordProtected = newValue }
-                                }
-                            )
-
-                            AnimatedVisibility(
-                                visible = !isPasswordProtected,
-                                enter = expandVertically(
-                                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                                ) + fadeIn(
-                                    animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                                ),
-                                exit = shrinkVertically(
-                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                                    shrinkTowards = Alignment.Top
-                                ) + fadeOut(
-                                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                                )
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.backup_unencrypted_warning),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontSize = 12.5.sp,
-                                    lineHeight = 17.sp,
-                                    color = com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors.warning(),
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-
-                            AnimatedVisibility(
-                                visible = isPasswordProtected,
-                                enter = expandVertically(
-                                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                                ) + fadeIn(
-                                    animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                                ),
-                                exit = shrinkVertically(
-                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                                    shrinkTowards = Alignment.Top
-                                ) + fadeOut(
-                                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                                )
-                            ) {
-                                Box(modifier = Modifier.padding(top = 8.dp)) {
-                                    MutateTextField(
-                                        value = exportPassword,
-                                        onValueChange = {
-                                            exportPassword = it
-                                            if (exportPasswordError) exportPasswordError = false
-                                        },
-                                        label = stringResource(R.string.backup_password_placeholder),
-                                        isError = exportPasswordError,
-                                        supportingText = if (exportPasswordError) {
-                                            stringResource(R.string.backup_error_empty_password)
-                                        } else null,
-                                        enabled = isPasswordProtected,
-                                        isPasswordMasked = !passwordVisible,
-                                        trailingIcon = {
-                                            if (exportPassword.isNotEmpty() && isPasswordProtected) {
-                                                IconButton(
-                                                    onClick = {
-                                                        togglePasswordVisibility(passwordVisible) { passwordVisible = it }
-                                                    },
-                                                    shapes = IconButtonDefaults.shapes()
-                                                ) {
-                                                    Icon(
-                                                        imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                                        contentDescription = null,
-                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                                    )
-                                                }
-                                            }
-                                        },
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .focusRequester(focusRequester)
-                                    )
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(18.dp))
-
-                        Button(
-                            onClick = {
-                                val trimmedPassword = if (isPasswordProtected) exportPassword.trim() else ""
-                                if (isPasswordProtected && trimmedPassword.isBlank()) {
-                                    exportPasswordError = true
-                                    return@Button
-                                }
-                                val securityChanged = isPasswordProtected != userPreferences.exportPasswordProtected ||
-                                        trimmedPassword != userPreferences.exportPassword
-                                if (securityChanged) {
-                                    onUpdateExportSecurity(isPasswordProtected, trimmedPassword)
-                                }
-                                val pass = if (isPasswordProtected) trimmedPassword else null
-                                onExportToDocuments(pass)
-                                showExportConfigSheet = false
-                            },
-                            shapes = ButtonDefaults.shapes(),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 3.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp)
-                                .height(48.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.action_export_database),
-                                style = MaterialTheme.typography.labelLarge,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        ExportConfigBottomSheet(
+            userPreferences = userPreferences,
+            onUpdateExportSecurity = onUpdateExportSecurity,
+            onExportToDocuments = onExportToDocuments,
+            executeSecureAction = executeSecureAction,
+            togglePasswordVisibility = togglePasswordVisibility,
+            onDismiss = { showExportConfigSheet = false }
+        )
     }
 
-    // Bottom Sheet: Version Changelog & GitHub Releases
     if (showChangelogSheet) {
-        val currentLocale = LocalLocale.current.platformLocale
-        val changelogEntries = remember(context, currentLocale) {
-            ChangelogLoader.loadChangelogs(context)
-        }
-        val appVersionName = remember {
-            val raw = BuildConfig.VERSION_NAME
-            if (raw.startsWith("v")) raw else "v$raw"
-        }
-        val sheetScrollState = rememberScrollState()
-        val navBarPadding = rememberStableNavBarBottomPadding()
-
-        MutateModalBottomSheet(onDismissRequest = { showChangelogSheet = false }) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 10.dp)
-                ) {
-                    MutateSheetHeader(
-                        title = stringResource(R.string.about_version),
-                        subtitle = appVersionName,
-                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp)
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(bottom = navBarPadding)
-                        .bottomFadingEdge(
-                            bottomFadeLength = 48.dp,
-                            backgroundColor = MaterialTheme.colorScheme.background
-                        )
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(sheetScrollState)
-                            .padding(horizontal = 20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        changelogEntries.forEach { entry ->
-                            Surface(
-                                shape = MutateShapes.large,
-                                color = MaterialTheme.colorScheme.surface,
-                                border = null,
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(20.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Text(
-                                        text = entry.title,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 15.5.sp,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = entry.body,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontSize = 14.sp,
-                                        lineHeight = 21.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        }
-
-                        Surface(
-                            shape = MutateShapes.large,
-                            color = MaterialTheme.colorScheme.surface,
-                            border = null,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(MutateShapes.large)
-                                .clickable(
-                                    interactionSource = remember { MutableInteractionSource() },
-                                    indication = ripple(color = MaterialTheme.colorScheme.primary),
-                                    onClick = {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        showChangelogSheet = false
-                                        try {
-                                            val intent = Intent(
-                                                Intent.ACTION_VIEW,
-                                                AppConfig.GITHUB_RELEASES_URL.toUri()
-                                            ).apply {
-                                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                            }
-                                            context.startActivity(intent)
-                                        } catch (_: Exception) {
-                                            snackbarState?.showMessage(
-                                                couldNotOpenLinkMsg,
-                                                tone = MutateSnackbarTone.ERROR
-                                            )
-                                        }
-                                    }
-                                )
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = "GitHub Releases",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 15.sp,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Spacer(modifier = Modifier.height(2.dp))
-                                    Text(
-                                        text = stringResource(R.string.about_version_desc),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontSize = 13.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(24.dp))
-                    }
-                }
-            }
-        }
+        ChangelogBottomSheet(onDismiss = { showChangelogSheet = false })
     }
 
-    // Bottom Sheet: Author's Note & Manifesto
     if (showAuthorManifestSheet) {
-        val sheetScrollState = rememberScrollState()
-        val navBarPadding = rememberStableNavBarBottomPadding()
-
-        MutateModalBottomSheet(onDismissRequest = { showAuthorManifestSheet = false }) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-            ) {
-                // 1. Pinned header
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 10.dp)
-                ) {
-                    MutateSheetHeader(
-                        title = stringResource(R.string.about_author_manifest_sheet_title),
-                        subtitle = stringResource(R.string.about_author_manifest_sheet_subtitle),
-                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp)
-                    )
-                }
-
-                // 2. Scrollable letter body with soft bottom fading edge
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(bottom = navBarPadding)
-                        .bottomFadingEdge(
-                            bottomFadeLength = 48.dp,
-                            backgroundColor = MaterialTheme.colorScheme.background
-                        )
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(sheetScrollState)
-                            .padding(horizontal = 20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Surface(
-                            shape = MutateShapes.large,
-                            color = MaterialTheme.colorScheme.surface,
-                            border = null,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(20.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.about_author_manifest_text),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontSize = 15.sp,
-                                    lineHeight = 23.sp,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(24.dp))
-                    }
-                }
-            }
-        }
+        AuthorManifestBottomSheet(onDismiss = { showAuthorManifestSheet = false })
     }
 
-    // Bottom Sheet: How it works & Guide
     if (showHowItWorksSheet) {
-        val sheetScrollState = rememberScrollState()
-        val navBarPadding = rememberStableNavBarBottomPadding()
-
-        MutateModalBottomSheet(onDismissRequest = { showHowItWorksSheet = false }) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-            ) {
-                // 1. Pinned header (staying firmly in place)
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 10.dp)
-                ) {
-                    MutateSheetHeader(
-                        title = stringResource(R.string.about_how_it_works),
-                        subtitle = stringResource(R.string.about_how_it_works_sheet_hint),
-                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp)
-                    )
-                }
-
-                // 2. Scrollable body with smooth bottom fading edge
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(bottom = navBarPadding)
-                        .bottomFadingEdge(
-                            bottomFadeLength = 48.dp,
-                            backgroundColor = MaterialTheme.colorScheme.background
-                        )
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(sheetScrollState)
-                            .padding(horizontal = 20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        AboutInfoCard(
-                            icon = Icons.Outlined.Security,
-                            title = stringResource(R.string.guide_privacy_title),
-                            description = stringResource(R.string.guide_privacy_desc)
-                        )
-                        AboutInfoCard(
-                            icon = Icons.Outlined.AutoMode,
-                            title = stringResource(R.string.guide_adaptive_title),
-                            description = stringResource(R.string.guide_adaptive_desc)
-                        )
-                        AboutInfoCard(
-                            icon = Icons.Outlined.TouchApp,
-                            title = stringResource(R.string.guide_selector_title),
-                            description = stringResource(R.string.guide_selector_desc)
-                        )
-                        AboutInfoCard(
-                            icon = Icons.Outlined.Block,
-                            title = stringResource(R.string.guide_ignore_title),
-                            description = stringResource(R.string.guide_ignore_desc)
-                        )
-                        AboutInfoCard(
-                            icon = Icons.Outlined.Code,
-                            title = stringResource(R.string.guide_js_title),
-                            description = stringResource(R.string.guide_js_desc)
-                        )
-                        AboutInfoCard(
-                            icon = Icons.Outlined.NotificationsActive,
-                            title = stringResource(R.string.guide_triggers_title),
-                            description = stringResource(R.string.guide_triggers_desc)
-                        )
-                        AboutInfoCard(
-                            icon = Icons.Outlined.Dns,
-                            title = stringResource(R.string.guide_cache_title),
-                            description = stringResource(R.string.guide_cache_desc)
-                        )
-
-                        Spacer(modifier = Modifier.height(24.dp))
-                    }
-                }
-            }
-        }
+        HowItWorksBottomSheet(onDismiss = { showHowItWorksSheet = false })
     }
 
-    // Bottom Sheet: Contact developer
     if (showContactBottomSheet) {
-        MutateModalBottomSheet(onDismissRequest = { showContactBottomSheet = false }) {
-            MutateSheetPinnedBody(
-                title = stringResource(R.string.about_contact_dev),
-                subtitle = stringResource(R.string.about_contact_sheet_hint)
-            ) {
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    // Telegram
-                    Surface(
-                        shape = MutateShapes.large,
-                        color = MaterialTheme.colorScheme.surface,
-                        border = null,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(MutateShapes.large)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = ripple(color = MaterialTheme.colorScheme.primary),
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    showContactBottomSheet = false
-                                    try {
-                                        val intent = Intent(
-                                            Intent.ACTION_VIEW,
-                                            AppConfig.TELEGRAM_BOT_URL.toUri()
-                                        ).apply {
-                                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                        }
-                                        context.startActivity(intent)
-                                    } catch (_: Exception) {
-                                        snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
-                                    }
-                                }
-                            )
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Outlined.Chat,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.width(14.dp))
-
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Telegram",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 15.sp,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = AppConfig.TELEGRAM_BOT_HANDLE,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-
-                    // Email
-                    Surface(
-                        shape = MutateShapes.large,
-                        color = MaterialTheme.colorScheme.surface,
-                        border = null,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(MutateShapes.large)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = ripple(color = MaterialTheme.colorScheme.primary),
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    showContactBottomSheet = false
-                                    sendFeedbackEmail(
-                                        context = context,
-                                        isBatteryIgnoring = isIgnoringBatteryOptimizations,
-                                        type = EmailFeedbackType.GENERAL_FEEDBACK,
-                                        onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
-                                    )
-                                }
-                            )
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.MailOutline,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.width(14.dp))
-
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "Email",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 15.sp,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = AppConfig.SUPPORT_EMAIL,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontSize = 13.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                }
-
-            }
-        }
+        ContactDevBottomSheet(
+            isIgnoringBatteryOptimizations = isIgnoringBatteryOptimizations,
+            onDismiss = { showContactBottomSheet = false }
+        )
     }
 
     pendingBatteryDialogEnabling?.let { enabling ->
