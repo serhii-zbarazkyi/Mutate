@@ -553,8 +553,9 @@ fun MutateTopActionIsland(
         MaterialTheme.colorScheme.surfaceContainerLowest
     }
 
-    val isTopSnackbarVisible =
-        LocalMutateSnackbarState.current?.hostState?.currentSnackbarData != null
+    val snackbarState = LocalMutateSnackbarState.current
+    val isTopSnackbarVisible = snackbarState != null &&
+            !snackbarState.isDataSuppressed(snackbarState.hostState.currentSnackbarData)
 
     val pillThresholdPx = remember(density) { with(density) { 24.dp.toPx() } }
     val isFloatingPill by remember(scrollState, pillThresholdPx) {
