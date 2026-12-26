@@ -1,0 +1,565 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
+package com.serhiizbarazkyi.mutate.ui.theme
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
+import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicReference
+import kotlin.math.abs
+
+@Composable
+fun MutateSheetHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 6.dp)
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        if (!subtitle.isNullOrBlank()) {
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+fun MutateSheetPinnedBody(
+    title: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    scrollState: ScrollState = rememberScrollState(),
+    hasImeInput: Boolean = false,
+    headerBottomPadding: Dp = 10.dp,
+    bodyTopPadding: Dp = 4.dp,
+    bodyBottomPadding: Dp = MutateSheetDefaults.bottomPadding,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val navBarPadding = rememberStableNavBarBottomPadding()
+    val imeBottom = if (hasImeInput) {
+        WindowInsets.ime.asPaddingValues().calculateBottomPadding()
+    } else {
+        0.dp
+    }
+    val effectiveBottomPadding = if (hasImeInput) {
+        (navBarPadding - imeBottom).coerceAtLeast(0.dp)
+    } else {
+        navBarPadding
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (hasImeInput) Modifier.imePadding() else Modifier)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = headerBottomPadding)
+        ) {
+            MutateSheetHeader(
+                title = title,
+                subtitle = subtitle
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .fillMaxWidth()
+                .padding(bottom = effectiveBottomPadding)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(scrollState)
+                    .padding(top = bodyTopPadding, bottom = bodyBottomPadding),
+                content = content
+            )
+        }
+    }
+}
+
+object MutateSheetDefaults {
+    val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    val tonalElevation = 0.dp
+    val scrimColor = Color.Black.copy(alpha = 0.22f)
+    val bottomPadding = 24.dp
+
+    @Composable
+    fun containerColor(): Color = MaterialTheme.colorScheme.background
+}
+
+@Composable
+fun MutateModalBottomSheet(
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    sheetState: SheetState? = null,
+    canDismissImmediately: Boolean = true,
+    onAttemptDismiss: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val density = LocalDensity.current
+    val statusBarTopPx = WindowInsets.statusBars.getTop(density)
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
+    val snackbarState = LocalMutateSnackbarState.current
+    val coroutineScope = rememberCoroutineScope()
+    var isPendingDismiss by remember { mutableStateOf(false) }
+    var isOverlayPopupSettled by remember { mutableStateOf(false) }
+
+    var isOverlayRegistered by remember { mutableStateOf(false) }
+
+    fun notifyOverlayVisible(visible: Boolean) {
+        if (visible && !isOverlayRegistered) {
+            isOverlayRegistered = true
+            snackbarState?.onOverlaySheetVisibilityChanged(true)
+        } else if (!visible && isOverlayRegistered) {
+            isOverlayRegistered = false
+            snackbarState?.onOverlaySheetVisibilityChanged(false)
+        }
+    }
+
+    val hasActiveSnackbar = snackbarState?.hostState?.currentSnackbarData != null
+    LaunchedEffect(snackbarState, hasActiveSnackbar, isPendingDismiss) {
+        if (snackbarState != null && !hasActiveSnackbar && !isPendingDismiss) {
+            isOverlayPopupSettled = true
+            notifyOverlayVisible(true)
+        }
+    }
+
+    DisposableEffect(snackbarState) {
+        onDispose {
+            notifyOverlayVisible(false)
+        }
+    }
+
+    var sheetHeightPx by remember { mutableFloatStateOf(0f) }
+
+    val targetThresholdPx = with(density) { 100.dp.toPx() }
+    val minFlingTravelPx = with(density) { 16.dp.toPx() }
+    val minSheetDragPx = with(density) { 4.dp.toPx() }
+    val scrollFlingGuardDragPx = with(density) { 64.dp.toPx() }
+
+    var dragStartOffset by remember { mutableFloatStateOf(0f) }
+    var innerScrollConsumed by remember { mutableStateOf(false) }
+
+    var pointerVelocityY by remember { mutableFloatStateOf(0f) }
+    var nestedFlingVelocityY by remember { mutableFloatStateOf(0f) }
+    var lastFlingTimestamp by remember { mutableLongStateOf(0L) }
+
+    val velocityTracker = remember { VelocityTracker() }
+    val internalStateRef = remember { AtomicReference<SheetState?>(null) }
+    val currentKeyboardController by rememberUpdatedState(keyboardController)
+    val currentFocusManager by rememberUpdatedState(focusManager)
+    val currentTargetThresholdPx by rememberUpdatedState(targetThresholdPx)
+    val currentMinFlingTravelPx by rememberUpdatedState(minFlingTravelPx)
+    val currentMinSheetDragPx by rememberUpdatedState(minSheetDragPx)
+    val currentScrollFlingGuardDragPx by rememberUpdatedState(scrollFlingGuardDragPx)
+    val currentCanDismissImmediately by rememberUpdatedState(canDismissImmediately)
+    val currentOnAttemptDismiss by rememberUpdatedState(onAttemptDismiss)
+
+    val stableConfirmValueChange = remember<(SheetValue) -> Boolean> {
+        { targetValue ->
+            if (targetValue == SheetValue.Hidden) {
+                val activeState = internalStateRef.get()
+                val currentOffset = try { activeState?.requireOffset() ?: 0f } catch (_: Exception) { 0f }
+                val dragDistance = (currentOffset - dragStartOffset).coerceAtLeast(0f)
+
+                val isFreshNestedFling = (System.currentTimeMillis() - lastFlingTimestamp) < 150L
+                val activeNestedVel = if (isFreshNestedFling) nestedFlingVelocityY else 0f
+                val maxVel = maxOf(pointerVelocityY, activeNestedVel)
+
+                // Only treat this as a vertical sheet drag/fling if the sheet actually translated downward
+                // or a fresh vertical scroll fling was just dispatched; never veto predictive back or scrim taps.
+                val isVerticalDragOrFling = dragDistance >= currentMinSheetDragPx || activeNestedVel > 125f
+
+                if (!isVerticalDragOrFling) {
+                    pointerVelocityY = 0f
+                    nestedFlingVelocityY = 0f
+                    if (!currentCanDismissImmediately) {
+                        currentOnAttemptDismiss?.invoke()
+                        false
+                    } else {
+                        currentKeyboardController?.hide()
+                        currentFocusManager.clearFocus(force = true)
+                        true
+                    }
+                } else if (innerScrollConsumed && dragDistance < currentScrollFlingGuardDragPx) {
+                    // Guard against accidental dismissal when fast-scrolling an inner list back to the top
+                    pointerVelocityY = 0f
+                    nestedFlingVelocityY = 0f
+                    false
+                } else {
+                    val dismissThreshold = if (sheetHeightPx > 0f) {
+                        minOf(currentTargetThresholdPx, sheetHeightPx * 0.28f)
+                    } else {
+                        currentTargetThresholdPx
+                    }
+
+                    val isFastFlick = maxVel > 450f && (dragDistance >= currentMinFlingTravelPx || !innerScrollConsumed)
+                    val isDeepDrag = dragDistance >= dismissThreshold
+
+                    pointerVelocityY = 0f
+                    nestedFlingVelocityY = 0f
+
+                    when {
+                        !(isFastFlick || isDeepDrag) -> false
+                        !currentCanDismissImmediately -> {
+                            currentOnAttemptDismiss?.invoke()
+                            false
+                        }
+                        else -> {
+                            currentKeyboardController?.hide()
+                            currentFocusManager.clearFocus(force = true)
+                            true
+                        }
+                    }
+                }
+            } else {
+                true
+            }
+        }
+    }
+
+    val nestedScrollConnection = remember {
+        object : NestedScrollConnection {
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource
+            ): Offset {
+                if (source == NestedScrollSource.UserInput && abs(consumed.y) > 0.5f) {
+                    innerScrollConsumed = true
+                }
+                return Offset.Zero
+            }
+
+            override suspend fun onPreFling(available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+                if (available.y > 0f) {
+                    nestedFlingVelocityY = available.y
+                    lastFlingTimestamp = System.currentTimeMillis()
+                }
+                return androidx.compose.ui.unit.Velocity.Zero
+            }
+
+            override suspend fun onPostFling(
+                consumed: androidx.compose.ui.unit.Velocity,
+                available: androidx.compose.ui.unit.Velocity
+            ): androidx.compose.ui.unit.Velocity {
+                if (available.y > 0f) {
+                    nestedFlingVelocityY = maxOf(nestedFlingVelocityY, available.y)
+                    lastFlingTimestamp = System.currentTimeMillis()
+                }
+                return androidx.compose.ui.unit.Velocity.Zero
+            }
+        }
+    }
+
+    val sheetGestureModifier = Modifier
+        .nestedScroll(nestedScrollConnection)
+        .pointerInput(Unit) {
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                val startOffset = try { internalStateRef.get()?.requireOffset() ?: 0f } catch (_: Exception) { 0f }
+                dragStartOffset = startOffset
+                innerScrollConsumed = false
+                pointerVelocityY = 0f
+                nestedFlingVelocityY = 0f
+
+                velocityTracker.resetTracking()
+                // Add the sheet's translation offset so velocity is computed in stationary container space
+                velocityTracker.addPosition(down.uptimeMillis, Offset(down.position.x, down.position.y + startOffset))
+
+                while (true) {
+                    val event = awaitPointerEvent(pass = PointerEventPass.Initial)
+                    val change = event.changes.firstOrNull { it.id == down.id }
+                    val currentSheetOffset = try { internalStateRef.get()?.requireOffset() ?: startOffset } catch (_: Exception) { startOffset }
+
+                    if (change == null || !change.pressed) {
+                        val calculated = velocityTracker.calculateVelocity()
+                        pointerVelocityY = calculated.y.coerceAtLeast(0f)
+                        break
+                    }
+
+                    velocityTracker.addPosition(
+                        change.uptimeMillis,
+                        Offset(change.position.x, change.position.y + currentSheetOffset)
+                    )
+                }
+            }
+        }
+
+    val effectiveSheetState = (sheetState ?: rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        confirmValueChange = stableConfirmValueChange
+    )).also { internalStateRef.set(it) }
+
+    val isDarkTheme = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+
+    ModalBottomSheet(
+        onDismissRequest = {
+            if (!isPendingDismiss) {
+                isPendingDismiss = true
+                keyboardController?.hide()
+                focusManager.clearFocus(force = true)
+                notifyOverlayVisible(false)
+                coroutineScope.launch {
+                    // Wait 3 frames so MainActivity commits MutateSnackbarHost before Dialog/Popup closes.
+                    try {
+                        repeat(3) {
+                            withFrameNanos { }
+                        }
+                        onDismissRequest()
+                    } finally {
+                        isPendingDismiss = false
+                    }
+                }
+            }
+        },
+        sheetState = effectiveSheetState,
+        properties = ModalBottomSheetProperties(
+            shouldDismissOnBackPress = canDismissImmediately,
+            isAppearanceLightStatusBars = !isDarkTheme,
+            isAppearanceLightNavigationBars = !isDarkTheme
+        ),
+        shape = MutateSheetDefaults.shape,
+        containerColor = MutateSheetDefaults.containerColor(),
+        tonalElevation = MutateSheetDefaults.tonalElevation,
+        scrimColor = MutateSheetDefaults.scrimColor,
+        contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+        dragHandle = {
+            Surface(
+                modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
+                shape = CircleShape
+            ) {
+                Box(modifier = Modifier.size(width = 36.dp, height = 4.dp))
+            }
+        },
+        // Keep status bar clearance fixed outside the sheet surface so anchors never resize mid-drag
+        modifier = modifier.statusBarsPadding(),
+        content = {
+            BackHandler(enabled = !canDismissImmediately) {
+                currentOnAttemptDismiss?.invoke()
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(sheetGestureModifier)
+                    .onGloballyPositioned { coordinates ->
+                        sheetHeightPx = coordinates.size.height.toFloat()
+                    }
+            ) {
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        content()
+                    }
+
+                    if (snackbarState != null) {
+                        MutateTopOverlaySnackbarPopup(
+                            hostState = snackbarState.hostState,
+                            statusBarTopPx = statusBarTopPx,
+                            showShadow = isOverlayPopupSettled && !isPendingDismiss,
+                            onPopupSettled = {
+                                if (!isPendingDismiss) {
+                                    isOverlayPopupSettled = true
+                                    notifyOverlayVisible(true)
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    )
+}
+
+@Composable
+fun <T> MutatePickerBottomSheetContent(
+    title: String,
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    hint: String? = null,
+    fillMaxHeight: Boolean = false
+) {
+    val haptic = LocalHapticFeedback.current
+    val scrollState = rememberScrollState()
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .then(if (fillMaxHeight) Modifier.fillMaxHeight() else Modifier)
+            .navigationBarsPadding()
+            .padding(bottom = MutateSheetDefaults.bottomPadding)
+    ) {
+        MutateSheetHeader(
+            title = title,
+            subtitle = hint
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(
+                    if (fillMaxHeight) Modifier.weight(1f)
+                    else Modifier
+                        .weight(1f, fill = false)
+                        .heightIn(max = 440.dp)
+                )
+                .verticalScroll(scrollState)
+                .padding(horizontal = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            options.forEach { [value, label] ->
+                val isSelected = selected == value
+
+                ToggleButton(
+                    checked = isSelected,
+                    onCheckedChange = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onSelect(value)
+                    },
+                    shapes = ToggleButtonDefaults.shapesFor(52.dp),
+                    colors = ToggleButtonDefaults.colors(
+                        containerColor = Color.Transparent,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    ),
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .semantics { role = Role.RadioButton }
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                        )
+
+                        if (isSelected) {
+                            Box(
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.primary),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}
