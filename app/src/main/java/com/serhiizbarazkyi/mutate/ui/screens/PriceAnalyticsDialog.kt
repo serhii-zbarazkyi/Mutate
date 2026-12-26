@@ -89,8 +89,9 @@ private fun sharePriceReport(
 ) {
     try {
         val cleanUrl = sanitizeUrl(page.url)
+        val reportTitle = "[${context.getString(R.string.app_name)}] ${context.getString(R.string.price_report_title, page.name)}"
         val report = buildString {
-            appendLine(context.getString(R.string.price_report_title, page.name))
+            appendLine(reportTitle)
             appendLine(context.getString(R.string.share_link_line, cleanUrl))
             if (page.lastChecked > 0L) {
                 appendLine(context.getString(R.string.report_date, formatReadableTimestamp(page.lastChecked, context)))
@@ -129,6 +130,7 @@ private fun sharePriceReport(
 
         val sendIntent = Intent().apply {
             action = Intent.ACTION_SEND
+            putExtra(Intent.EXTRA_SUBJECT, reportTitle)
             putExtra(Intent.EXTRA_TEXT, report)
             type = "text/plain"
         }

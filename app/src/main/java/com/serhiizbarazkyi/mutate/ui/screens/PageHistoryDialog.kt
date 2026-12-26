@@ -117,8 +117,9 @@ private fun shareHistoryReport(
     try {
         val cleanUrl = com.serhiizbarazkyi.mutate.util.sanitizeUrl(page.url)
         val latestSnapshotTime = snapshots.maxOfOrNull { it.timestamp }
+        val reportTitle = "[${context.getString(R.string.app_name)}] ${context.getString(R.string.share_history_report_title, page.name)}"
         val rawReport = buildString {
-            appendLine(context.getString(R.string.share_history_report_title, page.name))
+            appendLine(reportTitle)
             appendLine(context.getString(R.string.share_link_line, cleanUrl))
             if (latestSnapshotTime != null && latestSnapshotTime > 0L) {
                 appendLine(context.getString(R.string.share_last_changed, formatReadableTimestamp(latestSnapshotTime, context)))
@@ -169,6 +170,7 @@ private fun shareHistoryReport(
         }
 
         val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            putExtra(Intent.EXTRA_SUBJECT, reportTitle)
             putExtra(Intent.EXTRA_TEXT, report)
             type = "text/plain"
         }

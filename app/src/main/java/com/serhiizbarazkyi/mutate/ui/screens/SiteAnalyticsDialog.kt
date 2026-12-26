@@ -95,8 +95,9 @@ private fun shareAnalyticsReport(
 ) {
     try {
         val cleanUrl = sanitizeUrl(page.url)
+        val reportTitle = "[${context.getString(R.string.app_name)}] ${context.getString(R.string.share_analytics_title, page.name)}"
         val report = buildString {
-            appendLine(context.getString(R.string.share_analytics_title, page.name))
+            appendLine(reportTitle)
             appendLine(context.getString(R.string.share_link_line, cleanUrl))
             appendLine()
             appendLine("===============================")
@@ -144,6 +145,7 @@ private fun shareAnalyticsReport(
 
         val sendIntent = Intent().apply {
             action = Intent.ACTION_SEND
+            putExtra(Intent.EXTRA_SUBJECT, reportTitle)
             putExtra(Intent.EXTRA_TEXT, report)
             type = "text/plain"
         }
