@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarVisuals
@@ -88,6 +89,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -103,6 +106,16 @@ class MutateSnackbarState(
     val onOverlaySheetVisibilityChanged: (Boolean) -> Unit = {}
 ) {
     private var currentJob: Job? = null
+    private var suppressedData: SnackbarData? = null
+
+    var isDismissedForBackground by mutableStateOf(false)
+        private set
+
+    fun isDataSuppressed(data: SnackbarData?): Boolean {
+        if (data == null) return true
+        if (isDismissedForBackground) return true
+        return data === suppressedData
+    }
 
     fun showMessage(
         message: String,
@@ -111,7 +124,9 @@ class MutateSnackbarState(
         duration: SnackbarDuration = SnackbarDuration.Short
     ) {
         val targetScope = scope ?: return
+        if (isDismissedForBackground) return
         currentJob?.cancel()
+        suppressedData = null
         hostState.currentSnackbarData?.dismiss()
         currentJob = targetScope.launch {
             hostState.showSnackbar(
@@ -122,6 +137,25 @@ class MutateSnackbarState(
                     tone = tone
                 )
             )
+        }
+    }
+
+    fun dismiss() {
+        currentJob?.cancel()
+        currentJob = null
+        hostState.currentSnackbarData?.dismiss()
+    }
+
+    fun dismissForBackground() {
+        isDismissedForBackground = true
+        suppressedData = hostState.currentSnackbarData
+        dismiss()
+    }
+
+    fun onForegroundResumed() {
+        isDismissedForBackground = false
+        if (hostState.currentSnackbarData !== suppressedData) {
+            suppressedData = null
         }
     }
 }
@@ -171,15 +205,30 @@ fun MutateSnackbarHost(
     modifier: Modifier = Modifier,
     isSuppressed: Boolean = false
 ) {
+    val snackbarState = LocalMutateSnackbarState.current
     MutateSnackbarAutoDismissEffect(hostState)
-    if (isSuppressed) return
 
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        snackbarState?.onForegroundResumed()
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        snackbarState?.dismissForBackground() ?: hostState.currentSnackbarData?.dismiss()
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        snackbarState?.dismissForBackground() ?: hostState.currentSnackbarData?.dismiss()
+    }
+
+    if (isSuppressed || snackbarState?.isDismissedForBackground == true) return
+
+    val activeSnackbarData = hostState.currentSnackbarData?.takeUnless {
+        snackbarState?.isDataSuppressed(it) == true
+    }
     val visibilityTransition = updateTransition(
-        targetState = hostState.currentSnackbarData != null,
+        targetState = activeSnackbarData != null,
         label = "topSnackbarVisibility"
     )
     MutateSnackbarBanner(
-        hostState = hostState,
+        activeSnackbarData = activeSnackbarData,
         visibilityTransition = visibilityTransition,
         modifier = modifier
     )
@@ -192,15 +241,14 @@ private enum class SnackbarSwipeAxis {
 
 @Composable
 private fun MutateSnackbarBanner(
-    hostState: SnackbarHostState,
+    activeSnackbarData: SnackbarData?,
     visibilityTransition: Transition<Boolean>,
     modifier: Modifier = Modifier,
     showShadow: Boolean = true
 ) {
-    val currentSnackbarData = hostState.currentSnackbarData
-    var visibleSnackbar by remember { mutableStateOf(currentSnackbarData) }
-    if (currentSnackbarData != null) {
-        visibleSnackbar = currentSnackbarData
+    var visibleSnackbar by remember { mutableStateOf(activeSnackbarData) }
+    if (activeSnackbarData != null) {
+        visibleSnackbar = activeSnackbarData
     }
 
     val density = LocalDensity.current
@@ -520,12 +568,17 @@ internal fun MutateTopOverlaySnackbarPopup(
     showShadow: Boolean = true,
     onPopupSettled: () -> Unit = {}
 ) {
-    val currentSnackbarData = hostState.currentSnackbarData
+    val snackbarState = LocalMutateSnackbarState.current
+    if (snackbarState?.isDismissedForBackground == true) return
+
+    val activeSnackbarData = hostState.currentSnackbarData?.takeUnless {
+        snackbarState?.isDataSuppressed(it) == true
+    }
     val visibilityTransition = updateTransition(
-        targetState = currentSnackbarData != null,
+        targetState = activeSnackbarData != null,
         label = "modalTopSnackbarVisibility"
     )
-    val shouldShowPopup = currentSnackbarData != null ||
+    val shouldShowPopup = activeSnackbarData != null ||
             visibilityTransition.currentState ||
             visibilityTransition.targetState
 
@@ -570,7 +623,7 @@ internal fun MutateTopOverlaySnackbarPopup(
                 .padding(bottom = 24.dp)
         ) {
             MutateSnackbarBanner(
-                hostState = hostState,
+                activeSnackbarData = activeSnackbarData,
                 visibilityTransition = visibilityTransition,
                 showShadow = showShadow,
                 modifier = Modifier.align(Alignment.TopCenter)
