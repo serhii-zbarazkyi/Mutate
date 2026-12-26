@@ -43,6 +43,10 @@ internal object PriceParser {
         """(?<![\d-])(-?(?:\d{1,3}(?:[ \t\u00A0\u202F\u2009.,]\d{3})*(?:[.,]\d+)?|\d+(?:[.,]\d+)?))(?!\d)"""
     )
 
+    /**
+     * Prefers an explicit price candidate before falling back to the first numeric token,
+     * preserving threshold monitoring on snippets that mix stock counts with currency prices.
+     */
     fun extractNumber(text: String): Double? {
         val price = extractPrice(text)
         if (price != null) return price

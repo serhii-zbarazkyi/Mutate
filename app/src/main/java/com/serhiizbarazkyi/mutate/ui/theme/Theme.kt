@@ -10,6 +10,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
@@ -228,6 +229,83 @@ private data class DerivedDynamicAccents(
 
 private fun Color.chroma(): Float = maxOf(red, green, blue) - minOf(red, green, blue)
 
+private fun resolveDynamicColorScheme(
+    baseColorScheme: ColorScheme,
+    fallback: ColorScheme,
+    isDark: Boolean,
+    hasSystemChromaticSeed: Boolean,
+    wallpaperDerivedAccents: DerivedDynamicAccents?
+): ColorScheme {
+    val lockedSurface = fallback.surface
+    val effectivePrimary = when {
+        hasSystemChromaticSeed -> baseColorScheme.primary
+        wallpaperDerivedAccents != null -> wallpaperDerivedAccents.primary
+        else -> fallback.primary
+    }
+    val effectiveOnPrimary = when {
+        hasSystemChromaticSeed -> baseColorScheme.onPrimary
+        wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onPrimary
+        else -> fallback.onPrimary
+    }
+    val hasChromaticSecondary = hasSystemChromaticSeed && baseColorScheme.secondary.chroma() >= 0.08f
+    val effectiveSecondary = when {
+        hasChromaticSecondary -> baseColorScheme.secondary
+        hasSystemChromaticSeed -> effectivePrimary
+        wallpaperDerivedAccents != null -> wallpaperDerivedAccents.secondary
+        else -> fallback.secondary
+    }
+    val effectiveOnSecondary = when {
+        hasChromaticSecondary -> baseColorScheme.onSecondary
+        hasSystemChromaticSeed -> effectiveOnPrimary
+        wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onSecondary
+        else -> fallback.onSecondary
+    }
+    val hasChromaticTertiary = hasSystemChromaticSeed && baseColorScheme.tertiary.chroma() >= 0.06f
+    val effectiveTertiary = when {
+        hasChromaticTertiary -> baseColorScheme.tertiary
+        wallpaperDerivedAccents != null -> wallpaperDerivedAccents.tertiary
+        else -> fallback.tertiary
+    }
+    val effectiveOnTertiary = when {
+        hasChromaticTertiary -> baseColorScheme.onTertiary
+        wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onTertiary
+        else -> fallback.onTertiary
+    }
+    val hasEffectiveAccent = hasSystemChromaticSeed || wallpaperDerivedAccents != null
+    val hasEffectiveTertiary = hasChromaticTertiary || wallpaperDerivedAccents != null
+
+    val onContainerTarget = if (isDark) Color.White else Color.Black
+    val primaryContainerAlpha = if (isDark) 0.24f else 0.14f
+    val onPrimaryContainerLerp = if (isDark) 0.42f else 0.30f
+    val secondaryContainerAlpha = if (isDark) 0.20f else 0.16f
+    val onSecondaryContainerLerp = if (isDark) 0.42f else 0.34f
+    val tertiaryContainerAlpha = if (isDark) 0.24f else 0.16f
+    val onTertiaryContainerLerp = if (isDark) 0.46f else 0.36f
+
+    return baseColorScheme.copy(
+        background = fallback.background,
+        surface = lockedSurface,
+        surfaceVariant = fallback.surfaceVariant,
+        surfaceContainerLowest = fallback.surfaceContainerLowest,
+        surfaceContainerLow = fallback.surfaceContainerLow,
+        surfaceContainer = fallback.surfaceContainer,
+        surfaceContainerHigh = fallback.surfaceContainerHigh,
+        surfaceContainerHighest = fallback.surfaceContainerHighest,
+        primary = effectivePrimary,
+        onPrimary = effectiveOnPrimary,
+        primaryContainer = if (hasEffectiveAccent) lerp(lockedSurface, effectivePrimary, primaryContainerAlpha) else fallback.primaryContainer,
+        onPrimaryContainer = if (hasEffectiveAccent) lerp(effectivePrimary, onContainerTarget, onPrimaryContainerLerp) else fallback.onPrimaryContainer,
+        secondary = effectiveSecondary,
+        onSecondary = effectiveOnSecondary,
+        secondaryContainer = if (hasEffectiveAccent) lerp(lockedSurface, effectiveSecondary, secondaryContainerAlpha) else fallback.secondaryContainer,
+        onSecondaryContainer = if (hasEffectiveAccent) lerp(effectiveSecondary, onContainerTarget, onSecondaryContainerLerp) else fallback.onSecondaryContainer,
+        tertiary = effectiveTertiary,
+        onTertiary = effectiveOnTertiary,
+        tertiaryContainer = if (hasEffectiveTertiary) lerp(lockedSurface, effectiveTertiary, tertiaryContainerAlpha) else fallback.tertiaryContainer,
+        onTertiaryContainer = if (hasEffectiveTertiary) lerp(effectiveTertiary, onContainerTarget, onTertiaryContainerLerp) else fallback.onTertiaryContainer
+    )
+}
+
 private fun deriveAccentsFromWallpaperSeed(seedColor: Color, isDark: Boolean): DerivedDynamicAccents? {
     return try {
         val hsl = FloatArray(3)
@@ -331,131 +409,13 @@ fun MutateTheme(
             }
         }
 
-        if (isDark) {
-            val lockedSurface = Color(0xFF1E2024)
-            val fallback = MutateDarkColorScheme
-            val effectivePrimary = when {
-                hasSystemChromaticSeed -> baseColorScheme.primary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.primary
-                else -> fallback.primary
-            }
-            val effectiveOnPrimary = when {
-                hasSystemChromaticSeed -> baseColorScheme.onPrimary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onPrimary
-                else -> fallback.onPrimary
-            }
-            val hasChromaticSecondary = hasSystemChromaticSeed && baseColorScheme.secondary.chroma() >= 0.08f
-            val effectiveSecondary = when {
-                hasChromaticSecondary -> baseColorScheme.secondary
-                hasSystemChromaticSeed -> effectivePrimary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.secondary
-                else -> fallback.secondary
-            }
-            val effectiveOnSecondary = when {
-                hasChromaticSecondary -> baseColorScheme.onSecondary
-                hasSystemChromaticSeed -> effectiveOnPrimary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onSecondary
-                else -> fallback.onSecondary
-            }
-            val hasChromaticTertiary = hasSystemChromaticSeed && baseColorScheme.tertiary.chroma() >= 0.06f
-            val effectiveTertiary = when {
-                hasChromaticTertiary -> baseColorScheme.tertiary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.tertiary
-                else -> fallback.tertiary
-            }
-            val effectiveOnTertiary = when {
-                hasChromaticTertiary -> baseColorScheme.onTertiary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onTertiary
-                else -> fallback.onTertiary
-            }
-            val hasEffectiveAccent = hasSystemChromaticSeed || wallpaperDerivedAccents != null
-            val hasEffectiveTertiary = hasChromaticTertiary || wallpaperDerivedAccents != null
-
-            baseColorScheme.copy(
-                background = Color(0xFF121316),
-                surface = lockedSurface,
-                surfaceVariant = Color(0xFF282A30),
-                surfaceContainerLowest = Color(0xFF0E0F12),
-                surfaceContainerLow = Color(0xFF191B1F),
-                surfaceContainer = Color(0xFF22252B),
-                surfaceContainerHigh = Color(0xFF282A30),
-                surfaceContainerHighest = Color(0xFF2D3037),
-                primary = effectivePrimary,
-                onPrimary = effectiveOnPrimary,
-                primaryContainer = if (hasEffectiveAccent) lerp(lockedSurface, effectivePrimary, 0.24f) else fallback.primaryContainer,
-                onPrimaryContainer = if (hasEffectiveAccent) lerp(effectivePrimary, Color.White, 0.42f) else fallback.onPrimaryContainer,
-                secondary = effectiveSecondary,
-                onSecondary = effectiveOnSecondary,
-                secondaryContainer = if (hasEffectiveAccent) lerp(lockedSurface, effectiveSecondary, 0.20f) else fallback.secondaryContainer,
-                onSecondaryContainer = if (hasEffectiveAccent) lerp(effectiveSecondary, Color.White, 0.42f) else fallback.onSecondaryContainer,
-                tertiary = effectiveTertiary,
-                onTertiary = effectiveOnTertiary,
-                tertiaryContainer = if (hasEffectiveTertiary) lerp(lockedSurface, effectiveTertiary, 0.24f) else fallback.tertiaryContainer,
-                onTertiaryContainer = if (hasEffectiveTertiary) lerp(effectiveTertiary, Color.White, 0.46f) else fallback.onTertiaryContainer
-            )
-        } else {
-            val lockedSurface = Color(0xFFFFFFFF)
-            val fallback = MutateLightColorScheme
-            val effectivePrimary = when {
-                hasSystemChromaticSeed -> baseColorScheme.primary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.primary
-                else -> fallback.primary
-            }
-            val effectiveOnPrimary = when {
-                hasSystemChromaticSeed -> baseColorScheme.onPrimary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onPrimary
-                else -> fallback.onPrimary
-            }
-            val hasChromaticSecondary = hasSystemChromaticSeed && baseColorScheme.secondary.chroma() >= 0.08f
-            val effectiveSecondary = when {
-                hasChromaticSecondary -> baseColorScheme.secondary
-                hasSystemChromaticSeed -> effectivePrimary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.secondary
-                else -> fallback.secondary
-            }
-            val effectiveOnSecondary = when {
-                hasChromaticSecondary -> baseColorScheme.onSecondary
-                hasSystemChromaticSeed -> effectiveOnPrimary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onSecondary
-                else -> fallback.onSecondary
-            }
-            val hasChromaticTertiary = hasSystemChromaticSeed && baseColorScheme.tertiary.chroma() >= 0.06f
-            val effectiveTertiary = when {
-                hasChromaticTertiary -> baseColorScheme.tertiary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.tertiary
-                else -> fallback.tertiary
-            }
-            val effectiveOnTertiary = when {
-                hasChromaticTertiary -> baseColorScheme.onTertiary
-                wallpaperDerivedAccents != null -> wallpaperDerivedAccents.onTertiary
-                else -> fallback.onTertiary
-            }
-            val hasEffectiveAccent = hasSystemChromaticSeed || wallpaperDerivedAccents != null
-            val hasEffectiveTertiary = hasChromaticTertiary || wallpaperDerivedAccents != null
-
-            baseColorScheme.copy(
-                background = Color(0xFFF2F3F6),
-                surface = lockedSurface,
-                surfaceVariant = Color(0xFFECEEF2),
-                surfaceContainerLowest = Color(0xFFFFFFFF),
-                surfaceContainerLow = Color(0xFFF7F8FA),
-                surfaceContainer = Color(0xFFF2F3F6),
-                surfaceContainerHigh = Color(0xFFECEEF2),
-                surfaceContainerHighest = Color(0xFFE5E8EE),
-                primary = effectivePrimary,
-                onPrimary = effectiveOnPrimary,
-                primaryContainer = if (hasEffectiveAccent) lerp(lockedSurface, effectivePrimary, 0.14f) else fallback.primaryContainer,
-                onPrimaryContainer = if (hasEffectiveAccent) lerp(effectivePrimary, Color.Black, 0.30f) else fallback.onPrimaryContainer,
-                secondary = effectiveSecondary,
-                onSecondary = effectiveOnSecondary,
-                secondaryContainer = if (hasEffectiveAccent) lerp(lockedSurface, effectiveSecondary, 0.16f) else fallback.secondaryContainer,
-                onSecondaryContainer = if (hasEffectiveAccent) lerp(effectiveSecondary, Color.Black, 0.34f) else fallback.onSecondaryContainer,
-                tertiary = effectiveTertiary,
-                onTertiary = effectiveOnTertiary,
-                tertiaryContainer = if (hasEffectiveTertiary) lerp(lockedSurface, effectiveTertiary, 0.16f) else fallback.tertiaryContainer,
-                onTertiaryContainer = if (hasEffectiveTertiary) lerp(effectiveTertiary, Color.Black, 0.36f) else fallback.onTertiaryContainer
-            )
-        }
+        resolveDynamicColorScheme(
+            baseColorScheme = baseColorScheme,
+            fallback = if (isDark) MutateDarkColorScheme else MutateLightColorScheme,
+            isDark = isDark,
+            hasSystemChromaticSeed = hasSystemChromaticSeed,
+            wallpaperDerivedAccents = wallpaperDerivedAccents
+        )
     } else {
         baseColorScheme
     }
