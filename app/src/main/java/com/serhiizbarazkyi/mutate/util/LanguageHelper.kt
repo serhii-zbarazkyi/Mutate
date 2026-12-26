@@ -139,7 +139,6 @@ object LanguageHelper {
 
     fun localizedContext(context: Context): Context {
         val targetLocale = getActiveLocale(context)
-        Locale.setDefault(targetLocale)
         val config = Configuration(context.resources.configuration)
         config.setLocale(targetLocale)
         return context.createConfigurationContext(config)

@@ -9,7 +9,11 @@ import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.ui.screens.PriceRecord
+import java.io.BufferedWriter
 import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStreamWriter
+import java.io.Writer
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -48,54 +52,63 @@ object CsvExporter {
         }
     }
 
-    fun buildSnapshotsCsv(page: WebPage, snapshots: List<PageSnapshot>): String {
-        val sb = StringBuilder()
-        sb.appendLine("Timestamp,DateTime,PageName,PageUrl,AddedCount,RemovedCount,AddedText,RemovedText,ArchiveUrl")
+    fun writeSnapshotsCsv(page: WebPage, snapshots: List<PageSnapshot>, out: Appendable) {
+        val escapedName = escapeCsv(page.name)
+        val escapedUrl = escapeCsv(page.url)
+        out.append("Timestamp,DateTime,PageName,PageUrl,AddedCount,RemovedCount,AddedText,RemovedText,ArchiveUrl\n")
         snapshots.sortedByDescending { it.timestamp }.forEach { snap ->
-            sb.append(snap.timestamp).append(",")
-            sb.append(escapeCsv(formatTimestamp(snap.timestamp))).append(",")
-            sb.append(escapeCsv(page.name)).append(",")
-            sb.append(escapeCsv(page.url)).append(",")
-            sb.append(snap.addedCount).append(",")
-            sb.append(snap.removedCount).append(",")
-            sb.append(escapeCsv(snap.addedText)).append(",")
-            sb.append(escapeCsv(snap.removedText)).append(",")
-            sb.append(escapeCsv(snap.archiveUrl))
-            sb.appendLine()
+            out.append(snap.timestamp.toString()).append(',')
+            out.append(escapeCsv(formatTimestamp(snap.timestamp))).append(',')
+            out.append(escapedName).append(',')
+            out.append(escapedUrl).append(',')
+            out.append(snap.addedCount.toString()).append(',')
+            out.append(snap.removedCount.toString()).append(',')
+            out.append(escapeCsv(snap.addedText)).append(',')
+            out.append(escapeCsv(snap.removedText)).append(',')
+            out.append(escapeCsv(snap.archiveUrl)).append('\n')
         }
-        return sb.toString()
     }
 
-    fun buildPriceHistoryCsv(page: WebPage, records: List<PriceRecord>): String {
-        val sb = StringBuilder()
-        sb.appendLine("Timestamp,DateTime,PageName,PageUrl,Price,Difference,PercentChange")
-        val sorted = records.sortedBy { it.timestamp }
-        var previousPrice: Double? = null
-        val rows = mutableListOf<String>()
+    fun buildSnapshotsCsv(page: WebPage, snapshots: List<PageSnapshot>): String =
+        buildString { writeSnapshotsCsv(page, snapshots, this) }
 
-        for ((timestamp, price) in sorted) {
+    fun writePriceHistoryCsv(page: WebPage, records: List<PriceRecord>, out: Appendable) {
+        val escapedName = escapeCsv(page.name)
+        val escapedUrl = escapeCsv(page.url)
+        out.append("Timestamp,DateTime,PageName,PageUrl,Price,Difference,PercentChange\n")
+        val sorted = records.sortedBy { it.timestamp }
+        val diffs = DoubleArray(sorted.size)
+        val percents = DoubleArray(sorted.size)
+        var previousPrice: Double? = null
+
+        for (i in sorted.indices) {
+            val price = sorted[i].price
             val diff = if (previousPrice != null) price - previousPrice else 0.0
             val percent = if (previousPrice != null && previousPrice > 0.0) (diff / previousPrice) * 100.0 else 0.0
+            diffs[i] = diff
+            percents[i] = percent
             previousPrice = price
-
-            val row = "${timestamp}," +
-                    "${escapeCsv(formatTimestamp(timestamp))}," +
-                    "${escapeCsv(page.name)}," +
-                    "${escapeCsv(page.url)}," +
-                    "${price}," +
-                    "${String.format(Locale.US, "%.2f", diff)}," +
-                    "${String.format(Locale.US, "%.2f", percent)}%"
-            rows.add(row)
         }
 
-        rows.reversed().forEach { sb.appendLine(it) }
-        return sb.toString()
+        for (i in sorted.indices.reversed()) {
+            val record = sorted[i]
+            out.append(record.timestamp.toString()).append(',')
+            out.append(escapeCsv(formatTimestamp(record.timestamp))).append(',')
+            out.append(escapedName).append(',')
+            out.append(escapedUrl).append(',')
+            out.append(record.price.toString()).append(',')
+            out.append(String.format(Locale.US, "%.2f", diffs[i])).append(',')
+            out.append(String.format(Locale.US, "%.2f", percents[i])).append("%\n")
+        }
     }
 
-    fun shareCsv(
+    fun buildPriceHistoryCsv(page: WebPage, records: List<PriceRecord>): String =
+        buildString { writePriceHistoryCsv(page, records, this) }
+
+    fun shareCsvStream(
         context: Context,
         title: String,
-        csvContent: String,
+        writerAction: (Writer) -> Unit,
         onError: () -> Unit = {
             Toast.makeText(context, context.getString(R.string.share_could_not_open), Toast.LENGTH_SHORT).show()
         }
@@ -105,7 +118,9 @@ object CsvExporter {
             val cutoffMs = System.currentTimeMillis() - (60L * 60L * 1000L)
             exportDir.listFiles()?.forEach { file ->
                 if (file.lastModified() < cutoffMs) {
-                    runCatching { file.delete() }
+                    try {
+                        file.delete()
+                    } catch (_: Exception) {}
                 }
             }
 
@@ -116,7 +131,11 @@ object CsvExporter {
                 .ifBlank { "mutate_export" }
             val exportFile = File(exportDir, "${safeBaseName}_${System.currentTimeMillis()}.csv")
             // Prefix UTF-8 BOM so spreadsheet apps decode Cyrillic and Unicode characters properly
-            exportFile.writeText("\uFEFF$csvContent", Charsets.UTF_8)
+            BufferedWriter(OutputStreamWriter(FileOutputStream(exportFile), Charsets.UTF_8), 32 * 1024).use { writer ->
+                writer.write('\uFEFF'.code)
+                writerAction(writer)
+                writer.flush()
+            }
 
             val contentUri = FileProvider.getUriForFile(
                 context,

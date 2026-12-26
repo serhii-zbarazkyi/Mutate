@@ -260,10 +260,12 @@ fun PageHistorySheetContent(
                     },
                     shareEnabled = snapshots.isNotEmpty(),
                     onExportCsv = {
-                        val csv = CsvExporter.buildSnapshotsCsv(page, snapshots)
-                        CsvExporter.shareCsv(context, csvHistoryTitle, csv) {
-                            snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
-                        }
+                        CsvExporter.shareCsvStream(
+                            context = context,
+                            title = csvHistoryTitle,
+                            writerAction = { writer -> CsvExporter.writeSnapshotsCsv(page, snapshots, writer) },
+                            onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
+                        )
                     },
                     exportCsvEnabled = snapshots.isNotEmpty(),
                     onTogglePin = onTogglePin,

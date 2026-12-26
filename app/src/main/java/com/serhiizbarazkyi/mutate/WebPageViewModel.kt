@@ -43,8 +43,66 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
     private val _searchQuery = MutableStateFlow("")
     private val _filterCriteria = MutableStateFlow(Pair(emptySet<SearchFilterType>(), emptySet<String>()))
     private val _selectedPageIds = MutableStateFlow<Set<Long>>(emptySet())
+    private fun groupAndSortPages(list: List<WebPage>, sortMode: Int): Map<String, List<WebPage>> {
+        val canonicalNames = mutableMapOf<String, String>()
+        val raw = list.groupBy { page ->
+            val trimmed = page.category.trim().ifBlank { "General" }
+            val normalizedKey = trimmed.lowercase(java.util.Locale.ROOT)
+            canonicalNames.getOrPut(normalizedKey) {
+                if (normalizedKey == "general") "General" else trimmed
+            }
+        }
+        return when (sortMode) {
+            1 -> {
+                val generalEntry = raw.entries.find { it.key.equals("General", ignoreCase = true) }
+                val otherEntries = raw.entries
+                    .filterNot { it.key.equals("General", ignoreCase = true) }
+                    .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.key })
+                buildMap {
+                    if (generalEntry != null) {
+                        put(
+                            generalEntry.key,
+                            generalEntry.value.sortedWith(
+                                compareByDescending<WebPage> { it.isPinned }
+                                    .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
+                            )
+                        )
+                    }
+                    otherEntries.forEach { entry ->
+                        put(
+                            entry.key,
+                            entry.value.sortedWith(
+                                compareByDescending<WebPage> { it.isPinned }
+                                    .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
+                            )
+                        )
+                    }
+                }
+            }
+            2 -> raw.entries
+                .sortedWith(
+                    compareByDescending<Map.Entry<String, List<WebPage>>> { entry ->
+                        entry.value.maxOfOrNull { it.lastChangedAt } ?: 0L
+                    }.thenByDescending { entry ->
+                        entry.value.maxOfOrNull { it.lastChecked } ?: 0L
+                    }
+                )
+                .associate { entry ->
+                    entry.key to entry.value.sortedWith(
+                        compareByDescending<WebPage> { it.isPinned }
+                            .thenByDescending { it.lastChangedAt }
+                            .thenByDescending { it.lastChecked }
+                    )
+                }
+            else -> raw.mapValues { entry ->
+                entry.value.sortedByDescending { it.isPinned }
+            }
+        }
+    }
+
     private fun buildUiState(
         pages: List<WebPage>,
+        allSitesGrouped: Map<String, List<WebPage>>,
         isRefreshing: Boolean,
         refreshingPages: Map<Long, Boolean>,
         query: String,
@@ -122,68 +180,12 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
             }
         }
 
-        fun groupAndSort(list: List<WebPage>): Map<String, List<WebPage>> {
-            val canonicalNames = mutableMapOf<String, String>()
-            val raw = list.groupBy { page ->
-                val trimmed = page.category.trim().ifBlank { "General" }
-                val normalizedKey = trimmed.lowercase(java.util.Locale.ROOT)
-                canonicalNames.getOrPut(normalizedKey) {
-                    if (normalizedKey == "general") "General" else trimmed
-                }
-            }
-            return when (prefs.appSortMode) {
-                1 -> {
-                    val generalEntry = raw.entries.find { it.key.equals("General", ignoreCase = true) }
-                    val otherEntries = raw.entries
-                        .filterNot { it.key.equals("General", ignoreCase = true) }
-                        .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.key })
-                    buildMap {
-                        if (generalEntry != null) {
-                            put(
-                                generalEntry.key,
-                                generalEntry.value.sortedWith(
-                                    compareByDescending<WebPage> { it.isPinned }
-                                        .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
-                                )
-                            )
-                        }
-                        otherEntries.forEach { entry ->
-                            put(
-                                entry.key,
-                                entry.value.sortedWith(
-                                    compareByDescending<WebPage> { it.isPinned }
-                                        .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
-                                )
-                            )
-                        }
-                    }
-                }
-                2 -> raw.entries
-                    .sortedWith(
-                        compareByDescending<Map.Entry<String, List<WebPage>>> { entry ->
-                            entry.value.maxOfOrNull { it.lastChangedAt } ?: 0L
-                        }.thenByDescending { entry ->
-                            entry.value.maxOfOrNull { it.lastChecked } ?: 0L
-                        }
-                    )
-                    .associate { entry ->
-                        entry.key to entry.value.sortedWith(
-                            compareByDescending<WebPage> { it.isPinned }
-                                .thenByDescending { it.lastChangedAt }
-                                .thenByDescending { it.lastChecked }
-                        )
-                    }
-                else -> raw.mapValues { entry ->
-                    entry.value.sortedByDescending { it.isPinned }
-                }
-            }
+        // Search results: specifically filtered by criteria and query
+        val searchGrouped = if (baseFiltered === pages) {
+            allSitesGrouped
+        } else {
+            groupAndSortPages(baseFiltered, prefs.appSortMode)
         }
-
-        // 1. Sites list: ALWAYS all sites, completely immune to search filters
-        val allSitesGrouped = groupAndSort(pages)
-
-        // 2. Search results: specifically filtered by criteria and query
-        val searchGrouped = if (baseFiltered === pages) allSitesGrouped else groupAndSort(baseFiltered)
 
         return WebPageTrackerUiState(
             pages = pages,
@@ -208,6 +210,7 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
         if (preloadedPages != null && preloadedPrefs != null) {
             buildUiState(
                 pages = preloadedPages,
+                allSitesGrouped = groupAndSortPages(preloadedPages, preloadedPrefs.appSortMode),
                 isRefreshing = false,
                 refreshingPages = emptyMap(),
                 query = "",
@@ -223,6 +226,7 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
 
     private data class MonitoringUiInputs(
         val pages: List<WebPage>,
+        val allSitesGrouped: Map<String, List<WebPage>>,
         val isRefreshing: Boolean,
         val refreshingPages: Map<Long, Boolean>,
         val prefs: UserPreferences,
@@ -235,6 +239,11 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
         val selectedIds: Set<Long>
     )
 
+    @Volatile
+    private var lastGroupedPagesInput: Pair<List<WebPage>, Int>? = null
+    @Volatile
+    private var lastGroupedPagesResult: Map<String, List<WebPage>> = emptyMap()
+
     private val monitoringUiInputsFlow = combine(
         repository.webPagesFlow,
         _isRefreshing,
@@ -242,8 +251,18 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
         preferencesRepository.userPreferencesFlow,
         PageChecker.getRuleHealthFlow(application)
     ) { pages, isRefreshing, refreshingPages, prefs, ruleHealthByPageId ->
+        val cacheKey = pages to prefs.appSortMode
+        val grouped = if (lastGroupedPagesInput == cacheKey) {
+            lastGroupedPagesResult
+        } else {
+            groupAndSortPages(pages, prefs.appSortMode).also { result ->
+                lastGroupedPagesInput = cacheKey
+                lastGroupedPagesResult = result
+            }
+        }
         MonitoringUiInputs(
             pages = pages,
+            allSitesGrouped = grouped,
             isRefreshing = isRefreshing,
             refreshingPages = refreshingPages,
             prefs = prefs,
@@ -270,6 +289,7 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
     ) { monitoring, selection ->
         buildUiState(
             pages = monitoring.pages,
+            allSitesGrouped = monitoring.allSitesGrouped,
             isRefreshing = monitoring.isRefreshing,
             refreshingPages = monitoring.refreshingPages,
             query = selection.query,

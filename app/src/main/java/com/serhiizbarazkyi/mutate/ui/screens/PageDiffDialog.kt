@@ -49,6 +49,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -99,7 +100,9 @@ import com.serhiizbarazkyi.mutate.util.generateDiff
 import com.serhiizbarazkyi.mutate.util.isHttpOrHttpsUrl
 import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private fun openTextFragmentInBrowser(
     context: Context,
@@ -221,7 +224,40 @@ fun PageDiffSheetContent(
 
     var localIgnoredPhrases by remember(page.id, page.ignoreSelector) { mutableStateOf(emptySet<String>()) }
 
-    val rawDiffResult = remember(page, content) { generateDiff(page, content) }
+    val totalContentLen = (content?.oldContent?.length ?: 0) + (content?.lastContent?.length ?: 0)
+    val diffBundle by produceState(
+        initialValue = if (totalContentLen <= 12_000) {
+            val d = generateDiff(page, content)
+            val f = if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
+                WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
+            } else emptyList()
+            d to f
+        } else {
+            DiffResult(emptyList(), emptyList(), isUnchanged = false, isFirstRun = false) to emptyList()
+        },
+        key1 = page,
+        key2 = content,
+        key3 = resources
+    ) {
+        if (totalContentLen > 12_000) {
+            value = withContext(Dispatchers.Default) {
+                val d = generateDiff(page, content)
+                val f = if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
+                    WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
+                } else emptyList()
+                d to f
+            }
+        } else {
+            val d = generateDiff(page, content)
+            val f = if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
+                WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
+            } else emptyList()
+            value = d to f
+        }
+    }
+    val rawDiffResult = diffBundle.first
+    val firedTriggers = diffBundle.second
+
     val diffResult = remember(rawDiffResult, localIgnoredPhrases) {
         if (localIgnoredPhrases.isEmpty()) {
             rawDiffResult
@@ -240,12 +276,6 @@ fun PageDiffSheetContent(
         }
     }
     var fragmentToIgnoreConfirm by rememberSaveable { mutableStateOf<String?>(null) }
-
-    val firedTriggers = remember(page, content?.oldContent, content?.lastContent, resources) {
-        if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
-            WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
-        } else emptyList()
-    }
 
     var selectedInspectorTab by rememberSaveable { mutableIntStateOf(0) }
 

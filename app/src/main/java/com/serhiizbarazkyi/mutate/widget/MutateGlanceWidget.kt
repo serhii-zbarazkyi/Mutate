@@ -490,7 +490,9 @@ class MutateGlanceWidget : GlanceAppWidget() {
 
             val bgMode = prefs.widgetBackgroundMode
             val unreadPages = remember(pagesList) {
-                pagesList.filter { it.hasChanges }.sortedByDescending { it.lastChecked }
+                pagesList.filter { it.hasChanges }.sortedByDescending {
+                    if (it.lastChangedAt > 0L) it.lastChangedAt else it.lastChecked
+                }
             }
             val errorPages = remember(pagesList) {
                 pagesList.filter {

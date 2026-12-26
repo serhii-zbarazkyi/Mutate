@@ -154,7 +154,8 @@ fun PriceSparklineChart(
     val prices = records.map { it.price }
     val min = prices.minOrNull() ?: 0.0
     val max = prices.maxOrNull() ?: 1.0
-    val range = (max - min).coerceAtLeast(1.0)
+    val rawRange = max - min
+    val hasVariance = rawRange > 1e-6
 
     val surfaceColor = MaterialTheme.colorScheme.surface
 
@@ -166,7 +167,11 @@ fun PriceSparklineChart(
 
         val points = records.mapIndexed { index, record ->
             val x = (index.toFloat() / (records.size - 1)) * width
-            val normalizedY = ((record.price - min) / range).toFloat()
+            val normalizedY = if (hasVariance) {
+                ((record.price - min) / rawRange).toFloat().coerceIn(0f, 1f)
+            } else {
+                0.5f
+            }
             val y = height - verticalPadding - (normalizedY * availableHeight)
             Offset(x, y)
         }
@@ -357,10 +362,12 @@ fun PriceAnalyticsSheetContent(
                     )
                 },
                 onExportCsv = {
-                    val csv = CsvExporter.buildPriceHistoryCsv(page, priceRecords)
-                    CsvExporter.shareCsv(context, csvPriceTitle, csv) {
-                        snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
-                    }
+                    CsvExporter.shareCsvStream(
+                        context = context,
+                        title = csvPriceTitle,
+                        writerAction = { writer -> CsvExporter.writePriceHistoryCsv(page, priceRecords, writer) },
+                        onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
+                    )
                 },
                 exportCsvEnabled = priceRecords.isNotEmpty(),
                 onTogglePin = onTogglePin,

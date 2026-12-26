@@ -80,6 +80,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -130,6 +131,8 @@ import com.serhiizbarazkyi.mutate.util.formatScheduleDays
 import com.serhiizbarazkyi.mutate.util.formatStatusCodeLabel
 import com.serhiizbarazkyi.mutate.util.generateDiff
 import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun SiteDetailTopControls(
@@ -181,17 +184,6 @@ fun SiteDetailTopControls(
     LaunchedEffect(expandedPanel) {
         if (expandedPanel != 0) {
             lastVisiblePanel = expandedPanel
-        }
-    }
-
-    val resolvedDiffResult = diffResultOverride ?: remember(page, content) {
-        generateDiff(page, content)
-    }
-    val resolvedFiredTriggers = firedTriggersOverride ?: remember(page, content?.oldContent, content?.lastContent, resources) {
-        if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
-            WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
-        } else {
-            emptyList()
         }
     }
 
@@ -449,17 +441,66 @@ fun SiteDetailTopControls(
                     label = "siteDetailPanelSwitch"
                 ) { panel ->
                     when (panel) {
-                        1 -> SiteDetailInfoCard(
-                            page = page,
-                            currentText = content?.lastContent.orEmpty(),
-                            diffResult = resolvedDiffResult,
-                            firedTriggers = resolvedFiredTriggers,
-                            latestSnapshotTimestamp = latestSnapshotTimestamp,
-                            hasNetworkError = hasNetworkError,
-                            statusText = statusText,
-                            ruleHealth = ruleHealth,
-                            maxPanelHeight = maxInfoPanelHeight
-                        )
+                        1 -> {
+                            val totalContentLen = (content?.oldContent?.length ?: 0) + (content?.lastContent?.length ?: 0)
+                            val computedDiffBundle by produceState(
+                                initialValue = if (diffResultOverride != null && firedTriggersOverride != null) {
+                                    diffResultOverride to firedTriggersOverride
+                                } else if (totalContentLen <= 12_000) {
+                                    val d = diffResultOverride ?: generateDiff(page, content)
+                                    val f = firedTriggersOverride ?: if (
+                                        content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()
+                                    ) {
+                                        WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
+                                    } else {
+                                        emptyList()
+                                    }
+                                    d to f
+                                } else {
+                                    DiffResult(emptyList(), emptyList(), isUnchanged = true, isFirstRun = false) to emptyList()
+                                },
+                                key1 = page,
+                                key2 = content,
+                                key3 = resources
+                            ) {
+                                if (diffResultOverride != null && firedTriggersOverride != null) {
+                                    value = diffResultOverride to firedTriggersOverride
+                                } else if (totalContentLen > 12_000) {
+                                    value = withContext(Dispatchers.Default) {
+                                        val d = diffResultOverride ?: generateDiff(page, content)
+                                        val f = firedTriggersOverride ?: if (
+                                            content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()
+                                        ) {
+                                            WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
+                                        } else {
+                                            emptyList()
+                                        }
+                                        d to f
+                                    }
+                                } else {
+                                    val d = diffResultOverride ?: generateDiff(page, content)
+                                    val f = firedTriggersOverride ?: if (
+                                        content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()
+                                    ) {
+                                        WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
+                                    } else {
+                                        emptyList()
+                                    }
+                                    value = d to f
+                                }
+                            }
+                            SiteDetailInfoCard(
+                                page = page,
+                                currentText = content?.lastContent.orEmpty(),
+                                diffResult = computedDiffBundle.first,
+                                firedTriggers = computedDiffBundle.second,
+                                latestSnapshotTimestamp = latestSnapshotTimestamp,
+                                hasNetworkError = hasNetworkError,
+                                statusText = statusText,
+                                ruleHealth = ruleHealth,
+                                maxPanelHeight = maxInfoPanelHeight
+                            )
+                        }
                         else -> SiteDetailActionsGridCard(
                             page = page,
                             isPriceTracking = isPriceTracking,

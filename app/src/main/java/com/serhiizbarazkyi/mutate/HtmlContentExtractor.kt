@@ -7,6 +7,7 @@ import org.jsoup.nodes.Element
 import org.jsoup.parser.Parser
 import org.jsoup.select.Elements
 import java.io.ByteArrayInputStream
+import java.util.Locale
 
 internal data class ExtractedHtmlContent(
     val content: String,
@@ -35,7 +36,7 @@ internal object HtmlContentExtractor {
     fun isChallengeOrSpaPlaceholder(content: String): Boolean {
         val trimmed = content.trim()
         if (trimmed.isEmpty()) return false
-        val lower = trimmed.lowercase()
+        val lower = trimmed.lowercase(Locale.ROOT)
 
         val hasCloudflareSignature = trimmed.length <= 1500 && (
                 (lower.contains("cloudflare") && lower.contains("ray id")) ||

@@ -362,7 +362,7 @@ data class DiffResult(
 private val sentenceBoundaryRegex = Regex("""(?<=[.!?])\s+|\n+""")
 
 private fun isLikelyNoiseFragment(fragment: String): Boolean {
-    val normalized = fragment.trim().lowercase()
+    val normalized = fragment.trim().lowercase(Locale.ROOT)
     if (normalized in ContentFilterDictionary.NOISE_WORDS) return true
     if (ContentFilterDictionary.PURE_TIME_AGO_REGEX.matches(normalized)) return true
     return false
