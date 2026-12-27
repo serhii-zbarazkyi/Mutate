@@ -153,7 +153,7 @@ fun WebPageItem(
             colorTag = page.colorTag,
             isActive = page.isActive,
             containerSize = 36.dp,
-            iconSize = 20.dp,
+            iconSize = 30.dp,
             allowNetworkFetch = page.proxyType == 0 || page.proxyHost.isBlank()
         )
 

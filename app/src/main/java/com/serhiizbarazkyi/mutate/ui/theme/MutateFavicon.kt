@@ -1,10 +1,15 @@
 package com.serhiizbarazkyi.mutate.ui.theme
 
+import android.graphics.Bitmap
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material3.Icon
@@ -28,10 +33,11 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.core.graphics.get
 import coil.compose.AsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
@@ -40,13 +46,73 @@ import com.serhiizbarazkyi.mutate.SiteColorTag
 import com.serhiizbarazkyi.mutate.util.FaviconStore
 import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
 import com.serhiizbarazkyi.mutate.util.getDomain
-import kotlin.math.abs
+import java.util.concurrent.ConcurrentHashMap
 
-private val FAVICON_BG_LIGHT = listOf(Color(0xFFE3F2FD), Color(0xFFF3E5F5), Color(0xFFE8F5E9), Color(0xFFFFF3E0), Color(0xFFFFEBEE), Color(0xFFE0F2F1))
-private val FAVICON_TEXT_LIGHT = listOf(Color(0xFF1565C0), Color(0xFF6A1B9A), Color(0xFF2E7D32), Color(0xFFEF6C00), Color(0xFFC62828), Color(0xFF00695C))
-private val FAVICON_BG_DARK = listOf(Color(0xFF0D47A1), Color(0xFF4A148C), Color(0xFF1B5E20), Color(0xFFE65100), Color(0xFFB71C1C), Color(0xFF004D40))
-private val FAVICON_TEXT_DARK = listOf(Color(0xFFBBDEFB), Color(0xFFE1BEE7), Color(0xFFC8E6C9), Color(0xFFFFE0B2), Color(0xFFFFCDD2), Color(0xFFB2DFDB))
 private val GrayscaleColorFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+private val DarkThemeLightBackingColor = Color(0xFFEAECEF)
+private val MONOGRAM_COLORS_LIGHT = listOf(
+    Color(0xFF1A66C2), // Blue
+    Color(0xFF6B4EA8), // Purple
+    Color(0xFF157A75), // Teal
+    Color(0xFF2B7A4B), // Green
+    Color(0xFFC05E1A), // Amber
+    Color(0xFFB83B4B)  // Rose
+)
+private val MONOGRAM_COLORS_DARK = listOf(
+    Color(0xFF7FB8FF), // Blue
+    Color(0xFFC2A8F0), // Purple
+    Color(0xFF6CD3CB), // Teal
+    Color(0xFF7BD49D), // Green
+    Color(0xFFFFB478), // Amber
+    Color(0xFFF49AA2)  // Rose
+)
+private val darkTransparentIconCache = ConcurrentHashMap<String, Boolean>()
+private const val MAX_DARK_ICON_CACHE_SIZE = 512
+
+private fun isDarkTransparentIcon(drawable: Drawable?): Boolean {
+    val rawBitmap = (drawable as? BitmapDrawable)?.bitmap ?: return false
+    if (rawBitmap.width <= 0 || rawBitmap.height <= 0) return false
+    val bitmap = if (rawBitmap.config == Bitmap.Config.HARDWARE) {
+        rawBitmap.copy(Bitmap.Config.ARGB_8888, false) ?: return false
+    } else {
+        rawBitmap
+    }
+
+    val width = bitmap.width
+    val height = bitmap.height
+    val steps = 8
+    var transparentCount = 0
+    var opaqueCount = 0
+    var darkNeutralOpaqueCount = 0
+
+    for (yi in 0 until steps) {
+        val y = ((yi + 0.5f) / steps * height).toInt().coerceIn(0, height - 1)
+        for (xi in 0 until steps) {
+            val x = ((xi + 0.5f) / steps * width).toInt().coerceIn(0, width - 1)
+            val pixel = bitmap[x, y]
+            val alpha = (pixel ushr 24) and 0xFF
+            if (alpha < 128) {
+                transparentCount++
+            } else {
+                opaqueCount++
+                val r = ((pixel shr 16) and 0xFF) / 255f
+                val g = ((pixel shr 8) and 0xFF) / 255f
+                val b = (pixel and 0xFF) / 255f
+                val luminance = 0.2126f * r + 0.7152f * g + 0.0722f * b
+                val chroma = maxOf(r, g, b) - minOf(r, g, b)
+                if (luminance < 0.22f && chroma < 0.22f) {
+                    darkNeutralOpaqueCount++
+                }
+            }
+        }
+    }
+
+    if (bitmap !== rawBitmap) {
+        bitmap.recycle()
+    }
+    if (opaqueCount == 0) return false
+    return transparentCount > 0 && (darkNeutralOpaqueCount.toFloat() / opaqueCount) >= 0.65f
+}
 
 @Composable
 fun MutateFavicon(
@@ -54,8 +120,8 @@ fun MutateFavicon(
     modifier: Modifier = Modifier,
     name: String = "",
     containerSize: Dp = 36.dp,
-    iconSize: Dp = 20.dp,
-    shape: Shape = MutateShapes.extraSmall,
+    iconSize: Dp = 30.dp,
+    shape: Shape = RoundedCornerShape(10.dp),
     isActive: Boolean = true,
     allowNetworkFetch: Boolean = true
 ) {
@@ -67,14 +133,6 @@ fun MutateFavicon(
     }
 
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val colorIndex = remember(domain) { abs(domain.hashCode()) % FAVICON_BG_LIGHT.size }
-
-    val activeBgColor = if (isDark) FAVICON_BG_DARK[colorIndex].copy(alpha = 0.5f) else FAVICON_BG_LIGHT[colorIndex]
-    val activeTextColor = if (isDark) FAVICON_TEXT_DARK[colorIndex] else FAVICON_TEXT_LIGHT[colorIndex]
-
-    val bgColor = if (isActive) activeBgColor else MaterialTheme.colorScheme.surfaceContainer
-    val textColor = if (isActive) activeTextColor else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
-
     val context = LocalContext.current
     val density = LocalDensity.current
     val iconSizePx = remember(iconSize, density) { with(density) { iconSize.roundToPx() } }
@@ -100,6 +158,7 @@ fun MutateFavicon(
             ImageRequest.Builder(context)
                 .data(targetUrl)
                 .size(iconSizePx)
+                .allowHardware(false)
                 .memoryCachePolicy(CachePolicy.ENABLED)
                 .diskCachePolicy(CachePolicy.ENABLED)
                 .networkCachePolicy(
@@ -109,10 +168,29 @@ fun MutateFavicon(
         }
     }
     var isFaviconLoaded by remember(iconUrl) { mutableStateOf(false) }
+    var needsLightBacking by remember(iconUrl) {
+        mutableStateOf(iconUrl?.let { darkTransparentIconCache[it] } ?: false)
+    }
+
+    val iconClipShape = remember(containerSize) {
+        RoundedCornerShape(if (containerSize >= 44.dp) 10.dp else 8.dp)
+    }
+    val monogramColorIndex = remember(domain) {
+        (domain.hashCode() and 0x7FFFFFFF) % MONOGRAM_COLORS_LIGHT.size
+    }
+    val placeholderTextColor = if (isActive) {
+        if (isDark) MONOGRAM_COLORS_DARK[monogramColorIndex] else MONOGRAM_COLORS_LIGHT[monogramColorIndex]
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
+    }
+    val letterFontSize = remember(iconSize, density) {
+        with(density) { (iconSize * 1.10f).toSp() }
+    }
+    val showLightBacking = isDark && isFaviconLoaded && imageRequest != null && needsLightBacking
 
     Surface(
         shape = shape,
-        color = bgColor,
+        color = Color.Transparent,
         border = null,
         modifier = modifier.size(containerSize)
     ) {
@@ -120,28 +198,63 @@ fun MutateFavicon(
             if (!isFaviconLoaded || imageRequest == null) {
                 Text(
                     text = letter,
-                    fontSize = (containerSize.value * 0.45f).sp,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = letterFontSize,
+                    lineHeight = letterFontSize,
                     fontWeight = FontWeight.Bold,
-                    color = textColor
+                    maxLines = 1,
+                    softWrap = false,
+                    color = placeholderTextColor
                 )
             }
 
             if (imageRequest != null && iconUrl != null) {
-                AsyncImage(
-                    model = imageRequest,
-                    contentDescription = null,
-                    alpha = if (isActive) 1f else 0.58f,
-                    colorFilter = if (isActive) null else GrayscaleColorFilter,
-                    onLoading = { isFaviconLoaded = false },
-                    onSuccess = { isFaviconLoaded = true },
-                    onError = { state ->
-                        isFaviconLoaded = false
-                        FaviconStore.markFailed(iconUrl, state.result.throwable)
-                    },
+                Box(
                     modifier = Modifier
                         .size(iconSize)
-                        .clip(shape)
-                )
+                        .clip(iconClipShape)
+                        .then(
+                            if (showLightBacking) {
+                                Modifier
+                                    .background(
+                                        DarkThemeLightBackingColor.copy(
+                                            alpha = if (isActive) 1f else 0.58f
+                                        )
+                                    )
+                                    .padding(2.dp)
+                            } else {
+                                Modifier
+                            }
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AsyncImage(
+                        model = imageRequest,
+                        contentDescription = null,
+                        alpha = if (isActive) 1f else 0.58f,
+                        colorFilter = if (isActive) null else GrayscaleColorFilter,
+                        onLoading = { isFaviconLoaded = false },
+                        onSuccess = { state ->
+                            isFaviconLoaded = true
+                            val cached = darkTransparentIconCache[iconUrl]
+                            if (cached != null) {
+                                needsLightBacking = cached
+                            } else {
+                                val detected = isDarkTransparentIcon(state.result.drawable)
+                                if (darkTransparentIconCache.size >= MAX_DARK_ICON_CACHE_SIZE) {
+                                    darkTransparentIconCache.clear()
+                                }
+                                darkTransparentIconCache[iconUrl] = detected
+                                needsLightBacking = detected
+                            }
+                        },
+                        onError = { state ->
+                            isFaviconLoaded = false
+                            FaviconStore.markFailed(iconUrl, state.result.throwable)
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
             }
         }
     }
@@ -155,12 +268,12 @@ fun MutateBadgedFavicon(
     modifier: Modifier = Modifier,
     name: String = "",
     containerSize: Dp = 36.dp,
-    iconSize: Dp = 20.dp,
-    shape: Shape = MutateShapes.extraSmall,
+    iconSize: Dp = 30.dp,
+    shape: Shape = RoundedCornerShape(10.dp),
     allowNetworkFetch: Boolean = true
 ) {
     val tagColor = remember(colorTag) { SiteColorTag.fromId(colorTag).color }
-    val dotSize = if (containerSize >= 44.dp) 11.dp else 10.dp
+    val dotSize = if (containerSize >= 44.dp) 12.dp else 11.dp
     val badgeSize = if (containerSize >= 44.dp) 15.dp else 13.dp
 
     Box(
@@ -184,7 +297,7 @@ fun MutateBadgedFavicon(
                     .align(Alignment.TopStart)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.surface)
-                    .padding(1.5.dp)
+                    .padding(2.dp)
                     .clip(CircleShape)
                     .background(tagColor)
             )

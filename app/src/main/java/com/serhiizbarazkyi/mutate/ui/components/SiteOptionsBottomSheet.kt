@@ -115,7 +115,7 @@ fun SiteOptionsBottomSheet(
                     colorTag = page.colorTag,
                     isActive = page.isActive,
                     containerSize = 44.dp,
-                    iconSize = 26.dp,
+                    iconSize = 36.dp,
                     shape = MutateShapes.small,
                     allowNetworkFetch = page.proxyType == 0 || page.proxyHost.isBlank()
                 )

@@ -195,7 +195,7 @@ fun SiteDetailTopControls(
     }
 
     val faviconSize = if (compactHeader) 36.dp else 44.dp
-    val faviconIconSize = if (compactHeader) 20.dp else 26.dp
+    val faviconIconSize = if (compactHeader) 30.dp else 36.dp
     val controlsHeight = if (compactHeader) 34.dp else MutateDimens.controlHeight
 
     Column(
