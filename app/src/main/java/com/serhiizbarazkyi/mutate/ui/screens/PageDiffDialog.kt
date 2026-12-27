@@ -598,9 +598,9 @@ fun PageDiffSheetContent(
                                                 SelectionContainer {
                                                     Text(
                                                         text = itemText,
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        fontSize = 13.5.sp,
-                                                        lineHeight = 20.sp,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontSize = 14.5.sp,
+                                                        lineHeight = 21.sp,
                                                         color = MaterialTheme.colorScheme.onSurface
                                                     )
                                                 }
@@ -648,9 +648,9 @@ fun PageDiffSheetContent(
                                                 SelectionContainer {
                                                     Text(
                                                         text = itemText,
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        fontSize = 13.5.sp,
-                                                        lineHeight = 20.sp,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontSize = 14.5.sp,
+                                                        lineHeight = 21.sp,
                                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                                     )
                                                 }
@@ -956,7 +956,7 @@ fun PageDiffSheetContent(
                                                         text = paragraph,
                                                         style = MaterialTheme.typography.bodyMedium,
                                                         fontSize = 14.5.sp,
-                                                        lineHeight = 22.sp,
+                                                        lineHeight = 21.sp,
                                                         fontFamily = FontFamily.Default,
                                                         color = MaterialTheme.colorScheme.onSurface,
                                                         modifier = Modifier
