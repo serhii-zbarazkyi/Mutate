@@ -128,7 +128,7 @@
     <string name="form_group_desc">将同类网站归类到文件夹中，让“网站”页面保持整洁。</string>
     <string name="form_tag_desc">用于在列表中快速识别重要网站的彩色优先级标记。</string>
     <string name="form_interval_desc">应用自动检查此网站更新的频率。</string>
-    <string name="form_adaptive_desc">节省电量：长期无变化的网站会降低检查频率（至少每天一次），检测到更新后恢复正常。</string>
+    <string name="form_adaptive_desc">省电模式：长期无变化的网站会降低检查频率（最多每天一次），发现更新后恢复正常。适用于小于 24 小时的间隔。</string>
     <string name="form_custom_schedule_desc">仅在选定的星期和时段运行检查。</string>
     <string name="form_filter_track_desc">仅监视页面中选定的区块（如价格或列表），而非整个网站。</string>
     <string name="form_filter_ignore_desc">检查时跳过干扰区块、广告、时间戳或特定短语。</string>
@@ -749,7 +749,7 @@
     <string name="about_how_it_works_desc">隐私原则以及准确追踪网站的实用技巧。</string>
     <string name="about_how_it_works_sheet_hint">隐私原则与网站追踪实用技巧</string>
     <string name="guide_adaptive_title">智能检查</string>
-    <string name="guide_adaptive_desc">当网站长期没有更新时，应用会降低检查频率（最多每天一次）以节省电量。一旦出现更新，就会恢复您的正常间隔。</string>
+    <string name="guide_adaptive_desc">当网站长期没有变化时，应用会降低检查频率（最多每天一次）以节省电量。一旦检测到更新，就会恢复原本的间隔。适用于小于 24 小时的间隔。</string>
     <string name="guide_selector_title">网站区域选择</string>
     <string name="guide_selector_desc">当只关心价格或库存徽章时，无需监视整个页面。在“筛选 → 追踪 → 在网页上选择”中，可通过“添加”将单个或多个区块加入队列并在一次会话中保存，从而忽略周围横幅。</string>
     <string name="guide_ignore_title">忽略动态噪点</string>

@@ -128,7 +128,7 @@
     <string name="form_group_desc">Agrupación de sitios similares en carpetas para mantener ordenada la página \"Sitios\".</string>
     <string name="form_tag_desc">Marca de color de prioridad para identificar rápido sitios importantes en tu lista.</string>
     <string name="form_interval_desc">Con qué frecuencia la app revisa automáticamente este sitio en busca de actualizaciones.</string>
-    <string name="form_adaptive_desc">Ahorro de batería: los sitios sin cambios durante mucho tiempo se revisan con menor frecuencia (al menos una vez al día) y vuelven al ritmo normal tras una actualización.</string>
+    <string name="form_adaptive_desc">Ahorro de batería: los sitios sin cambios durante mucho tiempo se comprueban con menos frecuencia (hasta una vez al día) y vuelven al ritmo normal tras una actualización. Activo para intervalos menores de 24 h.</string>
     <string name="form_custom_schedule_desc">Ejecución de revisiones solo en días y horas seleccionados.</string>
     <string name="form_filter_track_desc">Seguimiento de un bloque específico de la página (como un precio o lista) en lugar de todo el sitio.</string>
     <string name="form_filter_ignore_desc">Omitir bloques molestos, anuncios, marcas de tiempo o frases concretas durante las revisiones.</string>
@@ -765,7 +765,7 @@
     <string name="about_how_it_works_desc">Principios de privacidad y consejos claros para vigilar sitios con precisión.</string>
     <string name="about_how_it_works_sheet_hint">Privacidad y consejos útiles para el seguimiento de sitios</string>
     <string name="guide_adaptive_title">Revisión inteligente</string>
-    <string name="guide_adaptive_desc">Cuando un sitio no tiene actualizaciones durante mucho tiempo, la app lo revisa con menos frecuencia (hasta una vez al día) para ahorrar batería. En cuanto aparece una actualización, vuelve tu intervalo habitual.</string>
+    <string name="guide_adaptive_desc">Cuando un sitio lleva mucho tiempo sin cambios, la app lo comprueba con menos frecuencia (hasta una vez al día) para ahorrar batería. En cuanto aparece una actualización, vuelve el intervalo normal. Activo para intervalos menores de 24 h.</string>
     <string name="guide_selector_title">Selección de área en el sitio</string>
     <string name="guide_selector_desc">No hace falta vigilar toda la página cuando solo importa un precio o aviso de stock. Dentro de Filtro → Seguimiento → Selección en el sitio, se pueden encolar uno o varios bloques con Añadir y guardarlos en una sesión para ignorar los banners alrededor.</string>
     <string name="guide_ignore_title">Ignorar ruido dinámico</string>

@@ -286,10 +286,10 @@ fun SiteAnalyticsSheetContent(
         multiplier
     )
     val smartIntervalText = remember(
-        page.isAdaptivePolling, multiplier, smartDisabledText, smartMultipliedText, formattedEffectiveInterval
+        page.isAdaptivePolling, safeBaseIntervalMin, multiplier, smartDisabledText, smartMultipliedText, formattedEffectiveInterval
     ) {
         when {
-            !page.isAdaptivePolling -> smartDisabledText
+            !page.isAdaptivePolling || safeBaseIntervalMin >= 1440L -> smartDisabledText
             multiplier > 1 -> smartMultipliedText
             else -> formattedEffectiveInterval
         }

@@ -128,7 +128,7 @@
     <string name="form_group_desc">Zusammenfassen ähnlicher Websites in Ordnern für mehr Übersicht auf der Seite „Websites”.</string>
     <string name="form_tag_desc">Farbige Prioritätsmarkierung, um wichtige Websites schnell in der Liste zu erkennen.</string>
     <string name="form_interval_desc">Wie oft die App diese Website automatisch auf Aktualisierungen prüft.</string>
-    <string name="form_adaptive_desc">Akkuschonend: Websites ohne Änderungen über längere Zeit werden seltener geprüft (mindestens einmal täglich) und kehren nach einem Update zum normalen Intervall zurück.</string>
+    <string name="form_adaptive_desc">Energiesparen: Lange unveränderte Seiten werden seltener geprüft (bis zu einmal täglich) und nach einem Update wieder normal. Aktiv bei Intervallen unter 24 Std.</string>
     <string name="form_custom_schedule_desc">Prüfungen nur an ausgewählten Tagen und Stunden ausführen.</string>
     <string name="form_filter_track_desc">Nur einen ausgewählten Bereich der Seite (z. B. Preis oder Liste) statt der gesamten Website überwachen.</string>
     <string name="form_filter_ignore_desc">Störende Blöcke, Werbung, Zeitstempel oder bestimmte Phrasen bei Prüfungen überspringen.</string>
@@ -765,7 +765,7 @@
     <string name="about_how_it_works_desc">Datenschutzprinzipien und klare Tipps für präzises Website-Tracking.</string>
     <string name="about_how_it_works_sheet_hint">Datenschutz und nützliche Tipps für die Website-Überwachung</string>
     <string name="guide_adaptive_title">Smarte Prüfung</string>
-    <string name="guide_adaptive_desc">Wenn eine Website lange keine Updates hat, prüft die App sie seltener (bis zu einmal täglich), um den Akku zu schonen. Sobald ein Update erscheint, kehrt Ihr normales Intervall zurück.</string>
+    <string name="guide_adaptive_desc">Wenn sich eine Seite lange nicht ändert, prüft die App sie seltener (bis zu einmal täglich), um Akku zu sparen. Sobald ein Update erscheint, gilt wieder das normale Intervall. Aktiv bei Intervallen unter 24 Std.</string>
     <string name="guide_selector_title">Bereichsauswahl auf der Website</string>
     <string name="guide_selector_desc">Die ganze Seite zu überwachen ist nicht nötig, wenn nur Preis oder Bestand wichtig sind. Unter „Filter → Verfolgen → Auf Website auswählen” lassen sich ein oder mehrere Blöcke über „Hinzufügen” vormerken und in einer Sitzung speichern, sodass umgebende Banner ignoriert werden.</string>
     <string name="guide_ignore_title">Dynamisches Rauschen ignorieren</string>

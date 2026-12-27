@@ -128,7 +128,7 @@
     <string name="form_group_desc">Agrupamento de sites semelhantes em pastas para manter a página \"Sites\" organizada.</string>
     <string name="form_tag_desc">Selo colorido de prioridade para identificar rápido sites importantes na lista.</string>
     <string name="form_interval_desc">Com que frequência o aplicativo verifica automaticamente este site.</string>
-    <string name="form_adaptive_desc">Economia de bateria: sites sem mudanças por muito tempo são checados com menos frequência (ao menos uma vez ao dia) e voltam ao normal após uma atualização.</string>
+    <string name="form_adaptive_desc">Economia de bateria: sites sem mudanças por muito tempo são verificados com menos frequência (até uma vez por dia) e voltam ao normal após uma atualização. Ativo para intervalos menores que 24 h.</string>
     <string name="form_custom_schedule_desc">Execução de verificações apenas nos dias e horários escolhidos.</string>
     <string name="form_filter_track_desc">Monitoramento apenas de um bloco escolhido na página (como preço ou lista) em vez do site inteiro.</string>
     <string name="form_filter_ignore_desc">Ignorar blocos com ruído, anúncios, horários ou frases específicas durante as verificações.</string>
@@ -765,7 +765,7 @@
     <string name="about_how_it_works_desc">Princípios de privacidade e dicas claras para monitorar sites com precisão.</string>
     <string name="about_how_it_works_sheet_hint">Privacidade e dicas úteis para acompanhar sites</string>
     <string name="guide_adaptive_title">Verificação inteligente</string>
-    <string name="guide_adaptive_desc">Quando um site fica muito tempo sem atualizações, o app verifica com menos frequência (até uma vez ao dia) para poupar bateria. Assim que surge uma atualização, seu intervalo normal retorna.</string>
+    <string name="guide_adaptive_desc">Quando um site fica muito tempo sem mudanças, o app verifica com menos frequência (até uma vez por dia) para economizar bateria. Assim que surge uma atualização, o intervalo normal volta. Ativo para intervalos menores que 24 h.</string>
     <string name="guide_selector_title">Seleção de área no site</string>
     <string name="guide_selector_desc">Não é preciso vigiar a página inteira quando apenas um preço ou status de estoque importa. Em Filtro → Monitoramento → Seleção no site, um ou vários blocos podem ser enfileirados com Adicionar e salvos em uma sessão para ignorar banners ao redor.</string>
     <string name="guide_ignore_title">Ignorar ruído dinâmico</string>

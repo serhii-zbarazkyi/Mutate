@@ -128,7 +128,7 @@
     <string name="form_group_desc">関連するサイトをフォルダーにまとめて「サイト」ページを整理します。</string>
     <string name="form_tag_desc">一覧で重要なサイトをすぐ見分けられる優先度カラーバッジです。</string>
     <string name="form_interval_desc">このサイトの更新をアプリが自動確認する頻度です。</string>
-    <string name="form_adaptive_desc">節電機能：長期間変化がないサイトは確認頻度を下げ（最低1日1回）、更新後に通常の間隔へ戻ります。</string>
+    <string name="form_adaptive_desc">電池節約：長期間変化がないサイトはチェック頻度を下げ（最大1日1回）、更新後に元の間隔に戻ります。24時間未満の間隔で有効です。</string>
     <string name="form_custom_schedule_desc">指定した曜日と時間帯にのみ確認を実行します。</string>
     <string name="form_filter_track_desc">サイト全体ではなく、ページ内の選択したブロック（価格や一覧など）のみを監視します。</string>
     <string name="form_filter_ignore_desc">確認時に不要なブロック、広告、時刻表示、特定の語句をスキップします。</string>
@@ -749,7 +749,7 @@
     <string name="about_how_it_works_desc">プライバシーの原則と正確なサイト追跡のためのわかりやすいヒント。</string>
     <string name="about_how_it_works_sheet_hint">プライバシーとサイト追跡に役立つヒント</string>
     <string name="guide_adaptive_title">スマート確認</string>
-    <string name="guide_adaptive_desc">サイトに長期間更新がない場合、バッテリーを節約するために確認頻度を下げます（最大1日1回まで）。更新が現れるとすぐに通常の間隔に戻ります。</string>
+    <string name="guide_adaptive_desc">サイトに長期間変化がない場合、アプリは電池を節約するためにチェック頻度を下げます（最大1日1回）。更新が見つかるとすぐに元の間隔に戻ります。24時間未満の間隔で有効です。</string>
     <string name="guide_selector_title">サイト上の領域選択</string>
     <string name="guide_selector_desc">価格や在庫バッジだけが必要な場合、ページ全体を監視する必要はありません。フィルター → 監視 → サイト上で選択から、追加で1つ以上のブロックをキューに入れて1回のセッションで保存し、周囲のバナーを無視できます。</string>
     <string name="guide_ignore_title">動的なノイズの除外</string>

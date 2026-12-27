@@ -148,7 +148,7 @@ class WebPageViewModel(application: Application) : AndroidViewModel(application)
                         SearchFilterType.PAUSED -> !page.isActive
                         SearchFilterType.OFFLINE -> page.lastStatusCode !in 200..304 && page.lastStatusCode != 0 && page.lastChecked > 0L
                         SearchFilterType.PINNED -> page.isPinned
-                        SearchFilterType.ADAPTIVE -> page.isAdaptivePolling
+                        SearchFilterType.ADAPTIVE -> page.isAdaptivePolling && page.checkIntervalMin < 1440L
                         SearchFilterType.CUSTOM_SCHEDULE -> page.isCustomSchedule
                         SearchFilterType.SELECTOR -> page.cssSelector.isNotBlank()
                         SearchFilterType.IGNORE -> page.ignoreSelector.isNotBlank()

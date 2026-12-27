@@ -128,7 +128,7 @@
     <string name="form_group_desc">Regroupement des sites similaires dans des dossiers pour garder la page \"Sites\" bien rangée.</string>
     <string name="form_tag_desc">Badge de priorité coloré pour repérer rapidement les sites importants dans votre liste.</string>
     <string name="form_interval_desc">Fréquence à laquelle l\'application vérifie automatiquement ce site.</string>
-    <string name="form_adaptive_desc">Économie de batterie : les sites sans changement depuis longtemps sont vérifiés moins souvent (au moins une fois par jour) et retrouvent leur rythme normal après une mise à jour.</string>
+    <string name="form_adaptive_desc">Économie de batterie : les sites sans changement depuis longtemps sont vérifiés moins souvent (jusqu\'à une fois par jour) et reviennent à la normale après une mise à jour. Actif pour les intervalles inférieurs à 24 h.</string>
     <string name="form_custom_schedule_desc">Exécution des vérifications uniquement aux jours et heures choisis.</string>
     <string name="form_filter_track_desc">Surveillance d\'un seul bloc de la page (comme un prix ou une liste) plutôt que de tout le site.</string>
     <string name="form_filter_ignore_desc">Ignorer les blocs bruyants, publicités, horodatages ou phrases précises lors des vérifications.</string>
@@ -765,7 +765,7 @@
     <string name="about_how_it_works_desc">Principes de confidentialité et conseils clairs pour un suivi précis des sites.</string>
     <string name="about_how_it_works_sheet_hint">Confidentialité et conseils utiles pour la surveillance de sites</string>
     <string name="guide_adaptive_title">Vérification intelligente</string>
-    <string name="guide_adaptive_desc">Lorsqu\'un site ne change pas depuis longtemps, l\'application le vérifie moins souvent (jusqu\'à une fois par jour) pour économiser la batterie. Dès qu\'une mise à jour apparaît, votre intervalle normal revient.</string>
+    <string name="guide_adaptive_desc">Lorsqu\'un site ne change pas pendant longtemps, l\'app le vérifie moins souvent (jusqu\'à une fois par jour) pour économiser la batterie. Dès qu\'une mise à jour apparaît, l\'intervalle normal revient. Actif pour les intervalles inférieurs à 24 h.</string>
     <string name="guide_selector_title">Sélection de zone sur le site</string>
     <string name="guide_selector_desc">Il n\'est pas nécessaire de surveiller toute la page lorsque seul un prix ou un statut de stock compte. Dans Filtre → Suivi → Sélection sur le site, un ou plusieurs blocs peuvent être ajoutés via Ajouter et enregistrés en une session afin d\'ignorer les bannières voisines.</string>
     <string name="guide_ignore_title">Ignorer le bruit dynamique</string>

@@ -128,7 +128,7 @@
     <string name="form_group_desc">Grupowanie podobnych stron w folderach, aby zachować porządek na stronie „Strony”.</string>
     <string name="form_tag_desc">Kolorowe oznaczenie ważności ułatwiające szybkie odnajdywanie ważnych stron na liście.</string>
     <string name="form_interval_desc">Jak często aplikacja automatycznie sprawdza aktualizacje na tej stronie.</string>
-    <string name="form_adaptive_desc">Oszczędzanie baterii: strony bez zmian przez dłuższy czas są sprawdzane rzadziej (co najmniej raz na dobę), a po wykryciu aktualizacji rytm wraca do normy.</string>
+    <string name="form_adaptive_desc">Oszczędzanie baterii: strony długo bez zmian są sprawdzane rzadziej (do razu dziennie), a po aktualizacji wracają do zwykłego rytmu. Działa dla interwałów krótszych niż 24 godz.</string>
     <string name="form_custom_schedule_desc">Sprawdzanie strony tylko w wybranych dniach i godzinach.</string>
     <string name="form_filter_track_desc">Śledzenie tylko wybranego bloku na stronie (np. ceny lub listy) zamiast całej witryny.</string>
     <string name="form_filter_ignore_desc">Pomijanie podczas sprawdzania zbędnych bloków, reklam, znaczników czasu lub określonych fraz.</string>
@@ -797,7 +797,7 @@
     <string name="about_how_it_works_desc">Zasady prywatności i praktyczne wskazówki dotyczące dokładnego śledzenia stron.</string>
     <string name="about_how_it_works_sheet_hint">Prywatność i przydatne wskazówki do śledzenia stron</string>
     <string name="guide_adaptive_title">Inteligentne sprawdzanie</string>
-    <string name="guide_adaptive_desc">Gdy na stronie przez dłuższy czas nie ma aktualizacji, aplikacja sprawdza ją rzadziej (do razu na dobę), aby oszczędzać baterię. Gdy tylko pojawi się zmiana, wraca zwykły odstęp sprawdzania.</string>
+    <string name="guide_adaptive_desc">Gdy strona długo się nie zmienia, aplikacja sprawdza ją rzadziej (do razu dziennie), oszczędzając baterię. Gdy tylko pojawi się aktualizacja, wraca zwykły rytm. Działa dla interwałów krótszych niż 24 godz.</string>
     <string name="guide_selector_title">Wybór obszarów na stronie</string>
     <string name="guide_selector_desc">Nie trzeba śledzić całej strony, gdy liczy się tylko cena lub dostępność. W sekcji „Filtr → Śledzenie → Wybór na stronie” można dodać kilka bloków przyciskiem „Dodaj” i zapisać je w jednej sesji, aby reszta strony była pomijana.</string>
     <string name="guide_ignore_title">Ignorowanie zbędnych zmian</string>

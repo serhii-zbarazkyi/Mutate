@@ -128,7 +128,7 @@
     <string name="form_group_desc">將同類網站歸類至資料夾中，讓「網站」頁面保持整潔。</string>
     <string name="form_tag_desc">用於在清單中快速識別重要網站的彩色優先順序標記。</string>
     <string name="form_interval_desc">應用程式自動檢查此網站更新的頻率。</string>
-    <string name="form_adaptive_desc">節省電量：長期無變化的網站會降低檢查頻率（至少每天一次），偵測到更新後恢復正常。</string>
+    <string name="form_adaptive_desc">省電模式：長期無變化的網站會降低檢查頻率（最多每天一次），發現更新後恢復正常。適用於小於 24 小時的間隔。</string>
     <string name="form_custom_schedule_desc">僅在選定的星期和時段執行檢查。</string>
     <string name="form_filter_track_desc">僅監視頁面中選定的區塊（如價格或清單），而非整個網站。</string>
     <string name="form_filter_ignore_desc">檢查時略過干擾區塊、廣告、時間戳記或特定片語。</string>
@@ -749,7 +749,7 @@
     <string name="about_how_it_works_desc">隱私原則以及準確追蹤網站的實用技巧。</string>
     <string name="about_how_it_works_sheet_hint">隱私原則與網站追蹤實用技巧</string>
     <string name="guide_adaptive_title">智慧檢查</string>
-    <string name="guide_adaptive_desc">當網站長期沒有更新時，應用程式會降低檢查頻率（最多每天一次）以節省電量。一旦出現更新，就會恢復您的正常間隔。</string>
+    <string name="guide_adaptive_desc">當網站長期沒有變化時，應用程式會降低檢查頻率（最多每天一次）以節省電量。一旦偵測到更新，就會恢復原本的間隔。適用於小於 24 小時的間隔。</string>
     <string name="guide_selector_title">網站區域選取</string>
     <string name="guide_selector_desc">當只關心價格或庫存標記時，無須監視整個頁面。在「篩選 → 追蹤 → 在網頁上選取」中，可透過「新增」將單一或多個區塊加入佇列並在一次工作階段中儲存，從而忽略周圍橫幅。</string>
     <string name="guide_ignore_title">忽略動態雜訊</string>

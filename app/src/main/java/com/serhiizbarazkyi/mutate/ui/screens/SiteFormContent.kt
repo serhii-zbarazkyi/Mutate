@@ -1149,6 +1149,15 @@ fun SiteFormContent(
             }
 
             // 3. SCHEDULE
+            val effectiveIntervalMinutes = remember(selectedInterval, isCustomInterval, customIntervalInput) {
+                if (isCustomInterval && customIntervalInput.isNotBlank()) {
+                    (customIntervalInput.toLongOrNull() ?: 15L).coerceAtLeast(15L)
+                } else {
+                    selectedInterval.coerceAtLeast(15L)
+                }
+            }
+            val canUseAdaptivePolling = effectiveIntervalMinutes < 1440L
+
             MutateCardSection(
                 title = stringResource(R.string.section_schedule),
                 icon = Icons.Outlined.Schedule,
@@ -1166,9 +1175,14 @@ fun SiteFormContent(
 
                 MutateSwitchRow(
                     label = stringResource(R.string.label_adaptive_short),
-                    checked = isAdaptivePollingInput,
+                    checked = canUseAdaptivePolling && isAdaptivePollingInput,
+                    enabled = canUseAdaptivePolling,
                     description = stringResource(R.string.form_adaptive_desc),
-                    onCheckedChange = { isAdaptivePollingInput = it }
+                    onCheckedChange = { isChecked ->
+                        if (canUseAdaptivePolling) {
+                            isAdaptivePollingInput = isChecked
+                        }
+                    }
                 )
 
                 MutateTwoLineSwitchRow(

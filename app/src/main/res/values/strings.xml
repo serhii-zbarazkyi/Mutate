@@ -129,7 +129,7 @@
     <string name="form_group_desc">Grouping related sites into folders to keep the Sites page tidy.</string>
     <string name="form_tag_desc">Color priority badge to spot important sites quickly in your list.</string>
     <string name="form_interval_desc">How often the app automatically checks this site for updates.</string>
-    <string name="form_adaptive_desc">Battery saving: sites without changes for a long time are checked less often, at least once a day, returning to normal after an update.</string>
+    <string name="form_adaptive_desc">Battery saving: sites without changes for a long time are checked less often (up to once a day), returning to normal after an update. Active for intervals under 24 hr.</string>
     <string name="form_custom_schedule_desc">Running checks only on selected days and hours.</string>
     <string name="form_filter_track_desc">Watching only a chosen block on the page (like a price or list) instead of the whole site.</string>
     <string name="form_filter_ignore_desc">Skipping noisy blocks, ads, timestamps, or specific phrases during checks.</string>
@@ -769,7 +769,7 @@
     <string name="about_how_it_works_desc">Privacy principles and clear tips for accurate site tracking.</string>
     <string name="about_how_it_works_sheet_hint">Privacy and useful tips for site tracking</string>
     <string name="guide_adaptive_title">Smart check</string>
-    <string name="guide_adaptive_desc">When a site has no updates for a long time, the app checks it less often (up to once a day) to save battery. As soon as an update appears, your normal interval returns.</string>
+    <string name="guide_adaptive_desc">When a site has no updates for a long time, the app checks it less often (up to once a day) to save battery. As soon as an update appears, your normal interval returns. Active for intervals under 24 hr.</string>
     <string name="guide_selector_title">Site area selection</string>
     <string name="guide_selector_desc">Watching the whole page is not required when only a price or stock badge matters. Inside Filter → Tracking → Selection on site, one or several blocks can be queued via Add and saved in one session so surrounding banners are ignored.</string>
     <string name="guide_ignore_title">Ignoring dynamic noise</string>

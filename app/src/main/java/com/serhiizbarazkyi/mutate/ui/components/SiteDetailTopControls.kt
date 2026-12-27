@@ -681,9 +681,12 @@ private fun SiteDetailInfoCard(
     val formattedEffectiveInterval = formatDurationMinutes(effectiveIntervalMin, hoursUnit, minutesUnit)
     val smartMultipliedText = stringResource(R.string.inspector_smart_multiplied, formattedEffectiveInterval, multiplier)
 
-    val smartIntervalText = remember(page.isAdaptivePolling, effectiveIntervalMin, multiplier, smartDisabledText, smartMultipliedText, formattedEffectiveInterval) {
+    val smartIntervalText = remember(
+        page.isAdaptivePolling, safeBaseIntervalMin, effectiveIntervalMin, multiplier,
+        smartDisabledText, smartMultipliedText, formattedEffectiveInterval
+    ) {
         when {
-            !page.isAdaptivePolling -> smartDisabledText
+            !page.isAdaptivePolling || safeBaseIntervalMin >= 1440L -> smartDisabledText
             multiplier > 1 -> smartMultipliedText
             else -> formattedEffectiveInterval
         }

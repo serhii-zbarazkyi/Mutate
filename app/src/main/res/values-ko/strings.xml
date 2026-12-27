@@ -128,7 +128,7 @@
     <string name="form_group_desc">비슷한 사이트를 폴더로 묶어 \"사이트\" 페이지를 깔끔하게 유지합니다.</string>
     <string name="form_tag_desc">목록에서 중요한 사이트를 빠르게 구분할 수 있는 색상 우선순위 배지입니다.</string>
     <string name="form_interval_desc">앱이 이 사이트의 업데이트를 자동으로 확인하는 주기입니다.</string>
-    <string name="form_adaptive_desc">배터리 절약: 오랫동안 변경이 없는 사이트는 더 드물게(하루 최소 1회) 확인하고, 업데이트 후 원래 주기로 돌아옵니다.</string>
+    <string name="form_adaptive_desc">배터리 절약: 오랫동안 변화가 없는 사이트는 확인 주기를 줄이고(하루 최대 1회), 업데이트가 감지되면 원래 주기로 돌아갑니다. 24시간 미만 간격에서 활성화됩니다.</string>
     <string name="form_custom_schedule_desc">선택한 요일과 시간대에만 확인을 실행합니다.</string>
     <string name="form_filter_track_desc">전체 사이트 대신 페이지에서 선택한 블록(가격 또는 목록 등)만 감시합니다.</string>
     <string name="form_filter_ignore_desc">확인 중 불필요한 블록, 광고, 시간 표시 또는 특정 문구를 건너뜁니다.</string>
@@ -749,7 +749,7 @@
     <string name="about_how_it_works_desc">정확한 사이트 추적을 위한 개인정보 보호 원칙과 명확한 팁.</string>
     <string name="about_how_it_works_sheet_hint">개인정보 보호 및 사이트 추적에 유용한 팁</string>
     <string name="guide_adaptive_title">스마트 확인</string>
-    <string name="guide_adaptive_desc">사이트에 오랫동안 업데이트가 없으면 배터리를 절약하기 위해 더 드물게(최대 하루 1회) 확인합니다. 업데이트가 나타나면 곧바로 원래 간격으로 돌아옵니다.</string>
+    <string name="guide_adaptive_desc">사이트에 오랫동안 변화가 없으면 앱이 배터리를 절약하기 위해 확인 주기를 줄입니다(하루 최대 1회). 업데이트가 감지되면 바로 원래 주기로 돌아갑니다. 24시간 미만 간격에서 활성화됩니다.</string>
     <string name="guide_selector_title">사이트 영역 선택</string>
     <string name="guide_selector_desc">가격이나 재고 배지만 중요할 때는 전체 페이지를 감시할 필요가 없습니다. 필터 → 추적 → 사이트에서 선택에서 추가로 하나 이상의 블록을 대기열에 넣고 한 세션에 저장하면 주변 배너를 무시할 수 있습니다.</string>
     <string name="guide_ignore_title">동적 노이즈 무시</string>

@@ -128,7 +128,7 @@
     <string name="form_group_desc">\"Siteler\" sayfasını düzenli tutmak için benzer siteleri klasörlerde gruplama.</string>
     <string name="form_tag_desc">Listenizdeki önemli siteleri hızlıca fark etmek için renkli öncelik rozeti.</string>
     <string name="form_interval_desc">Uygulamanın bu siteyi güncellemeler için ne sıklıkla otomatik denetleyeceği.</string>
-    <string name="form_adaptive_desc">Pil tasarrufu: uzun süre değişiklik olmayan siteler daha seyrek (en az günde bir) denetlenir ve güncellemeden sonra normale döner.</string>
+    <string name="form_adaptive_desc">Pil tasarrufu: uzun süre değişmeyen siteler daha seyrek kontrol edilir (günde en fazla bir kez) ve güncellemeden sonra normal düzene döner. 24 saatten kısa aralıklar için etkindir.</string>
     <string name="form_custom_schedule_desc">Denetimleri yalnızca seçilen gün ve saatlerde çalıştırma.</string>
     <string name="form_filter_track_desc">Tüm site yerine sayfadaki yalnızca seçili bir bloğu (fiyat veya liste gibi) izleme.</string>
     <string name="form_filter_ignore_desc">Denetimler sırasında gürültülü blokları, reklamları, zaman damgalarını veya belirli ifadeleri atlama.</string>
@@ -765,7 +765,7 @@
     <string name="about_how_it_works_desc">Doğru site izleme için gizlilik ilkeleri ve net ipuçları.</string>
     <string name="about_how_it_works_sheet_hint">Site izleme için gizlilik ve faydalı ipuçları</string>
     <string name="guide_adaptive_title">Akıllı denetim</string>
-    <string name="guide_adaptive_desc">Bir sitede uzun süre güncelleme olmadığında uygulama pil tasarrufu için siteyi daha seyrek (günde bir defaya kadar) denetler. Bir güncelleme göründüğünde normal aralığınız geri döner.</string>
+    <string name="guide_adaptive_desc">Bir site uzun süre değişmezse uygulama pil tasarrufu için onu daha seyrek kontrol eder (günde en fazla bir kez). Güncelleme bulunduğunda normal aralık hemen geri döner. 24 saatten kısa aralıklar için etkindir.</string>
     <string name="guide_selector_title">Site alanı seçimi</string>
     <string name="guide_selector_desc">Yalnızca fiyat veya stok rozeti önemli olduğunda tüm sayfayı izlemek gerekmez. Filtre → İzleme → Sitede seç içinde bir veya birkaç blok Ekle ile sıraya alınıp tek oturumda kaydedilebilir, böylece etraftaki afişler yoksayılır.</string>
     <string name="guide_ignore_title">Dinamik gürültüyü yoksayma</string>

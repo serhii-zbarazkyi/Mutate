@@ -128,7 +128,7 @@
     <string name="form_group_desc">Nhóm các trang liên quan vào thư mục để giữ trang \"Trang\" luôn gọn gàng.</string>
     <string name="form_tag_desc">Nhãn màu ưu tiên giúp nhận diện nhanh các trang quan trọng trong danh sách.</string>
     <string name="form_interval_desc">Tần suất ứng dụng tự động kiểm tra cập nhật cho trang này.</string>
-    <string name="form_adaptive_desc">Tiết kiệm pin: các trang lâu không đổi sẽ được kiểm tra thưa hơn (ít nhất mỗi ngày một lần) và trở lại bình thường sau khi có cập nhật.</string>
+    <string name="form_adaptive_desc">Tiết kiệm pin: các trang lâu không đổi sẽ được kiểm tra thưa hơn (tối đa mỗi ngày một lần) và trở lại bình thường sau khi có cập nhật. Hoạt động với chu kỳ dưới 24 giờ.</string>
     <string name="form_custom_schedule_desc">Chỉ chạy kiểm tra vào những ngày và giờ đã chọn.</string>
     <string name="form_filter_track_desc">Chỉ theo dõi một khối đã chọn trên trang (như giá hoặc danh sách) thay vì toàn bộ trang web.</string>
     <string name="form_filter_ignore_desc">Bỏ qua các khối gây nhiễu, quảng cáo, dấu thời gian hoặc cụm từ cụ thể khi kiểm tra.</string>
@@ -749,7 +749,7 @@
     <string name="about_how_it_works_desc">Nguyên tắc riêng tư và mẹo rõ ràng để theo dõi trang chính xác.</string>
     <string name="about_how_it_works_sheet_hint">Quyền riêng tư và mẹo hữu ích khi theo dõi trang</string>
     <string name="guide_adaptive_title">Kiểm tra thông minh</string>
-    <string name="guide_adaptive_desc">Khi một trang lâu không có cập nhật, ứng dụng sẽ kiểm tra thưa hơn (tối đa mỗi ngày một lần) để tiết kiệm pin. Ngay khi có cập nhật, khoảng thời gian bình thường sẽ quay lại.</string>
+    <string name="guide_adaptive_desc">Khi trang web lâu không thay đổi, ứng dụng sẽ kiểm tra thưa hơn (tối đa mỗi ngày một lần) để tiết kiệm pin. Ngay khi có cập nhật, chu kỳ bình thường sẽ quay lại. Hoạt động với chu kỳ dưới 24 giờ.</string>
     <string name="guide_selector_title">Chọn vùng trên trang</string>
     <string name="guide_selector_desc">Không cần theo dõi toàn bộ trang khi chỉ giá hoặc trạng thái tồn kho là quan trọng. Trong Bộ lọc → Theo dõi → Chọn trên trang, có thể xếp hàng một hoặc nhiều khối qua nút Thêm và lưu trong một phiên để bỏ qua các biểu ngữ xung quanh.</string>
     <string name="guide_ignore_title">Bỏ qua nhiễu động</string>

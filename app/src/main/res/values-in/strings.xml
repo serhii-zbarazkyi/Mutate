@@ -128,7 +128,7 @@
     <string name="form_group_desc">Mengelompokkan situs sejenis ke dalam folder agar halaman \"Situs\" tetap rapi.</string>
     <string name="form_tag_desc">Lencana warna prioritas untuk mengenali situs penting dengan cepat di daftar Anda.</string>
     <string name="form_interval_desc">Seberapa sering aplikasi memeriksa pembaruan pada situs ini secara otomatis.</string>
-    <string name="form_adaptive_desc">Hemat baterai: situs yang lama tidak berubah diperiksa lebih jarang (minimal sekali sehari) dan kembali normal setelah ada pembaruan.</string>
+    <string name="form_adaptive_desc">Hemat baterai: situs yang lama tidak berubah diperiksa lebih jarang (hingga sekali sehari), lalu kembali normal setelah ada pembaruan. Aktif untuk interval di bawah 24 jam.</string>
     <string name="form_custom_schedule_desc">Menjalankan pemeriksaan hanya pada hari dan jam yang dipilih.</string>
     <string name="form_filter_track_desc">Memantau hanya blok terpilih di halaman (seperti harga atau daftar) alih-alih seluruh situs.</string>
     <string name="form_filter_ignore_desc">Melewati blok pengganggu, iklan, stempel waktu, atau frasa tertentu saat pemeriksaan.</string>
@@ -750,7 +750,7 @@
     <string name="about_how_it_works_desc">Prinsip privasi dan tips jelas untuk pelacakan situs yang akurat.</string>
     <string name="about_how_it_works_sheet_hint">Privasi dan tips bermanfaat untuk pelacakan situs</string>
     <string name="guide_adaptive_title">Cek cerdas</string>
-    <string name="guide_adaptive_desc">Saat situs lama tidak memiliki pembaruan, aplikasi memeriksanya lebih jarang (hingga sekali sehari) untuk menghemat baterai. Begitu ada pembaruan, interval normal Anda kembali.</string>
+    <string name="guide_adaptive_desc">Jika situs lama tidak berubah, aplikasi memeriksanya lebih jarang (hingga sekali sehari) untuk menghemat baterai. Begitu ada pembaruan, interval normal langsung kembali. Aktif untuk interval di bawah 24 jam.</string>
     <string name="guide_selector_title">Pemilihan area situs</string>
     <string name="guide_selector_desc">Memantau seluruh halaman tidak diperlukan bila hanya harga atau status stok yang penting. Di dalam Filter → Pantau → Pilih di situs, satu atau beberapa blok dapat diantrekan lewat Tambah dan disimpan dalam satu sesi agar banner di sekitarnya diabaikan.</string>
     <string name="guide_ignore_title">Mengabaikan gangguan dinamis</string>

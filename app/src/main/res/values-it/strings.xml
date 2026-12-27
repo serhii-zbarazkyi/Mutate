@@ -128,7 +128,7 @@
     <string name="form_group_desc">Raggruppamento di siti simili in cartelle per tenere ordinata la pagina \"Siti\".</string>
     <string name="form_tag_desc">Indicatore di priorità a colori per riconoscere subito i siti importanti nella lista.</string>
     <string name="form_interval_desc">Con quale frequenza l\'app controlla automaticamente gli aggiornamenti di questo sito.</string>
-    <string name="form_adaptive_desc">Risparmio batteria: i siti senza modifiche da molto tempo vengono controllati meno spesso (almeno una volta al giorno) e tornano al ritmo normale dopo un aggiornamento.</string>
+    <string name="form_adaptive_desc">Risparmio batteria: i siti invariati a lungo vengono controllati meno spesso (fino a una volta al giorno) e tornano normali dopo un aggiornamento. Attivo per intervalli inferiori a 24 ore.</string>
     <string name="form_custom_schedule_desc">Esecuzione dei controlli solo nei giorni e negli orari selezionati.</string>
     <string name="form_filter_track_desc">Monitoraggio di un solo blocco della pagina (come prezzo o lista) anziché dell\'intero sito.</string>
     <string name="form_filter_ignore_desc">Esclusione di blocchi rumorosi, pubblicità, orari o frasi specifiche durante i controlli.</string>
@@ -765,7 +765,7 @@
     <string name="about_how_it_works_desc">Principi di privacy e consigli chiari per monitorare i siti con precisione.</string>
     <string name="about_how_it_works_sheet_hint">Privacy e consigli utili per il monitoraggio dei siti</string>
     <string name="guide_adaptive_title">Controllo smart</string>
-    <string name="guide_adaptive_desc">Quando un sito non ha aggiornamenti da molto tempo, l\'app lo controlla meno spesso (fino a una volta al giorno) per risparmiare batteria. Appena appare un aggiornamento, torna il tuo intervallo normale.</string>
+    <string name="guide_adaptive_desc">Quando un sito non cambia a lungo, l\'app lo controlla meno spesso (fino a una volta al giorno) per risparmiare batteria. Appena compare un aggiornamento, torna subito l\'intervallo normale. Attivo per intervalli inferiori a 24 ore.</string>
     <string name="guide_selector_title">Selezione area sul sito</string>
     <string name="guide_selector_desc">Non serve monitorare tutta la pagina quando conta solo un prezzo o uno stato di disponibilità. In Filtro → Monitoraggio → Selezione sul sito puoi accodare uno o più blocchi con Aggiungi e salvarli in una sessione per ignorare i banner attorno.</string>
     <string name="guide_ignore_title">Ignorare il rumore dinamico</string>
