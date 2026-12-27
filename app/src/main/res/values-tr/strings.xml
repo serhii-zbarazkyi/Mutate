@@ -818,4 +818,5 @@
     <string name="extraction_full_page_empty">Sayfada okunabilir metin bulunamadı — Tarayıcı modunu (3–5 sn bekleme) deneyin veya Filtre bölümünü kontrol edin</string>
     <string name="site_analytics_24h_short">24 saat</string>
     <string name="site_analytics_collecting">Henüz yeterli veri yok</string>
+    <string name="sheet_subtitle_menu">Menü</string>
 </resources>

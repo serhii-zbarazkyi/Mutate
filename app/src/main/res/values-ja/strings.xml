@@ -802,4 +802,5 @@
     <string name="extraction_full_page_empty">ページに読み取れるテキストが見つかりません — ブラウザモード（待機3〜5秒）やフィルターをお試しください</string>
     <string name="site_analytics_24h_short">24時間</string>
     <string name="site_analytics_collecting">データ収集中</string>
+    <string name="sheet_subtitle_menu">メニュー</string>
 </resources>

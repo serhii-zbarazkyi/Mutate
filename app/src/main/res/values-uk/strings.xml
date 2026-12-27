@@ -851,4 +851,5 @@
     <string name="diff_empty_selector_desc">CSS-селектор більше не знаходить блок на сторінці. Можливо, змінилася верстка сайту або потрібен «Режим браузера» — оновіть селектор у розділі «Фільтр».</string>
     <string name="diff_empty_regex_title">Шаблон не знайшов збігів</string>
     <string name="diff_empty_regex_desc">Шаблон Regex не знайшов потрібного фрагмента в тексті сторінки. Перевірте шаблон у розділі «Фільтр» або увімкніть «Режим браузера».</string>
+    <string name="sheet_subtitle_menu">Меню</string>
 </resources>

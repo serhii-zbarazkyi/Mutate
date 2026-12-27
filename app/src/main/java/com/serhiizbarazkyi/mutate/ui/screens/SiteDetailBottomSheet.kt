@@ -1,5 +1,6 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SizeTransform
@@ -9,22 +10,37 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.serhiizbarazkyi.mutate.PageChecker
 import com.serhiizbarazkyi.mutate.PageSnapshot
+import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.ui.components.SiteOptionsBottomSheet
+import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
+import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
+import com.serhiizbarazkyi.mutate.util.CsvExporter
+import com.serhiizbarazkyi.mutate.util.generateDiff
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 enum class SiteDetailTab {
     OPTIONS,
     DIFF,
     HISTORY,
     PRICE,
-    ANALYTICS
+    ANALYTICS,
+    PARAMETERS
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,9 +51,11 @@ fun SiteDetailBottomSheet(
     snapshotsFlow: Flow<List<PageSnapshot>>,
     latestSnapshotTimestamp: Long?,
     activeTab: SiteDetailTab,
+    optionsOriginTab: SiteDetailTab? = null,
     isRefreshing: Boolean,
     ruleHealth: PageChecker.RuleMissInfo? = null,
     onSelectTab: (SiteDetailTab) -> Unit,
+    onOpenMenuFrom: (SiteDetailTab) -> Unit,
     onDismiss: () -> Unit,
     onMarkAsRead: (WebPage) -> Unit,
     onRefresh: (WebPage) -> Unit,
@@ -57,9 +75,11 @@ fun SiteDetailBottomSheet(
             snapshotsFlow = snapshotsFlow,
             latestSnapshotTimestamp = latestSnapshotTimestamp,
             activeTab = activeTab,
+            optionsOriginTab = optionsOriginTab,
             isRefreshing = isRefreshing,
             ruleHealth = ruleHealth,
             onSelectTab = onSelectTab,
+            onOpenMenuFrom = onOpenMenuFrom,
             onDismissSheet = onDismiss,
             onMarkAsRead = onMarkAsRead,
             onRefresh = onRefresh,
@@ -80,9 +100,11 @@ fun SiteDetailContent(
     snapshotsFlow: Flow<List<PageSnapshot>>,
     latestSnapshotTimestamp: Long?,
     activeTab: SiteDetailTab,
+    optionsOriginTab: SiteDetailTab? = null,
     isRefreshing: Boolean,
     ruleHealth: PageChecker.RuleMissInfo? = null,
     onSelectTab: (SiteDetailTab) -> Unit,
+    onOpenMenuFrom: (SiteDetailTab) -> Unit,
     onDismissSheet: () -> Unit,
     onMarkAsRead: (WebPage) -> Unit,
     onRefresh: (WebPage) -> Unit,
@@ -95,7 +117,17 @@ fun SiteDetailContent(
     bottomPadding: Dp? = null,
     surfaceBackgroundColor: Color? = null
 ) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val snackbarState = LocalMutateSnackbarState.current
+    val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
+    val csvHistoryTitle = stringResource(R.string.share_csv_history_title, page.name)
+    val csvPriceTitle = stringResource(R.string.share_csv_price_title, page.name)
     val motionScheme = MaterialTheme.motionScheme
+
+    BackHandler(enabled = activeTab == SiteDetailTab.OPTIONS && optionsOriginTab != null) {
+        optionsOriginTab?.let(onSelectTab)
+    }
 
     AnimatedContent(
         targetState = activeTab,
@@ -122,27 +154,179 @@ fun SiteDetailContent(
     ) { tab ->
         when (tab) {
             SiteDetailTab.OPTIONS -> {
+                val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
+                val priceAnalyticsData by produceState(
+                    initialValue = emptyList<PriceRecord>() to "",
+                    key1 = optionsOriginTab to page,
+                    key2 = content,
+                    key3 = snapshots
+                ) {
+                    value = if (optionsOriginTab == SiteDetailTab.PRICE) {
+                        withContext(Dispatchers.Default) {
+                            computePriceAnalyticsData(page, content, snapshots)
+                        }
+                    } else {
+                        emptyList<PriceRecord>() to ""
+                    }
+                }
+                val [priceRecords, currency] = priceAnalyticsData
+
+                val shareLabel = when (optionsOriginTab) {
+                    SiteDetailTab.DIFF -> stringResource(R.string.action_share_changes)
+                    SiteDetailTab.HISTORY -> stringResource(R.string.action_share_history)
+                    SiteDetailTab.PRICE -> stringResource(R.string.action_share_price)
+                    SiteDetailTab.ANALYTICS -> stringResource(R.string.action_share_statistics)
+                    else -> stringResource(R.string.action_share)
+                }
+
+                val shareEnabled = when (optionsOriginTab) {
+                    SiteDetailTab.HISTORY -> snapshots.isNotEmpty()
+                    else -> true
+                }
+
+                val contextualShareAction: (() -> Unit)? = when (optionsOriginTab) {
+                    SiteDetailTab.DIFF -> {
+                        {
+                            coroutineScope.launch {
+                                val diff = withContext(Dispatchers.Default) {
+                                    generateDiff(page, content)
+                                }
+                                shareDiffReport(
+                                    context = context,
+                                    page = page,
+                                    diff = diff,
+                                    changeTimestamp = latestSnapshotTimestamp,
+                                    onError = {
+                                        snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
+                                    }
+                                )
+                            }
+                        }
+                    }
+                    SiteDetailTab.HISTORY -> {
+                        {
+                            shareHistoryReport(context, page, snapshots) {
+                                snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
+                            }
+                        }
+                    }
+                    SiteDetailTab.PRICE -> {
+                        {
+                            val currentPrice = priceRecords.lastOrNull()?.price
+                            val initialPrice = priceRecords.firstOrNull()?.price ?: currentPrice
+                            val minPrice = priceRecords.minOfOrNull { it.price } ?: currentPrice
+                            val maxPrice = priceRecords.maxOfOrNull { it.price } ?: currentPrice
+                            val percentChange = if (currentPrice != null && initialPrice != null && initialPrice > 0.0) {
+                                ((currentPrice - initialPrice) / initialPrice) * 100.0
+                            } else {
+                                0.0
+                            }
+                            sharePriceReport(
+                                context = context,
+                                page = page,
+                                currentPrice = currentPrice,
+                                initialPrice = initialPrice,
+                                minPrice = minPrice,
+                                maxPrice = maxPrice,
+                                percentChange = percentChange,
+                                records = priceRecords,
+                                currency = currency,
+                                onError = {
+                                    snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
+                                }
+                            )
+                        }
+                    }
+                    SiteDetailTab.ANALYTICS -> {
+                        {
+                            shareSiteAnalytics(context, page, snapshots) {
+                                snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
+                            }
+                        }
+                    }
+                    else -> null
+                }
+
+                val onExportCsv: (() -> Unit)? = when (optionsOriginTab) {
+                    SiteDetailTab.HISTORY -> {
+                        {
+                            CsvExporter.shareCsvStream(
+                                context = context,
+                                title = csvHistoryTitle,
+                                writerAction = { writer -> CsvExporter.writeSnapshotsCsv(page, snapshots, writer) },
+                                onError = {
+                                    snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
+                                }
+                            )
+                        }
+                    }
+                    SiteDetailTab.PRICE -> {
+                        {
+                            CsvExporter.shareCsvStream(
+                                context = context,
+                                title = csvPriceTitle,
+                                writerAction = { writer -> CsvExporter.writePriceHistoryCsv(page, priceRecords, writer) },
+                                onError = {
+                                    snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
+                                }
+                            )
+                        }
+                    }
+                    else -> null
+                }
+
+                val exportCsvEnabled = when (optionsOriginTab) {
+                    SiteDetailTab.HISTORY -> snapshots.isNotEmpty()
+                    SiteDetailTab.PRICE -> priceRecords.isNotEmpty()
+                    else -> false
+                }
+
+                val onClearHistory: (() -> Unit)? = if (optionsOriginTab == SiteDetailTab.HISTORY) {
+                    { onClearHistoryRequested(page) }
+                } else {
+                    null
+                }
+
+                val finishAction: () -> Unit = {
+                    if (optionsOriginTab != null) {
+                        onSelectTab(optionsOriginTab)
+                    } else {
+                        onDismissSheet()
+                    }
+                }
+
                 SiteOptionsBottomSheet(
                     page = page,
+                    highlightedTab = optionsOriginTab,
+                    shareLabel = shareLabel,
+                    shareEnabled = shareEnabled,
+                    onShare = contextualShareAction,
+                    onExportCsv = onExportCsv,
+                    exportCsvEnabled = exportCsvEnabled,
+                    onClearHistory = onClearHistory,
+                    clearHistoryEnabled = snapshots.isNotEmpty(),
                     onOpenDiff = { onSelectTab(SiteDetailTab.DIFF) },
                     onMarkAsRead = if (page.hasChanges || page.hasUnreadError) {
                         {
                             onMarkAsRead(page)
-                            onDismissSheet()
+                            finishAction()
                         }
-                    } else null,
+                    } else {
+                        null
+                    },
                     onRefresh = {
                         onRefresh(page)
-                        onDismissSheet()
+                        finishAction()
                     },
                     onToggleActive = {
                         onToggleActive(page)
-                        onDismissSheet()
+                        finishAction()
                     },
                     onTogglePin = {
                         onTogglePin(page)
-                        onDismissSheet()
+                        finishAction()
                     },
+                    onShowParameters = { onSelectTab(SiteDetailTab.PARAMETERS) },
                     onShowAnalytics = { onSelectTab(SiteDetailTab.ANALYTICS) },
                     onShowHistory = { onSelectTab(SiteDetailTab.HISTORY) },
                     onShowPriceAnalytics = { onSelectTab(SiteDetailTab.PRICE) },
@@ -155,17 +339,9 @@ fun SiteDetailContent(
                 PageDiffSheetContent(
                     page = page,
                     content = content,
-                    latestSnapshotTimestamp = latestSnapshotTimestamp,
                     isRefreshing = isRefreshing,
                     ruleHealth = ruleHealth,
-                    onRefresh = onRefresh,
-                    onOpenAnalytics = { onSelectTab(SiteDetailTab.ANALYTICS) },
-                    onShowPriceAnalytics = { onSelectTab(SiteDetailTab.PRICE) },
-                    onOpenHistory = { onSelectTab(SiteDetailTab.HISTORY) },
-                    onToggleActive = onToggleActive,
-                    onTogglePin = onTogglePin,
-                    onEdit = onEdit,
-                    onDelete = onDelete,
+                    onOpenMenu = { onOpenMenuFrom(SiteDetailTab.DIFF) },
                     onIgnoreFragment = onIgnoreFragment,
                     bottomPadding = bottomPadding,
                     surfaceBackgroundColor = surfaceBackgroundColor
@@ -175,18 +351,9 @@ fun SiteDetailContent(
             SiteDetailTab.HISTORY -> {
                 PageHistorySheetContent(
                     page = page,
-                    content = content,
                     snapshotsFlow = snapshotsFlow,
                     isRefreshing = isRefreshing,
-                    onRefresh = onRefresh,
-                    onOpenDiff = { onSelectTab(SiteDetailTab.DIFF) },
-                    onOpenAnalytics = { onSelectTab(SiteDetailTab.ANALYTICS) },
-                    onShowPriceAnalytics = { onSelectTab(SiteDetailTab.PRICE) },
-                    onToggleActive = onToggleActive,
-                    onTogglePin = onTogglePin,
-                    onClearHistoryRequested = onClearHistoryRequested,
-                    onEdit = onEdit,
-                    onDelete = onDelete,
+                    onOpenMenu = { onOpenMenuFrom(SiteDetailTab.HISTORY) },
                     bottomPadding = bottomPadding,
                     surfaceBackgroundColor = surfaceBackgroundColor
                 )
@@ -198,14 +365,7 @@ fun SiteDetailContent(
                     content = content,
                     snapshotsFlow = snapshotsFlow,
                     isRefreshing = isRefreshing,
-                    onRefresh = onRefresh,
-                    onOpenDiff = { onSelectTab(SiteDetailTab.DIFF) },
-                    onOpenAnalytics = { onSelectTab(SiteDetailTab.ANALYTICS) },
-                    onOpenHistory = { onSelectTab(SiteDetailTab.HISTORY) },
-                    onToggleActive = onToggleActive,
-                    onTogglePin = onTogglePin,
-                    onEdit = onEdit,
-                    onDelete = onDelete,
+                    onOpenMenu = { onOpenMenuFrom(SiteDetailTab.PRICE) },
                     bottomPadding = bottomPadding,
                     surfaceBackgroundColor = surfaceBackgroundColor
                 )
@@ -214,17 +374,22 @@ fun SiteDetailContent(
             SiteDetailTab.ANALYTICS -> {
                 SiteAnalyticsSheetContent(
                     page = page,
-                    content = content,
                     snapshotsFlow = snapshotsFlow,
                     isRefreshing = isRefreshing,
-                    onRefresh = onRefresh,
-                    onOpenDiff = { onSelectTab(SiteDetailTab.DIFF) },
-                    onOpenHistory = { onSelectTab(SiteDetailTab.HISTORY) },
-                    onShowPriceAnalytics = { onSelectTab(SiteDetailTab.PRICE) },
-                    onToggleActive = onToggleActive,
-                    onTogglePin = onTogglePin,
-                    onEdit = onEdit,
-                    onDelete = onDelete,
+                    onOpenMenu = { onOpenMenuFrom(SiteDetailTab.ANALYTICS) },
+                    bottomPadding = bottomPadding,
+                    surfaceBackgroundColor = surfaceBackgroundColor
+                )
+            }
+
+            SiteDetailTab.PARAMETERS -> {
+                SiteParametersSheetContent(
+                    page = page,
+                    content = content,
+                    latestSnapshotTimestamp = latestSnapshotTimestamp,
+                    isRefreshing = isRefreshing,
+                    ruleHealth = ruleHealth,
+                    onOpenMenu = { onOpenMenuFrom(SiteDetailTab.PARAMETERS) },
                     bottomPadding = bottomPadding,
                     surfaceBackgroundColor = surfaceBackgroundColor
                 )

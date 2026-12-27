@@ -75,7 +75,6 @@ import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
-import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
@@ -90,7 +89,6 @@ import com.serhiizbarazkyi.mutate.ui.theme.ProvideMutateTextToolbar
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.mutateCardExpandTransition
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
-import com.serhiizbarazkyi.mutate.util.CsvExporter
 import com.serhiizbarazkyi.mutate.util.WaybackArchiver
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
@@ -109,7 +107,7 @@ private fun clipHistoryLine(line: String): String {
     }
 }
 
-private fun shareHistoryReport(
+internal fun shareHistoryReport(
     context: Context,
     page: WebPage,
     snapshots: List<PageSnapshot>,
@@ -189,38 +187,20 @@ private fun shareHistoryReport(
 @Composable
 fun PageHistorySheetContent(
     page: WebPage,
-    content: WebPageContent? = null,
     snapshotsFlow: Flow<List<PageSnapshot>>,
     isRefreshing: Boolean = false,
-    onRefresh: (WebPage) -> Unit = {},
-    onOpenDiff: (() -> Unit)? = null,
-    onOpenAnalytics: (() -> Unit)? = null,
-    onShowPriceAnalytics: (() -> Unit)? = null,
-    onToggleActive: ((WebPage) -> Unit)? = null,
-    onTogglePin: ((WebPage) -> Unit)? = null,
-    onClearHistoryRequested: (WebPage) -> Unit,
-    onEdit: (() -> Unit)? = null,
-    onDelete: ((WebPage) -> Unit)? = null,
+    onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
     surfaceBackgroundColor: Color? = null
 ) {
-    val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val coroutineScope = rememberCoroutineScope()
-    val snackbarState = LocalMutateSnackbarState.current
-    val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
     val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
 
-    // 0 = All, 1 = 7 Days, 2 = 30 Days, 3 = 90 Days
     var selectedHistoryFilter by rememberSaveable { mutableIntStateOf(0) }
     var expandedSnapshotId by rememberSaveable { mutableStateOf<Long?>(null) }
 
     val totalSnapshotsCount = snapshots.size
-    val latestSnapshotTimestamp = remember(snapshots) { snapshots.maxOfOrNull { it.timestamp } }
-
-    val isPriceTracking = remember(page.triggerType, page.triggerTypes) {
-        page.isPriceTracking()
-    }
 
     val historySubtitle = when {
         isRefreshing -> stringResource(R.string.inspector_refreshing)
@@ -230,8 +210,6 @@ fun PageHistorySheetContent(
     val historySubtitleColor = if (isRefreshing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
 
     val sheetBgColor = surfaceBackgroundColor ?: MutateSheetDefaults.containerColor()
-
-    val csvHistoryTitle = stringResource(R.string.share_csv_history_title, page.name)
     val navBarPadding = rememberStableNavBarBottomPadding()
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
 
@@ -242,46 +220,16 @@ fun PageHistorySheetContent(
                 .fillMaxHeight()
         ) {
             val isCompactHeight = maxHeight < 520.dp
-            val maxInfoPanelHeight = (maxHeight * 0.40f).coerceIn(140.dp, 280.dp)
             val headerOffset = if (isCompactHeight) 1 else 0
 
             val topControlsBlock: @Composable () -> Unit = {
                 SiteDetailTopControls(
                     page = page,
-                    content = content,
-                    latestSnapshotTimestamp = latestSnapshotTimestamp,
                     subtitleText = historySubtitle,
                     subtitleColor = historySubtitleColor,
                     isRefreshing = isRefreshing,
-                    isPriceTracking = isPriceTracking,
-                    onRefresh = onRefresh,
-                    shareLabel = stringResource(R.string.action_share_history),
-                    onShare = {
-                        shareHistoryReport(context, page, snapshots) {
-                            snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
-                        }
-                    },
-                    shareEnabled = snapshots.isNotEmpty(),
-                    onExportCsv = {
-                        CsvExporter.shareCsvStream(
-                            context = context,
-                            title = csvHistoryTitle,
-                            writerAction = { writer -> CsvExporter.writeSnapshotsCsv(page, snapshots, writer) },
-                            onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
-                        )
-                    },
-                    exportCsvEnabled = snapshots.isNotEmpty(),
-                    onTogglePin = onTogglePin,
-                    onToggleActive = onToggleActive,
-                    onOpenInspector = onOpenDiff,
-                    onOpenAnalytics = onOpenAnalytics,
-                    onShowPriceAnalytics = onShowPriceAnalytics,
-                    onClearHistory = { onClearHistoryRequested(page) },
-                    clearHistoryEnabled = snapshots.isNotEmpty(),
-                    onEdit = onEdit,
-                    onDelete = onDelete,
-                    compactHeader = isCompactHeight,
-                    maxInfoPanelHeight = maxInfoPanelHeight
+                    onOpenMenu = onOpenMenu,
+                    compactHeader = isCompactHeight
                 )
             }
 

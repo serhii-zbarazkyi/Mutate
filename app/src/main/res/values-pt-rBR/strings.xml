@@ -818,4 +818,5 @@
     <string name="extraction_full_page_empty">Nenhum texto legível encontrado na página — tente o modo Navegador (espera de 3–5 s) ou verifique Filtro</string>
     <string name="site_analytics_24h_short">24 h</string>
     <string name="site_analytics_collecting">Poucos dados ainda</string>
+    <string name="sheet_subtitle_menu">Menu</string>
 </resources>

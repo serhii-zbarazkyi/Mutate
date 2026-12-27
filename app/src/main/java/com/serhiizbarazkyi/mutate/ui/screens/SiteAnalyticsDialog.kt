@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -48,31 +47,117 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.serhiizbarazkyi.mutate.PageMonitorWorker
 import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
-import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
-import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateCardSection
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
-import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
-import com.serhiizbarazkyi.mutate.util.formatDataSize
-import com.serhiizbarazkyi.mutate.util.formatDurationMinutes
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
+import com.serhiizbarazkyi.mutate.util.formatDataSize
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
-import com.serhiizbarazkyi.mutate.util.formatScheduleDays
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
 import kotlinx.coroutines.flow.Flow
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.math.roundToInt
+
+internal fun shareSiteAnalytics(
+    context: Context,
+    page: WebPage,
+    snapshots: List<PageSnapshot>,
+    onError: () -> Unit
+) {
+    val resources = context.resources
+    val currentLocale = Locale.getDefault()
+    val now = System.currentTimeMillis()
+    val effectiveStartTime = when {
+        page.createdAt > 0L -> page.createdAt
+        snapshots.isNotEmpty() -> snapshots.minOf { it.timestamp }
+        page.lastChecked > 0L -> page.lastChecked
+        else -> now
+    }
+    val daysTracked = ((now - effectiveStartTime) / (24L * 60 * 60 * 1000L)).toInt().coerceAtLeast(0)
+    val totalUpdatesCount = snapshots.size
+    val updates24h = snapshots.count { it.timestamp >= (now - 24L * 60 * 60 * 1000L) }
+    val updates7d = snapshots.count { it.timestamp >= (now - 7L * 24 * 60 * 60 * 1000L) }
+    val updates30d = snapshots.count { it.timestamp >= (now - 30L * 24 * 60 * 60 * 1000L) }
+
+    val activeWindowDays = (daysTracked + 1).coerceIn(1, 30)
+    val perDayRate = updates30d.toDouble() / activeWindowDays
+    val perWeekRate = perDayRate * 7.0
+
+    val estimatedRhythmText = when {
+        snapshots.isEmpty() -> context.getString(R.string.site_analytics_never)
+        daysTracked == 0 && totalUpdatesCount <= 1 -> context.getString(R.string.site_analytics_collecting)
+        perDayRate >= 1.0 -> {
+            val daily = perDayRate.roundToInt().coerceAtLeast(1)
+            resources.getQuantityString(R.plurals.plurals_analytics_rhythm_daily, daily, daily)
+        }
+        (daysTracked >= 6 || updates30d >= 2) && perWeekRate >= 1.0 -> {
+            val weekly = perWeekRate.roundToInt().coerceAtLeast(1)
+            resources.getQuantityString(R.plurals.plurals_analytics_rhythm_weekly, weekly, weekly)
+        }
+        daysTracked >= 30 && updates30d > 0 -> {
+            resources.getQuantityString(R.plurals.plurals_analytics_rhythm_monthly, updates30d, updates30d)
+        }
+        else -> context.getString(R.string.site_analytics_frequency_rare)
+    }
+
+    val startDateFormatted = DateTimeFormatter.ofPattern("d MMM", currentLocale)
+        .format(Instant.ofEpochMilli(effectiveStartTime).atZone(ZoneId.systemDefault()))
+    val trackingDurationText = if (daysTracked <= 0) {
+        context.getString(R.string.site_analytics_today)
+    } else {
+        resources.getQuantityString(R.plurals.plurals_analytics_days_count, daysTracked, daysTracked, startDateFormatted)
+    }
+
+    val statusDisplayText = when {
+        page.lastChecked == 0L -> "—"
+        page.lastStatusCode == -1 -> context.getString(R.string.status_offline)
+        page.lastStatusCode == 304 -> context.getString(R.string.summary_unchanged_304)
+        page.lastStatusCode in 200..299 -> context.getString(R.string.status_tile_ok, page.lastStatusCode)
+        else -> context.getString(R.string.status_tile_error, page.lastStatusCode)
+    }
+
+    val secondsUnit = context.getString(R.string.seconds_short)
+    val msUnit = context.getString(R.string.ms_unit)
+    val latencyDisplayText = when {
+        page.lastResponseTimeMs <= 0L -> "—"
+        page.lastResponseTimeMs < 1000L -> "${page.lastResponseTimeMs} $msUnit"
+        else -> String.format(currentLocale, "%.1f %s", page.lastResponseTimeMs / 1000.0, secondsUnit)
+    }
+
+    val isCachingSupported = page.lastEtag.isNotBlank() || page.lastModifiedHeader.isNotBlank() || page.lastStatusCode == 304
+    val payloadDisplayText = if (page.lastContentLengthBytes > 0) formatDataSize(page.lastContentLengthBytes) else "—"
+    val cacheSupportText = context.getString(
+        if (isCachingSupported) R.string.site_analytics_cache_supported else R.string.site_analytics_cache_not_supported
+    )
+
+    shareAnalyticsReport(
+        context = context,
+        page = page,
+        daysTracked = daysTracked,
+        totalUpdatesCount = totalUpdatesCount,
+        updates24h = updates24h,
+        updates7d = updates7d,
+        updates30d = updates30d,
+        estimatedRhythmText = estimatedRhythmText,
+        statusDisplayText = statusDisplayText,
+        latencyDisplayText = latencyDisplayText,
+        payloadDisplayText = payloadDisplayText,
+        cacheSupportText = cacheSupportText,
+        trackingDurationText = trackingDurationText,
+        latestChangeTime = snapshots.maxOfOrNull { it.timestamp },
+        onError = onError
+    )
+}
 
 private fun shareAnalyticsReport(
     context: Context,
@@ -89,9 +174,6 @@ private fun shareAnalyticsReport(
     cacheSupportText: String,
     trackingDurationText: String,
     latestChangeTime: Long?,
-    baseIntervalText: String,
-    smartIntervalText: String,
-    customScheduleText: String?,
     onError: () -> Unit
 ) {
     try {
@@ -135,11 +217,6 @@ private fun shareAnalyticsReport(
                 context.getString(R.string.site_analytics_never)
             }
             appendLine("  • ${context.getString(R.string.site_analytics_last_change)}: $lastChangeStr")
-            appendLine("  • ${context.getString(R.string.site_analytics_check_interval)}: $baseIntervalText")
-            appendLine("  • ${context.getString(R.string.label_adaptive_short)}: $smartIntervalText")
-            if (customScheduleText != null) {
-                appendLine("  • ${context.getString(R.string.label_custom_schedule_short)}: $customScheduleText")
-            }
             appendLine()
             appendLine(context.getString(R.string.share_generated_by))
         }
@@ -164,25 +241,14 @@ private fun shareAnalyticsReport(
 @Composable
 fun SiteAnalyticsSheetContent(
     page: WebPage,
-    content: WebPageContent? = null,
     snapshotsFlow: Flow<List<PageSnapshot>>,
     isRefreshing: Boolean = false,
-    onRefresh: (WebPage) -> Unit = {},
-    onOpenDiff: (() -> Unit)? = null,
-    onOpenHistory: (() -> Unit)? = null,
-    onShowPriceAnalytics: (() -> Unit)? = null,
-    onToggleActive: ((WebPage) -> Unit)? = null,
-    onTogglePin: ((WebPage) -> Unit)? = null,
-    onEdit: (() -> Unit)? = null,
-    onDelete: ((WebPage) -> Unit)? = null,
+    onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
     surfaceBackgroundColor: Color? = null
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val currentLocale = LocalLocale.current.platformLocale
-    val snackbarState = LocalMutateSnackbarState.current
-    val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
     val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
 
     val effectiveStartTime = remember(page.createdAt, snapshots, page.lastChecked) {
@@ -265,48 +331,6 @@ fun SiteAnalyticsSheetContent(
         stringResource(R.string.site_analytics_cache_not_supported)
     }
 
-    val hoursUnit = stringResource(R.string.hours_short)
-    val minutesUnit = stringResource(R.string.minutes_short)
-    val safeBaseIntervalMin = page.checkIntervalMin.coerceAtLeast(15L)
-    val effectiveIntervalMin = remember(page, latestChangeTime) {
-        PageMonitorWorker.computeEffectiveIntervalMinutes(page, latestChangeTime)
-    }
-    val multiplier = remember(effectiveIntervalMin, safeBaseIntervalMin) {
-        (effectiveIntervalMin / safeBaseIntervalMin).toInt().coerceAtLeast(1)
-    }
-
-    val baseIntervalText = remember(safeBaseIntervalMin, hoursUnit, minutesUnit) {
-        formatDurationMinutes(safeBaseIntervalMin, hoursUnit, minutesUnit)
-    }
-    val smartDisabledText = stringResource(R.string.inspector_smart_disabled)
-    val formattedEffectiveInterval = formatDurationMinutes(effectiveIntervalMin, hoursUnit, minutesUnit)
-    val smartMultipliedText = stringResource(
-        R.string.inspector_smart_multiplied,
-        formattedEffectiveInterval,
-        multiplier
-    )
-    val smartIntervalText = remember(
-        page.isAdaptivePolling, safeBaseIntervalMin, multiplier, smartDisabledText, smartMultipliedText, formattedEffectiveInterval
-    ) {
-        when {
-            !page.isAdaptivePolling || safeBaseIntervalMin >= 1440L -> smartDisabledText
-            multiplier > 1 -> smartMultipliedText
-            else -> formattedEffectiveInterval
-        }
-    }
-    val customScheduleText = remember(
-        page.isCustomSchedule, page.scheduleDays, page.scheduleStartHour, page.scheduleEndHour, resources, currentLocale
-    ) {
-        if (!page.isCustomSchedule) {
-            null
-        } else {
-            val daysStr = formatScheduleDays(page.scheduleDays, resources)
-            val startStr = String.format(currentLocale, "%02d:00", page.scheduleStartHour)
-            val endStr = String.format(currentLocale, "%02d:00", page.scheduleEndHour)
-            "$daysStr, $startStr–$endStr"
-        }
-    }
-
     val secondsUnit = stringResource(R.string.seconds_short)
     val msUnit = stringResource(R.string.ms_unit)
     val latencyDisplayText = remember(page.lastResponseTimeMs, secondsUnit, msUnit, currentLocale) {
@@ -315,10 +339,6 @@ fun SiteAnalyticsSheetContent(
             page.lastResponseTimeMs < 1000L -> "${page.lastResponseTimeMs} $msUnit"
             else -> String.format(currentLocale, "%.1f %s", page.lastResponseTimeMs / 1000.0, secondsUnit)
         }
-    }
-
-    val isPriceTracking = remember(page.triggerType, page.triggerTypes) {
-        page.isPriceTracking()
     }
 
     val analyticsSubtitle = if (isRefreshing) {
@@ -342,56 +362,20 @@ fun SiteAnalyticsSheetContent(
             .fillMaxHeight()
     ) {
         val isCompactHeight = maxHeight < 520.dp
-        val maxInfoPanelHeight = (maxHeight * 0.40f).coerceIn(140.dp, 280.dp)
 
         val topControlsBlock: @Composable () -> Unit = {
             SiteDetailTopControls(
                 page = page,
-                content = content,
-                latestSnapshotTimestamp = latestChangeTime,
                 subtitleText = analyticsSubtitle,
                 subtitleColor = analyticsSubtitleColor,
                 isRefreshing = isRefreshing,
-                isPriceTracking = isPriceTracking,
-                onRefresh = onRefresh,
-                shareLabel = stringResource(R.string.action_share_statistics),
-                onShare = {
-                    shareAnalyticsReport(
-                        context = context,
-                        page = page,
-                        daysTracked = daysTracked,
-                        totalUpdatesCount = totalUpdatesCount,
-                        updates24h = updates24h,
-                        updates7d = updates7d,
-                        updates30d = updates30d,
-                        estimatedRhythmText = estimatedRhythmText,
-                        statusDisplayText = statusDisplayText,
-                        latencyDisplayText = latencyDisplayText,
-                        payloadDisplayText = payloadDisplayText,
-                        cacheSupportText = cacheSupportText,
-                        trackingDurationText = trackingDurationText,
-                        latestChangeTime = latestChangeTime,
-                        baseIntervalText = baseIntervalText,
-                        smartIntervalText = smartIntervalText,
-                        customScheduleText = customScheduleText,
-                        onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
-                    )
-                },
-                onTogglePin = onTogglePin,
-                onToggleActive = onToggleActive,
-                onOpenInspector = onOpenDiff,
-                onOpenHistory = onOpenHistory,
-                onShowPriceAnalytics = onShowPriceAnalytics,
-                onEdit = onEdit,
-                onDelete = onDelete,
-                compactHeader = isCompactHeight,
-                maxInfoPanelHeight = maxInfoPanelHeight
+                onOpenMenu = onOpenMenu,
+                compactHeader = isCompactHeight
             )
         }
 
         Column(modifier = Modifier.fillMaxSize()) {
             if (!isCompactHeight) {
-                // Unified Header & Top Controls
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -402,7 +386,6 @@ fun SiteAnalyticsSheetContent(
                 }
             }
 
-            // Scrollable Dashboard Body
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -424,7 +407,7 @@ fun SiteAnalyticsSheetContent(
                         Spacer(modifier = Modifier.height(2.dp))
                         topControlsBlock()
                     }
-                    // 1. Activity & Rhythm Card
+
                     MutateCardSection(
                         title = stringResource(R.string.site_analytics_activity_title),
                         icon = Icons.Outlined.Timeline
@@ -461,84 +444,68 @@ fun SiteAnalyticsSheetContent(
                             }
                         }
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
 
-                    AnalyticsDataRow(
-                        title = stringResource(R.string.site_analytics_rhythm),
-                        value = estimatedRhythmText
-                    )
-                }
-
-                // 2. Connection Card
-                MutateCardSection(
-                    title = stringResource(R.string.site_analytics_health_title),
-                    icon = Icons.Outlined.Speed
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AnalyticsKpiTile(
-                            value = statusDisplayText,
-                            label = stringResource(R.string.site_analytics_status_label),
-                            valueColor = statusColor,
-                            modifier = Modifier.weight(1f)
-                        )
-                        AnalyticsKpiTile(
-                            value = latencyDisplayText,
-                            label = stringResource(R.string.site_analytics_latency_label),
-                            modifier = Modifier.weight(1f)
-                        )
-                        AnalyticsKpiTile(
-                            value = payloadDisplayText,
-                            label = stringResource(R.string.site_analytics_size_label),
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    AnalyticsDataRow(
-                        title = stringResource(R.string.site_analytics_cache_label),
-                        value = cacheSupportText,
-                        valueColor = if (isCachingSupported) MutateStatusColors.active() else MaterialTheme.colorScheme.onSurfaceVariant,
-                        leadingValueIcon = if (isCachingSupported) Icons.Default.Bolt else null,
-                        leadingValueIconTint = MutateStatusColors.active()
-                    )
-                }
-
-                // 3. Timeline & Schedule Card
-                MutateCardSection(
-                    title = stringResource(R.string.site_analytics_timeline_title),
-                    icon = Icons.Outlined.Schedule
-                ) {
-                    AnalyticsDataRow(
-                        title = stringResource(R.string.site_analytics_tracking_since),
-                        value = trackingDurationText
-                    )
-                    AnalyticsDataRow(
-                        title = stringResource(R.string.site_analytics_last_check),
-                        value = if (page.lastChecked > 0L) formatReadableTimestamp(page.lastChecked, context) else stringResource(R.string.status_not_checked_yet)
-                    )
-                    AnalyticsDataRow(
-                        title = stringResource(R.string.site_analytics_last_change),
-                        value = if (latestChangeTime != null && latestChangeTime > 0L) formatReadableTimestamp(latestChangeTime, context) else stringResource(R.string.site_analytics_never)
-                    )
-                    AnalyticsDataRow(
-                        title = stringResource(R.string.site_analytics_check_interval),
-                        value = baseIntervalText
-                    )
-                    AnalyticsDataRow(
-                        title = stringResource(R.string.label_adaptive_short),
-                        value = smartIntervalText
-                    )
-                    if (customScheduleText != null) {
                         AnalyticsDataRow(
-                            title = stringResource(R.string.label_custom_schedule_short),
-                            value = customScheduleText
+                            title = stringResource(R.string.site_analytics_rhythm),
+                            value = estimatedRhythmText
                         )
                     }
-                }
+
+                    MutateCardSection(
+                        title = stringResource(R.string.site_analytics_health_title),
+                        icon = Icons.Outlined.Speed
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            AnalyticsKpiTile(
+                                value = statusDisplayText,
+                                label = stringResource(R.string.site_analytics_status_label),
+                                valueColor = statusColor,
+                                modifier = Modifier.weight(1f)
+                            )
+                            AnalyticsKpiTile(
+                                value = latencyDisplayText,
+                                label = stringResource(R.string.site_analytics_latency_label),
+                                modifier = Modifier.weight(1f)
+                            )
+                            AnalyticsKpiTile(
+                                value = payloadDisplayText,
+                                label = stringResource(R.string.site_analytics_size_label),
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        AnalyticsDataRow(
+                            title = stringResource(R.string.site_analytics_cache_label),
+                            value = cacheSupportText,
+                            valueColor = if (isCachingSupported) MutateStatusColors.active() else MaterialTheme.colorScheme.onSurfaceVariant,
+                            leadingValueIcon = if (isCachingSupported) Icons.Default.Bolt else null,
+                            leadingValueIconTint = MutateStatusColors.active()
+                        )
+                    }
+
+                    MutateCardSection(
+                        title = stringResource(R.string.site_analytics_timeline_title),
+                        icon = Icons.Outlined.Schedule
+                    ) {
+                        AnalyticsDataRow(
+                            title = stringResource(R.string.site_analytics_tracking_since),
+                            value = trackingDurationText
+                        )
+                        AnalyticsDataRow(
+                            title = stringResource(R.string.site_analytics_last_check),
+                            value = if (page.lastChecked > 0L) formatReadableTimestamp(page.lastChecked, context) else stringResource(R.string.status_not_checked_yet)
+                        )
+                        AnalyticsDataRow(
+                            title = stringResource(R.string.site_analytics_last_change),
+                            value = if (latestChangeTime != null && latestChangeTime > 0L) formatReadableTimestamp(latestChangeTime, context) else stringResource(R.string.site_analytics_never)
+                        )
+                    }
 
                     Spacer(modifier = Modifier.height(28.dp))
                 }
@@ -547,9 +514,6 @@ fun SiteAnalyticsSheetContent(
     }
 }
 
-/**
- * Compact Stat Tile for KPI Metrics (Activity counts, latency, size).
- */
 @Composable
 private fun AnalyticsKpiTile(
     value: String,
@@ -595,9 +559,6 @@ private fun AnalyticsKpiTile(
     }
 }
 
-/**
- * Clean Single-Line Key-Value Row for supporting analytics data.
- */
 @Composable
 private fun AnalyticsDataRow(
     title: String,

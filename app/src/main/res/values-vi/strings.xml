@@ -802,4 +802,5 @@
     <string name="extraction_full_page_empty">Không tìm thấy văn bản đọc được trên trang — hãy thử chế độ Trình duyệt (chờ 3–5 giây) hoặc kiểm tra Bộ lọc</string>
     <string name="site_analytics_24h_short">24 giờ</string>
     <string name="site_analytics_collecting">Chưa đủ dữ liệu</string>
+    <string name="sheet_subtitle_menu">Menu</string>
 </resources>

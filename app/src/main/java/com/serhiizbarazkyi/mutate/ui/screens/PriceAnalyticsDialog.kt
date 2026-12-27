@@ -31,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -55,15 +54,12 @@ import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
-import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateEmptyStatePlaceholder
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
-import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
-import com.serhiizbarazkyi.mutate.util.CsvExporter
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
@@ -77,7 +73,7 @@ data class PriceRecord(
     val price: Double
 )
 
-private fun sharePriceReport(
+internal fun sharePriceReport(
     context: Context,
     page: WebPage,
     currentPrice: Double?,
@@ -227,27 +223,62 @@ fun PriceSparklineChart(
     }
 }
 
+internal fun computePriceAnalyticsData(
+    page: WebPage,
+    content: WebPageContent?,
+    snapshots: List<PageSnapshot>
+): Pair<List<PriceRecord>, String> {
+    val list = mutableListOf<PriceRecord>()
+    val sortedSnapshots = snapshots.sortedBy { it.timestamp }
+
+    val firstSnap = sortedSnapshots.firstOrNull()
+    if (firstSnap != null) {
+        val firstAddedPrice = WebPageContentFetcher.extractPrice(firstSnap.addedText)
+        val firstRemovedPrice = WebPageContentFetcher.extractPrice(firstSnap.removedText)
+        if (firstAddedPrice != null && firstRemovedPrice != null &&
+            firstRemovedPrice > 0.0 && firstRemovedPrice != firstAddedPrice
+        ) {
+            val initialTs = if (page.createdAt in 1L until firstSnap.timestamp) {
+                page.createdAt
+            } else {
+                (firstSnap.timestamp - 1000L).coerceAtLeast(1L)
+            }
+            list.add(PriceRecord(initialTs, firstRemovedPrice))
+        }
+    }
+
+    sortedSnapshots.forEach { snap ->
+        val p = WebPageContentFetcher.extractPrice(snap.addedText)
+            ?: WebPageContentFetcher.extractPrice(snap.removedText)
+        if (p != null && p > 0.0) {
+            list.add(PriceRecord(snap.timestamp, p))
+        }
+    }
+
+    val currentP = WebPageContentFetcher.extractPrice(content?.lastContent.orEmpty())
+    if (currentP != null && currentP > 0.0 && list.lastOrNull()?.price != currentP) {
+        list.add(PriceRecord(if (page.lastChecked > 0L) page.lastChecked else System.currentTimeMillis(), currentP))
+    }
+
+    val distinctRecords = list.distinctBy { it.price to it.timestamp }
+    val lastText = content?.lastContent?.takeIf { it.isNotBlank() }
+    val snapshotText = snapshots.firstOrNull { it.addedText.isNotBlank() }?.addedText
+    val detectedCurrency = WebPageContentFetcher.extractCurrencySymbol(lastText ?: snapshotText.orEmpty())
+    return distinctRecords to detectedCurrency
+}
+
 @Composable
 fun PriceAnalyticsSheetContent(
     page: WebPage,
     content: WebPageContent?,
     snapshotsFlow: Flow<List<PageSnapshot>>,
     isRefreshing: Boolean = false,
-    onRefresh: (WebPage) -> Unit = {},
-    onOpenDiff: (() -> Unit)? = null,
-    onOpenAnalytics: (() -> Unit)? = null,
-    onOpenHistory: (() -> Unit)? = null,
-    onToggleActive: ((WebPage) -> Unit)? = null,
-    onTogglePin: ((WebPage) -> Unit)? = null,
-    onEdit: (() -> Unit)? = null,
-    onDelete: ((WebPage) -> Unit)? = null,
+    onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
     surfaceBackgroundColor: Color? = null
 ) {
     val context = LocalContext.current
     val currentLocale = LocalLocale.current.platformLocale
-    val snackbarState = LocalMutateSnackbarState.current
-    val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
     val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
 
     val priceAnalyticsData by produceState(
@@ -257,44 +288,7 @@ fun PriceAnalyticsSheetContent(
         key3 = snapshots
     ) {
         value = withContext(Dispatchers.Default) {
-            val list = mutableListOf<PriceRecord>()
-            val sortedSnapshots = snapshots.sortedBy { it.timestamp }
-
-            // Prepend the baseline price from the earliest snapshot's removed text so the first price change already has a two-point delta and chart.
-            val firstSnap = sortedSnapshots.firstOrNull()
-            if (firstSnap != null) {
-                val firstAddedPrice = WebPageContentFetcher.extractPrice(firstSnap.addedText)
-                val firstRemovedPrice = WebPageContentFetcher.extractPrice(firstSnap.removedText)
-                if (firstAddedPrice != null && firstRemovedPrice != null &&
-                    firstRemovedPrice > 0.0 && firstRemovedPrice != firstAddedPrice
-                ) {
-                    val initialTs = if (page.createdAt in 1L until firstSnap.timestamp) {
-                        page.createdAt
-                    } else {
-                        (firstSnap.timestamp - 1000L).coerceAtLeast(1L)
-                    }
-                    list.add(PriceRecord(initialTs, firstRemovedPrice))
-                }
-            }
-
-            sortedSnapshots.forEach { snap ->
-                val p = WebPageContentFetcher.extractPrice(snap.addedText)
-                    ?: WebPageContentFetcher.extractPrice(snap.removedText)
-                if (p != null && p > 0.0) {
-                    list.add(PriceRecord(snap.timestamp, p))
-                }
-            }
-
-            val currentP = WebPageContentFetcher.extractPrice(content?.lastContent.orEmpty())
-            if (currentP != null && currentP > 0.0 && list.lastOrNull()?.price != currentP) {
-                list.add(PriceRecord(if (page.lastChecked > 0L) page.lastChecked else System.currentTimeMillis(), currentP))
-            }
-
-            val distinctRecords = list.distinctBy { it.price to it.timestamp }
-            val lastText = content?.lastContent?.takeIf { it.isNotBlank() }
-            val snapshotText = snapshots.firstOrNull { it.addedText.isNotBlank() }?.addedText
-            val detectedCurrency = WebPageContentFetcher.extractCurrencySymbol(lastText ?: snapshotText.orEmpty())
-            distinctRecords to detectedCurrency
+            computePriceAnalyticsData(page, content, snapshots)
         }
     }
     val [priceRecords, currency] = priceAnalyticsData
@@ -303,7 +297,6 @@ fun PriceAnalyticsSheetContent(
     val initialPrice = priceRecords.firstOrNull()?.price ?: currentPrice
     val minPrice = priceRecords.minOfOrNull { it.price } ?: currentPrice
     val maxPrice = priceRecords.maxOfOrNull { it.price } ?: currentPrice
-    val latestSnapshotTimestamp = remember(snapshots) { snapshots.maxOfOrNull { it.timestamp } }
 
     val percentChange = if (currentPrice != null && initialPrice != null && initialPrice > 0.0) {
         ((currentPrice - initialPrice) / initialPrice) * 100.0
@@ -326,9 +319,7 @@ fun PriceAnalyticsSheetContent(
     }
     val priceSubtitleColor = if (isRefreshing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
 
-    val csvPriceTitle = stringResource(R.string.share_csv_price_title, page.name)
     val sheetBgColor = surfaceBackgroundColor ?: MutateSheetDefaults.containerColor()
-
     val navBarPadding = rememberStableNavBarBottomPadding()
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
 
@@ -338,51 +329,15 @@ fun PriceAnalyticsSheetContent(
             .fillMaxHeight()
     ) {
         val isCompactHeight = maxHeight < 520.dp
-        val maxInfoPanelHeight = (maxHeight * 0.40f).coerceIn(140.dp, 280.dp)
 
         val topControlsBlock: @Composable () -> Unit = {
             SiteDetailTopControls(
                 page = page,
-                content = content,
-                latestSnapshotTimestamp = latestSnapshotTimestamp,
                 subtitleText = priceSubtitle,
                 subtitleColor = priceSubtitleColor,
                 isRefreshing = isRefreshing,
-                isPriceTracking = true,
-                onRefresh = onRefresh,
-                shareLabel = stringResource(R.string.action_share_price),
-                onShare = {
-                    sharePriceReport(
-                        context = context,
-                        page = page,
-                        currentPrice = currentPrice,
-                        initialPrice = initialPrice,
-                        minPrice = minPrice,
-                        maxPrice = maxPrice,
-                        percentChange = percentChange,
-                        records = priceRecords,
-                        currency = currency,
-                        onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
-                    )
-                },
-                onExportCsv = {
-                    CsvExporter.shareCsvStream(
-                        context = context,
-                        title = csvPriceTitle,
-                        writerAction = { writer -> CsvExporter.writePriceHistoryCsv(page, priceRecords, writer) },
-                        onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
-                    )
-                },
-                exportCsvEnabled = priceRecords.isNotEmpty(),
-                onTogglePin = onTogglePin,
-                onToggleActive = onToggleActive,
-                onOpenInspector = onOpenDiff,
-                onOpenAnalytics = onOpenAnalytics,
-                onOpenHistory = onOpenHistory,
-                onEdit = onEdit,
-                onDelete = onDelete,
-                compactHeader = isCompactHeight,
-                maxInfoPanelHeight = maxInfoPanelHeight
+                onOpenMenu = onOpenMenu,
+                compactHeader = isCompactHeight
             )
         }
 

@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,14 +27,17 @@ import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.QueryStats
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -58,7 +62,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
+import com.serhiizbarazkyi.mutate.ui.screens.SiteDetailTab
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
+import com.serhiizbarazkyi.mutate.ui.theme.MutateBadgedFavicon
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
@@ -70,11 +76,20 @@ import com.serhiizbarazkyi.mutate.util.openExternalHttpUrl
 @Composable
 fun SiteOptionsBottomSheet(
     page: WebPage,
+    highlightedTab: SiteDetailTab? = null,
+    shareLabel: String = stringResource(R.string.action_share),
+    shareEnabled: Boolean = true,
+    onShare: (() -> Unit)? = null,
+    onExportCsv: (() -> Unit)? = null,
+    exportCsvEnabled: Boolean = true,
+    onClearHistory: (() -> Unit)? = null,
+    clearHistoryEnabled: Boolean = true,
     onOpenDiff: () -> Unit,
     onMarkAsRead: (() -> Unit)? = null,
     onRefresh: () -> Unit,
     onToggleActive: () -> Unit,
     onTogglePin: () -> Unit,
+    onShowParameters: () -> Unit,
     onShowAnalytics: () -> Unit,
     onShowHistory: () -> Unit,
     onShowPriceAnalytics: () -> Unit,
@@ -97,45 +112,51 @@ fun SiteOptionsBottomSheet(
     Column(
         modifier = Modifier.fillMaxWidth()
     ) {
-        // 1. Pinned Header: Favicon + Tag Dot + Name + URL
-        Column(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 8.dp)
+                .padding(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically
+            MutateBadgedFavicon(
+                url = page.url,
+                name = page.name,
+                colorTag = page.colorTag,
+                isActive = page.isActive,
+                containerSize = 44.dp,
+                iconSize = 36.dp,
+                shape = MutateShapes.small,
+                allowNetworkFetch = page.proxyType == 0 || page.proxyHost.isBlank()
+            )
+
+            Spacer(modifier = Modifier.width(14.dp))
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.Center
             ) {
-                com.serhiizbarazkyi.mutate.ui.theme.MutateBadgedFavicon(
-                    url = page.url,
-                    name = page.name,
-                    colorTag = page.colorTag,
-                    isActive = page.isActive,
-                    containerSize = 44.dp,
-                    iconSize = 36.dp,
-                    shape = MutateShapes.small,
-                    allowNetworkFetch = page.proxyType == 0 || page.proxyHost.isBlank()
-                )
-
-                Spacer(modifier = Modifier.width(16.dp))
-
                 Text(
                     text = page.name,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
+                    fontSize = 17.sp,
+                    lineHeight = 22.sp,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f)
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = stringResource(R.string.sheet_subtitle_menu),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontSize = 12.5.sp,
+                    lineHeight = 17.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }
 
-        // 2. Scrollable Body
         Box(
             modifier = Modifier
                 .weight(1f, fill = false)
@@ -148,12 +169,12 @@ fun SiteOptionsBottomSheet(
             ) {
                 Spacer(modifier = Modifier.height(2.dp))
 
-        // 2. Block 1: Quick / Direct Site Actions
-        SiteActionRow(
-            icon = Icons.Outlined.Visibility,
-            text = stringResource(R.string.site_inspector),
-            onClick = onOpenDiff
-        )
+                SiteActionRow(
+                    icon = Icons.Outlined.Visibility,
+                    text = stringResource(R.string.site_inspector),
+                    isCurrent = highlightedTab == SiteDetailTab.DIFF,
+                    onClick = onOpenDiff
+                )
 
                 if ((page.hasChanges || page.hasUnreadError) && onMarkAsRead != null) {
                     SiteActionRow(
@@ -182,23 +203,28 @@ fun SiteOptionsBottomSheet(
 
                 SiteActionRow(
                     icon = Icons.Default.Share,
-                    text = stringResource(R.string.action_share),
+                    text = shareLabel,
+                    enabled = shareEnabled,
                     onClick = {
-                        try {
-                            val sendIntent = Intent().apply {
-                                action = Intent.ACTION_SEND
-                                putExtra(Intent.EXTRA_TEXT, page.url)
-                                putExtra(Intent.EXTRA_SUBJECT, page.name)
-                                type = "text/plain"
-                            }
-                            val shareIntent = Intent.createChooser(sendIntent, page.name).apply {
-                                if (context !is Activity) {
-                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        if (onShare != null) {
+                            onShare()
+                        } else {
+                            try {
+                                val sendIntent = Intent().apply {
+                                    action = Intent.ACTION_SEND
+                                    putExtra(Intent.EXTRA_TEXT, page.url)
+                                    putExtra(Intent.EXTRA_SUBJECT, page.name)
+                                    type = "text/plain"
                                 }
+                                val shareIntent = Intent.createChooser(sendIntent, page.name).apply {
+                                    if (context !is Activity) {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                }
+                                context.startActivity(shareIntent)
+                            } catch (_: Exception) {
+                                snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
                             }
-                            context.startActivity(shareIntent)
-                        } catch (_: Exception) {
-                            snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
                         }
                     }
                 )
@@ -216,63 +242,88 @@ fun SiteOptionsBottomSheet(
                     }
                 )
 
-        SiteActionRow(
-            icon = Icons.Default.PushPin,
-            text = if (page.isPinned) stringResource(R.string.action_unpin_site) else stringResource(R.string.action_pin_site),
-            iconTint = if (page.isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
-            onClick = onTogglePin
-        )
+                SiteActionRow(
+                    icon = Icons.Default.PushPin,
+                    text = if (page.isPinned) stringResource(R.string.action_unpin_site) else stringResource(R.string.action_pin_site),
+                    iconTint = if (page.isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = 0.85f),
+                    onClick = onTogglePin
+                )
 
-        // Inset divider matching text alignment
-        HorizontalDivider(
-            modifier = Modifier.padding(start = 64.dp, end = 24.dp, top = 4.dp, bottom = 4.dp),
-            thickness = 0.75.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-        )
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 64.dp, end = 24.dp, top = 4.dp, bottom = 4.dp),
+                    thickness = 0.75.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                )
 
-        // 3. Block 2: Management & State
-        val pauseColor = MutateStatusColors.warning()
-        val resumeColor = MutateStatusColors.active()
-        SiteActionRow(
-            icon = if (page.isActive) Icons.Outlined.PauseCircle else Icons.Outlined.PlayCircle,
-            text = if (page.isActive) stringResource(R.string.action_pause_tracking) else stringResource(R.string.action_resume_tracking),
-            iconTint = if (page.isActive) pauseColor else resumeColor,
-            onClick = onToggleActive
-        )
+                val pauseColor = MutateStatusColors.warning()
+                val resumeColor = MutateStatusColors.active()
+                SiteActionRow(
+                    icon = if (page.isActive) Icons.Outlined.PauseCircle else Icons.Outlined.PlayCircle,
+                    text = if (page.isActive) stringResource(R.string.action_pause_tracking) else stringResource(R.string.action_resume_tracking),
+                    iconTint = if (page.isActive) pauseColor else resumeColor,
+                    onClick = onToggleActive
+                )
 
-        SiteActionRow(
-            icon = Icons.Default.Edit,
-            text = stringResource(R.string.action_edit),
-            onClick = onEdit
-        )
+                SiteActionRow(
+                    icon = Icons.Outlined.Tune,
+                    text = stringResource(R.string.parameters),
+                    isCurrent = highlightedTab == SiteDetailTab.PARAMETERS,
+                    onClick = onShowParameters
+                )
 
-        // Inset Divider matching text alignment
-        HorizontalDivider(
-            modifier = Modifier.padding(start = 64.dp, end = 24.dp, top = 4.dp, bottom = 4.dp),
-            thickness = 0.75.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-        )
+                SiteActionRow(
+                    icon = Icons.Default.Edit,
+                    text = stringResource(R.string.action_edit),
+                    onClick = onEdit
+                )
 
-        // 4. Block 3: History, Analytics & Archive
-        SiteActionRow(
-            icon = Icons.Outlined.QueryStats,
-            text = stringResource(R.string.site_analytics),
-            onClick = onShowAnalytics
-        )
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 64.dp, end = 24.dp, top = 4.dp, bottom = 4.dp),
+                    thickness = 0.75.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                )
+
+                SiteActionRow(
+                    icon = Icons.Outlined.QueryStats,
+                    text = stringResource(R.string.site_analytics),
+                    isCurrent = highlightedTab == SiteDetailTab.ANALYTICS,
+                    onClick = onShowAnalytics
+                )
 
                 SiteActionRow(
                     icon = Icons.Default.History,
                     text = stringResource(R.string.title_change_history),
+                    isCurrent = highlightedTab == SiteDetailTab.HISTORY,
                     onClick = onShowHistory
                 )
 
-        if (isPriceTracking) {
-            SiteActionRow(
-                icon = Icons.AutoMirrored.Filled.TrendingDown,
-                text = stringResource(R.string.site_price_analytics),
-                onClick = onShowPriceAnalytics
-            )
-        }
+                if (isPriceTracking) {
+                    SiteActionRow(
+                        icon = Icons.AutoMirrored.Filled.TrendingDown,
+                        text = stringResource(R.string.site_price_analytics),
+                        isCurrent = highlightedTab == SiteDetailTab.PRICE,
+                        onClick = onShowPriceAnalytics
+                    )
+                }
+
+                if (onExportCsv != null) {
+                    SiteActionRow(
+                        icon = Icons.Default.FileDownload,
+                        text = stringResource(R.string.action_export_csv),
+                        enabled = exportCsvEnabled,
+                        onClick = onExportCsv
+                    )
+                }
+
+                if (onClearHistory != null) {
+                    SiteActionRow(
+                        icon = Icons.Outlined.DeleteSweep,
+                        text = stringResource(R.string.site_clear_history),
+                        iconTint = MutateStatusColors.warning(),
+                        enabled = clearHistoryEnabled,
+                        onClick = onClearHistory
+                    )
+                }
 
                 SiteActionRow(
                     icon = Icons.Default.AccountBalance,
@@ -286,14 +337,12 @@ fun SiteOptionsBottomSheet(
                     }
                 )
 
-        // Inset Divider matching text alignment
-        HorizontalDivider(
-            modifier = Modifier.padding(start = 64.dp, end = 24.dp, top = 4.dp, bottom = 4.dp),
-            thickness = 0.75.dp,
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-        )
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 64.dp, end = 24.dp, top = 4.dp, bottom = 4.dp),
+                    thickness = 0.75.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
+                )
 
-                // 5. Block 4: Destructive Action
                 val errorColor = MaterialTheme.colorScheme.error
                 SiteActionRow(
                     icon = Icons.Default.DeleteOutline,
@@ -316,18 +365,36 @@ private fun SiteActionRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     iconTint: Color = MaterialTheme.colorScheme.primary,
-    textColor: Color = MaterialTheme.colorScheme.onSurface
+    textColor: Color = MaterialTheme.colorScheme.onSurface,
+    isCurrent: Boolean = false,
+    enabled: Boolean = true
 ) {
     val haptic = LocalHapticFeedback.current
+    val containerColor = if (isCurrent && enabled) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        Color.Transparent
+    }
+    val resolvedIconTint = when {
+        !enabled -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+        isCurrent -> MaterialTheme.colorScheme.onPrimaryContainer
+        else -> iconTint
+    }
+    val resolvedTextColor = when {
+        !enabled -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+        isCurrent -> MaterialTheme.colorScheme.onPrimaryContainer
+        else -> textColor
+    }
 
     Surface(
         shape = MutateShapes.pill,
-        color = Color.Transparent,
+        color = containerColor,
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 2.dp)
             .clip(MutateShapes.pill)
             .clickable(
+                enabled = enabled,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = ripple(color = MaterialTheme.colorScheme.primary),
                 onClick = {
@@ -345,7 +412,7 @@ private fun SiteActionRow(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = iconTint,
+                tint = resolvedIconTint,
                 modifier = Modifier.size(22.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
@@ -353,8 +420,8 @@ private fun SiteActionRow(
                 text = text,
                 style = MaterialTheme.typography.bodyLarge,
                 fontSize = 16.sp,
-                fontWeight = FontWeight.Normal,
-                color = textColor
+                fontWeight = if (isCurrent && enabled) FontWeight.SemiBold else FontWeight.Normal,
+                color = resolvedTextColor
             )
         }
     }

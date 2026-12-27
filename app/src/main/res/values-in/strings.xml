@@ -803,4 +803,5 @@
     <string name="extraction_full_page_empty">Teks terbaca tidak ditemukan di halaman — coba mode Browser (jeda 3–5 dtk) atau periksa Filter</string>
     <string name="site_analytics_24h_short">24 jam</string>
     <string name="site_analytics_collecting">Data masih terlalu sedikit</string>
+    <string name="sheet_subtitle_menu">Menu</string>
 </resources>

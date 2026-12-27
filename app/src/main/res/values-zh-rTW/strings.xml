@@ -802,4 +802,5 @@
     <string name="extraction_full_page_empty">頁面找不到可讀文字 — 請嘗試瀏覽器模式（等待 3–5 秒）或檢查過濾器</string>
     <string name="site_analytics_24h_short">24小時</string>
     <string name="site_analytics_collecting">資料尚不足</string>
+    <string name="sheet_subtitle_menu">選單</string>
 </resources>

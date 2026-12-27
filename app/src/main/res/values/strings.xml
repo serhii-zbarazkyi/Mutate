@@ -837,4 +837,5 @@
     <string name="lang_chinese_simplified" translatable="false" tools:ignore="SpellCheckingInspection">简体中文</string>
     <string name="lang_japanese" translatable="false" tools:ignore="SpellCheckingInspection">日本語</string>
     <string name="lang_ukrainian" translatable="false">Українська</string>
+    <string name="sheet_subtitle_menu">Menu</string>
 </resources>

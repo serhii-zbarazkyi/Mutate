@@ -144,6 +144,7 @@ class WebPageTrackerState(
     var pageToEditId by mutableStateOf<Long?>(null)
     var activeSiteDetailPageId by mutableStateOf<Long?>(null)
     var activeSiteDetailTab by mutableStateOf(SiteDetailTab.DIFF)
+    var optionsOriginTab by mutableStateOf<SiteDetailTab?>(null)
     var confirmClearHistoryPageId by mutableStateOf<Long?>(null)
 
     var showVisualPicker by mutableStateOf(false)
@@ -158,11 +159,20 @@ class WebPageTrackerState(
     fun openSiteDetail(pageId: Long, tab: SiteDetailTab) {
         activeSiteDetailPageId = pageId
         activeSiteDetailTab = tab
+        optionsOriginTab = null
+    }
+
+    fun openOptionsFrom(originTab: SiteDetailTab) {
+        optionsOriginTab = originTab
+        activeSiteDetailTab = SiteDetailTab.OPTIONS
     }
 
     fun switchSiteDetailTab(tab: SiteDetailTab) {
         if (activeSiteDetailTab == tab) return
         activeSiteDetailTab = tab
+        if (tab != SiteDetailTab.OPTIONS) {
+            optionsOriginTab = null
+        }
     }
 
     fun navigateTo(screen: AppScreen, onNavigateOut: () -> Unit) {
@@ -256,6 +266,7 @@ class WebPageTrackerState(
 
     fun dismissAllDialogsAndSheets() {
         activeSiteDetailPageId = null
+        optionsOriginTab = null
         pageToEditId = null
         pageToDeleteId = null
         confirmClearHistoryPageId = null
@@ -297,6 +308,7 @@ class WebPageTrackerState(
         private const val KEY_SITES_EXPANDED_OVERRIDES = "key_sites_expanded_overrides"
         private const val KEY_SITES_COLLAPSED_OVERRIDES = "key_sites_collapsed_overrides"
         private const val KEY_DETAIL_PAGE_ID = "key_dialog_detail_id"
+        private const val KEY_OPTIONS_ORIGIN_TAB = "key_dialog_options_origin_tab"
         private const val KEY_DETAIL_TAB = "key_dialog_detail_tab"
         private const val KEY_EDIT_PAGE_ID = "key_dialog_edit_id"
         private const val KEY_DELETE_PAGE_ID = "key_dialog_delete_id"
@@ -323,6 +335,7 @@ class WebPageTrackerState(
                     KEY_SITES_EXPANDED_OVERRIDES to ArrayList(expandedOverrides),
                     KEY_SITES_COLLAPSED_OVERRIDES to ArrayList(collapsedOverrides),
                     KEY_DETAIL_PAGE_ID to state.activeSiteDetailPageId,
+                    KEY_OPTIONS_ORIGIN_TAB to state.optionsOriginTab?.name,
                     KEY_DETAIL_TAB to state.activeSiteDetailTab.name,
                     KEY_EDIT_PAGE_ID to state.pageToEditId,
                     KEY_DELETE_PAGE_ID to state.pageToDeleteId,
@@ -366,6 +379,8 @@ class WebPageTrackerState(
                     activeSiteDetailTab = (map[KEY_DETAIL_TAB] as? String)
                         ?.let { runCatching { SiteDetailTab.valueOf(it) }.getOrNull() }
                         ?: SiteDetailTab.DIFF
+                    optionsOriginTab = (map[KEY_OPTIONS_ORIGIN_TAB] as? String)
+                        ?.let { runCatching { SiteDetailTab.valueOf(it) }.getOrNull() }
                     pageToEditId = map[KEY_EDIT_PAGE_ID] as? Long
                     pageToDeleteId = map[KEY_DELETE_PAGE_ID] as? Long
                     confirmClearHistoryPageId = map[KEY_CLEAR_HISTORY_ID] as? Long
@@ -1252,12 +1267,14 @@ fun WebPageTrackerScreen(
                                         detailPage = detailPage,
                                         allPages = uiState.pages,
                                         activeTab = state.activeSiteDetailTab,
+                                        optionsOriginTab = state.optionsOriginTab,
                                         refreshingPages = uiState.refreshingPages,
                                         ruleHealthByPageId = uiState.ruleHealthByPageId,
                                         navBarBottomPadding = navBarBottomPadding,
                                         getContentFlow = { id -> viewModel.getContentFlowForPage(id) },
                                         getSnapshotsFlow = { id -> viewModel.getSnapshotsForPage(id) },
                                         onSelectTab = { tab -> state.switchSiteDetailTab(tab) },
+                                        onOpenMenuFrom = { fromTab -> state.openOptionsFrom(fromTab) },
                                         onMarkAsRead = { page -> viewModel.markAsRead(page) },
                                         onRefresh = { page -> viewModel.refreshSinglePage(page) },
                                         onToggleActive = { page -> viewModel.togglePageActive(page) },
@@ -1400,9 +1417,11 @@ fun WebPageTrackerScreen(
                     snapshotsFlow = detailSnapshotsFlow,
                     latestSnapshotTimestamp = latestSnapshotTimestamp,
                     activeTab = state.activeSiteDetailTab,
+                    optionsOriginTab = state.optionsOriginTab,
                     isRefreshing = uiState.refreshingPages[detailPageId] ?: false,
                     ruleHealth = uiState.ruleHealthByPageId[detailPageId],
                     onSelectTab = { tab -> state.switchSiteDetailTab(tab) },
+                    onOpenMenuFrom = { fromTab -> state.openOptionsFrom(fromTab) },
                     onDismiss = {
                         if (state.activeSiteDetailTab == SiteDetailTab.DIFF &&
                             (latestDetailPage.hasChanges || latestDetailPage.hasUnreadError)

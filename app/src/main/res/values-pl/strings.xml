@@ -850,4 +850,5 @@
     <string name="extraction_full_page_empty">Nie znaleziono czytelnego tekstu na stronie — wypróbuj tryb Przeglądarki (opóźnienie 3–5 s) lub sprawdź Filtr</string>
     <string name="site_analytics_24h_short">24 godz.</string>
     <string name="site_analytics_collecting">Za mało danych</string>
+    <string name="sheet_subtitle_menu">Menu</string>
 </resources>

@@ -132,7 +132,7 @@ private fun openTextFragmentInBrowser(
     }
 }
 
-private fun shareDiffReport(
+internal fun shareDiffReport(
     context: Context,
     page: WebPage,
     diff: DiffResult,
@@ -198,17 +198,9 @@ private fun shareDiffReport(
 fun PageDiffSheetContent(
     page: WebPage,
     content: WebPageContent?,
-    latestSnapshotTimestamp: Long? = null,
     isRefreshing: Boolean,
     ruleHealth: PageChecker.RuleMissInfo? = null,
-    onRefresh: (WebPage) -> Unit,
-    onOpenAnalytics: (() -> Unit)? = null,
-    onShowPriceAnalytics: (() -> Unit)? = null,
-    onOpenHistory: (() -> Unit)? = null,
-    onToggleActive: ((WebPage) -> Unit)? = null,
-    onTogglePin: ((WebPage) -> Unit)? = null,
-    onEdit: (() -> Unit)? = null,
-    onDelete: ((WebPage) -> Unit)? = null,
+    onOpenMenu: () -> Unit,
     onIgnoreFragment: ((WebPage, String) -> Unit)? = null,
     bottomPadding: Dp? = null,
     surfaceBackgroundColor: Color? = null
@@ -220,45 +212,27 @@ fun PageDiffSheetContent(
     val coroutineScope = rememberCoroutineScope()
     val snackbarState = LocalMutateSnackbarState.current
     val couldNotOpenLinkMsg = stringResource(R.string.share_could_not_open_link)
-    val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
     val textCopiedMsg = stringResource(R.string.toast_text_copied)
     val activeColor = MutateStatusColors.active()
 
     var localIgnoredPhrases by remember(page.id, page.ignoreSelector) { mutableStateOf(emptySet<String>()) }
 
     val totalContentLen = (content?.oldContent?.length ?: 0) + (content?.lastContent?.length ?: 0)
-    val diffBundle by produceState(
+    val rawDiffResult by produceState(
         initialValue = if (totalContentLen <= 12_000) {
-            val d = generateDiff(page, content)
-            val f = if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
-                WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
-            } else emptyList()
-            d to f
+            generateDiff(page, content)
         } else {
-            DiffResult(emptyList(), emptyList(), isUnchanged = false, isFirstRun = false) to emptyList()
+            DiffResult(emptyList(), emptyList(), isUnchanged = false, isFirstRun = false)
         },
         key1 = page,
-        key2 = content,
-        key3 = resources
+        key2 = content
     ) {
-        if (totalContentLen > 12_000) {
-            value = withContext(Dispatchers.Default) {
-                val d = generateDiff(page, content)
-                val f = if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
-                    WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
-                } else emptyList()
-                d to f
-            }
+        value = if (totalContentLen > 12_000) {
+            withContext(Dispatchers.Default) { generateDiff(page, content) }
         } else {
-            val d = generateDiff(page, content)
-            val f = if (content != null && content.oldContent.isNotBlank() && content.lastContent.isNotBlank()) {
-                WebPageContentFetcher.detectFiredTriggers(page, content.oldContent, content.lastContent, resources)
-            } else emptyList()
-            value = d to f
+            generateDiff(page, content)
         }
     }
-    val rawDiffResult = diffBundle.first
-    val firedTriggers = diffBundle.second
 
     val diffResult = remember(rawDiffResult, localIgnoredPhrases) {
         if (localIgnoredPhrases.isEmpty()) {
@@ -378,7 +352,6 @@ fun PageDiffSheetContent(
                 .fillMaxHeight()
         ) {
             val isCompactHeight = maxHeight < 520.dp
-            val maxInfoPanelHeight = (maxHeight * 0.40f).coerceIn(140.dp, 280.dp)
             val headerOffset = if (isCompactHeight) 1 else 0
             val currentNewIndex by remember(newOnlyListState, totalNewCount, headerOffset) {
                 derivedStateOf {
@@ -391,38 +364,14 @@ fun PageDiffSheetContent(
             val topControlsBlock: @Composable () -> Unit = {
                 SiteDetailTopControls(
                     page = page,
-                    content = content,
-                    latestSnapshotTimestamp = latestSnapshotTimestamp,
                     subtitleText = headerSubtitleText,
                     subtitleColor = headerSubtitleColor,
                     secondarySubtitleText = headerSecondarySubtitleText,
                     secondarySubtitleColor = headerSecondarySubtitleColor,
                     isSubtitleHighlighted = statusDisplay.primaryTone != PageStatusTone.NORMAL,
                     isRefreshing = isRefreshing,
-                    isPriceTracking = isPriceTracking,
-                    diffResultOverride = diffResult,
-                    firedTriggersOverride = firedTriggers,
-                    ruleHealth = ruleHealth,
-                    onRefresh = onRefresh,
-                    shareLabel = stringResource(R.string.action_share_changes),
-                    onShare = {
-                        shareDiffReport(
-                            context = context,
-                            page = page,
-                            diff = diffResult,
-                            changeTimestamp = latestSnapshotTimestamp,
-                            onError = { snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR) }
-                        )
-                    },
-                    onTogglePin = onTogglePin,
-                    onToggleActive = onToggleActive,
-                    onOpenAnalytics = onOpenAnalytics,
-                    onOpenHistory = onOpenHistory,
-                    onShowPriceAnalytics = onShowPriceAnalytics,
-                    onEdit = onEdit,
-                    onDelete = onDelete,
-                    compactHeader = isCompactHeight,
-                    maxInfoPanelHeight = maxInfoPanelHeight
+                    onOpenMenu = onOpenMenu,
+                    compactHeader = isCompactHeight
                 )
             }
 

@@ -802,4 +802,5 @@
     <string name="extraction_full_page_empty">페이지에서 읽을 수 있는 텍스트를 찾지 못했습니다 — 브라우저 모드(대기 3–5초) 또는 필터를 확인해 보세요</string>
     <string name="site_analytics_24h_short">24시간</string>
     <string name="site_analytics_collecting">데이터가 아직 부족함</string>
+    <string name="sheet_subtitle_menu">메뉴</string>
 </resources>
