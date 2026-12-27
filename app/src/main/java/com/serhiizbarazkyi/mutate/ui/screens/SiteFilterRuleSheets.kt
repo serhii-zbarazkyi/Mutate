@@ -411,9 +411,9 @@ fun SiteTrackFilterSheet(
                                             SelectionContainer {
                                                 Text(
                                                     text = previewText,
-                                                    style = MaterialTheme.typography.bodySmall,
-                                                    fontSize = 13.5.sp,
-                                                    lineHeight = 20.sp,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    fontSize = 14.5.sp,
+                                                    lineHeight = 21.sp,
                                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     maxLines = 12,
                                                     overflow = TextOverflow.Ellipsis
@@ -1433,9 +1433,9 @@ private fun FilterRuleCard(
                     if (checkItem != null && checkItem.previewText.isNotBlank()) {
                         Text(
                             text = checkItem.previewText,
-                            style = MaterialTheme.typography.bodySmall,
-                            fontSize = 13.sp,
-                            lineHeight = 18.sp,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontSize = 13.5.sp,
+                            lineHeight = 19.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -1457,9 +1457,9 @@ private fun FilterRuleCard(
                             SelectionContainer {
                                 Text(
                                     text = checkItem.previewText,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontSize = 13.5.sp,
-                                    lineHeight = 20.sp,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontSize = 14.5.sp,
+                                    lineHeight = 21.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.fillMaxWidth()
                                 )

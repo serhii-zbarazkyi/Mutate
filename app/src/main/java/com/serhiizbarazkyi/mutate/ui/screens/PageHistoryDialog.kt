@@ -551,7 +551,7 @@ private fun SnapshotItemCard(
                     if (!previewLine.isNullOrBlank()) {
                         Text(
                             text = previewLine,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodyMedium,
                             fontSize = 13.5.sp,
                             lineHeight = 19.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -587,9 +587,9 @@ private fun SnapshotItemCard(
                                 SelectionContainer {
                                     Text(
                                         text = snap.addedText,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontSize = 13.5.sp,
-                                        lineHeight = 20.sp,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontSize = 14.5.sp,
+                                        lineHeight = 21.sp,
                                         color = MaterialTheme.colorScheme.onSurface,
                                         modifier = Modifier.fillMaxWidth()
                                     )
@@ -607,15 +607,15 @@ private fun SnapshotItemCard(
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 SelectionContainer {
                                     Text(
                                         text = snap.removedText,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        fontSize = 13.5.sp,
-                                        lineHeight = 20.sp,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontSize = 14.5.sp,
+                                        lineHeight = 21.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.fillMaxWidth()
                                     )

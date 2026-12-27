@@ -1063,10 +1063,10 @@ private fun SiteDetailInfoRow(
     val textMeasurer = rememberTextMeasurer()
     val baseTextStyle = LocalTextStyle.current
     val labelStyle = remember(baseTextStyle) {
-        baseTextStyle.copy(fontSize = 12.5.sp, fontWeight = FontWeight.Normal)
+        baseTextStyle.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Normal)
     }
     val inlineValueStyle = remember(baseTextStyle) {
-        baseTextStyle.copy(fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+        baseTextStyle.copy(fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
     }
 
     val isStacked = remember(
@@ -1099,8 +1099,8 @@ private fun SiteDetailInfoRow(
         ) {
             Text(
                 text = label,
-                fontSize = 12.5.sp,
-                lineHeight = 17.sp,
+                fontSize = 13.5.sp,
+                lineHeight = 18.sp,
                 fontWeight = FontWeight.Normal,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -1118,8 +1118,8 @@ private fun SiteDetailInfoRow(
                 }
                 Text(
                     text = value,
-                    fontSize = 12.5.sp,
-                    lineHeight = 17.sp,
+                    fontSize = 13.5.sp,
+                    lineHeight = 18.sp,
                     fontWeight = FontWeight.Medium,
                     color = valueColor,
                     textAlign = TextAlign.Start,
@@ -1139,8 +1139,8 @@ private fun SiteDetailInfoRow(
         ) {
             Text(
                 text = label,
-                fontSize = 12.5.sp,
-                lineHeight = 17.sp,
+                fontSize = 13.5.sp,
+                lineHeight = 18.sp,
                 fontWeight = FontWeight.Normal,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -1162,8 +1162,8 @@ private fun SiteDetailInfoRow(
                 }
                 Text(
                     text = value,
-                    fontSize = 12.5.sp,
-                    lineHeight = 17.sp,
+                    fontSize = 13.5.sp,
+                    lineHeight = 18.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = valueColor,
                     textAlign = TextAlign.End,
@@ -1187,10 +1187,10 @@ private fun SiteDetailExpandableRuleRow(
     val textMeasurer = rememberTextMeasurer()
     val baseTextStyle = LocalTextStyle.current
     val labelStyle = remember(baseTextStyle) {
-        baseTextStyle.copy(fontSize = 12.5.sp, fontWeight = FontWeight.Normal)
+        baseTextStyle.copy(fontSize = 13.5.sp, fontWeight = FontWeight.Normal)
     }
     val previewStyle = remember(baseTextStyle) {
-        baseTextStyle.copy(fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+        baseTextStyle.copy(fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold)
     }
 
     val lines = remember(rawValue) {
@@ -1257,7 +1257,7 @@ private fun SiteDetailExpandableRuleRow(
             ) {
                 Text(
                     text = label,
-                    fontSize = 12.5.sp,
+                    fontSize = 13.5.sp,
                     fontWeight = FontWeight.Normal,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -1274,7 +1274,7 @@ private fun SiteDetailExpandableRuleRow(
                 ) {
                     Text(
                         text = firstLine,
-                        fontSize = 12.5.sp,
+                        fontSize = 13.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -1284,7 +1284,7 @@ private fun SiteDetailExpandableRuleRow(
                     if (extraCount > 0) {
                         Text(
                             text = " (+$extraCount)",
-                            fontSize = 12.5.sp,
+                            fontSize = 13.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary,
                             softWrap = false,

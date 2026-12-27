@@ -303,7 +303,7 @@ internal fun BulkSiteEditBottomSheet(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         Text(
                             text = stringResource(R.string.label_group),
-                            fontSize = 15.sp,
+                            style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(start = 2.dp, bottom = 8.dp)
@@ -411,7 +411,7 @@ internal fun BulkSiteEditBottomSheet(
                     ) {
                         Text(
                             text = stringResource(R.string.label_tag),
-                            fontSize = 15.sp,
+                            style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(start = 2.dp)
@@ -442,7 +442,7 @@ internal fun BulkSiteEditBottomSheet(
                     ) {
                         Text(
                             text = stringResource(R.string.label_interval_short),
-                            fontSize = 15.sp,
+                            style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(start = 2.dp)

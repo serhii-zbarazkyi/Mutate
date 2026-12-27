@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.FetchResult
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.StockStatus
@@ -195,7 +196,9 @@ fun SiteBaseConditionsSheet(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = if (hasValidContent) res.content else emptyFallback,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontSize = 13.5.sp,
+                    lineHeight = 20.sp,
                     color = if (hasValidContent) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis
@@ -345,7 +348,9 @@ fun SiteGoodsConditionsSheet(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = if (hasValidContent) res.content else emptyFallback,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontSize = 13.5.sp,
+                    lineHeight = 20.sp,
                     color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis
@@ -479,7 +484,9 @@ fun SiteKeywordsConditionsSheet(
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = if (hasValidContent) res.content else emptyFallback,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontSize = 13.5.sp,
+                    lineHeight = 20.sp,
                     color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis
@@ -617,7 +624,9 @@ fun SiteNumericConditionsSheet(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = if (hasValidContent) res.content else emptyFallback,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontSize = 13.5.sp,
+                    lineHeight = 20.sp,
                     color = if (hasValidContent) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
                     maxLines = 4,
                     overflow = TextOverflow.Ellipsis
@@ -747,7 +756,9 @@ fun SiteElementsConditionsSheet(
                 if (res.content.isNotBlank()) {
                     Text(
                         text = res.content,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontSize = 13.5.sp,
+                        lineHeight = 20.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis

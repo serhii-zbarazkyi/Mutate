@@ -57,7 +57,6 @@ import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetHeader
-import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetPinnedBody
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
@@ -375,15 +374,30 @@ internal fun ContactDevBottomSheet(
     val couldNotOpenLinkMsg = stringResource(R.string.share_could_not_open_link)
     val couldNotOpenShareMsg = stringResource(R.string.share_could_not_open)
 
+    val navBarPadding = rememberStableNavBarBottomPadding()
+
     MutateModalBottomSheet(onDismissRequest = onDismiss) {
-        MutateSheetPinnedBody(
-            title = stringResource(R.string.about_contact_dev),
-            subtitle = stringResource(R.string.about_contact_sheet_hint)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = navBarPadding + 24.dp)
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
+                    .padding(bottom = 10.dp)
+            ) {
+                MutateSheetHeader(
+                    title = stringResource(R.string.about_contact_dev),
+                    subtitle = stringResource(R.string.about_contact_sheet_hint),
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp)
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Surface(

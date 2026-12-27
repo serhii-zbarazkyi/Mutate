@@ -1026,6 +1026,7 @@ fun SiteFormContent(
                         ) {
                             Text(
                                 text = stringResource(R.string.form_site_name_desc),
+                                style = MaterialTheme.typography.bodySmall,
                                 fontSize = 12.5.sp,
                                 lineHeight = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1082,6 +1083,7 @@ fun SiteFormContent(
                         ) {
                             Text(
                                 text = stringResource(R.string.form_site_url_desc),
+                                style = MaterialTheme.typography.bodySmall,
                                 fontSize = 12.5.sp,
                                 lineHeight = 17.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,

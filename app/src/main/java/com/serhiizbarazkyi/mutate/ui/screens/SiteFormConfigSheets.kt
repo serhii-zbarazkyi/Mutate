@@ -354,7 +354,7 @@ fun SiteCustomScheduleSheet(
                 ) {
                     Text(
                         text = stringResource(R.string.label_schedule_days),
-                        fontSize = 15.sp,
+                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(start = 2.dp)
@@ -372,7 +372,7 @@ fun SiteCustomScheduleSheet(
                 ) {
                     Text(
                         text = stringResource(R.string.label_schedule_hours),
-                        fontSize = 15.sp,
+                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(start = 2.dp)
@@ -562,7 +562,9 @@ fun SiteRegexFilterSheet(
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
                                             text = res.content.ifBlank { emptyFallback },
-                                            style = MaterialTheme.typography.bodySmall,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontSize = 13.5.sp,
+                                            lineHeight = 20.sp,
                                             color = if (res.content.isNotBlank()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
                                             maxLines = 6,
                                             overflow = TextOverflow.Ellipsis
@@ -764,7 +766,9 @@ fun SiteHeadersSheet(
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = if (hasValidContent) res.content else emptyFallback,
-                                    style = MaterialTheme.typography.bodySmall,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontSize = 13.5.sp,
+                                    lineHeight = 20.sp,
                                     color = if (hasValidContent) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
                                     maxLines = 4,
                                     overflow = TextOverflow.Ellipsis
