@@ -686,7 +686,7 @@
     <string name="site_analytics_frequency_rare">Kiểm tra thưa</string>
     <string name="site_analytics_health_title">Kết nối</string>
     <string name="share_analytics_title">Thống kê kiểm tra: %1$s</string>
-    <string name="site_analytics_timeline_title">Mốc thời gian &amp; Lịch trình</string>
+    <string name="site_analytics_timeline_title">Dòng thời gian</string>
     <string name="site_analytics_last_check">Kiểm tra lần cuối</string>
     <string name="site_analytics_last_change">Thay đổi lần cuối</string>
     <string name="site_analytics_cache_label">Tiết kiệm dữ liệu</string>
@@ -803,4 +803,12 @@
     <string name="site_analytics_24h_short">24 giờ</string>
     <string name="site_analytics_collecting">Chưa đủ dữ liệu</string>
     <string name="sheet_subtitle_menu">Menu</string>
+    <string name="site_analytics_activity_14d">14 ngày qua</string>
+    <string name="site_analytics_avg_change">Thay đổi trung bình</string>
+    <string name="site_analytics_error_duration">Thời gian lỗi</string>
+    <string name="site_analytics_rule_health">Trạng thái quy tắc</string>
+    <string name="site_analytics_next_check">Lần kiểm tra tới</string>
+    <string name="site_analytics_next_check_in">Sau ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Sắp tới</string>
+    <string name="site_analytics_next_check_pending">Đang chờ</string>
 </resources>

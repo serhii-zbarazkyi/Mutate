@@ -698,7 +698,7 @@
     <string name="site_analytics_frequency_rare">Controlli rari</string>
     <string name="site_analytics_health_title">Connessione</string>
     <string name="share_analytics_title">Statistiche controlli: %1$s</string>
-    <string name="site_analytics_timeline_title">Cronologia e orario</string>
+    <string name="site_analytics_timeline_title">Cronologia</string>
     <string name="site_analytics_last_check">Ultimo controllo</string>
     <string name="site_analytics_last_change">Ultima modifica</string>
     <string name="site_analytics_cache_label">Risparmio traffico</string>
@@ -819,4 +819,12 @@
     <string name="site_analytics_24h_short">24 ore</string>
     <string name="site_analytics_collecting">Dati ancora insufficienti</string>
     <string name="sheet_subtitle_menu">Menu</string>
+    <string name="site_analytics_activity_14d">Ultimi 14 giorni</string>
+    <string name="site_analytics_avg_change">Variazione media</string>
+    <string name="site_analytics_error_duration">Durata errore</string>
+    <string name="site_analytics_rule_health">Stato regola</string>
+    <string name="site_analytics_next_check">Prossimo controllo</string>
+    <string name="site_analytics_next_check_in">Tra ~%1$s</string>
+    <string name="site_analytics_next_check_soon">A breve</string>
+    <string name="site_analytics_next_check_pending">In attesa</string>
 </resources>

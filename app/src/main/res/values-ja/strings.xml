@@ -686,7 +686,7 @@
     <string name="site_analytics_frequency_rare">確認頻度が低い</string>
     <string name="site_analytics_health_title">接続</string>
     <string name="share_analytics_title">確認統計: %1$s</string>
-    <string name="site_analytics_timeline_title">タイムラインとスケジュール</string>
+    <string name="site_analytics_timeline_title">タイムライン</string>
     <string name="site_analytics_last_check">最終確認</string>
     <string name="site_analytics_last_change">最終変更</string>
     <string name="site_analytics_cache_label">通信量の節約</string>
@@ -803,4 +803,12 @@
     <string name="site_analytics_24h_short">24時間</string>
     <string name="site_analytics_collecting">データ収集中</string>
     <string name="sheet_subtitle_menu">メニュー</string>
+    <string name="site_analytics_activity_14d">過去14日間</string>
+    <string name="site_analytics_avg_change">平均変更数</string>
+    <string name="site_analytics_error_duration">エラー継続時間</string>
+    <string name="site_analytics_rule_health">ルール状態</string>
+    <string name="site_analytics_next_check">次回チェック</string>
+    <string name="site_analytics_next_check_in">約%1$s後</string>
+    <string name="site_analytics_next_check_soon">まもなく</string>
+    <string name="site_analytics_next_check_pending">待機中</string>
 </resources>

@@ -239,7 +239,7 @@ fun SiteDetailContent(
                     }
                     SiteDetailTab.ANALYTICS -> {
                         {
-                            shareSiteAnalytics(context, page, snapshots) {
+                            shareSiteAnalytics(context, page, snapshots, ruleHealth = ruleHealth) {
                                 snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
                             }
                         }
@@ -376,6 +376,7 @@ fun SiteDetailContent(
                     page = page,
                     snapshotsFlow = snapshotsFlow,
                     isRefreshing = isRefreshing,
+                    ruleHealth = ruleHealth,
                     onOpenMenu = { onOpenMenuFrom(SiteDetailTab.ANALYTICS) },
                     bottomPadding = bottomPadding,
                     surfaceBackgroundColor = surfaceBackgroundColor

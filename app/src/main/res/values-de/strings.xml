@@ -698,7 +698,7 @@
     <string name="site_analytics_frequency_rare">Seltene Prüfungen</string>
     <string name="site_analytics_health_title">Verbindung</string>
     <string name="share_analytics_title">Prüfstatistik: %1$s</string>
-    <string name="site_analytics_timeline_title">Zeitachse &amp; Zeitplan</string>
+    <string name="site_analytics_timeline_title">Zeitverlauf</string>
     <string name="site_analytics_last_check">Zuletzt geprüft</string>
     <string name="site_analytics_last_change">Letzte Änderung</string>
     <string name="site_analytics_cache_label">Daten-Einsparung</string>
@@ -819,4 +819,12 @@
     <string name="site_analytics_24h_short">24 Std.</string>
     <string name="site_analytics_collecting">Noch zu wenige Daten</string>
     <string name="sheet_subtitle_menu">Menü</string>
+    <string name="site_analytics_activity_14d">Letzte 14 Tage</string>
+    <string name="site_analytics_avg_change">Ø-Änderung</string>
+    <string name="site_analytics_error_duration">Ausfalldauer</string>
+    <string name="site_analytics_rule_health">Regelstatus</string>
+    <string name="site_analytics_next_check">Nächste Prüfung</string>
+    <string name="site_analytics_next_check_in">In ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Bald</string>
+    <string name="site_analytics_next_check_pending">Ausstehend</string>
 </resources>

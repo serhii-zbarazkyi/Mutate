@@ -698,7 +698,7 @@
     <string name="site_analytics_frequency_rare">Revisiones poco frecuentes</string>
     <string name="site_analytics_health_title">Conexión</string>
     <string name="share_analytics_title">Estadísticas de revisión: %1$s</string>
-    <string name="site_analytics_timeline_title">Cronología y horario</string>
+    <string name="site_analytics_timeline_title">Cronología</string>
     <string name="site_analytics_last_check">Última revisión</string>
     <string name="site_analytics_last_change">Último cambio</string>
     <string name="site_analytics_cache_label">Ahorro de datos</string>
@@ -819,4 +819,12 @@
     <string name="site_analytics_24h_short">24 h</string>
     <string name="site_analytics_collecting">Aún hay pocos datos</string>
     <string name="sheet_subtitle_menu">Menú</string>
+    <string name="site_analytics_activity_14d">Últimos 14 días</string>
+    <string name="site_analytics_avg_change">Cambio promedio</string>
+    <string name="site_analytics_error_duration">Tiempo caído</string>
+    <string name="site_analytics_rule_health">Estado de regla</string>
+    <string name="site_analytics_next_check">Próxima comprobación</string>
+    <string name="site_analytics_next_check_in">En ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Pronto</string>
+    <string name="site_analytics_next_check_pending">Pendiente</string>
 </resources>

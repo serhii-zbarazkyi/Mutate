@@ -687,7 +687,7 @@
     <string name="site_analytics_frequency_rare">Pemeriksaan jarang</string>
     <string name="site_analytics_health_title">Koneksi</string>
     <string name="share_analytics_title">Statistik pemeriksaan: %1$s</string>
-    <string name="site_analytics_timeline_title">Lini masa &amp; jadwal</string>
+    <string name="site_analytics_timeline_title">Linimasa</string>
     <string name="site_analytics_last_check">Terakhir diperiksa</string>
     <string name="site_analytics_last_change">Perubahan terakhir</string>
     <string name="site_analytics_cache_label">Penghematan data</string>
@@ -804,4 +804,12 @@
     <string name="site_analytics_24h_short">24 jam</string>
     <string name="site_analytics_collecting">Data masih terlalu sedikit</string>
     <string name="sheet_subtitle_menu">Menu</string>
+    <string name="site_analytics_activity_14d">14 hari terakhir</string>
+    <string name="site_analytics_avg_change">Rata-rata perubahan</string>
+    <string name="site_analytics_error_duration">Durasi gangguan</string>
+    <string name="site_analytics_rule_health">Status aturan</string>
+    <string name="site_analytics_next_check">Cek berikutnya</string>
+    <string name="site_analytics_next_check_in">Dalam ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Segera</string>
+    <string name="site_analytics_next_check_pending">Menunggu</string>
 </resources>

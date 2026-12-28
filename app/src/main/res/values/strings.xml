@@ -702,7 +702,7 @@
     <string name="site_analytics_frequency_rare">Rare checks</string>
     <string name="site_analytics_health_title">Connection</string>
     <string name="share_analytics_title">Check statistics: %1$s</string>
-    <string name="site_analytics_timeline_title">Timeline &amp; Schedule</string>
+    <string name="site_analytics_timeline_title">Timeline</string>
     <string name="site_analytics_last_check">Last checked</string>
     <string name="site_analytics_last_change">Last change</string>
     <string name="site_analytics_cache_label">Traffic saving</string>
@@ -838,4 +838,12 @@
     <string name="lang_japanese" translatable="false" tools:ignore="SpellCheckingInspection">日本語</string>
     <string name="lang_ukrainian" translatable="false">Українська</string>
     <string name="sheet_subtitle_menu">Menu</string>
+    <string name="site_analytics_activity_14d">Last 14 days</string>
+    <string name="site_analytics_avg_change">Average change</string>
+    <string name="site_analytics_error_duration">Down for</string>
+    <string name="site_analytics_rule_health">Rule status</string>
+    <string name="site_analytics_next_check">Next check</string>
+    <string name="site_analytics_next_check_in">In ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Soon</string>
+    <string name="site_analytics_next_check_pending">Pending</string>
 </resources>

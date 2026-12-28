@@ -698,7 +698,7 @@
     <string name="site_analytics_frequency_rare">Seyrek denetimler</string>
     <string name="site_analytics_health_title">Bağlantı</string>
     <string name="share_analytics_title">Denetim istatistikleri: %1$s</string>
-    <string name="site_analytics_timeline_title">Zaman çizelgesi ve plan</string>
+    <string name="site_analytics_timeline_title">Zaman çizelgesi</string>
     <string name="site_analytics_last_check">Son denetim</string>
     <string name="site_analytics_last_change">Son değişiklik</string>
     <string name="site_analytics_cache_label">Veri tasarrufu</string>
@@ -819,4 +819,12 @@
     <string name="site_analytics_24h_short">24 saat</string>
     <string name="site_analytics_collecting">Henüz yeterli veri yok</string>
     <string name="sheet_subtitle_menu">Menü</string>
+    <string name="site_analytics_activity_14d">Son 14 gün</string>
+    <string name="site_analytics_avg_change">Ortalama değişiklik</string>
+    <string name="site_analytics_error_duration">Kesinti süresi</string>
+    <string name="site_analytics_rule_health">Kural durumu</string>
+    <string name="site_analytics_next_check">Sonraki kontrol</string>
+    <string name="site_analytics_next_check_in">~%1$s sonra</string>
+    <string name="site_analytics_next_check_soon">Yakında</string>
+    <string name="site_analytics_next_check_pending">Bekliyor</string>
 </resources>

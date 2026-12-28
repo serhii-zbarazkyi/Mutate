@@ -722,7 +722,7 @@
     <string name="site_analytics_frequency_rare">Rzadkie sprawdzenia</string>
     <string name="site_analytics_health_title">Połączenie</string>
     <string name="share_analytics_title">Statystyki sprawdzeń: %1$s</string>
-    <string name="site_analytics_timeline_title">Oś czasu i harmonogram</string>
+    <string name="site_analytics_timeline_title">Oś czasu</string>
     <string name="site_analytics_last_check">Ostatnie sprawdzenie</string>
     <string name="site_analytics_last_change">Ostatnia zmiana</string>
     <string name="site_analytics_cache_label">Oszczędzanie danych</string>
@@ -851,4 +851,12 @@
     <string name="site_analytics_24h_short">24 godz.</string>
     <string name="site_analytics_collecting">Za mało danych</string>
     <string name="sheet_subtitle_menu">Menu</string>
+    <string name="site_analytics_activity_14d">Ostatnie 14 dni</string>
+    <string name="site_analytics_avg_change">Średnia zmiana</string>
+    <string name="site_analytics_error_duration">Czas awarii</string>
+    <string name="site_analytics_rule_health">Stan reguły</string>
+    <string name="site_analytics_next_check">Następne sprawdzenie</string>
+    <string name="site_analytics_next_check_in">Za ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Wkrótce</string>
+    <string name="site_analytics_next_check_pending">Oczekuje</string>
 </resources>

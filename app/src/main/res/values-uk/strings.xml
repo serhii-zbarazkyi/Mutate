@@ -725,7 +725,7 @@
     <string name="site_analytics_frequency_rare">Рідкісні перевірки</string>
     <string name="site_analytics_health_title">Підключення</string>
     <string name="share_analytics_title">Статистика перевірок: %1$s</string>
-    <string name="site_analytics_timeline_title">Хронологія та розклад</string>
+    <string name="site_analytics_timeline_title">Хронологія</string>
     <string name="site_analytics_last_check">Остання перевірка</string>
     <string name="site_analytics_last_change">Остання зміна</string>
     <string name="site_analytics_cache_label">Економія трафіку</string>
@@ -852,4 +852,12 @@
     <string name="diff_empty_regex_title">Шаблон не знайшов збігів</string>
     <string name="diff_empty_regex_desc">Шаблон Regex не знайшов потрібного фрагмента в тексті сторінки. Перевірте шаблон у розділі «Фільтр» або увімкніть «Режим браузера».</string>
     <string name="sheet_subtitle_menu">Меню</string>
+    <string name="site_analytics_activity_14d">Останні 14 днів</string>
+    <string name="site_analytics_avg_change">Середня зміна</string>
+    <string name="site_analytics_error_duration">Збій триває</string>
+    <string name="site_analytics_rule_health">Стан правила</string>
+    <string name="site_analytics_next_check">Наступна перевірка</string>
+    <string name="site_analytics_next_check_in">Через ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Незабаром</string>
+    <string name="site_analytics_next_check_pending">Очікується</string>
 </resources>

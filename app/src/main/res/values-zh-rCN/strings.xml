@@ -686,7 +686,7 @@
     <string name="site_analytics_frequency_rare">检查稀少</string>
     <string name="site_analytics_health_title">连接</string>
     <string name="share_analytics_title">检查统计: %1$s</string>
-    <string name="site_analytics_timeline_title">时间线与计划</string>
+    <string name="site_analytics_timeline_title">时间线</string>
     <string name="site_analytics_last_check">上次检查</string>
     <string name="site_analytics_last_change">上次变动</string>
     <string name="site_analytics_cache_label">流量节省</string>
@@ -803,4 +803,12 @@
     <string name="site_analytics_24h_short">24小时</string>
     <string name="site_analytics_collecting">数据尚不足</string>
     <string name="sheet_subtitle_menu">菜单</string>
+    <string name="site_analytics_activity_14d">最近 14 天</string>
+    <string name="site_analytics_avg_change">平均变动</string>
+    <string name="site_analytics_error_duration">故障持续</string>
+    <string name="site_analytics_rule_health">规则状态</string>
+    <string name="site_analytics_next_check">下次检查</string>
+    <string name="site_analytics_next_check_in">约 %1$s 后</string>
+    <string name="site_analytics_next_check_soon">即将检查</string>
+    <string name="site_analytics_next_check_pending">等待中</string>
 </resources>

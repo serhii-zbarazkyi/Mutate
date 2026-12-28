@@ -686,7 +686,7 @@
     <string name="site_analytics_frequency_rare">드문 확인</string>
     <string name="site_analytics_health_title">연결</string>
     <string name="share_analytics_title">확인 통계: %1$s</string>
-    <string name="site_analytics_timeline_title">타임라인 및 일정</string>
+    <string name="site_analytics_timeline_title">타임라인</string>
     <string name="site_analytics_last_check">마지막 확인</string>
     <string name="site_analytics_last_change">마지막 변경</string>
     <string name="site_analytics_cache_label">트래픽 절약</string>
@@ -803,4 +803,12 @@
     <string name="site_analytics_24h_short">24시간</string>
     <string name="site_analytics_collecting">데이터가 아직 부족함</string>
     <string name="sheet_subtitle_menu">메뉴</string>
+    <string name="site_analytics_activity_14d">최근 14일</string>
+    <string name="site_analytics_avg_change">평균 변경량</string>
+    <string name="site_analytics_error_duration">오류 지속 시간</string>
+    <string name="site_analytics_rule_health">규칙 상태</string>
+    <string name="site_analytics_next_check">다음 확인</string>
+    <string name="site_analytics_next_check_in">약 %1$s 후</string>
+    <string name="site_analytics_next_check_soon">곧 확인</string>
+    <string name="site_analytics_next_check_pending">대기 중</string>
 </resources>

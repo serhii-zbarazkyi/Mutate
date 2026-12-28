@@ -2,6 +2,7 @@ package com.serhiizbarazkyi.mutate.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,11 +34,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -47,10 +52,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.serhiizbarazkyi.mutate.PageChecker
+import com.serhiizbarazkyi.mutate.PageMonitorWorker
 import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
+import com.serhiizbarazkyi.mutate.ui.theme.LocalRelativeTimeTick
 import com.serhiizbarazkyi.mutate.ui.theme.MutateCardSection
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
@@ -59,19 +67,123 @@ import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatDataSize
+import com.serhiizbarazkyi.mutate.util.formatDurationMinutes
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
+import com.serhiizbarazkyi.mutate.util.formatSinceTimestamp
 import com.serhiizbarazkyi.mutate.util.sanitizeUrl
 import kotlinx.coroutines.flow.Flow
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.roundToInt
+
+private const val ACTIVITY_CHART_DAYS = 14
+
+private fun formatAvgDelta(value: Double): String {
+    val symbols = DecimalFormatSymbols(Locale.US)
+    return DecimalFormat("0.#", symbols).format(value.coerceAtLeast(0.0))
+}
+
+private fun computeAvgChangeText(snapshots: List<PageSnapshot>): String? {
+    if (snapshots.isEmpty() || snapshots.none { it.addedCount > 0 || it.removedCount > 0 }) {
+        return null
+    }
+    val avgAdded = snapshots.sumOf { it.addedCount.toLong() }.toDouble() / snapshots.size
+    val avgRemoved = snapshots.sumOf { it.removedCount.toLong() }.toDouble() / snapshots.size
+    return "+${formatAvgDelta(avgAdded)} / -${formatAvgDelta(avgRemoved)}"
+}
+
+private fun computeDailyActivityCounts(
+    snapshots: List<PageSnapshot>,
+    today: LocalDate,
+    days: Int = ACTIVITY_CHART_DAYS
+): List<Int> {
+    val counts = IntArray(days)
+    val zoneId = ZoneId.systemDefault()
+    val startDay = today.minusDays((days - 1).toLong())
+    for (snap in snapshots) {
+        if (snap.timestamp <= 0L) continue
+        val day = Instant.ofEpochMilli(snap.timestamp).atZone(zoneId).toLocalDate()
+        val offset = ChronoUnit.DAYS.between(startDay, day).toInt()
+        if (offset in 0 until days) {
+            counts[offset]++
+        }
+    }
+    return counts.toList()
+}
+
+private fun formatErrorDurationText(
+    context: Context,
+    errorSince: Long,
+    now: Long
+): String {
+    val durationMs = (now - errorSince).coerceAtLeast(0L)
+    val totalMinutes = durationMs / 60_000L
+    val hoursUnit = context.getString(R.string.hours_short)
+    val minutesUnit = context.getString(R.string.minutes_short)
+    return when {
+        totalMinutes < 1L -> context.getString(R.string.just_now)
+        totalMinutes < 48L * 60L -> formatDurationMinutes(totalMinutes, hoursUnit, minutesUnit)
+        else -> {
+            val days = (totalMinutes / (24L * 60L)).toInt().coerceAtLeast(1)
+            context.resources.getQuantityString(
+                R.plurals.plurals_analytics_days_count,
+                days,
+                days,
+                formatSinceTimestamp(errorSince)
+            )
+        }
+    }
+}
+
+private fun formatNextCheckText(
+    context: Context,
+    page: WebPage,
+    latestChangeTime: Long?,
+    now: Long
+): String {
+    if (!page.isActive) return context.getString(R.string.status_paused)
+    if (page.lastChecked == 0L) return context.getString(R.string.site_analytics_next_check_pending)
+
+    val effectiveIntervalMin = PageMonitorWorker.computeEffectiveIntervalMinutes(page, latestChangeTime, now)
+    val nextCheckAtMs = page.lastChecked + effectiveIntervalMin * 60_000L
+    val remainingMs = nextCheckAtMs - now
+    if (remainingMs <= 60_000L) {
+        return context.getString(R.string.site_analytics_next_check_soon)
+    }
+
+    val remainingMinutes = (remainingMs + 59_999L) / 60_000L
+    val formatted = formatDurationMinutes(
+        minutes = remainingMinutes,
+        hoursUnit = context.getString(R.string.hours_short),
+        minutesUnit = context.getString(R.string.minutes_short)
+    )
+    return context.getString(R.string.site_analytics_next_check_in, formatted)
+}
+
+private fun formatRuleWarningValue(
+    context: Context,
+    ruleHealth: PageChecker.RuleMissInfo
+): String {
+    val reasonRes = when (ruleHealth.status) {
+        PageChecker.RuleMissStatus.SELECTOR_NOT_FOUND -> R.string.rule_miss_selector_short
+        PageChecker.RuleMissStatus.REGEX_NO_MATCH -> R.string.rule_miss_regex_no_match_short
+        PageChecker.RuleMissStatus.REGEX_INVALID -> R.string.rule_miss_regex_invalid_short
+    }
+    val reason = context.getString(reasonRes)
+    return if (ruleHealth.missCount > 1) "$reason (×${ruleHealth.missCount})" else reason
+}
 
 internal fun shareSiteAnalytics(
     context: Context,
     page: WebPage,
     snapshots: List<PageSnapshot>,
+    ruleHealth: PageChecker.RuleMissInfo? = null,
     onError: () -> Unit
 ) {
     val resources = context.resources
@@ -88,6 +200,7 @@ internal fun shareSiteAnalytics(
     val updates24h = snapshots.count { it.timestamp >= (now - 24L * 60 * 60 * 1000L) }
     val updates7d = snapshots.count { it.timestamp >= (now - 7L * 24 * 60 * 60 * 1000L) }
     val updates30d = snapshots.count { it.timestamp >= (now - 30L * 24 * 60 * 60 * 1000L) }
+    val avgChangeText = computeAvgChangeText(snapshots)
 
     val activeWindowDays = (daysTracked + 1).coerceIn(1, 30)
     val perDayRate = updates30d.toDouble() / activeWindowDays
@@ -118,12 +231,25 @@ internal fun shareSiteAnalytics(
         resources.getQuantityString(R.plurals.plurals_analytics_days_count, daysTracked, daysTracked, startDateFormatted)
     }
 
+    val hasNetworkError = page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
     val statusDisplayText = when {
         page.lastChecked == 0L -> "—"
         page.lastStatusCode == -1 -> context.getString(R.string.status_offline)
         page.lastStatusCode == 304 -> context.getString(R.string.summary_unchanged_304)
         page.lastStatusCode in 200..299 -> context.getString(R.string.status_tile_ok, page.lastStatusCode)
         else -> context.getString(R.string.status_tile_error, page.lastStatusCode)
+    }
+
+    val errorDurationText = if (hasNetworkError && page.errorSince > 0L) {
+        formatErrorDurationText(context, page.errorSince, now)
+    } else {
+        null
+    }
+
+    val ruleWarningText = if (!hasNetworkError && ruleHealth?.isActive == true) {
+        formatRuleWarningValue(context, ruleHealth)
+    } else {
+        null
     }
 
     val secondsUnit = context.getString(R.string.seconds_short)
@@ -140,6 +266,9 @@ internal fun shareSiteAnalytics(
         if (isCachingSupported) R.string.site_analytics_cache_supported else R.string.site_analytics_cache_not_supported
     )
 
+    val latestChangeTime = snapshots.maxOfOrNull { it.timestamp }
+    val nextCheckText = formatNextCheckText(context, page, latestChangeTime, now)
+
     shareAnalyticsReport(
         context = context,
         page = page,
@@ -149,12 +278,16 @@ internal fun shareSiteAnalytics(
         updates7d = updates7d,
         updates30d = updates30d,
         estimatedRhythmText = estimatedRhythmText,
+        avgChangeText = avgChangeText,
         statusDisplayText = statusDisplayText,
         latencyDisplayText = latencyDisplayText,
         payloadDisplayText = payloadDisplayText,
         cacheSupportText = cacheSupportText,
+        errorDurationText = errorDurationText,
+        ruleWarningText = ruleWarningText,
         trackingDurationText = trackingDurationText,
-        latestChangeTime = snapshots.maxOfOrNull { it.timestamp },
+        latestChangeTime = latestChangeTime,
+        nextCheckText = nextCheckText,
         onError = onError
     )
 }
@@ -168,12 +301,16 @@ private fun shareAnalyticsReport(
     updates7d: Int,
     updates30d: Int,
     estimatedRhythmText: String,
+    avgChangeText: String?,
     statusDisplayText: String,
     latencyDisplayText: String,
     payloadDisplayText: String,
     cacheSupportText: String,
+    errorDurationText: String?,
+    ruleWarningText: String?,
     trackingDurationText: String,
     latestChangeTime: Long?,
+    nextCheckText: String,
     onError: () -> Unit
 ) {
     try {
@@ -196,12 +333,21 @@ private fun shareAnalyticsReport(
                 appendLine("  • ${context.getString(R.string.site_analytics_30d_short)}: $updates30d")
             }
             appendLine("  • ${context.getString(R.string.site_analytics_rhythm)}: $estimatedRhythmText")
+            if (avgChangeText != null) {
+                appendLine("  • ${context.getString(R.string.site_analytics_avg_change)}: $avgChangeText")
+            }
             appendLine()
             appendLine(context.getString(R.string.site_analytics_health_title))
             appendLine("  • ${context.getString(R.string.site_analytics_status_label)}: $statusDisplayText")
             appendLine("  • ${context.getString(R.string.site_analytics_latency_label)}: $latencyDisplayText")
             appendLine("  • ${context.getString(R.string.site_analytics_size_label)}: $payloadDisplayText")
             appendLine("  • ${context.getString(R.string.site_analytics_cache_label)}: $cacheSupportText")
+            if (errorDurationText != null) {
+                appendLine("  • ${context.getString(R.string.site_analytics_error_duration)}: $errorDurationText")
+            }
+            if (ruleWarningText != null) {
+                appendLine("  • ${context.getString(R.string.site_analytics_rule_health)}: $ruleWarningText")
+            }
             appendLine()
             appendLine(context.getString(R.string.site_analytics_timeline_title))
             appendLine("  • ${context.getString(R.string.site_analytics_tracking_since)}: $trackingDurationText")
@@ -217,6 +363,7 @@ private fun shareAnalyticsReport(
                 context.getString(R.string.site_analytics_never)
             }
             appendLine("  • ${context.getString(R.string.site_analytics_last_change)}: $lastChangeStr")
+            appendLine("  • ${context.getString(R.string.site_analytics_next_check)}: $nextCheckText")
             appendLine()
             appendLine(context.getString(R.string.share_generated_by))
         }
@@ -243,12 +390,17 @@ fun SiteAnalyticsSheetContent(
     page: WebPage,
     snapshotsFlow: Flow<List<PageSnapshot>>,
     isRefreshing: Boolean = false,
+    ruleHealth: PageChecker.RuleMissInfo? = null,
     onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
     surfaceBackgroundColor: Color? = null
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val currentLocale = LocalLocale.current.platformLocale
+    val relativeTimeTick = LocalRelativeTimeTick.current
+    val nowMs = remember(relativeTimeTick) { System.currentTimeMillis() }
+    val today = remember(relativeTimeTick) { LocalDate.now(ZoneId.systemDefault()) }
     val snapshots by snapshotsFlow.collectAsState(initial = emptyList())
 
     val effectiveStartTime = remember(page.createdAt, snapshots, page.lastChecked) {
@@ -256,28 +408,36 @@ fun SiteAnalyticsSheetContent(
             page.createdAt > 0L -> page.createdAt
             snapshots.isNotEmpty() -> snapshots.minOf { it.timestamp }
             page.lastChecked > 0L -> page.lastChecked
-            else -> System.currentTimeMillis()
+            else -> nowMs
         }
     }
 
-    val daysTracked = remember(effectiveStartTime, page.lastChecked) {
-        ((System.currentTimeMillis() - effectiveStartTime) / (24L * 60 * 60 * 1000L))
+    val daysTracked = remember(effectiveStartTime, nowMs) {
+        ((nowMs - effectiveStartTime) / (24L * 60 * 60 * 1000L))
             .toInt()
             .coerceAtLeast(0)
     }
 
     val totalUpdatesCount = snapshots.size
-    val updates24h = remember(snapshots, page.lastChecked) {
-        val currentMs = System.currentTimeMillis()
-        snapshots.count { it.timestamp >= (currentMs - 24L * 60 * 60 * 1000L) }
+    val updates24h = remember(snapshots, nowMs) {
+        snapshots.count { it.timestamp >= (nowMs - 24L * 60 * 60 * 1000L) }
     }
-    val updates7d = remember(snapshots, page.lastChecked) {
-        val currentMs = System.currentTimeMillis()
-        snapshots.count { it.timestamp >= (currentMs - 7L * 24 * 60 * 60 * 1000L) }
+    val updates7d = remember(snapshots, nowMs) {
+        snapshots.count { it.timestamp >= (nowMs - 7L * 24 * 60 * 60 * 1000L) }
     }
-    val updates30d = remember(snapshots, page.lastChecked) {
-        val currentMs = System.currentTimeMillis()
-        snapshots.count { it.timestamp >= (currentMs - 30L * 24 * 60 * 60 * 1000L) }
+    val updates30d = remember(snapshots, nowMs) {
+        snapshots.count { it.timestamp >= (nowMs - 30L * 24 * 60 * 60 * 1000L) }
+    }
+    val avgChangeText = remember(snapshots) { computeAvgChangeText(snapshots) }
+    val dailyActivityCounts = remember(snapshots, today) {
+        computeDailyActivityCounts(snapshots, today)
+    }
+    val hasRecentActivity = remember(dailyActivityCounts) {
+        dailyActivityCounts.any { it > 0 }
+    }
+    val activityStartLabel = remember(today, currentLocale) {
+        today.minusDays((ACTIVITY_CHART_DAYS - 1).toLong())
+            .format(DateTimeFormatter.ofPattern("d MMM", currentLocale))
     }
 
     val activeWindowDays = (daysTracked + 1).coerceIn(1, 30)
@@ -310,7 +470,7 @@ fun SiteAnalyticsSheetContent(
         pluralStringResource(R.plurals.plurals_analytics_days_count, daysTracked, daysTracked, startDateFormatted)
     }
 
-    val latestChangeTime = snapshots.maxOfOrNull { it.timestamp }
+    val latestChangeTime = remember(snapshots) { snapshots.maxOfOrNull { it.timestamp } }
 
     val hasNetworkError = page.lastChecked > 0L && page.lastStatusCode !in 200..304 && page.lastStatusCode != 0
     val statusColor = if (hasNetworkError) MaterialTheme.colorScheme.error else MutateStatusColors.active()
@@ -321,6 +481,22 @@ fun SiteAnalyticsSheetContent(
         page.lastStatusCode == 304 -> stringResource(R.string.summary_unchanged_304)
         page.lastStatusCode in 200..299 -> stringResource(R.string.status_tile_ok, page.lastStatusCode)
         else -> stringResource(R.string.status_tile_error, page.lastStatusCode)
+    }
+
+    val errorDurationText = remember(hasNetworkError, page.errorSince, nowMs, context) {
+        if (hasNetworkError && page.errorSince > 0L) {
+            formatErrorDurationText(context, page.errorSince, nowMs)
+        } else {
+            null
+        }
+    }
+
+    val ruleWarningText = remember(hasNetworkError, ruleHealth, context) {
+        if (!hasNetworkError && ruleHealth?.isActive == true) {
+            formatRuleWarningValue(context, ruleHealth)
+        } else {
+            null
+        }
     }
 
     val isCachingSupported = page.lastEtag.isNotBlank() || page.lastModifiedHeader.isNotBlank() || page.lastStatusCode == 304
@@ -339,6 +515,10 @@ fun SiteAnalyticsSheetContent(
             page.lastResponseTimeMs < 1000L -> "${page.lastResponseTimeMs} $msUnit"
             else -> String.format(currentLocale, "%.1f %s", page.lastResponseTimeMs / 1000.0, secondsUnit)
         }
+    }
+
+    val nextCheckText = remember(page, latestChangeTime, nowMs, resources, context) {
+        formatNextCheckText(context, page, latestChangeTime, nowMs)
     }
 
     val analyticsSubtitle = if (isRefreshing) {
@@ -444,12 +624,29 @@ fun SiteAnalyticsSheetContent(
                             }
                         }
 
+                        if (hasRecentActivity) {
+                            Spacer(modifier = Modifier.height(14.dp))
+                            ActivityBarChart(
+                                dailyCounts = dailyActivityCounts,
+                                startLabel = activityStartLabel,
+                                centerLabel = stringResource(R.string.site_analytics_activity_14d),
+                                endLabel = stringResource(R.string.today)
+                            )
+                        }
+
                         Spacer(modifier = Modifier.height(10.dp))
 
                         AnalyticsDataRow(
                             title = stringResource(R.string.site_analytics_rhythm),
                             value = estimatedRhythmText
                         )
+
+                        if (avgChangeText != null) {
+                            AnalyticsDataRow(
+                                title = stringResource(R.string.site_analytics_avg_change),
+                                value = avgChangeText
+                            )
+                        }
                     }
 
                     MutateCardSection(
@@ -487,6 +684,22 @@ fun SiteAnalyticsSheetContent(
                             leadingValueIcon = if (isCachingSupported) Icons.Default.Bolt else null,
                             leadingValueIconTint = MutateStatusColors.active()
                         )
+
+                        if (errorDurationText != null) {
+                            AnalyticsDataRow(
+                                title = stringResource(R.string.site_analytics_error_duration),
+                                value = errorDurationText,
+                                valueColor = MaterialTheme.colorScheme.error
+                            )
+                        }
+
+                        if (ruleWarningText != null) {
+                            AnalyticsDataRow(
+                                title = stringResource(R.string.site_analytics_rule_health),
+                                value = ruleWarningText,
+                                valueColor = MutateStatusColors.warning()
+                            )
+                        }
                     }
 
                     MutateCardSection(
@@ -505,11 +718,99 @@ fun SiteAnalyticsSheetContent(
                             title = stringResource(R.string.site_analytics_last_change),
                             value = if (latestChangeTime != null && latestChangeTime > 0L) formatReadableTimestamp(latestChangeTime, context) else stringResource(R.string.site_analytics_never)
                         )
+                        AnalyticsDataRow(
+                            title = stringResource(R.string.site_analytics_next_check),
+                            value = nextCheckText,
+                            valueColor = if (!page.isActive) MutateStatusColors.warning() else MaterialTheme.colorScheme.onSurface
+                        )
                     }
 
                     Spacer(modifier = Modifier.height(28.dp))
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun ActivityBarChart(
+    dailyCounts: List<Int>,
+    startLabel: String,
+    centerLabel: String,
+    endLabel: String,
+    modifier: Modifier = Modifier
+) {
+    if (dailyCounts.isEmpty()) return
+    val maxCount = dailyCounts.maxOrNull()?.coerceAtLeast(1) ?: 1
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = primaryColor.copy(alpha = 0.65f)
+    val emptyColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.30f)
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+        ) {
+            val barCount = dailyCounts.size
+            val gapPx = 5.dp.toPx()
+            val totalGapPx = gapPx * (barCount - 1)
+            val barWidthPx = ((size.width - totalGapPx) / barCount).coerceAtLeast(3.dp.toPx())
+            val corner = CornerRadius(barWidthPx / 2f, barWidthPx / 2f)
+
+            for (i in 0 until barCount) {
+                val count = dailyCounts[i]
+                val x = i * (barWidthPx + gapPx)
+                if (count <= 0) {
+                    val dotHeight = barWidthPx.coerceAtMost(size.height * 0.25f)
+                    drawRoundRect(
+                        color = emptyColor,
+                        topLeft = Offset(x, size.height - dotHeight),
+                        size = Size(barWidthPx, dotHeight),
+                        cornerRadius = corner
+                    )
+                } else {
+                    val fraction = count.toFloat() / maxCount.toFloat()
+                    val minBarHeight = barWidthPx.coerceAtLeast(8.dp.toPx())
+                    val barHeight = (size.height * fraction).coerceIn(minBarHeight, size.height)
+                    val isPeakOrToday = (i == barCount - 1) || (count == maxCount)
+                    drawRoundRect(
+                        color = if (isPeakOrToday) primaryColor else secondaryColor,
+                        topLeft = Offset(x, size.height - barHeight),
+                        size = Size(barWidthPx, barHeight),
+                        cornerRadius = corner
+                    )
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = startLabel,
+                fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
+                maxLines = 1
+            )
+            Text(
+                text = centerLabel,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1
+            )
+            Text(
+                text = endLabel,
+                fontSize = 11.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
+                maxLines = 1
+            )
         }
     }
 }

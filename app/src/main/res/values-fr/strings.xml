@@ -698,7 +698,7 @@
     <string name="site_analytics_frequency_rare">Vérifications rares</string>
     <string name="site_analytics_health_title">Connexion</string>
     <string name="share_analytics_title">Statistiques de vérification : %1$s</string>
-    <string name="site_analytics_timeline_title">Chronologie et planning</string>
+    <string name="site_analytics_timeline_title">Chronologie</string>
     <string name="site_analytics_last_check">Dernière vérification</string>
     <string name="site_analytics_last_change">Dernier changement</string>
     <string name="site_analytics_cache_label">Économie de données</string>
@@ -819,4 +819,12 @@
     <string name="site_analytics_24h_short">24 h</string>
     <string name="site_analytics_collecting">Trop peu de données</string>
     <string name="sheet_subtitle_menu">Menu</string>
+    <string name="site_analytics_activity_14d">14 derniers jours</string>
+    <string name="site_analytics_avg_change">Variation moyenne</string>
+    <string name="site_analytics_error_duration">Hors ligne depuis</string>
+    <string name="site_analytics_rule_health">État de la règle</string>
+    <string name="site_analytics_next_check">Prochaine vérif.</string>
+    <string name="site_analytics_next_check_in">Dans ~%1$s</string>
+    <string name="site_analytics_next_check_soon">Bientôt</string>
+    <string name="site_analytics_next_check_pending">En attente</string>
 </resources>
