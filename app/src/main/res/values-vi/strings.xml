@@ -811,4 +811,6 @@
     <string name="site_analytics_next_check_in">Sau ~%1$s</string>
     <string name="site_analytics_next_check_soon">Sắp tới</string>
     <string name="site_analytics_next_check_pending">Đang chờ</string>
+    <string name="site_analytics_uptime_label">Độ ổn định</string>
+    <string name="site_analytics_avg_latency_label">Phản hồi trung bình</string>
 </resources>

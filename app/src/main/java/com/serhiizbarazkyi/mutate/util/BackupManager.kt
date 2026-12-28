@@ -401,6 +401,10 @@ object BackupManager {
             writer.name("lastChangedAt").value(page.lastChangedAt)
             writer.name("errorSince").value(page.errorSince)
             writer.name("hasUnreadError").value(page.hasUnreadError)
+            writer.name("totalChecks").value(page.totalChecks)
+            writer.name("successChecks").value(page.successChecks)
+            writer.name("notModifiedCount").value(page.notModifiedCount)
+            writer.name("totalResponseTimeMs").value(page.totalResponseTimeMs)
             writer.endObject()
         }
         writer.endArray()
@@ -1156,6 +1160,10 @@ object BackupManager {
         var lastChangedAt = 0L
         var errorSince = 0L
         var hasUnreadError = false
+        var totalChecks = 0L
+        var successChecks = 0L
+        var notModifiedCount = 0L
+        var totalResponseTimeMs = 0L
         var lastContent = ""
         var oldContent = ""
 
@@ -1212,6 +1220,10 @@ object BackupManager {
                 "lastChangedAt" -> lastChangedAt = reader.nextLong()
                 "errorSince" -> errorSince = reader.nextLong()
                 "hasUnreadError" -> hasUnreadError = reader.nextBoolean()
+                "totalChecks" -> totalChecks = reader.nextLong()
+                "successChecks" -> successChecks = reader.nextLong()
+                "notModifiedCount" -> notModifiedCount = reader.nextLong()
+                "totalResponseTimeMs" -> totalResponseTimeMs = reader.nextLong()
                 "lastContent" -> lastContent = reader.nextString()
                 "oldContent" -> oldContent = reader.nextString()
                 else -> reader.skipValue()
@@ -1272,7 +1284,11 @@ object BackupManager {
             createdAt = createdAt.coerceAtLeast(0L),
             lastChangedAt = lastChangedAt.coerceAtLeast(0L),
             errorSince = errorSince.coerceAtLeast(0L),
-            hasUnreadError = hasUnreadError
+            hasUnreadError = hasUnreadError,
+            totalChecks = totalChecks.coerceAtLeast(0L),
+            successChecks = successChecks.coerceIn(0L, totalChecks.coerceAtLeast(0L)),
+            notModifiedCount = notModifiedCount.coerceIn(0L, successChecks.coerceIn(0L, totalChecks.coerceAtLeast(0L))),
+            totalResponseTimeMs = totalResponseTimeMs.coerceAtLeast(0L)
         )
         val content = WebPageContent(
             pageId = 0L,

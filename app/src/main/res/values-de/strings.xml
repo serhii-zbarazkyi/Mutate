@@ -827,4 +827,6 @@
     <string name="site_analytics_next_check_in">In ~%1$s</string>
     <string name="site_analytics_next_check_soon">Bald</string>
     <string name="site_analytics_next_check_pending">Ausstehend</string>
+    <string name="site_analytics_uptime_label">Stabilität</string>
+    <string name="site_analytics_avg_latency_label">Ø-Antwortzeit</string>
 </resources>

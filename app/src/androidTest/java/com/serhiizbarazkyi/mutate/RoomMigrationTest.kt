@@ -31,7 +31,7 @@ class RoomMigrationTest {
     }
 
     @Test
-    fun testAllMigrations_from1To23_dataPreserved() {
+    fun testAllMigrations_from1To24_dataPreserved() {
         // 1. Create a real database at initial version 1
         val config = SupportSQLiteOpenHelper.Configuration.builder(context)
             .name(testDbName)
@@ -61,7 +61,7 @@ class RoomMigrationTest {
         // 2. Insert a test site at version 1
         db.execSQL("INSERT INTO `web_pages` (`id`, `url`, `name`, `lastContent`, `lastChecked`, `hasChanges`) VALUES (1, 'https://example.com', 'Initial site', 'Text v1', 1000, 0)")
 
-        // 3. Run migration 1->2, seed a snapshot at v2, then migrate 2->23
+        // 3. Run migration 1->2, seed a snapshot at v2, then migrate 2->24
         AppDatabase.MIGRATION_1_2.migrate(db)
         db.execSQL(
             """
@@ -73,9 +73,9 @@ class RoomMigrationTest {
             migration.migrate(db)
         }
 
-        // 4. Verify that web_pages survived table recreation and has all v23 columns with correct defaults
+        // 4. Verify that web_pages survived table recreation and has all v24 columns with correct defaults
         val pageCursor = db.query("SELECT * FROM `web_pages` WHERE `id` = 1")
-        assertTrue("Row must survive all 22 migrations", pageCursor.moveToFirst())
+        assertTrue("Row must survive all 23 migrations", pageCursor.moveToFirst())
 
         val nameIndex = pageCursor.getColumnIndex("name")
         val isCustomScheduleIndex = pageCursor.getColumnIndex("isCustomSchedule")
@@ -98,6 +98,10 @@ class RoomMigrationTest {
         val lastChangedAtIndex = pageCursor.getColumnIndex("lastChangedAt")
         val errorSinceIndex = pageCursor.getColumnIndex("errorSince")
         val hasUnreadErrorIndex = pageCursor.getColumnIndex("hasUnreadError")
+        val totalChecksIdx = pageCursor.getColumnIndex("totalChecks")
+        val successChecksIdx = pageCursor.getColumnIndex("successChecks")
+        val notModifiedCountIdx = pageCursor.getColumnIndex("notModifiedCount")
+        val totalResponseTimeMsIdx = pageCursor.getColumnIndex("totalResponseTimeMs")
 
         assertEquals("Initial site", pageCursor.getString(nameIndex))
         assertEquals(0, pageCursor.getInt(isCustomScheduleIndex))
@@ -120,6 +124,10 @@ class RoomMigrationTest {
         assertEquals(2000L, pageCursor.getLong(lastChangedAtIndex))
         assertEquals(0L, pageCursor.getLong(errorSinceIndex))
         assertEquals(0, pageCursor.getInt(hasUnreadErrorIndex))
+        assertEquals(0L, pageCursor.getLong(totalChecksIdx))
+        assertEquals(0L, pageCursor.getLong(successChecksIdx))
+        assertEquals(0L, pageCursor.getLong(notModifiedCountIdx))
+        assertEquals(0L, pageCursor.getLong(totalResponseTimeMsIdx))
 
         // Ensure heavy content columns were removed from web_pages in migration 12->13
         assertEquals(-1, pageCursor.getColumnIndex("lastContent"))
@@ -525,6 +533,53 @@ class RoomMigrationTest {
         assertTrue(c3.moveToFirst())
         assertEquals(0, c3.getInt(0))
         c3.close()
+
+        db.close()
+    }
+
+    @Test
+    fun testMigration23To24_isolated_addsCheckStatsColumns() {
+        val config = SupportSQLiteOpenHelper.Configuration.builder(context)
+            .name(testDbName)
+            .callback(object : SupportSQLiteOpenHelper.Callback(23) {
+                override fun onCreate(db: SupportSQLiteDatabase) {
+                    db.execSQL(
+                        """
+                        CREATE TABLE IF NOT EXISTS `web_pages` (
+                            `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            `url` TEXT NOT NULL,
+                            `name` TEXT NOT NULL,
+                            `lastChecked` INTEGER NOT NULL,
+                            `hasChanges` INTEGER NOT NULL
+                        )
+                        """.trimIndent()
+                    )
+                }
+
+                override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+            })
+            .build()
+
+        val helper = FrameworkSQLiteOpenHelperFactory().create(config)
+        val db = helper.writableDatabase
+
+        db.execSQL(
+            "INSERT INTO `web_pages` (`id`, `url`, `name`, `lastChecked`, `hasChanges`) " +
+                    "VALUES (1, 'https://example.com', 'V23 Site', 5000, 0)"
+        )
+
+        AppDatabase.MIGRATION_23_24.migrate(db)
+
+        val cursor = db.query(
+            "SELECT `totalChecks`, `successChecks`, `notModifiedCount`, `totalResponseTimeMs` " +
+                    "FROM `web_pages` WHERE `id` = 1"
+        )
+        assertTrue(cursor.moveToFirst())
+        assertEquals(0L, cursor.getLong(0))
+        assertEquals(0L, cursor.getLong(1))
+        assertEquals(0L, cursor.getLong(2))
+        assertEquals(0L, cursor.getLong(3))
+        cursor.close()
 
         db.close()
     }

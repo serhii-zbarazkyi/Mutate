@@ -827,4 +827,6 @@
     <string name="site_analytics_next_check_in">Tra ~%1$s</string>
     <string name="site_analytics_next_check_soon">A breve</string>
     <string name="site_analytics_next_check_pending">In attesa</string>
+    <string name="site_analytics_uptime_label">Stabilità</string>
+    <string name="site_analytics_avg_latency_label">Risposta media</string>
 </resources>

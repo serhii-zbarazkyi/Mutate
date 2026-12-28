@@ -72,7 +72,8 @@ class PageChecker(
                                 lastChecked = System.currentTimeMillis(),
                                 statusCode = -1,
                                 responseTimeMs = 0L,
-                                forceUnread = isManualCheck
+                                forceUnread = isManualCheck,
+                                incrementTotalChecks = 0
                             )
                         }
                     }
@@ -132,7 +133,11 @@ class PageChecker(
                                 lastContentLengthBytes = 0L,
                                 lastChangedAt = now,
                                 errorSince = 0L,
-                                hasUnreadError = false
+                                hasUnreadError = false,
+                                totalChecks = freshPage.totalChecks + 1L,
+                                successChecks = freshPage.successChecks + 1L,
+                                notModifiedCount = freshPage.notModifiedCount + 1L,
+                                totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                             )
                         )
                         true
@@ -170,7 +175,11 @@ class PageChecker(
                                 lastResponseTimeMs = latencyMs,
                                 lastContentLengthBytes = 0L,
                                 errorSince = 0L,
-                                hasUnreadError = false
+                                hasUnreadError = false,
+                                totalChecks = freshPage.totalChecks + 1L,
+                                successChecks = freshPage.successChecks + 1L,
+                                notModifiedCount = freshPage.notModifiedCount + 1L,
+                                totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                             )
                         )
                     }
@@ -243,7 +252,10 @@ class PageChecker(
                                     lastResponseTimeMs = latencyMs,
                                     lastContentLengthBytes = fetchResult.contentLengthBytes,
                                     errorSince = 0L,
-                                    hasUnreadError = false
+                                    hasUnreadError = false,
+                                    totalChecks = freshPage.totalChecks + 1L,
+                                    successChecks = freshPage.successChecks + 1L,
+                                    totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                                 )
                             )
                         }
@@ -294,7 +306,10 @@ class PageChecker(
                                         lastResponseTimeMs = latencyMs,
                                         lastContentLengthBytes = fetchResult.contentLengthBytes,
                                         errorSince = 0L,
-                                        hasUnreadError = false
+                                        hasUnreadError = false,
+                                        totalChecks = freshPage.totalChecks + 1L,
+                                        successChecks = freshPage.successChecks + 1L,
+                                        totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                                     )
                                 )
                             }
@@ -315,7 +330,10 @@ class PageChecker(
                                     lastResponseTimeMs = latencyMs,
                                     lastContentLengthBytes = fetchResult.contentLengthBytes,
                                     errorSince = 0L,
-                                    hasUnreadError = false
+                                    hasUnreadError = false,
+                                    totalChecks = freshPage.totalChecks + 1L,
+                                    successChecks = freshPage.successChecks + 1L,
+                                    totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                                 )
                             )
                             dao.insertOrUpdateContent(
@@ -368,7 +386,10 @@ class PageChecker(
                                         lastResponseTimeMs = latencyMs,
                                         lastContentLengthBytes = fetchResult.contentLengthBytes,
                                         errorSince = 0L,
-                                        hasUnreadError = false
+                                        hasUnreadError = false,
+                                        totalChecks = freshPage.totalChecks + 1L,
+                                        successChecks = freshPage.successChecks + 1L,
+                                        totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                                     )
                                 )
                                 dao.insertOrUpdateContent(
@@ -434,7 +455,10 @@ class PageChecker(
                                     lastContentLengthBytes = fetchResult.contentLengthBytes,
                                     lastChangedAt = now,
                                     errorSince = 0L,
-                                    hasUnreadError = false
+                                    hasUnreadError = false,
+                                    totalChecks = freshPage.totalChecks + 1L,
+                                    successChecks = freshPage.successChecks + 1L,
+                                    totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                                 )
                             )
 
@@ -505,7 +529,10 @@ class PageChecker(
                                     lastResponseTimeMs = latencyMs,
                                     lastContentLengthBytes = fetchResult.contentLengthBytes,
                                     errorSince = 0L,
-                                    hasUnreadError = false
+                                    hasUnreadError = false,
+                                    totalChecks = freshPage.totalChecks + 1L,
+                                    successChecks = freshPage.successChecks + 1L,
+                                    totalResponseTimeMs = freshPage.totalResponseTimeMs + latencyMs.coerceAtLeast(0L)
                                 )
                             )
                             dao.insertOrUpdateContent(

@@ -79,6 +79,7 @@ interface WebPageDao {
                 THEN 1
                 ELSE hasUnreadError
             END,
+            totalChecks = totalChecks + :incrementTotalChecks,
             lastChecked = :lastChecked,
             lastStatusCode = :statusCode,
             lastResponseTimeMs = :responseTimeMs
@@ -90,7 +91,8 @@ interface WebPageDao {
         lastChecked: Long,
         statusCode: Int,
         responseTimeMs: Long,
-        forceUnread: Boolean = false
+        forceUnread: Boolean = false,
+        incrementTotalChecks: Int = 1
     )
 
     // --- ATOMIC BATCH OPERATIONS ---

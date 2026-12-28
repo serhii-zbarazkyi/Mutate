@@ -179,6 +179,25 @@ private fun formatRuleWarningValue(
     return if (ruleHealth.missCount > 1) "$reason (×${ruleHealth.missCount})" else reason
 }
 
+private fun formatUptimeData(page: WebPage): Pair<String, Double>? {
+    if (page.totalChecks <= 0L) return null
+    val percent = (page.successChecks.toDouble() / page.totalChecks.toDouble() * 100.0)
+        .coerceIn(0.0, 100.0)
+    val formattedPercent = DecimalFormat("0.#", DecimalFormatSymbols(Locale.US)).format(percent)
+    return "$formattedPercent% (${page.successChecks}/${page.totalChecks})" to percent
+}
+
+private fun formatLatencyValue(
+    latencyMs: Long,
+    secondsUnit: String,
+    msUnit: String,
+    locale: Locale
+): String = when {
+    latencyMs <= 0L -> "—"
+    latencyMs < 1000L -> "$latencyMs $msUnit"
+    else -> String.format(locale, "%.1f %s", latencyMs / 1000.0, secondsUnit)
+}
+
 internal fun shareSiteAnalytics(
     context: Context,
     page: WebPage,
@@ -260,11 +279,23 @@ internal fun shareSiteAnalytics(
         else -> String.format(currentLocale, "%.1f %s", page.lastResponseTimeMs / 1000.0, secondsUnit)
     }
 
-    val isCachingSupported = page.lastEtag.isNotBlank() || page.lastModifiedHeader.isNotBlank() || page.lastStatusCode == 304
+    val isCachingSupported = page.lastEtag.isNotBlank() || page.lastModifiedHeader.isNotBlank() ||
+            page.lastStatusCode == 304 || page.notModifiedCount > 0L
     val payloadDisplayText = if (page.lastContentLengthBytes > 0) formatDataSize(page.lastContentLengthBytes) else "—"
-    val cacheSupportText = context.getString(
+    val baseCacheText = context.getString(
         if (isCachingSupported) R.string.site_analytics_cache_supported else R.string.site_analytics_cache_not_supported
     )
+    val cacheSupportText = if (page.notModifiedCount > 0L && page.successChecks > 0L) {
+        "$baseCacheText • ${page.notModifiedCount}/${page.successChecks}"
+    } else {
+        baseCacheText
+    }
+    val uptimeText = formatUptimeData(page)?.first
+    val avgLatencyText = if (page.successChecks > 0L && page.totalResponseTimeMs > 0L) {
+        formatLatencyValue(page.totalResponseTimeMs / page.successChecks, secondsUnit, msUnit, currentLocale)
+    } else {
+        null
+    }
 
     val latestChangeTime = snapshots.maxOfOrNull { it.timestamp }
     val nextCheckText = formatNextCheckText(context, page, latestChangeTime, now)
@@ -280,6 +311,7 @@ internal fun shareSiteAnalytics(
         estimatedRhythmText = estimatedRhythmText,
         avgChangeText = avgChangeText,
         statusDisplayText = statusDisplayText,
+        uptimeText = uptimeText,
         latencyDisplayText = latencyDisplayText,
         payloadDisplayText = payloadDisplayText,
         cacheSupportText = cacheSupportText,
@@ -287,6 +319,7 @@ internal fun shareSiteAnalytics(
         ruleWarningText = ruleWarningText,
         trackingDurationText = trackingDurationText,
         latestChangeTime = latestChangeTime,
+        avgLatencyText = avgLatencyText,
         nextCheckText = nextCheckText,
         onError = onError
     )
@@ -303,7 +336,9 @@ private fun shareAnalyticsReport(
     estimatedRhythmText: String,
     avgChangeText: String?,
     statusDisplayText: String,
+    uptimeText: String?,
     latencyDisplayText: String,
+    avgLatencyText: String?,
     payloadDisplayText: String,
     cacheSupportText: String,
     errorDurationText: String?,
@@ -342,6 +377,12 @@ private fun shareAnalyticsReport(
             appendLine("  • ${context.getString(R.string.site_analytics_latency_label)}: $latencyDisplayText")
             appendLine("  • ${context.getString(R.string.site_analytics_size_label)}: $payloadDisplayText")
             appendLine("  • ${context.getString(R.string.site_analytics_cache_label)}: $cacheSupportText")
+            if (uptimeText != null) {
+                appendLine("  • ${context.getString(R.string.site_analytics_uptime_label)}: $uptimeText")
+            }
+            if (avgLatencyText != null) {
+                appendLine("  • ${context.getString(R.string.site_analytics_avg_latency_label)}: $avgLatencyText")
+            }
             if (errorDurationText != null) {
                 appendLine("  • ${context.getString(R.string.site_analytics_error_duration)}: $errorDurationText")
             }
@@ -499,22 +540,34 @@ fun SiteAnalyticsSheetContent(
         }
     }
 
-    val isCachingSupported = page.lastEtag.isNotBlank() || page.lastModifiedHeader.isNotBlank() || page.lastStatusCode == 304
+    val isCachingSupported = page.lastEtag.isNotBlank() || page.lastModifiedHeader.isNotBlank() ||
+            page.lastStatusCode == 304 || page.notModifiedCount > 0L
     val payloadDisplayText = if (page.lastContentLengthBytes > 0) formatDataSize(page.lastContentLengthBytes) else "—"
-    val cacheSupportText = if (isCachingSupported) {
+    val baseCacheText = if (isCachingSupported) {
         stringResource(R.string.site_analytics_cache_supported)
     } else {
         stringResource(R.string.site_analytics_cache_not_supported)
+    }
+    val cacheSupportText = if (page.notModifiedCount > 0L && page.successChecks > 0L) {
+        "$baseCacheText • ${page.notModifiedCount}/${page.successChecks}"
+    } else {
+        baseCacheText
     }
 
     val secondsUnit = stringResource(R.string.seconds_short)
     val msUnit = stringResource(R.string.ms_unit)
     val latencyDisplayText = remember(page.lastResponseTimeMs, secondsUnit, msUnit, currentLocale) {
-        when {
-            page.lastResponseTimeMs <= 0L -> "—"
-            page.lastResponseTimeMs < 1000L -> "${page.lastResponseTimeMs} $msUnit"
-            else -> String.format(currentLocale, "%.1f %s", page.lastResponseTimeMs / 1000.0, secondsUnit)
+        formatLatencyValue(page.lastResponseTimeMs, secondsUnit, msUnit, currentLocale)
+    }
+    val avgLatencyText = remember(page.totalResponseTimeMs, page.successChecks, secondsUnit, msUnit, currentLocale) {
+        if (page.successChecks > 0L && page.totalResponseTimeMs > 0L) {
+            formatLatencyValue(page.totalResponseTimeMs / page.successChecks, secondsUnit, msUnit, currentLocale)
+        } else {
+            null
         }
+    }
+    val uptimeData = remember(page.totalChecks, page.successChecks) {
+        formatUptimeData(page)
     }
 
     val nextCheckText = remember(page, latestChangeTime, nowMs, resources, context) {
@@ -684,6 +737,27 @@ fun SiteAnalyticsSheetContent(
                             leadingValueIcon = if (isCachingSupported) Icons.Default.Bolt else null,
                             leadingValueIconTint = MutateStatusColors.active()
                         )
+
+                        if (uptimeData != null) {
+                            val [uptimeText, uptimePercent] = uptimeData
+                            val uptimeColor = when {
+                                uptimePercent >= 95.0 -> MutateStatusColors.active()
+                                uptimePercent >= 80.0 -> MutateStatusColors.warning()
+                                else -> MaterialTheme.colorScheme.error
+                            }
+                            AnalyticsDataRow(
+                                title = stringResource(R.string.site_analytics_uptime_label),
+                                value = uptimeText,
+                                valueColor = uptimeColor
+                            )
+                        }
+
+                        if (avgLatencyText != null) {
+                            AnalyticsDataRow(
+                                title = stringResource(R.string.site_analytics_avg_latency_label),
+                                value = avgLatencyText
+                            )
+                        }
 
                         if (errorDurationText != null) {
                             AnalyticsDataRow(

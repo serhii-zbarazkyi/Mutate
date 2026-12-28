@@ -141,6 +141,9 @@ class PageCheckerAndSecurityTest {
         assertEquals(200, recoveredPage.lastStatusCode)
         assertFalse(recoveredPage.hasUnreadError)
         assertEquals(2, dao.getSnapshotsForPage(pageId).first().size)
+        assertEquals(6L, recoveredPage.totalChecks)
+        assertEquals(5L, recoveredPage.successChecks)
+        assertEquals(1L, recoveredPage.notModifiedCount)
 
         serverThread.join(5_000)
     }

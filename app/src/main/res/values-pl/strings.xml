@@ -859,4 +859,6 @@
     <string name="site_analytics_next_check_in">Za ~%1$s</string>
     <string name="site_analytics_next_check_soon">Wkrótce</string>
     <string name="site_analytics_next_check_pending">Oczekuje</string>
+    <string name="site_analytics_uptime_label">Stabilność</string>
+    <string name="site_analytics_avg_latency_label">Średnia odpowiedź</string>
 </resources>

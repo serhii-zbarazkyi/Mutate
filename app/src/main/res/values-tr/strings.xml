@@ -827,4 +827,6 @@
     <string name="site_analytics_next_check_in">~%1$s sonra</string>
     <string name="site_analytics_next_check_soon">Yakında</string>
     <string name="site_analytics_next_check_pending">Bekliyor</string>
+    <string name="site_analytics_uptime_label">Kararlılık</string>
+    <string name="site_analytics_avg_latency_label">Ortalama yanıt</string>
 </resources>

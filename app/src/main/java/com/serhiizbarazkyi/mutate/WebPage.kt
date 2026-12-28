@@ -53,7 +53,11 @@ data class WebPage(
     val createdAt: Long = 0L,
     val lastChangedAt: Long = 0L,
     val errorSince: Long = 0L,
-    val hasUnreadError: Boolean = false
+    val hasUnreadError: Boolean = false,
+    val totalChecks: Long = 0L,
+    val successChecks: Long = 0L,
+    val notModifiedCount: Long = 0L,
+    val totalResponseTimeMs: Long = 0L
 ) {
     fun getActiveTriggerTypes(): Set<TriggerType> {
         if (triggerTypes.isBlank()) return setOf(triggerType)

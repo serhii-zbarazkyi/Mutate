@@ -231,7 +231,11 @@ class WebPageRepository(private val context: Context) {
                     hasChanges = !pipelineChanged && latestPage.hasChanges,
                     lastChangedAt = if (latestPage.url.trim() != formattedUrl) 0L else latestPage.lastChangedAt,
                     errorSince = if (pipelineChanged) 0L else latestPage.errorSince,
-                    hasUnreadError = !pipelineChanged && latestPage.hasUnreadError
+                    hasUnreadError = !pipelineChanged && latestPage.hasUnreadError,
+                    totalChecks = if (latestPage.url.trim() != formattedUrl) 0L else latestPage.totalChecks,
+                    successChecks = if (latestPage.url.trim() != formattedUrl) 0L else latestPage.successChecks,
+                    notModifiedCount = if (latestPage.url.trim() != formattedUrl) 0L else latestPage.notModifiedCount,
+                    totalResponseTimeMs = if (latestPage.url.trim() != formattedUrl) 0L else latestPage.totalResponseTimeMs
                 )
 
                 dao.updateWebPage(updatedPage.withEncryptedSecrets())
@@ -596,13 +600,21 @@ class WebPageRepository(private val context: Context) {
                                     else (existingHeaders as? SecretCipher.DecryptResult.Success)?.value.orEmpty()
                                 },
                                 createdAt = preservedCreatedAt,
-                                lastChangedAt = mergedLastChangedAt
+                                lastChangedAt = mergedLastChangedAt,
+                                totalChecks = if (page.totalChecks > 0L) page.totalChecks else existing.totalChecks,
+                                successChecks = if (page.totalChecks > 0L) page.successChecks else existing.successChecks,
+                                notModifiedCount = if (page.totalChecks > 0L) page.notModifiedCount else existing.notModifiedCount,
+                                totalResponseTimeMs = if (page.totalChecks > 0L) page.totalResponseTimeMs else existing.totalResponseTimeMs
                             )
                         } else {
                             page.copy(
                                 id = existing.id,
                                 createdAt = preservedCreatedAt,
-                                lastChangedAt = mergedLastChangedAt
+                                lastChangedAt = mergedLastChangedAt,
+                                totalChecks = if (page.totalChecks > 0L) page.totalChecks else existing.totalChecks,
+                                successChecks = if (page.totalChecks > 0L) page.successChecks else existing.successChecks,
+                                notModifiedCount = if (page.totalChecks > 0L) page.notModifiedCount else existing.notModifiedCount,
+                                totalResponseTimeMs = if (page.totalChecks > 0L) page.totalResponseTimeMs else existing.totalResponseTimeMs
                             )
                         }
                         val proxyOrHeadersChanged = !imported.secretsExcluded && run {

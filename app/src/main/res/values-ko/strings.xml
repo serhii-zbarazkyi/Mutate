@@ -811,4 +811,6 @@
     <string name="site_analytics_next_check_in">약 %1$s 후</string>
     <string name="site_analytics_next_check_soon">곧 확인</string>
     <string name="site_analytics_next_check_pending">대기 중</string>
+    <string name="site_analytics_uptime_label">안정성</string>
+    <string name="site_analytics_avg_latency_label">평균 응답 시간</string>
 </resources>

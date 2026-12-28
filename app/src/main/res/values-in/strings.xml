@@ -812,4 +812,6 @@
     <string name="site_analytics_next_check_in">Dalam ~%1$s</string>
     <string name="site_analytics_next_check_soon">Segera</string>
     <string name="site_analytics_next_check_pending">Menunggu</string>
+    <string name="site_analytics_uptime_label">Stabilitas</string>
+    <string name="site_analytics_avg_latency_label">Respons rata-rata</string>
 </resources>

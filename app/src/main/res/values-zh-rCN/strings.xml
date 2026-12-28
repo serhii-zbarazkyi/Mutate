@@ -811,4 +811,6 @@
     <string name="site_analytics_next_check_in">约 %1$s 后</string>
     <string name="site_analytics_next_check_soon">即将检查</string>
     <string name="site_analytics_next_check_pending">等待中</string>
+    <string name="site_analytics_uptime_label">稳定性</string>
+    <string name="site_analytics_avg_latency_label">平均响应</string>
 </resources>
