@@ -247,19 +247,7 @@ fun SiteDetailContent(
                     else -> null
                 }
 
-                val onExportCsv: (() -> Unit)? = when (optionsOriginTab) {
-                    SiteDetailTab.HISTORY -> {
-                        {
-                            CsvExporter.shareCsvStream(
-                                context = context,
-                                title = csvHistoryTitle,
-                                writerAction = { writer -> CsvExporter.writeSnapshotsCsv(page, snapshots, writer) },
-                                onError = {
-                                    snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
-                                }
-                            )
-                        }
-                    }
+                val onExportCsv: () -> Unit = when (optionsOriginTab) {
                     SiteDetailTab.PRICE -> {
                         {
                             CsvExporter.shareCsvStream(
@@ -272,20 +260,26 @@ fun SiteDetailContent(
                             )
                         }
                     }
-                    else -> null
+                    else -> {
+                        {
+                            CsvExporter.shareCsvStream(
+                                context = context,
+                                title = csvHistoryTitle,
+                                writerAction = { writer -> CsvExporter.writeSnapshotsCsv(page, snapshots, writer) },
+                                onError = {
+                                    snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
+                                }
+                            )
+                        }
+                    }
                 }
 
                 val exportCsvEnabled = when (optionsOriginTab) {
-                    SiteDetailTab.HISTORY -> snapshots.isNotEmpty()
                     SiteDetailTab.PRICE -> priceRecords.isNotEmpty()
-                    else -> false
+                    else -> snapshots.isNotEmpty()
                 }
 
-                val onClearHistory: (() -> Unit)? = if (optionsOriginTab == SiteDetailTab.HISTORY) {
-                    { onClearHistoryRequested(page) }
-                } else {
-                    null
-                }
+                val onClearHistory: () -> Unit = { onClearHistoryRequested(page) }
 
                 val finishAction: () -> Unit = {
                     if (optionsOriginTab != null) {
