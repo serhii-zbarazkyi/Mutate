@@ -1,6 +1,8 @@
 package com.serhiizbarazkyi.mutate.ui.theme
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,6 +33,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -135,10 +140,16 @@ fun ProvideMutateTextToolbar(
         }
     }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+    fun clearSelection() {
         focusManager.clearFocus(force = true)
         activeContextMenu?.session?.close()
         customTextToolbar.hide()
+    }
+
+    val isSelectionActive = activeContextMenu != null || legacyToolbarData != null
+
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        clearSelection()
     }
 
     CompositionLocalProvider(
@@ -149,6 +160,40 @@ fun ProvideMutateTextToolbar(
             modifier = Modifier
                 .fillMaxSize()
                 .onGloballyPositioned { containerCoordinates = it }
+                .pointerInput(isSelectionActive) {
+                    if (!isSelectionActive) return@pointerInput
+                    val touchSlop = viewConfiguration.touchSlop
+                    val longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis
+                    awaitEachGesture {
+                        val down = awaitFirstDown(
+                            requireUnconsumed = false,
+                            pass = PointerEventPass.Initial
+                        )
+                        val downTime = down.uptimeMillis
+                        val downPos = down.position
+
+                        while (true) {
+                            val event = awaitPointerEvent(pass = PointerEventPass.Initial)
+                            if (event.changes.count { it.pressed } > 1) {
+                                break
+                            }
+                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                            if ((change.position - downPos).getDistance() > touchSlop) {
+                                break
+                            }
+                            if (change.changedToUpIgnoreConsumed()) {
+                                val elapsed = change.uptimeMillis - downTime
+                                if (elapsed < longPressTimeoutMs) {
+                                    clearSelection()
+                                }
+                                break
+                            }
+                            if (!change.pressed) {
+                                break
+                            }
+                        }
+                    }
+                }
         ) {
             content()
 
@@ -187,7 +232,7 @@ fun ProvideMutateTextToolbar(
                                 item.onClick(activeRequest.session)
                             }
                         },
-                        onDismissRequest = { activeRequest.session.close() }
+                        onDismissRequest = { clearSelection() }
                     )
                 }
             } else {
@@ -201,7 +246,7 @@ fun ProvideMutateTextToolbar(
                             }
                         },
                         onSelectAll = data.onSelectAll,
-                        onDismissRequest = { customTextToolbar.hide() }
+                        onDismissRequest = { clearSelection() }
                     )
                 }
             }
