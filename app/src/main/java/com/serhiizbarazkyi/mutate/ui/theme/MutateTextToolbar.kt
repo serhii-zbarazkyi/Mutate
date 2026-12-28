@@ -28,11 +28,16 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -60,6 +65,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.serhiizbarazkyi.mutate.R
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 data class MutateTextToolbarData(
@@ -104,11 +110,15 @@ fun ProvideMutateTextToolbar(
     val focusManager = LocalFocusManager.current
     var legacyToolbarData by remember { mutableStateOf<MutateTextToolbarData?>(null) }
     var activeContextMenu by remember { mutableStateOf<ActiveContextMenuRequest?>(null) }
+    var hasActiveSelection by remember { mutableStateOf(false) }
     var containerCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
 
     val customTextToolbar = remember {
         MutateTextToolbar(
-            onShow = { legacyToolbarData = it },
+            onShow = {
+                hasActiveSelection = true
+                legacyToolbarData = it
+            },
             onHide = { legacyToolbarData = null }
         )
     }
@@ -129,6 +139,7 @@ fun ProvideMutateTextToolbar(
                         }
                     }
                     val request = ActiveContextMenuRequest(dataProvider, session)
+                    hasActiveSelection = true
                     activeContextMenu = request
                     continuation.invokeOnCancellation {
                         if (activeContextMenu === request) {
@@ -140,13 +151,36 @@ fun ProvideMutateTextToolbar(
         }
     }
 
-    fun clearSelection() {
-        focusManager.clearFocus(force = true)
+    fun hideToolbarOnly() {
         activeContextMenu?.session?.close()
         customTextToolbar.hide()
     }
 
-    val isSelectionActive = activeContextMenu != null || legacyToolbarData != null
+    fun clearSelection() {
+        hasActiveSelection = false
+        focusManager.clearFocus(force = true)
+        hideToolbarOnly()
+    }
+
+    val currentActiveContextMenu by rememberUpdatedState(activeContextMenu)
+    val currentLegacyToolbarData by rememberUpdatedState(legacyToolbarData)
+
+    val scrollDismissConnection = remember {
+        object : NestedScrollConnection {
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource
+            ): Offset {
+                if ((abs(consumed.y) > 0.5f || abs(consumed.x) > 0.5f) &&
+                    (currentActiveContextMenu != null || currentLegacyToolbarData != null)
+                ) {
+                    hideToolbarOnly()
+                }
+                return Offset.Zero
+            }
+        }
+    }
 
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
         clearSelection()
@@ -160,8 +194,9 @@ fun ProvideMutateTextToolbar(
             modifier = Modifier
                 .fillMaxSize()
                 .onGloballyPositioned { containerCoordinates = it }
-                .pointerInput(isSelectionActive) {
-                    if (!isSelectionActive) return@pointerInput
+                .nestedScroll(scrollDismissConnection)
+                .pointerInput(hasActiveSelection) {
+                    if (!hasActiveSelection) return@pointerInput
                     val touchSlop = viewConfiguration.touchSlop
                     val longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis
                     awaitEachGesture {
@@ -221,7 +256,7 @@ fun ProvideMutateTextToolbar(
                         selectionBounds = activeBounds,
                         onCopy = copyItem?.let { item ->
                             {
-                                // Close session before invoking Copy so selection reset never flashes a lone Select All button
+                                hasActiveSelection = false
                                 val session = activeRequest.session
                                 session.close()
                                 item.onClick(session)
@@ -241,7 +276,7 @@ fun ProvideMutateTextToolbar(
                         selectionBounds = data.rect,
                         onCopy = data.onCopy?.let { cb ->
                             {
-                                customTextToolbar.hide()
+                                clearSelection()
                                 cb.invoke()
                             }
                         },
@@ -291,7 +326,6 @@ private fun MutateSelectionToolbarPopup(
                 var x = centerX - (popupContentSize.width / 2)
                 x = x.coerceIn(16, (windowSize.width - popupContentSize.width - 16).coerceAtLeast(16))
 
-                // Inner 10.dp shadow margin already provides visual spacing around the pill
                 val spacingPx = with(density) { 2.dp.roundToPx() }
                 var y = selTop - popupContentSize.height - spacingPx
                 if (y < with(density) { 36.dp.roundToPx() }) {
