@@ -575,19 +575,7 @@ fun PageDiffSheetContent(
                                             shape = MutateShapes.large,
                                             color = MaterialTheme.colorScheme.surface,
                                             border = null,
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .clip(MutateShapes.large)
-                                                .clickable(
-                                                    interactionSource = remember { MutableInteractionSource() },
-                                                    indication = ripple(color = MaterialTheme.colorScheme.primary)
-                                                ) {
-                                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                    focusManager.clearFocus(force = true)
-                                                    openTextFragmentInBrowser(context, page.url, itemText) {
-                                                        snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
-                                                    }
-                                                }
+                                            modifier = Modifier.fillMaxWidth()
                                         ) {
                                             Box(
                                                 modifier = Modifier
