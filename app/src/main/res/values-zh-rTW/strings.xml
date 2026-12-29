@@ -813,4 +813,5 @@
     <string name="site_analytics_next_check_pending">等待中</string>
     <string name="site_analytics_uptime_label">穩定性</string>
     <string name="site_analytics_avg_latency_label">平均回應</string>
+    <string name="diff_modified_title">已變更 %1$d</string>
 </resources>

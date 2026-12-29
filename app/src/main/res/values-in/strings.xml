@@ -814,4 +814,5 @@
     <string name="site_analytics_next_check_pending">Menunggu</string>
     <string name="site_analytics_uptime_label">Stabilitas</string>
     <string name="site_analytics_avg_latency_label">Respons rata-rata</string>
+    <string name="diff_modified_title">Diubah %1$d</string>
 </resources>

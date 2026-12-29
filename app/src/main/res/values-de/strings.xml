@@ -829,4 +829,5 @@
     <string name="site_analytics_next_check_pending">Ausstehend</string>
     <string name="site_analytics_uptime_label">Stabilität</string>
     <string name="site_analytics_avg_latency_label">Ø-Antwortzeit</string>
+    <string name="diff_modified_title">Geändert %1$d</string>
 </resources>

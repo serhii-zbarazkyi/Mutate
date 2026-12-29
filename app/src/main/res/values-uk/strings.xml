@@ -862,4 +862,5 @@
     <string name="site_analytics_next_check_pending">Очікується</string>
     <string name="site_analytics_uptime_label">Стабільність</string>
     <string name="site_analytics_avg_latency_label">Середня відповідь</string>
+    <string name="diff_modified_title">Змінено %1$d</string>
 </resources>

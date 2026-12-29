@@ -848,4 +848,5 @@
     <string name="site_analytics_next_check_pending">Pending</string>
     <string name="site_analytics_uptime_label">Stability</string>
     <string name="site_analytics_avg_latency_label">Average response</string>
+    <string name="diff_modified_title">Changed %1$d</string>
 </resources>

@@ -829,4 +829,5 @@
     <string name="site_analytics_next_check_pending">Bekliyor</string>
     <string name="site_analytics_uptime_label">Kararlılık</string>
     <string name="site_analytics_avg_latency_label">Ortalama yanıt</string>
+    <string name="diff_modified_title">Değişti %1$d</string>
 </resources>

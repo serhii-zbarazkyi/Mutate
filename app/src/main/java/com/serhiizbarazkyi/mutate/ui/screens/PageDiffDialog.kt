@@ -1,5 +1,17 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
+import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.buildInlineDiffAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
+import com.serhiizbarazkyi.mutate.util.StructuredDiff
+import com.serhiizbarazkyi.mutate.util.buildStructuredDiff
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -251,6 +263,20 @@ fun PageDiffSheetContent(
             )
         }
     }
+    val structuredDiff by produceState(
+        initialValue = StructuredDiff(
+            modified = emptyList(),
+            addedOnly = diffResult.added,
+            removedOnly = diffResult.removed,
+            addedHighlightsByIndex = emptyMap(),
+            removedHighlightsByIndex = emptyMap()
+        ),
+        key1 = diffResult
+    ) {
+        value = withContext(Dispatchers.Default) {
+            buildStructuredDiff(diffResult)
+        }
+    }
     var fragmentToIgnoreConfirm by rememberSaveable { mutableStateOf<String?>(null) }
 
     var selectedInspectorTab by rememberSaveable { mutableIntStateOf(0) }
@@ -316,24 +342,31 @@ fun PageDiffSheetContent(
             .filter { it.isNotBlank() }
     }
 
-    val totalChangesCount = diffResult.added.size + diffResult.removed.size
-    val currentChangeIndex by remember(changesListState, diffResult, totalChangesCount) {
+    val totalChangesCount = structuredDiff.totalCardsCount
+    val currentChangeIndex by remember(changesListState, structuredDiff, totalChangesCount) {
         derivedStateOf {
             if (totalChangesCount <= 1) 0
             else if (!changesListState.canScrollForward) totalChangesCount - 1
             else {
                 val visible = changesListState.layoutInfo.visibleItemsInfo
                 val changeItem = visible.firstOrNull {
-                    it.key.toString().startsWith("added_") || it.key.toString().startsWith("removed_")
+                    val k = it.key.toString()
+                    k.startsWith("modified_") || k.startsWith("added_") || k.startsWith("removed_")
                 }
                 if (changeItem != null) {
                     val key = changeItem.key.toString()
-                    if (key.startsWith("added_")) {
-                        key.removePrefix("added_").toIntOrNull() ?: 0
-                    } else if (key.startsWith("removed_")) {
-                        val rIdx = key.removePrefix("removed_").toIntOrNull() ?: 0
-                        (diffResult.added.size + rIdx).coerceIn(0, totalChangesCount - 1)
-                    } else 0
+                    when {
+                        key.startsWith("modified_") ->
+                            key.removePrefix("modified_").toIntOrNull() ?: 0
+                        key.startsWith("added_") ->
+                            (structuredDiff.modified.size + (key.removePrefix("added_").toIntOrNull() ?: 0))
+                                .coerceIn(0, totalChangesCount - 1)
+                        key.startsWith("removed_") ->
+                            (structuredDiff.modified.size + structuredDiff.addedOnly.size +
+                                    (key.removePrefix("removed_").toIntOrNull() ?: 0))
+                                .coerceIn(0, totalChangesCount - 1)
+                        else -> 0
+                    }
                 } else 0
             }
         }
@@ -494,6 +527,26 @@ fun PageDiffSheetContent(
                                             }
                                         )
                                     } else {
+                                        val (addedSpanStyle, removedSpanStyle) = rememberInlineDiffStyles()
+                                        val copyLabel = stringResource(R.string.action_copy)
+                                        val cardScrollIndices = remember(headerOffset, structuredDiff) {
+                                            buildList {
+                                                var cursor = headerOffset
+                                                if (structuredDiff.modified.isNotEmpty()) {
+                                                    cursor++
+                                                    repeat(structuredDiff.modified.size) { add(cursor++) }
+                                                }
+                                                if (structuredDiff.addedOnly.isNotEmpty()) {
+                                                    cursor++
+                                                    repeat(structuredDiff.addedOnly.size) { add(cursor++) }
+                                                }
+                                                if (structuredDiff.removedOnly.isNotEmpty()) {
+                                                    cursor++
+                                                    repeat(structuredDiff.removedOnly.size) { add(cursor++) }
+                                                }
+                                            }
+                                        }
+
                                         LazyColumn(
                                             state = changesListState,
                                             modifier = Modifier
@@ -508,19 +561,125 @@ fun PageDiffSheetContent(
                                                     }
                                                 }
                                             }
-                                            if (diffResult.added.isNotEmpty()) {
-                                    item(key = "header_added") {
-                                        Text(
-                                            text = stringResource(R.string.history_added_title, diffResult.added.size),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            fontSize = 14.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.onSurface,
-                                            modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
-                                        )
-                                    }
 
-                                                itemsIndexed(diffResult.added, key = { index, _ -> "added_$index" }) { _, itemText ->
+                                            if (structuredDiff.modified.isNotEmpty()) {
+                                                item(key = "header_modified") {
+                                                    Text(
+                                                        text = stringResource(
+                                                            R.string.diff_modified_title,
+                                                            structuredDiff.modified.size
+                                                        ),
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontSize = 14.sp,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                        modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
+                                                    )
+                                                }
+
+                                                itemsIndexed(
+                                                    structuredDiff.modified,
+                                                    key = { index, _ -> "modified_$index" }
+                                                ) { _, pair ->
+                                                    val annotatedText = remember(
+                                                        pair.segments,
+                                                        addedSpanStyle,
+                                                        removedSpanStyle
+                                                    ) {
+                                                        buildInlineDiffAnnotatedString(
+                                                            segments = pair.segments,
+                                                            addedStyle = addedSpanStyle,
+                                                            removedStyle = removedSpanStyle
+                                                        )
+                                                    }
+
+                                                    Surface(
+                                                        shape = MutateShapes.large,
+                                                        color = MaterialTheme.colorScheme.surface,
+                                                        border = null,
+                                                        modifier = Modifier
+                                                            .fillMaxWidth()
+                                                            .clip(MutateShapes.large)
+                                                            .clickable(
+                                                                interactionSource = remember { MutableInteractionSource() },
+                                                                indication = ripple(color = MaterialTheme.colorScheme.primary)
+                                                            ) {
+                                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                                focusManager.clearFocus(force = true)
+                                                                openTextFragmentInBrowser(context, page.url, pair.addedText) {
+                                                                    snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
+                                                                }
+                                                            }
+                                                    ) {
+                                                        Row(
+                                                            modifier = Modifier
+                                                                .fillMaxWidth()
+                                                                .padding(start = 18.dp, end = 8.dp, top = 14.dp, bottom = 14.dp),
+                                                            verticalAlignment = Alignment.Top
+                                                        ) {
+                                                            Box(modifier = Modifier.weight(1f)) {
+                                                                SelectionContainer {
+                                                                    Text(
+                                                                        text = annotatedText,
+                                                                        style = MaterialTheme.typography.bodyMedium,
+                                                                        fontSize = 14.5.sp,
+                                                                        lineHeight = 21.sp,
+                                                                        color = MaterialTheme.colorScheme.onSurface
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            Spacer(modifier = Modifier.width(4.dp))
+
+                                                            MutateTooltipWrapper(tooltipText = copyLabel) {
+                                                                IconButton(
+                                                                    shapes = IconButtonDefaults.shapes(),
+                                                                    onClick = {
+                                                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                                                        @Suppress("UsePropertyAccessSyntax")
+                                                                        clipboard?.setPrimaryClip(ClipData.newPlainText("Updated Text", pair.addedText))
+                                                                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                                                            snackbarState?.showMessage(textCopiedMsg)
+                                                                        }
+                                                                    },
+                                                                    modifier = Modifier.size(30.dp)
+                                                                ) {
+                                                                    Icon(
+                                                                        imageVector = Icons.Default.ContentCopy,
+                                                                        contentDescription = copyLabel,
+                                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                                                                        modifier = Modifier.size(16.dp)
+                                                                    )
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                            if (structuredDiff.addedOnly.isNotEmpty()) {
+                                                item(key = "header_added") {
+                                                    Text(
+                                                        text = stringResource(
+                                                            R.string.history_added_title,
+                                                            structuredDiff.addedOnly.size
+                                                        ),
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontSize = 14.sp,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                        modifier = Modifier.padding(
+                                                            top = if (structuredDiff.modified.isNotEmpty()) 10.dp else 6.dp,
+                                                            bottom = 2.dp
+                                                        )
+                                                    )
+                                                }
+
+                                                itemsIndexed(
+                                                    structuredDiff.addedOnly,
+                                                    key = { index, _ -> "added_$index" }
+                                                ) { _, itemText ->
                                                     Surface(
                                                         shape = MutateShapes.large,
                                                         color = MaterialTheme.colorScheme.surface,
@@ -539,98 +698,96 @@ fun PageDiffSheetContent(
                                                                 }
                                                             }
                                                     ) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .padding(horizontal = 18.dp, vertical = 14.dp)
-                                            ) {
-                                                SelectionContainer {
-                                                    Text(
-                                                        text = itemText,
-                                                        style = MaterialTheme.typography.bodyMedium,
-                                                        fontSize = 14.5.sp,
-                                                        lineHeight = 21.sp,
-                                                        color = MaterialTheme.colorScheme.onSurface
-                                                    )
+                                                        Box(
+                                                            modifier = Modifier
+                                                                .fillMaxWidth()
+                                                                .padding(horizontal = 18.dp, vertical = 14.dp)
+                                                        ) {
+                                                            SelectionContainer {
+                                                                Text(
+                                                                    text = itemText,
+                                                                    style = MaterialTheme.typography.bodyMedium,
+                                                                    fontSize = 14.5.sp,
+                                                                    lineHeight = 21.sp,
+                                                                    color = MaterialTheme.colorScheme.onSurface
+                                                                )
+                                                            }
+                                                        }
+                                                    }
                                                 }
                                             }
-                                        }
-                                    }
-                                }
 
-                                if (diffResult.removed.isNotEmpty()) {
-                                    item(key = "header_removed") {
-                                        Text(
-                                            text = stringResource(R.string.history_removed_title, diffResult.removed.size),
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            fontSize = 14.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)
-                                        )
-                                    }
-
-                                    itemsIndexed(diffResult.removed, key = { index, _ -> "removed_$index" }) { _, itemText ->
-                                        Surface(
-                                            shape = MutateShapes.large,
-                                            color = MaterialTheme.colorScheme.surface,
-                                            border = null,
-                                            modifier = Modifier.fillMaxWidth()
-                                        ) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .padding(horizontal = 18.dp, vertical = 14.dp)
-                                            ) {
-                                                SelectionContainer {
+                                            if (structuredDiff.removedOnly.isNotEmpty()) {
+                                                item(key = "header_removed") {
                                                     Text(
-                                                        text = itemText,
+                                                        text = stringResource(
+                                                            R.string.history_removed_title,
+                                                            structuredDiff.removedOnly.size
+                                                        ),
                                                         style = MaterialTheme.typography.bodyMedium,
-                                                        fontSize = 14.5.sp,
-                                                        lineHeight = 21.sp,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                        fontSize = 14.sp,
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)
                                                     )
                                                 }
+
+                                                itemsIndexed(
+                                                    structuredDiff.removedOnly,
+                                                    key = { index, _ -> "removed_$index" }
+                                                ) { _, itemText ->
+                                                    Surface(
+                                                        shape = MutateShapes.large,
+                                                        color = MaterialTheme.colorScheme.surface,
+                                                        border = null,
+                                                        modifier = Modifier.fillMaxWidth()
+                                                    ) {
+                                                        Box(
+                                                            modifier = Modifier
+                                                                .fillMaxWidth()
+                                                                .padding(horizontal = 18.dp, vertical = 14.dp)
+                                                        ) {
+                                                            SelectionContainer {
+                                                                Text(
+                                                                    text = itemText,
+                                                                    style = MaterialTheme.typography.bodyMedium,
+                                                                    fontSize = 14.5.sp,
+                                                                    lineHeight = 21.sp,
+                                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                            item(key = "bottom_spacer") {
+                                                Spacer(modifier = Modifier.height(72.dp))
                                             }
                                         }
-                                    }
-                                }
 
-                                item(key = "bottom_spacer") {
-                                    Spacer(modifier = Modifier.height(72.dp))
-                                }
-                            }
-
-                                        val addedHeaderCount = if (diffResult.added.isNotEmpty()) 1 else 0
                                         MutateJumpNavigatorPill(
                                             currentIndex = currentChangeIndex,
                                             totalCount = totalChangesCount,
                                             onPrevious = {
                                                 val targetChange = (currentChangeIndex - 1).coerceAtLeast(0)
-                                                val targetScrollItem = if (targetChange < diffResult.added.size) {
-                                                    targetChange + 1 + headerOffset
-                                                } else {
-                                                    targetChange + addedHeaderCount + 1 + headerOffset
-                                                }
+                                                val targetScrollItem = cardScrollIndices.getOrNull(targetChange) ?: headerOffset
                                                 coroutineScope.launch {
-                                                    changesListState.animateScrollToItem(targetScrollItem.coerceAtLeast(headerOffset))
+                                                    changesListState.animateScrollToItem(targetScrollItem)
                                                 }
                                             },
                                             onNext = {
                                                 val targetChange = (currentChangeIndex + 1).coerceAtMost(totalChangesCount - 1)
-                                                val targetScrollItem = if (targetChange < diffResult.added.size) {
-                                                    targetChange + 1 + headerOffset
-                                                } else {
-                                                    targetChange + addedHeaderCount + 1 + headerOffset
-                                                }
+                                                val targetScrollItem = cardScrollIndices.getOrNull(targetChange)
+                                                    ?: (changesListState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0)
                                                 coroutineScope.launch {
-                                                    changesListState.animateScrollToItem(targetScrollItem.coerceAtMost(changesListState.layoutInfo.totalItemsCount - 1))
+                                                    changesListState.animateScrollToItem(targetScrollItem)
                                                 }
                                             },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(end = 18.dp, bottom = 24.dp)
-                            )
+                                            modifier = Modifier
+                                                .align(Alignment.BottomEnd)
+                                                .padding(end = 18.dp, bottom = 24.dp)
+                                        )
                         }
                     }
 
@@ -663,7 +820,7 @@ fun PageDiffSheetContent(
                                                     }
                                                 }
                                             }
-                                            itemsIndexed(diffResult.added, key = { index, _ -> "new_$index" }) { _, itemText ->
+                                            itemsIndexed(diffResult.added, key = { index, _ -> "new_$index" }) { index, itemText ->
                                                 val matchedKw = keywordsList.firstOrNull { itemText.contains(it, ignoreCase = true) }
                                                 val hasPrice = isPriceTracking && WebPageContentFetcher.extractPrice(itemText) != null
 
@@ -733,15 +890,35 @@ fun PageDiffSheetContent(
                                                 }
                                             }
 
+                                            val addedSpanStyle = rememberInlineDiffStyles().first
+                                            val highlightSegments = structuredDiff.addedHighlightsByIndex[index]
+
                                             SelectionContainer {
-                                                Text(
-                                                    text = itemText,
-                                                    color = MaterialTheme.colorScheme.onSurface,
-                                                    style = MaterialTheme.typography.bodyMedium,
-                                                    fontSize = 14.5.sp,
-                                                    lineHeight = 21.sp,
-                                                    fontWeight = if (matchedKw != null) FontWeight.SemiBold else FontWeight.Normal
-                                                )
+                                                if (highlightSegments != null) {
+                                                    val annotatedNew = remember(highlightSegments, addedSpanStyle) {
+                                                        buildAddedOnlyAnnotatedString(
+                                                            segments = highlightSegments,
+                                                            addedStyle = addedSpanStyle
+                                                        )
+                                                    }
+                                                    Text(
+                                                        text = annotatedNew,
+                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontSize = 14.5.sp,
+                                                        lineHeight = 21.sp,
+                                                        fontWeight = if (matchedKw != null) FontWeight.SemiBold else FontWeight.Normal
+                                                    )
+                                                } else {
+                                                    Text(
+                                                        text = itemText,
+                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                        style = MaterialTheme.typography.bodyMedium,
+                                                        fontSize = 14.5.sp,
+                                                        lineHeight = 21.sp,
+                                                        fontWeight = if (matchedKw != null) FontWeight.SemiBold else FontWeight.Normal
+                                                    )
+                                                }
                                             }
 
                                             if (onIgnoreFragment != null) {

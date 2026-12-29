@@ -1,5 +1,15 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.buildRemovedOnlyAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
+import com.serhiizbarazkyi.mutate.util.StructuredDiff
+import com.serhiizbarazkyi.mutate.util.buildStructuredDiff
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -513,6 +523,26 @@ private fun SnapshotItemCard(
                         Spacer(modifier = Modifier.fillMaxWidth())
                     }
                 } else {
+                    val [addedSpanStyle, removedSpanStyle] = rememberInlineDiffStyles()
+                    val addedLines = remember(snap.addedText) {
+                        snap.addedText.lines().filter { it.isNotBlank() }
+                    }
+                    val removedLines = remember(snap.removedText) {
+                        snap.removedText.lines().filter { it.isNotBlank() }
+                    }
+                    val snapDiff by produceState<StructuredDiff?>(
+                        initialValue = null,
+                        key1 = snap.id,
+                        key2 = snap.addedText,
+                        key3 = snap.removedText
+                    ) {
+                        if (addedLines.isNotEmpty() && removedLines.isNotEmpty()) {
+                            value = withContext(Dispatchers.Default) {
+                                buildStructuredDiff(removed = removedLines, added = addedLines)
+                            }
+                        }
+                    }
+
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -520,6 +550,29 @@ private fun SnapshotItemCard(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         if (snap.addedText.isNotBlank()) {
+                            val highlightedAdded: AnnotatedString = remember(
+                                addedLines,
+                                snapDiff,
+                                addedSpanStyle
+                            ) {
+                                buildAnnotatedString {
+                                    addedLines.forEachIndexed { idx, line ->
+                                        if (idx > 0) append('\n')
+                                        val segs = snapDiff?.addedHighlightsByIndex?.get(idx)
+                                        if (segs != null) {
+                                            append(
+                                                buildAddedOnlyAnnotatedString(
+                                                    segments = segs,
+                                                    addedStyle = addedSpanStyle
+                                                )
+                                            )
+                                        } else {
+                                            append(line)
+                                        }
+                                    }
+                                }
+                            }
+
                             Column(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -534,7 +587,7 @@ private fun SnapshotItemCard(
 
                                 SelectionContainer {
                                     Text(
-                                        text = snap.addedText,
+                                        text = highlightedAdded,
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontSize = 14.5.sp,
                                         lineHeight = 21.sp,
@@ -546,6 +599,29 @@ private fun SnapshotItemCard(
                         }
 
                         if (snap.removedText.isNotBlank()) {
+                            val highlightedRemoved: AnnotatedString = remember(
+                                removedLines,
+                                snapDiff,
+                                removedSpanStyle
+                            ) {
+                                buildAnnotatedString {
+                                    removedLines.forEachIndexed { idx, line ->
+                                        if (idx > 0) append('\n')
+                                        val segs = snapDiff?.removedHighlightsByIndex?.get(idx)
+                                        if (segs != null) {
+                                            append(
+                                                buildRemovedOnlyAnnotatedString(
+                                                    segments = segs,
+                                                    removedStyle = removedSpanStyle
+                                                )
+                                            )
+                                        } else {
+                                            append(line)
+                                        }
+                                    }
+                                }
+                            }
+
                             Column(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -560,7 +636,7 @@ private fun SnapshotItemCard(
 
                                 SelectionContainer {
                                     Text(
-                                        text = snap.removedText,
+                                        text = highlightedRemoved,
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontSize = 14.5.sp,
                                         lineHeight = 21.sp,

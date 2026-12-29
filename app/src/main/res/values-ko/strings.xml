@@ -813,4 +813,5 @@
     <string name="site_analytics_next_check_pending">대기 중</string>
     <string name="site_analytics_uptime_label">안정성</string>
     <string name="site_analytics_avg_latency_label">평균 응답 시간</string>
+    <string name="diff_modified_title">변경됨 %1$d</string>
 </resources>
