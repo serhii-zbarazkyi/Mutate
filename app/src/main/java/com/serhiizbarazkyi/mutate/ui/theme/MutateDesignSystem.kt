@@ -165,8 +165,8 @@ object MutateStatusColors {
     val modifiedLight = Color(0xFF8A5A00)
     val modifiedDark = Color(0xFFF0C667)
 
-    val sleepLight = Color(0xFF3F51B5)
-    val sleepDark = Color(0xFFAEC6FF)
+    val sleepLight = Color(0xFF6750A4)
+    val sleepDark = Color(0xFFCBB2FF)
 
     val neutralLight = Color(0xFF2B2E35)
     val neutralDark = Color(0xFFD6DAE3)
