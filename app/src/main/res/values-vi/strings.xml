@@ -814,4 +814,9 @@
     <string name="site_analytics_uptime_label">Độ ổn định</string>
     <string name="site_analytics_avg_latency_label">Phản hồi trung bình</string>
     <string name="diff_modified_title">Đã đổi %1$d</string>
+    <string name="site_analytics_waiting_network">Đang chờ mạng</string>
+    <string name="site_analytics_low_battery">Tạm dừng (pin yếu)</string>
+    <string name="site_analytics_local_network_blocked">Cần quyền mạng cục bộ</string>
+    <string name="site_analytics_schedule_zero_window">Khung lịch trống</string>
+    <string name="site_analytics_next_schedule_at">Theo lịch (%1$s)</string>
 </resources>

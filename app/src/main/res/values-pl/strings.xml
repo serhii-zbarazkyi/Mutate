@@ -862,4 +862,9 @@
     <string name="site_analytics_uptime_label">Stabilność</string>
     <string name="site_analytics_avg_latency_label">Średnia odpowiedź</string>
     <string name="diff_modified_title">Zmieniono %1$d</string>
+    <string name="site_analytics_waiting_network">Oczekiwanie na sieć</string>
+    <string name="site_analytics_low_battery">Wstrzymano (słaba bateria)</string>
+    <string name="site_analytics_local_network_blocked">Wymagane uprawnienie sieci lokalnej</string>
+    <string name="site_analytics_schedule_zero_window">Puste okno harmonogramu</string>
+    <string name="site_analytics_next_schedule_at">Według harmonogramu (%1$s)</string>
 </resources>

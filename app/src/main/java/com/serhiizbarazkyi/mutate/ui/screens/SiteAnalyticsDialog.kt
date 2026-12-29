@@ -2,6 +2,13 @@ package com.serhiizbarazkyi.mutate.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.os.BatteryManager
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,9 +36,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -57,6 +67,7 @@ import com.serhiizbarazkyi.mutate.PageMonitorWorker
 import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
+import com.serhiizbarazkyi.mutate.data.UserPreferences
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
 import com.serhiizbarazkyi.mutate.ui.theme.LocalRelativeTimeTick
 import com.serhiizbarazkyi.mutate.ui.theme.MutateCardSection
@@ -65,6 +76,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
+import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatDataSize
 import com.serhiizbarazkyi.mutate.util.formatDurationMinutes
@@ -76,8 +88,10 @@ import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -141,20 +155,247 @@ private fun formatErrorDurationText(
     }
 }
 
-private fun formatNextCheckText(
+private enum class NextCheckTone {
+    NORMAL,
+    SLEEP,
+    WARNING,
+    ERROR
+}
+
+private data class NextCheckDisplay(
+    val text: String,
+    val tone: NextCheckTone
+)
+
+private data class RuntimeCheckStatus(
+    val hasInternet: Boolean,
+    val isUnmeteredWifi: Boolean,
+    val isBatteryLow: Boolean
+)
+
+private fun readBatteryLow(context: Context): Boolean {
+    return try {
+        val batteryIntent = context.applicationContext.registerReceiver(
+            null,
+            IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+        ) ?: return false
+        val plugged = batteryIntent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)
+        if (plugged != 0) return false
+        val level = batteryIntent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+        val scale = batteryIntent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        if (level < 0 || scale <= 0) return false
+        (level * 100) / scale <= 15
+    } catch (_: Exception) {
+        false
+    }
+}
+
+private fun readNetworkState(connectivityManager: ConnectivityManager?): Pair<Boolean, Boolean> {
+    if (connectivityManager == null) return true to true
+    return try {
+        val network = connectivityManager.activeNetwork ?: return false to false
+        val caps = connectivityManager.getNetworkCapabilities(network) ?: return false to false
+        val hasInternet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        val isUnmetered = hasInternet && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        hasInternet to isUnmetered
+    } catch (_: SecurityException) {
+        true to true
+    }
+}
+
+private fun readRuntimeCheckStatus(context: Context): RuntimeCheckStatus {
+    val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+    val [hasInternet, isUnmetered] = readNetworkState(cm)
+    return RuntimeCheckStatus(
+        hasInternet = hasInternet,
+        isUnmeteredWifi = isUnmetered,
+        isBatteryLow = readBatteryLow(context)
+    )
+}
+
+@Composable
+private fun rememberRuntimeCheckStatus(
+    context: Context,
+    relativeTimeTick: Long
+): RuntimeCheckStatus {
+    val appContext = context.applicationContext
+    val connectivityManager = remember(appContext) {
+        appContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+    }
+    var networkState by remember(connectivityManager) {
+        mutableStateOf(readNetworkState(connectivityManager))
+    }
+
+    DisposableEffect(connectivityManager) {
+        networkState = readNetworkState(connectivityManager)
+        if (connectivityManager == null) {
+            return@DisposableEffect onDispose {}
+        }
+        val mainHandler = Handler(Looper.getMainLooper())
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                networkState = readNetworkState(connectivityManager)
+            }
+
+            override fun onCapabilitiesChanged(
+                network: Network,
+                networkCapabilities: NetworkCapabilities
+            ) {
+                networkState = readNetworkState(connectivityManager)
+            }
+
+            override fun onLost(network: Network) {
+                networkState = readNetworkState(connectivityManager)
+            }
+
+            override fun onUnavailable() {
+                networkState = false to false
+            }
+        }
+        val registered = runCatching {
+            connectivityManager.registerDefaultNetworkCallback(callback, mainHandler)
+            true
+        }.getOrDefault(false)
+
+        onDispose {
+            if (registered) {
+                runCatching { connectivityManager.unregisterNetworkCallback(callback) }
+            }
+        }
+    }
+
+    val isBatteryLow = remember(appContext, relativeTimeTick) {
+        readBatteryLow(appContext)
+    }
+    val [hasInternet, isUnmeteredWifi] = networkState
+    return RuntimeCheckStatus(
+        hasInternet = hasInternet,
+        isUnmeteredWifi = isUnmeteredWifi,
+        isBatteryLow = isBatteryLow
+    )
+}
+
+private fun isHourInScheduleWindow(hour: Int, startHour: Int, endHour: Int): Boolean = when {
+    startHour < endHour -> hour in startHour until endHour
+    startHour > endHour -> hour !in endHour until startHour
+    else -> false
+}
+
+private fun formatNextCustomScheduleStart(
+    page: WebPage,
+    nowDateTime: LocalDateTime,
+    locale: Locale
+): String? {
+    val today = nowDateTime.toLocalDate()
+    for (dayOffset in 0..7) {
+        val candidateDate = today.plusDays(dayOffset.toLong())
+        val dayMask = 1 shl (candidateDate.dayOfWeek.value - 1)
+        if ((page.scheduleDays and dayMask) == 0) continue
+        val startHourLoop = if (dayOffset == 0) nowDateTime.hour + 1 else 0
+        for (hour in startHourLoop..23) {
+            if (isHourInScheduleWindow(hour, page.scheduleStartHour, page.scheduleEndHour)) {
+                val timePart = String.format(locale, "%02d:00", hour)
+                return if (dayOffset == 0) {
+                    timePart
+                } else {
+                    val dayPart = candidateDate.dayOfWeek
+                        .getDisplayName(TextStyle.SHORT_STANDALONE, locale)
+                        .replaceFirstChar { it.titlecase(locale) }
+                    "$dayPart, $timePart"
+                }
+            }
+        }
+    }
+    return null
+}
+
+private fun resolveNextCheckDisplay(
     context: Context,
     page: WebPage,
+    userPreferences: UserPreferences,
+    runtimeStatus: RuntimeCheckStatus,
     latestChangeTime: Long?,
-    now: Long
-): String {
-    if (!page.isActive) return context.getString(R.string.status_paused)
-    if (page.lastChecked == 0L) return context.getString(R.string.site_analytics_next_check_pending)
+    nowMs: Long,
+    nowDateTime: LocalDateTime = LocalDateTime.now(),
+    locale: Locale = Locale.getDefault()
+): NextCheckDisplay {
+    if (!userPreferences.masterMonitoringEnabled) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.widget_monitoring_disabled),
+            tone = NextCheckTone.ERROR
+        )
+    }
+    if (!page.isActive) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.status_paused),
+            tone = NextCheckTone.WARNING
+        )
+    }
+    if (LocalNetworkHelper.isBlockedByLocalNetworkPermission(context, page)) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.site_analytics_local_network_blocked),
+            tone = NextCheckTone.ERROR
+        )
+    }
+    if (page.isCustomSchedule && page.scheduleStartHour == page.scheduleEndHour) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.site_analytics_schedule_zero_window),
+            tone = NextCheckTone.WARNING
+        )
+    }
+    if (userPreferences.isQuietHoursActive(nowDateTime.hour)) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.status_service_sleep, userPreferences.quietEndHour),
+            tone = NextCheckTone.SLEEP
+        )
+    }
+    if (!runtimeStatus.hasInternet) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.site_analytics_waiting_network),
+            tone = NextCheckTone.WARNING
+        )
+    }
+    if (userPreferences.onlyWifiEnabled && !runtimeStatus.isUnmeteredWifi) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.status_service_waiting_wifi),
+            tone = NextCheckTone.WARNING
+        )
+    }
+    if (userPreferences.batteryNotLowEnabled && runtimeStatus.isBatteryLow) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.site_analytics_low_battery),
+            tone = NextCheckTone.WARNING
+        )
+    }
+    if (page.isCustomSchedule) {
+        val dayMask = 1 shl (nowDateTime.dayOfWeek.value - 1)
+        val isAllowedNow = (page.scheduleDays and dayMask) != 0 &&
+                isHourInScheduleWindow(nowDateTime.hour, page.scheduleStartHour, page.scheduleEndHour)
+        if (!isAllowedNow) {
+            val nextWindow = formatNextCustomScheduleStart(page, nowDateTime, locale)
+            if (nextWindow != null) {
+                return NextCheckDisplay(
+                    text = context.getString(R.string.site_analytics_next_schedule_at, nextWindow),
+                    tone = NextCheckTone.NORMAL
+                )
+            }
+        }
+    }
+    if (page.lastChecked == 0L) {
+        return NextCheckDisplay(
+            text = context.getString(R.string.site_analytics_next_check_pending),
+            tone = NextCheckTone.NORMAL
+        )
+    }
 
-    val effectiveIntervalMin = PageMonitorWorker.computeEffectiveIntervalMinutes(page, latestChangeTime, now)
+    val effectiveIntervalMin = PageMonitorWorker.computeEffectiveIntervalMinutes(page, latestChangeTime, nowMs)
     val nextCheckAtMs = page.lastChecked + effectiveIntervalMin * 60_000L
-    val remainingMs = nextCheckAtMs - now
+    val remainingMs = nextCheckAtMs - nowMs
     if (remainingMs <= 60_000L) {
-        return context.getString(R.string.site_analytics_next_check_soon)
+        return NextCheckDisplay(
+            text = context.getString(R.string.site_analytics_next_check_soon),
+            tone = NextCheckTone.NORMAL
+        )
     }
 
     val remainingMinutes = (remainingMs + 59_999L) / 60_000L
@@ -163,7 +404,10 @@ private fun formatNextCheckText(
         hoursUnit = context.getString(R.string.hours_short),
         minutesUnit = context.getString(R.string.minutes_short)
     )
-    return context.getString(R.string.site_analytics_next_check_in, formatted)
+    return NextCheckDisplay(
+        text = context.getString(R.string.site_analytics_next_check_in, formatted),
+        tone = NextCheckTone.NORMAL
+    )
 }
 
 private fun formatRuleWarningValue(
@@ -202,6 +446,7 @@ internal fun shareSiteAnalytics(
     context: Context,
     page: WebPage,
     snapshots: List<PageSnapshot>,
+    userPreferences: UserPreferences = UserPreferences(),
     ruleHealth: PageChecker.RuleMissInfo? = null,
     onError: () -> Unit
 ) {
@@ -298,7 +543,16 @@ internal fun shareSiteAnalytics(
     }
 
     val latestChangeTime = snapshots.maxOfOrNull { it.timestamp }
-    val nextCheckText = formatNextCheckText(context, page, latestChangeTime, now)
+    val runtimeStatus = readRuntimeCheckStatus(context)
+    val nextCheckText = resolveNextCheckDisplay(
+        context = context,
+        page = page,
+        userPreferences = userPreferences,
+        runtimeStatus = runtimeStatus,
+        latestChangeTime = latestChangeTime,
+        nowMs = now,
+        locale = currentLocale
+    ).text
 
     shareAnalyticsReport(
         context = context,
@@ -430,6 +684,7 @@ private fun shareAnalyticsReport(
 fun SiteAnalyticsSheetContent(
     page: WebPage,
     snapshotsFlow: Flow<List<PageSnapshot>>,
+    userPreferences: UserPreferences = UserPreferences(),
     isRefreshing: Boolean = false,
     ruleHealth: PageChecker.RuleMissInfo? = null,
     onOpenMenu: () -> Unit,
@@ -570,8 +825,32 @@ fun SiteAnalyticsSheetContent(
         formatUptimeData(page)
     }
 
-    val nextCheckText = remember(page, latestChangeTime, nowMs, resources, context) {
-        formatNextCheckText(context, page, latestChangeTime, nowMs)
+    val runtimeStatus = rememberRuntimeCheckStatus(context, relativeTimeTick)
+    val nextCheckDisplay = remember(
+        page,
+        userPreferences,
+        runtimeStatus,
+        latestChangeTime,
+        nowMs,
+        currentLocale,
+        resources,
+        context
+    ) {
+        resolveNextCheckDisplay(
+            context = context,
+            page = page,
+            userPreferences = userPreferences,
+            runtimeStatus = runtimeStatus,
+            latestChangeTime = latestChangeTime,
+            nowMs = nowMs,
+            locale = currentLocale
+        )
+    }
+    val nextCheckColor = when (nextCheckDisplay.tone) {
+        NextCheckTone.NORMAL -> MaterialTheme.colorScheme.onSurface
+        NextCheckTone.SLEEP -> MutateStatusColors.sleep()
+        NextCheckTone.WARNING -> MutateStatusColors.warning()
+        NextCheckTone.ERROR -> MaterialTheme.colorScheme.error
     }
 
     val analyticsSubtitle = if (isRefreshing) {
@@ -794,8 +1073,8 @@ fun SiteAnalyticsSheetContent(
                         )
                         AnalyticsDataRow(
                             title = stringResource(R.string.site_analytics_next_check),
-                            value = nextCheckText,
-                            valueColor = if (!page.isActive) MutateStatusColors.warning() else MaterialTheme.colorScheme.onSurface
+                            value = nextCheckDisplay.text,
+                            valueColor = nextCheckColor
                         )
                     }
 

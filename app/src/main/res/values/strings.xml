@@ -849,4 +849,9 @@
     <string name="site_analytics_uptime_label">Stability</string>
     <string name="site_analytics_avg_latency_label">Average response</string>
     <string name="diff_modified_title">Changed %1$d</string>
+    <string name="site_analytics_waiting_network">Waiting for network</string>
+    <string name="site_analytics_low_battery">Paused (low battery)</string>
+    <string name="site_analytics_local_network_blocked">Needs local network permission</string>
+    <string name="site_analytics_schedule_zero_window">Empty schedule window</string>
+    <string name="site_analytics_next_schedule_at">By schedule (%1$s)</string>
 </resources>

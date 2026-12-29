@@ -814,4 +814,9 @@
     <string name="site_analytics_uptime_label">安定性</string>
     <string name="site_analytics_avg_latency_label">平均応答時間</string>
     <string name="diff_modified_title">変更 %1$d</string>
+    <string name="site_analytics_waiting_network">ネットワーク待機中</string>
+    <string name="site_analytics_low_battery">一時停止（バッテリー低下）</string>
+    <string name="site_analytics_local_network_blocked">ローカルネットワーク許可が必要</string>
+    <string name="site_analytics_schedule_zero_window">スケジュール範囲が空です</string>
+    <string name="site_analytics_next_schedule_at">スケジュール（%1$s）</string>
 </resources>

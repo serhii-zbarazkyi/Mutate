@@ -830,4 +830,9 @@
     <string name="site_analytics_uptime_label">Stabilität</string>
     <string name="site_analytics_avg_latency_label">Ø-Antwortzeit</string>
     <string name="diff_modified_title">Geändert %1$d</string>
+    <string name="site_analytics_waiting_network">Warten auf Netzwerk</string>
+    <string name="site_analytics_low_battery">Pausiert (Akku schwach)</string>
+    <string name="site_analytics_local_network_blocked">Lokales Netzwerk nicht erlaubt</string>
+    <string name="site_analytics_schedule_zero_window">Leeres Zeitfenster</string>
+    <string name="site_analytics_next_schedule_at">Laut Zeitplan (%1$s)</string>
 </resources>

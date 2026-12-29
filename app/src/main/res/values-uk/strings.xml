@@ -863,4 +863,9 @@
     <string name="site_analytics_uptime_label">Стабільність</string>
     <string name="site_analytics_avg_latency_label">Середня відповідь</string>
     <string name="diff_modified_title">Змінено %1$d</string>
+    <string name="site_analytics_waiting_network">Очікування мережі</string>
+    <string name="site_analytics_low_battery">Пауза (низький заряд)</string>
+    <string name="site_analytics_local_network_blocked">Немає дозволу локальної мережі</string>
+    <string name="site_analytics_schedule_zero_window">Порожнє вікно графіка</string>
+    <string name="site_analytics_next_schedule_at">За графіком (%1$s)</string>
 </resources>

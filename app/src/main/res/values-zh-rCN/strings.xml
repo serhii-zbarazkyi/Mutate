@@ -814,4 +814,9 @@
     <string name="site_analytics_uptime_label">稳定性</string>
     <string name="site_analytics_avg_latency_label">平均响应</string>
     <string name="diff_modified_title">已更改 %1$d</string>
+    <string name="site_analytics_waiting_network">等待网络</string>
+    <string name="site_analytics_low_battery">已暂停（电量低）</string>
+    <string name="site_analytics_local_network_blocked">需要本地网络权限</string>
+    <string name="site_analytics_schedule_zero_window">计划时间段为空</string>
+    <string name="site_analytics_next_schedule_at">按计划（%1$s）</string>
 </resources>

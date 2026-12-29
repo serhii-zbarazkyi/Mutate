@@ -830,4 +830,9 @@
     <string name="site_analytics_uptime_label">Stabilité</string>
     <string name="site_analytics_avg_latency_label">Réponse moyenne</string>
     <string name="diff_modified_title">Modifié %1$d</string>
+    <string name="site_analytics_waiting_network">En attente du réseau</string>
+    <string name="site_analytics_low_battery">En pause (batterie faible)</string>
+    <string name="site_analytics_local_network_blocked">Autorisation réseau local requise</string>
+    <string name="site_analytics_schedule_zero_window">Plage horaire vide</string>
+    <string name="site_analytics_next_schedule_at">Selon horaire (%1$s)</string>
 </resources>

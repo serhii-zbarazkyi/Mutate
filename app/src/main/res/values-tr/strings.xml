@@ -830,4 +830,9 @@
     <string name="site_analytics_uptime_label">Kararlılık</string>
     <string name="site_analytics_avg_latency_label">Ortalama yanıt</string>
     <string name="diff_modified_title">Değişti %1$d</string>
+    <string name="site_analytics_waiting_network">Ağ bekleniyor</string>
+    <string name="site_analytics_low_battery">Duraklatıldı (düşük pil)</string>
+    <string name="site_analytics_local_network_blocked">Yerel ağ izni gerekiyor</string>
+    <string name="site_analytics_schedule_zero_window">Boş zamanlama aralığı</string>
+    <string name="site_analytics_next_schedule_at">Zamanlamaya göre (%1$s)</string>
 </resources>

@@ -814,4 +814,9 @@
     <string name="site_analytics_uptime_label">안정성</string>
     <string name="site_analytics_avg_latency_label">평균 응답 시간</string>
     <string name="diff_modified_title">변경됨 %1$d</string>
+    <string name="site_analytics_waiting_network">네트워크 대기 중</string>
+    <string name="site_analytics_low_battery">일시 중지(배터리 부족)</string>
+    <string name="site_analytics_local_network_blocked">로컬 네트워크 권한 필요</string>
+    <string name="site_analytics_schedule_zero_window">일정 시간이 비어 있음</string>
+    <string name="site_analytics_next_schedule_at">일정에 따라 (%1$s)</string>
 </resources>

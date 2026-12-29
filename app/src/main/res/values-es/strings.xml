@@ -830,4 +830,9 @@
     <string name="site_analytics_uptime_label">Estabilidad</string>
     <string name="site_analytics_avg_latency_label">Respuesta media</string>
     <string name="diff_modified_title">Cambiado %1$d</string>
+    <string name="site_analytics_waiting_network">Esperando red</string>
+    <string name="site_analytics_low_battery">En pausa (batería baja)</string>
+    <string name="site_analytics_local_network_blocked">Falta permiso de red local</string>
+    <string name="site_analytics_schedule_zero_window">Ventana de horario vacía</string>
+    <string name="site_analytics_next_schedule_at">Según horario (%1$s)</string>
 </resources>

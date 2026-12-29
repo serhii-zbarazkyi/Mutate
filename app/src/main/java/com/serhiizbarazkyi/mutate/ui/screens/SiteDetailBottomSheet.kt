@@ -23,6 +23,7 @@ import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
+import com.serhiizbarazkyi.mutate.data.UserPreferences
 import com.serhiizbarazkyi.mutate.ui.components.SiteOptionsBottomSheet
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
@@ -51,6 +52,7 @@ fun SiteDetailBottomSheet(
     snapshotsFlow: Flow<List<PageSnapshot>>,
     latestSnapshotTimestamp: Long?,
     activeTab: SiteDetailTab,
+    userPreferences: UserPreferences = UserPreferences(),
     optionsOriginTab: SiteDetailTab? = null,
     isRefreshing: Boolean,
     ruleHealth: PageChecker.RuleMissInfo? = null,
@@ -75,6 +77,7 @@ fun SiteDetailBottomSheet(
             snapshotsFlow = snapshotsFlow,
             latestSnapshotTimestamp = latestSnapshotTimestamp,
             activeTab = activeTab,
+            userPreferences = userPreferences,
             optionsOriginTab = optionsOriginTab,
             isRefreshing = isRefreshing,
             ruleHealth = ruleHealth,
@@ -100,6 +103,7 @@ fun SiteDetailContent(
     snapshotsFlow: Flow<List<PageSnapshot>>,
     latestSnapshotTimestamp: Long?,
     activeTab: SiteDetailTab,
+    userPreferences: UserPreferences = UserPreferences(),
     optionsOriginTab: SiteDetailTab? = null,
     isRefreshing: Boolean,
     ruleHealth: PageChecker.RuleMissInfo? = null,
@@ -239,7 +243,13 @@ fun SiteDetailContent(
                     }
                     SiteDetailTab.ANALYTICS -> {
                         {
-                            shareSiteAnalytics(context, page, snapshots, ruleHealth = ruleHealth) {
+                            shareSiteAnalytics(
+                                context = context,
+                                page = page,
+                                snapshots = snapshots,
+                                userPreferences = userPreferences,
+                                ruleHealth = ruleHealth
+                            ) {
                                 snackbarState?.showMessage(couldNotOpenShareMsg, tone = MutateSnackbarTone.ERROR)
                             }
                         }
@@ -369,6 +379,7 @@ fun SiteDetailContent(
                 SiteAnalyticsSheetContent(
                     page = page,
                     snapshotsFlow = snapshotsFlow,
+                    userPreferences = userPreferences,
                     isRefreshing = isRefreshing,
                     ruleHealth = ruleHealth,
                     onOpenMenu = { onOpenMenuFrom(SiteDetailTab.ANALYTICS) },

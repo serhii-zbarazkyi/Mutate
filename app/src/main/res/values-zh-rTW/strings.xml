@@ -814,4 +814,9 @@
     <string name="site_analytics_uptime_label">穩定性</string>
     <string name="site_analytics_avg_latency_label">平均回應</string>
     <string name="diff_modified_title">已變更 %1$d</string>
+    <string name="site_analytics_waiting_network">等待網路</string>
+    <string name="site_analytics_low_battery">已暫停（電量低）</string>
+    <string name="site_analytics_local_network_blocked">需要區域網路權限</string>
+    <string name="site_analytics_schedule_zero_window">排程時段為空</string>
+    <string name="site_analytics_next_schedule_at">依排程（%1$s）</string>
 </resources>

@@ -46,8 +46,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +69,7 @@ import com.serhiizbarazkyi.mutate.PageSnapshot
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
+import com.serhiizbarazkyi.mutate.data.UserPreferences
 import com.serhiizbarazkyi.mutate.ui.theme.MutateDualActionPill
 import com.serhiizbarazkyi.mutate.ui.theme.MutateEmptyStatePlaceholder
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
@@ -215,13 +216,11 @@ fun EmbeddedSiteDetailPane(
     detailPage: WebPage?,
     allPages: List<WebPage>,
     activeTab: SiteDetailTab,
-    optionsOriginTab: SiteDetailTab? = null,
     refreshingPages: Map<Long, Boolean>,
     navBarBottomPadding: Dp,
     getContentFlow: (Long) -> Flow<WebPageContent?>,
     getSnapshotsFlow: (Long) -> Flow<List<PageSnapshot>>,
     onSelectTab: (SiteDetailTab) -> Unit,
-    onOpenMenuFrom: (SiteDetailTab) -> Unit = {},
     onMarkAsRead: (WebPage) -> Unit,
     onRefresh: (WebPage) -> Unit,
     onToggleActive: (WebPage) -> Unit,
@@ -231,6 +230,9 @@ fun EmbeddedSiteDetailPane(
     onDelete: (WebPage) -> Unit,
     onIgnoreFragment: (WebPage, String) -> Unit,
     modifier: Modifier = Modifier,
+    userPreferences: UserPreferences = UserPreferences(),
+    optionsOriginTab: SiteDetailTab? = null,
+    onOpenMenuFrom: (SiteDetailTab) -> Unit = {},
     ruleHealthByPageId: Map<Long, PageChecker.RuleMissInfo> = emptyMap()
 ) {
     Box(
@@ -265,6 +267,7 @@ fun EmbeddedSiteDetailPane(
                         snapshotsFlow = paneSnapshotsFlow,
                         latestSnapshotTimestamp = latestPaneSnapshotTimestamp,
                         activeTab = activeTab,
+                        userPreferences = userPreferences,
                         optionsOriginTab = optionsOriginTab,
                         isRefreshing = refreshingPages[activeId] ?: false,
                         ruleHealth = ruleHealthByPageId[activeId],
