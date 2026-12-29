@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -483,7 +482,6 @@ fun <T> MutatePickerBottomSheetContent(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (fillMaxHeight) Modifier.fillMaxHeight() else Modifier)
             .navigationBarsPadding()
             .padding(bottom = MutateSheetDefaults.bottomPadding)
     ) {
@@ -497,12 +495,8 @@ fun <T> MutatePickerBottomSheetContent(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(
-                    if (fillMaxHeight) Modifier.weight(1f)
-                    else Modifier
-                        .weight(1f, fill = false)
-                        .heightIn(max = 440.dp)
-                )
+                .weight(1f, fill = false)
+                .then(if (fillMaxHeight) Modifier else Modifier.heightIn(max = 440.dp))
                 .verticalScroll(scrollState)
                 .padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)

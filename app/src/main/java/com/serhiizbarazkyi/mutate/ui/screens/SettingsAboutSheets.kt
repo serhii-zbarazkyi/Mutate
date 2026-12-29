@@ -1,6 +1,8 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
 import android.content.Intent
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -10,8 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -38,6 +38,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +50,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
@@ -78,13 +81,12 @@ internal fun ChangelogBottomSheet(onDismiss: () -> Unit) {
         if (raw.startsWith("v")) raw else "v$raw"
     }
     val sheetScrollState = rememberScrollState()
+    val bottomFadeLength = rememberAboutSheetBottomFade(sheetScrollState)
     val navBarPadding = rememberStableNavBarBottomPadding()
 
     MutateModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier = Modifier
@@ -100,17 +102,17 @@ internal fun ChangelogBottomSheet(onDismiss: () -> Unit) {
 
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1f, fill = false)
                     .fillMaxWidth()
                     .padding(bottom = navBarPadding)
                     .bottomFadingEdge(
-                        bottomFadeLength = 48.dp,
+                        bottomFadeLength = bottomFadeLength,
                         backgroundColor = MaterialTheme.colorScheme.background
                     )
             ) {
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
                         .verticalScroll(sheetScrollState)
                         .padding(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -214,13 +216,12 @@ internal fun ChangelogBottomSheet(onDismiss: () -> Unit) {
 @Composable
 internal fun AuthorManifestBottomSheet(onDismiss: () -> Unit) {
     val sheetScrollState = rememberScrollState()
+    val bottomFadeLength = rememberAboutSheetBottomFade(sheetScrollState)
     val navBarPadding = rememberStableNavBarBottomPadding()
 
     MutateModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier = Modifier
@@ -236,17 +237,17 @@ internal fun AuthorManifestBottomSheet(onDismiss: () -> Unit) {
 
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1f, fill = false)
                     .fillMaxWidth()
                     .padding(bottom = navBarPadding)
                     .bottomFadingEdge(
-                        bottomFadeLength = 48.dp,
+                        bottomFadeLength = bottomFadeLength,
                         backgroundColor = MaterialTheme.colorScheme.background
                     )
             ) {
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
                         .verticalScroll(sheetScrollState)
                         .padding(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -282,13 +283,12 @@ internal fun AuthorManifestBottomSheet(onDismiss: () -> Unit) {
 @Composable
 internal fun HowItWorksBottomSheet(onDismiss: () -> Unit) {
     val sheetScrollState = rememberScrollState()
+    val bottomFadeLength = rememberAboutSheetBottomFade(sheetScrollState)
     val navBarPadding = rememberStableNavBarBottomPadding()
 
     MutateModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
+            modifier = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier = Modifier
@@ -304,17 +304,17 @@ internal fun HowItWorksBottomSheet(onDismiss: () -> Unit) {
 
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1f, fill = false)
                     .fillMaxWidth()
                     .padding(bottom = navBarPadding)
                     .bottomFadingEdge(
-                        bottomFadeLength = 48.dp,
+                        bottomFadeLength = bottomFadeLength,
                         backgroundColor = MaterialTheme.colorScheme.background
                     )
             ) {
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxWidth()
                         .verticalScroll(sheetScrollState)
                         .padding(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -545,4 +545,17 @@ internal fun ContactDevBottomSheet(
             }
         }
     }
+}
+
+@Composable
+private fun rememberAboutSheetBottomFade(scrollState: ScrollState): Dp {
+    val showBottomFade by remember(scrollState) {
+        derivedStateOf { scrollState.canScrollForward }
+    }
+    val bottomFadeLength by animateDpAsState(
+        targetValue = if (showBottomFade) 48.dp else 0.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "aboutSheetBottomFadeLength"
+    )
+    return bottomFadeLength
 }
