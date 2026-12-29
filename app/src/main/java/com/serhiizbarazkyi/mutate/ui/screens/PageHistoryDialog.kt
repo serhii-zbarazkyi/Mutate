@@ -1,16 +1,5 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
-import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.buildAnnotatedString
-import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
-import com.serhiizbarazkyi.mutate.ui.theme.buildRemovedOnlyAnnotatedString
-import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
-import com.serhiizbarazkyi.mutate.util.StructuredDiff
-import com.serhiizbarazkyi.mutate.util.buildStructuredDiff
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -19,6 +8,7 @@ import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -36,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -64,6 +55,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -78,6 +70,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -95,16 +89,24 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateSegmentedControl
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
+import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
 import com.serhiizbarazkyi.mutate.ui.theme.ProvideMutateTextToolbar
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
+import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.buildRemovedOnlyAnnotatedString
 import com.serhiizbarazkyi.mutate.ui.theme.mutateCardExpandTransition
+import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
+import com.serhiizbarazkyi.mutate.util.StructuredDiff
 import com.serhiizbarazkyi.mutate.util.WaybackArchiver
+import com.serhiizbarazkyi.mutate.util.buildStructuredDiff
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val MAX_HISTORY_SHARE_CHARS = 80_000
 private const val MAX_HISTORY_SHARE_LINE_CHARS = 300
@@ -202,7 +204,8 @@ fun PageHistorySheetContent(
     isRefreshing: Boolean = false,
     onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
-    surfaceBackgroundColor: Color? = null
+    surfaceBackgroundColor: Color? = null,
+    isEmbedded: Boolean = false
 ) {
     val haptic = LocalHapticFeedback.current
     val coroutineScope = rememberCoroutineScope()
@@ -224,13 +227,20 @@ fun PageHistorySheetContent(
     val navBarPadding = rememberStableNavBarBottomPadding()
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
 
-    ProvideMutateTextToolbar(modifier = Modifier.fillMaxSize()) {
+    ProvideMutateTextToolbar(
+        modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+    ) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight()
+                .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
         ) {
             val isCompactHeight = maxHeight < 520.dp
+            val minBodyHeight = if (!isEmbedded && !isCompactHeight) {
+                (maxHeight * 0.34f).coerceIn(220.dp, 320.dp)
+            } else {
+                0.dp
+            }
             val headerOffset = if (isCompactHeight) 1 else 0
 
             val topControlsBlock: @Composable () -> Unit = {
@@ -244,7 +254,9 @@ fun PageHistorySheetContent(
                 )
             }
 
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+            ) {
                 // ==========================================
                 // PINNED HEADER & CONTROLS
                 // ==========================================
@@ -279,13 +291,9 @@ fun PageHistorySheetContent(
                 // ==========================================
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .weight(1f, fill = isEmbedded)
                         .fillMaxWidth()
                         .padding(bottom = effectiveBottomPadding)
-                        .bottomFadingEdge(
-                            bottomFadeLength = 64.dp,
-                            backgroundColor = sheetBgColor
-                        )
                 ) {
                     val motionScheme = MaterialTheme.motionScheme
                     AnimatedContent(
@@ -301,7 +309,10 @@ fun PageHistorySheetContent(
                                 initialContentExit = fadeOut(
                                     animationSpec = motionScheme.fastEffectsSpec()
                                 ),
-                                sizeTransform = SizeTransform(clip = false)
+                                sizeTransform = SizeTransform(
+                                    clip = true,
+                                    sizeAnimationSpec = { _, _ -> motionScheme.defaultSpatialSpec() }
+                                )
                             )
                         },
                         label = "historyFilterTransition"
@@ -322,15 +333,37 @@ fun PageHistorySheetContent(
                                 else (filterListState.firstVisibleItemIndex - headerOffset).coerceIn(0, displaySnapshots.size - 1)
                             }
                         }
+                        val canScrollList by remember(filterListState) {
+                            derivedStateOf { filterListState.canScrollForward || filterListState.canScrollBackward }
+                        }
+                        val showJumpPill = displaySnapshots.size > 1 && canScrollList
+                        val showBottomFade by remember(filterListState) {
+                            derivedStateOf { filterListState.canScrollForward }
+                        }
+                        val bottomFadeLength by animateDpAsState(
+                            targetValue = if (showBottomFade) 64.dp else 0.dp,
+                            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                            label = "historyBottomFadeLength"
+                        )
 
-                        Box(modifier = Modifier.fillMaxSize()) {
+                        Box(
+                            modifier = if (isEmbedded) {
+                                Modifier.fillMaxSize()
+                            } else {
+                                Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = minBodyHeight)
+                            },
+                            contentAlignment = if (isEmbedded) Alignment.TopStart else Alignment.Center
+                        ) {
                             if (displaySnapshots.isEmpty()) {
                                 val emptyTitle = if (snapshots.isEmpty()) stringResource(R.string.history_empty_title) else stringResource(R.string.history_empty_filter)
                                 val emptySubtitle = stringResource(R.string.history_empty_desc)
                                 if (isCompactHeight) {
                                     Column(
                                         modifier = Modifier
-                                            .fillMaxSize()
+                                            .fillMaxWidth()
+                                            .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
                                             .verticalScroll(rememberScrollState())
                                             .padding(horizontal = 20.dp)
                                     ) {
@@ -340,22 +373,30 @@ fun PageHistorySheetContent(
                                             icon = Icons.Default.History,
                                             title = emptyTitle,
                                             subtitle = emptySubtitle,
+                                            centerVertically = !isEmbedded,
                                             topPadding = 28.dp
                                         )
-                                        Spacer(modifier = Modifier.height(32.dp))
+                                        Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                                     }
                                 } else {
                                     MutateEmptyStatePlaceholder(
                                         icon = Icons.Default.History,
                                         title = emptyTitle,
-                                        subtitle = emptySubtitle
+                                        subtitle = emptySubtitle,
+                                        centerVertically = !isEmbedded
                                     )
                                 }
                             } else {
                                 LazyColumn(
                                     state = filterListState,
                                     modifier = Modifier
-                                        .fillMaxSize()
+                                        .fillMaxWidth()
+                                        .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
+                                        .then(if (isEmbedded || isCompactHeight) Modifier else Modifier.align(Alignment.TopCenter))
+                                        .bottomFadingEdge(
+                                            bottomFadeLength = bottomFadeLength,
+                                            backgroundColor = sheetBgColor
+                                        )
                                         .padding(horizontal = 20.dp),
                                     verticalArrangement = Arrangement.spacedBy(10.dp)
                                 ) {
@@ -379,28 +420,33 @@ fun PageHistorySheetContent(
                                         )
                                     }
                                     item {
-                                        Spacer(modifier = Modifier.height(72.dp))
+                                        Spacer(
+                                            modifier = Modifier.height(
+                                                if (showJumpPill) 72.dp else MutateSheetDefaults.bottomPadding
+                                            )
+                                        )
                                     }
                                 }
 
-                                // Floating Jump Navigation Pill: [ ^ 1/X v ]
-                                MutateJumpNavigatorPill(
-                                    currentIndex = currentVisibleIndex,
-                                    totalCount = displaySnapshots.size,
-                                    onPrevious = {
-                                        coroutineScope.launch {
-                                            filterListState.animateScrollToItem((currentVisibleIndex - 1 + headerOffset).coerceAtLeast(headerOffset))
-                                        }
-                                    },
-                                    onNext = {
-                                        coroutineScope.launch {
-                                            filterListState.animateScrollToItem((currentVisibleIndex + 1 + headerOffset).coerceAtMost(displaySnapshots.size - 1 + headerOffset))
-                                        }
-                                    },
-                                    modifier = Modifier
-                                        .align(Alignment.BottomEnd)
-                                        .padding(end = 18.dp, bottom = 24.dp)
-                                )
+                                if (showJumpPill) {
+                                    MutateJumpNavigatorPill(
+                                        currentIndex = currentVisibleIndex,
+                                        totalCount = displaySnapshots.size,
+                                        onPrevious = {
+                                            coroutineScope.launch {
+                                                filterListState.animateScrollToItem((currentVisibleIndex - 1 + headerOffset).coerceAtLeast(headerOffset))
+                                            }
+                                        },
+                                        onNext = {
+                                            coroutineScope.launch {
+                                                filterListState.animateScrollToItem((currentVisibleIndex + 1 + headerOffset).coerceAtMost(displaySnapshots.size - 1 + headerOffset))
+                                            }
+                                        },
+                                        modifier = Modifier
+                                            .align(Alignment.BottomEnd)
+                                            .padding(end = 18.dp, bottom = 24.dp)
+                                    )
+                                }
                             }
                         }
                     }

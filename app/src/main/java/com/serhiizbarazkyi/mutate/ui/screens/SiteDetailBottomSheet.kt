@@ -119,7 +119,8 @@ fun SiteDetailContent(
     onDelete: (WebPage) -> Unit,
     onIgnoreFragment: (WebPage, String) -> Unit,
     bottomPadding: Dp? = null,
-    surfaceBackgroundColor: Color? = null
+    surfaceBackgroundColor: Color? = null,
+    isEmbedded: Boolean = false
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -348,7 +349,8 @@ fun SiteDetailContent(
                     onOpenMenu = { onOpenMenuFrom(SiteDetailTab.DIFF) },
                     onIgnoreFragment = onIgnoreFragment,
                     bottomPadding = bottomPadding,
-                    surfaceBackgroundColor = surfaceBackgroundColor
+                    surfaceBackgroundColor = surfaceBackgroundColor,
+                    isEmbedded = isEmbedded
                 )
             }
 
@@ -359,7 +361,8 @@ fun SiteDetailContent(
                     isRefreshing = isRefreshing,
                     onOpenMenu = { onOpenMenuFrom(SiteDetailTab.HISTORY) },
                     bottomPadding = bottomPadding,
-                    surfaceBackgroundColor = surfaceBackgroundColor
+                    surfaceBackgroundColor = surfaceBackgroundColor,
+                    isEmbedded = isEmbedded
                 )
             }
 
@@ -371,7 +374,8 @@ fun SiteDetailContent(
                     isRefreshing = isRefreshing,
                     onOpenMenu = { onOpenMenuFrom(SiteDetailTab.PRICE) },
                     bottomPadding = bottomPadding,
-                    surfaceBackgroundColor = surfaceBackgroundColor
+                    surfaceBackgroundColor = surfaceBackgroundColor,
+                    isEmbedded = isEmbedded
                 )
             }
 
@@ -384,7 +388,8 @@ fun SiteDetailContent(
                     ruleHealth = ruleHealth,
                     onOpenMenu = { onOpenMenuFrom(SiteDetailTab.ANALYTICS) },
                     bottomPadding = bottomPadding,
-                    surfaceBackgroundColor = surfaceBackgroundColor
+                    surfaceBackgroundColor = surfaceBackgroundColor,
+                    isEmbedded = isEmbedded
                 )
             }
 
@@ -397,7 +402,8 @@ fun SiteDetailContent(
                     ruleHealth = ruleHealth,
                     onOpenMenu = { onOpenMenuFrom(SiteDetailTab.PARAMETERS) },
                     bottomPadding = bottomPadding,
-                    surfaceBackgroundColor = surfaceBackgroundColor
+                    surfaceBackgroundColor = surfaceBackgroundColor,
+                    isEmbedded = isEmbedded
                 )
             }
         }

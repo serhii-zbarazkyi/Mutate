@@ -1,17 +1,5 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
-import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
-import com.serhiizbarazkyi.mutate.ui.theme.buildInlineDiffAnnotatedString
-import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
-import com.serhiizbarazkyi.mutate.util.StructuredDiff
-import com.serhiizbarazkyi.mutate.util.buildStructuredDiff
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -21,6 +9,7 @@ import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -37,7 +26,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -45,6 +37,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Description
@@ -52,6 +45,9 @@ import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -102,12 +98,18 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
+import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
 import com.serhiizbarazkyi.mutate.ui.theme.ProvideMutateTextToolbar
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
+import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.buildInlineDiffAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.DiffResult
 import com.serhiizbarazkyi.mutate.util.PageStatusTone
+import com.serhiizbarazkyi.mutate.util.StructuredDiff
 import com.serhiizbarazkyi.mutate.util.buildPageStatusDisplay
+import com.serhiizbarazkyi.mutate.util.buildStructuredDiff
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatStatusCodeLabel
 import com.serhiizbarazkyi.mutate.util.generateDiff
@@ -242,7 +244,8 @@ fun PageDiffSheetContent(
     onOpenMenu: () -> Unit,
     onIgnoreFragment: ((WebPage, String) -> Unit)? = null,
     bottomPadding: Dp? = null,
-    surfaceBackgroundColor: Color? = null
+    surfaceBackgroundColor: Color? = null,
+    isEmbedded: Boolean = false
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -396,13 +399,20 @@ fun PageDiffSheetContent(
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
     val sheetBgColor = surfaceBackgroundColor ?: MutateSheetDefaults.containerColor()
 
-    ProvideMutateTextToolbar(modifier = Modifier.fillMaxSize()) {
+    ProvideMutateTextToolbar(
+        modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+    ) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight()
+                .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
         ) {
             val isCompactHeight = maxHeight < 520.dp
+            val minBodyHeight = if (!isEmbedded && !isCompactHeight) {
+                (maxHeight * 0.34f).coerceIn(220.dp, 320.dp)
+            } else {
+                0.dp
+            }
             val headerOffset = if (isCompactHeight) 1 else 0
             val currentNewIndex by remember(newOnlyListState, totalNewCount, headerOffset) {
                 derivedStateOf {
@@ -411,6 +421,38 @@ fun PageDiffSheetContent(
                     else (newOnlyListState.firstVisibleItemIndex - headerOffset).coerceIn(0, totalNewCount - 1)
                 }
             }
+            val canScrollChanges by remember(changesListState) {
+                derivedStateOf { changesListState.canScrollForward || changesListState.canScrollBackward }
+            }
+            val showChangesJumpPill = totalChangesCount > 1 && canScrollChanges
+            val showChangesFade by remember(changesListState) {
+                derivedStateOf { changesListState.canScrollForward }
+            }
+            val changesFadeLength by animateDpAsState(
+                targetValue = if (showChangesFade) 64.dp else 0.dp,
+                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                label = "diffChangesBottomFade"
+            )
+            val canScrollNew by remember(newOnlyListState) {
+                derivedStateOf { newOnlyListState.canScrollForward || newOnlyListState.canScrollBackward }
+            }
+            val showNewJumpPill = totalNewCount > 1 && canScrollNew
+            val showNewFade by remember(newOnlyListState) {
+                derivedStateOf { newOnlyListState.canScrollForward }
+            }
+            val newFadeLength by animateDpAsState(
+                targetValue = if (showNewFade) 64.dp else 0.dp,
+                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                label = "diffNewBottomFade"
+            )
+            val showFullTextFade by remember(fullPageScrollState) {
+                derivedStateOf { fullPageScrollState.canScrollForward }
+            }
+            val fullTextFadeLength by animateDpAsState(
+                targetValue = if (showFullTextFade) 48.dp else 0.dp,
+                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                label = "diffFullTextBottomFade"
+            )
 
             val topControlsBlock: @Composable () -> Unit = {
                 SiteDetailTopControls(
@@ -435,7 +477,8 @@ fun PageDiffSheetContent(
                 if (isCompactHeight) {
                     Column(
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
+                            .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 20.dp)
                     ) {
@@ -445,20 +488,24 @@ fun PageDiffSheetContent(
                             icon = icon,
                             title = title,
                             subtitle = subtitle,
+                            centerVertically = !isEmbedded,
                             topPadding = 28.dp
                         )
-                        Spacer(modifier = Modifier.height(32.dp))
+                        Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                     }
                 } else {
                     MutateEmptyStatePlaceholder(
                         icon = icon,
                         title = title,
-                        subtitle = subtitle
+                        subtitle = subtitle,
+                        centerVertically = !isEmbedded
                     )
                 }
             }
 
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+            ) {
                 // ==========================================
                 // PINNED HEADER & CONTROLS
                 // ==========================================
@@ -491,13 +538,9 @@ fun PageDiffSheetContent(
                 // ==========================================
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .weight(1f, fill = isEmbedded)
                         .fillMaxWidth()
                         .padding(bottom = effectiveBottomPadding)
-                        .bottomFadingEdge(
-                            bottomFadeLength = 64.dp,
-                            backgroundColor = sheetBgColor
-                        )
                 ) {
                     val motionScheme = MaterialTheme.motionScheme
                     AnimatedContent(
@@ -513,12 +556,24 @@ fun PageDiffSheetContent(
                                 initialContentExit = fadeOut(
                                     animationSpec = motionScheme.fastEffectsSpec()
                                 ),
-                                sizeTransform = SizeTransform(clip = false)
+                                sizeTransform = SizeTransform(
+                                    clip = true,
+                                    sizeAnimationSpec = { _, _ -> motionScheme.defaultSpatialSpec() }
+                                )
                             )
                         },
                         label = "inspectorTabTransition"
                     ) { activeTab ->
-                        Box(modifier = Modifier.fillMaxSize()) {
+                        Box(
+                            modifier = if (isEmbedded) {
+                                Modifier.fillMaxSize()
+                            } else {
+                                Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = minBodyHeight)
+                            },
+                            contentAlignment = if (isEmbedded) Alignment.TopStart else Alignment.Center
+                        ) {
                             when (activeTab) {
                                 0 -> {
                                     if (currentText.isBlank()) {
@@ -530,7 +585,13 @@ fun PageDiffSheetContent(
                                         )
                                     } else if (!computedDiff.isReady) {
                                         Box(
-                                            modifier = Modifier.fillMaxSize(),
+                                            modifier = if (isEmbedded) {
+                                                Modifier.fillMaxSize()
+                                            } else {
+                                                Modifier
+                                                    .fillMaxWidth()
+                                                    .heightIn(min = minBodyHeight)
+                                            },
                                             contentAlignment = Alignment.Center
                                         ) {
                                             LoadingIndicator(
@@ -578,7 +639,13 @@ fun PageDiffSheetContent(
                                         LazyColumn(
                                             state = changesListState,
                                             modifier = Modifier
-                                                .fillMaxSize()
+                                                .fillMaxWidth()
+                                                .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
+                                                .then(if (isEmbedded || isCompactHeight) Modifier else Modifier.align(Alignment.TopCenter))
+                                                .bottomFadingEdge(
+                                                    bottomFadeLength = changesFadeLength,
+                                                    backgroundColor = sheetBgColor
+                                                )
                                                 .padding(horizontal = 20.dp),
                                             verticalArrangement = Arrangement.spacedBy(10.dp)
                                         ) {
@@ -790,32 +857,38 @@ fun PageDiffSheetContent(
                                             }
 
                                             item(key = "bottom_spacer") {
-                                                Spacer(modifier = Modifier.height(72.dp))
+                                                Spacer(
+                                                    modifier = Modifier.height(
+                                                        if (showChangesJumpPill) 72.dp else MutateSheetDefaults.bottomPadding
+                                                    )
+                                                )
                                             }
                                         }
 
-                                        MutateJumpNavigatorPill(
-                                            currentIndex = currentChangeIndex,
-                                            totalCount = totalChangesCount,
-                                            onPrevious = {
-                                                val targetChange = (currentChangeIndex - 1).coerceAtLeast(0)
-                                                val targetScrollItem = cardScrollIndices.getOrNull(targetChange) ?: headerOffset
-                                                coroutineScope.launch {
-                                                    changesListState.animateScrollToItem(targetScrollItem)
-                                                }
-                                            },
-                                            onNext = {
-                                                val targetChange = (currentChangeIndex + 1).coerceAtMost(totalChangesCount - 1)
-                                                val targetScrollItem = cardScrollIndices.getOrNull(targetChange)
-                                                    ?: (changesListState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0)
-                                                coroutineScope.launch {
-                                                    changesListState.animateScrollToItem(targetScrollItem)
-                                                }
-                                            },
-                                            modifier = Modifier
-                                                .align(Alignment.BottomEnd)
-                                                .padding(end = 18.dp, bottom = 24.dp)
-                                        )
+                                        if (showChangesJumpPill) {
+                                            MutateJumpNavigatorPill(
+                                                currentIndex = currentChangeIndex,
+                                                totalCount = totalChangesCount,
+                                                onPrevious = {
+                                                    val targetChange = (currentChangeIndex - 1).coerceAtLeast(0)
+                                                    val targetScrollItem = cardScrollIndices.getOrNull(targetChange) ?: headerOffset
+                                                    coroutineScope.launch {
+                                                        changesListState.animateScrollToItem(targetScrollItem)
+                                                    }
+                                                },
+                                                onNext = {
+                                                    val targetChange = (currentChangeIndex + 1).coerceAtMost(totalChangesCount - 1)
+                                                    val targetScrollItem = cardScrollIndices.getOrNull(targetChange)
+                                                        ?: (changesListState.layoutInfo.totalItemsCount - 1).coerceAtLeast(0)
+                                                    coroutineScope.launch {
+                                                        changesListState.animateScrollToItem(targetScrollItem)
+                                                    }
+                                                },
+                                                modifier = Modifier
+                                                    .align(Alignment.BottomEnd)
+                                                    .padding(end = 18.dp, bottom = 24.dp)
+                                            )
+                                        }
                         }
                     }
 
@@ -829,7 +902,13 @@ fun PageDiffSheetContent(
                                         )
                                     } else if (!computedDiff.isReady) {
                                         Box(
-                                            modifier = Modifier.fillMaxSize(),
+                                            modifier = if (isEmbedded) {
+                                                Modifier.fillMaxSize()
+                                            } else {
+                                                Modifier
+                                                    .fillMaxWidth()
+                                                    .heightIn(min = minBodyHeight)
+                                            },
                                             contentAlignment = Alignment.Center
                                         ) {
                                             LoadingIndicator(
@@ -849,13 +928,28 @@ fun PageDiffSheetContent(
                                         val priceTagLabel = stringResource(R.string.tag_price)
                                         val ignoreActionLabel = stringResource(R.string.action_do_not_track)
 
-                                        Box(modifier = Modifier.fillMaxSize()) {
+                                        Box(
+                                            modifier = if (isEmbedded) {
+                                                Modifier.fillMaxSize()
+                                            } else {
+                                                Modifier
+                                                    .fillMaxWidth()
+                                                    .heightIn(min = minBodyHeight)
+                                            }
+                                        ) {
                                             LazyColumn(
                                                 state = newOnlyListState,
                                                 modifier = Modifier
-                                                    .fillMaxSize()
+                                                    .fillMaxWidth()
+                                                    .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
+                                                    .bottomFadingEdge(
+                                                        bottomFadeLength = newFadeLength,
+                                                        backgroundColor = sheetBgColor
+                                                    )
                                                     .padding(horizontal = 20.dp),
-                                                contentPadding = PaddingValues(bottom = 84.dp),
+                                                contentPadding = PaddingValues(
+                                                    bottom = if (showNewJumpPill) 84.dp else MutateSheetDefaults.bottomPadding
+                                                ),
                                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                                             ) {
                                                 if (isCompactHeight) {
@@ -1000,27 +1094,29 @@ fun PageDiffSheetContent(
                                                 }
                                             }
 
-                                            MutateJumpNavigatorPill(
-                                                currentIndex = currentNewIndex,
-                                                totalCount = totalNewCount,
-                                                onPrevious = {
-                                                    coroutineScope.launch {
-                                                        newOnlyListState.animateScrollToItem(
-                                                            (currentNewIndex - 1 + headerOffset).coerceAtLeast(headerOffset)
-                                                        )
-                                                    }
-                                                },
-                                                onNext = {
-                                                    coroutineScope.launch {
-                                                        newOnlyListState.animateScrollToItem(
-                                                            (currentNewIndex + 1 + headerOffset).coerceAtMost(totalNewCount - 1 + headerOffset)
-                                                        )
-                                                    }
-                                                },
-                                                modifier = Modifier
-                                                    .align(Alignment.BottomEnd)
-                                                    .padding(end = 18.dp, bottom = 24.dp)
-                                            )
+                                            if (showNewJumpPill) {
+                                                MutateJumpNavigatorPill(
+                                                    currentIndex = currentNewIndex,
+                                                    totalCount = totalNewCount,
+                                                    onPrevious = {
+                                                        coroutineScope.launch {
+                                                            newOnlyListState.animateScrollToItem(
+                                                                (currentNewIndex - 1 + headerOffset).coerceAtLeast(headerOffset)
+                                                            )
+                                                        }
+                                                    },
+                                                    onNext = {
+                                                        coroutineScope.launch {
+                                                            newOnlyListState.animateScrollToItem(
+                                                                (currentNewIndex + 1 + headerOffset).coerceAtMost(totalNewCount - 1 + headerOffset)
+                                                            )
+                                                        }
+                                                    },
+                                                    modifier = Modifier
+                                                        .align(Alignment.BottomEnd)
+                                                        .padding(end = 18.dp, bottom = 24.dp)
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -1040,10 +1136,15 @@ fun PageDiffSheetContent(
 
                                         Column(
                                             modifier = Modifier
-                                                .fillMaxSize()
+                                                .fillMaxWidth()
+                                                .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier.heightIn(min = minBodyHeight))
+                                                .bottomFadingEdge(
+                                                    bottomFadeLength = fullTextFadeLength,
+                                                    backgroundColor = sheetBgColor
+                                                )
                                                 .verticalScroll(fullPageScrollState)
                                                 .padding(horizontal = 20.dp)
-                                                .padding(top = 4.dp, bottom = 84.dp),
+                                                .padding(top = 4.dp, bottom = MutateSheetDefaults.bottomPadding),
                                             verticalArrangement = Arrangement.spacedBy(10.dp)
                                         ) {
                                             if (isCompactHeight) {

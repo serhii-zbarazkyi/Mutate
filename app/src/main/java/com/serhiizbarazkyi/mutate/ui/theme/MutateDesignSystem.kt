@@ -1481,6 +1481,7 @@ fun MutateEmptyStatePlaceholder(
     modifier: Modifier = Modifier,
     topPadding: Dp = 60.dp,
     compact: Boolean = false,
+    centerVertically: Boolean = false,
     actionContent: (@Composable () -> Unit)? = null
 ) {
     val circleSize = if (compact) 44.dp else 56.dp
@@ -1489,9 +1490,18 @@ fun MutateEmptyStatePlaceholder(
 
     Box(
         modifier = modifier
-            .fillMaxSize()
-            .padding(top = topPadding, start = 24.dp, end = 24.dp),
-        contentAlignment = Alignment.TopCenter
+            .then(
+                if (centerVertically) {
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 28.dp)
+                } else {
+                    Modifier
+                        .fillMaxSize()
+                        .padding(top = topPadding, start = 24.dp, end = 24.dp)
+                }
+            ),
+        contentAlignment = if (centerVertically) Alignment.Center else Alignment.TopCenter
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,

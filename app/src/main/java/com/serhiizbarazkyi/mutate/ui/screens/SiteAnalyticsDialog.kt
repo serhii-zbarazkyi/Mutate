@@ -9,6 +9,7 @@ import android.net.NetworkCapabilities
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -689,7 +691,8 @@ fun SiteAnalyticsSheetContent(
     ruleHealth: PageChecker.RuleMissInfo? = null,
     onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
-    surfaceBackgroundColor: Color? = null
+    surfaceBackgroundColor: Color? = null,
+    isEmbedded: Boolean = false
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -868,10 +871,20 @@ fun SiteAnalyticsSheetContent(
     val navBarPadding = rememberStableNavBarBottomPadding()
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
 
+    val scrollState = rememberScrollState()
+    val showBottomFade by remember(scrollState) {
+        derivedStateOf { scrollState.canScrollForward }
+    }
+    val bottomFadeLength by animateDpAsState(
+        targetValue = if (showBottomFade) 48.dp else 0.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "analyticsBottomFadeLength"
+    )
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight()
+            .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
     ) {
         val isCompactHeight = maxHeight < 520.dp
 
@@ -886,7 +899,9 @@ fun SiteAnalyticsSheetContent(
             )
         }
 
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+        ) {
             if (!isCompactHeight) {
                 Column(
                     modifier = Modifier
@@ -900,18 +915,19 @@ fun SiteAnalyticsSheetContent(
 
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1f, fill = isEmbedded)
                     .fillMaxWidth()
                     .padding(bottom = effectiveBottomPadding)
-                    .bottomFadingEdge(
-                        bottomFadeLength = 64.dp,
-                        backgroundColor = sheetBgColor
-                    )
             ) {
                 Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
+                        .fillMaxWidth()
+                        .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
+                        .bottomFadingEdge(
+                            bottomFadeLength = bottomFadeLength,
+                            backgroundColor = sheetBgColor
+                        )
+                        .verticalScroll(scrollState)
                         .padding(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -1078,7 +1094,7 @@ fun SiteAnalyticsSheetContent(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(28.dp))
+                    Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                 }
             }
         }

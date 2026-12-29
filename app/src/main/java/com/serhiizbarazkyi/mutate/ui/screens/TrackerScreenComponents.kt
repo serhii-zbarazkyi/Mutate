@@ -283,7 +283,8 @@ fun EmbeddedSiteDetailPane(
                         onDelete = onDelete,
                         onIgnoreFragment = onIgnoreFragment,
                         bottomPadding = navBarBottomPadding,
-                        surfaceBackgroundColor = MaterialTheme.colorScheme.background
+                        surfaceBackgroundColor = MaterialTheme.colorScheme.background,
+                        isEmbedded = true
                     )
                 }
             } else {

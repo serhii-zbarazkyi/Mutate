@@ -2,6 +2,7 @@ package com.serhiizbarazkyi.mutate.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,11 +14,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -29,8 +32,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -275,7 +280,8 @@ fun PriceAnalyticsSheetContent(
     isRefreshing: Boolean = false,
     onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
-    surfaceBackgroundColor: Color? = null
+    surfaceBackgroundColor: Color? = null,
+    isEmbedded: Boolean = false
 ) {
     val context = LocalContext.current
     val currentLocale = LocalLocale.current.platformLocale
@@ -323,12 +329,27 @@ fun PriceAnalyticsSheetContent(
     val navBarPadding = rememberStableNavBarBottomPadding()
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
 
+    val listState = rememberLazyListState()
+    val showBottomFade by remember(listState) {
+        derivedStateOf { listState.canScrollForward }
+    }
+    val bottomFadeLength by animateDpAsState(
+        targetValue = if (showBottomFade) 48.dp else 0.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "priceBottomFadeLength"
+    )
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .fillMaxHeight()
+            .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
     ) {
         val isCompactHeight = maxHeight < 520.dp
+        val minBodyHeight = if (!isEmbedded && !isCompactHeight) {
+            (maxHeight * 0.30f).coerceIn(200.dp, 280.dp)
+        } else {
+            0.dp
+        }
 
         val topControlsBlock: @Composable () -> Unit = {
             SiteDetailTopControls(
@@ -341,7 +362,9 @@ fun PriceAnalyticsSheetContent(
             )
         }
 
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+        ) {
             if (!isCompactHeight) {
                 Column(
                     modifier = Modifier
@@ -355,20 +378,22 @@ fun PriceAnalyticsSheetContent(
 
             Box(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1f, fill = isEmbedded)
                     .fillMaxWidth()
                     .padding(bottom = effectiveBottomPadding)
-                    .bottomFadingEdge(
-                        bottomFadeLength = 64.dp,
-                        backgroundColor = sheetBgColor
-                    )
             ) {
                 if (currentPrice != null && currentPrice > 0.0) {
                     val isPriceStatic = (minPrice == maxPrice) && (currentPrice == initialPrice)
 
                     LazyColumn(
+                        state = listState,
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
+                            .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
+                            .bottomFadingEdge(
+                                bottomFadeLength = bottomFadeLength,
+                                backgroundColor = sheetBgColor
+                            )
                             .padding(horizontal = 20.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
@@ -566,7 +591,7 @@ fun PriceAnalyticsSheetContent(
                         }
 
                         item {
-                            Spacer(modifier = Modifier.height(36.dp))
+                            Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                         }
                     }
                 } else {
@@ -575,7 +600,8 @@ fun PriceAnalyticsSheetContent(
                     if (isCompactHeight) {
                         Column(
                             modifier = Modifier
-                                .fillMaxSize()
+                                .fillMaxWidth()
+                                .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
                                 .verticalScroll(rememberScrollState())
                                 .padding(horizontal = 20.dp)
                         ) {
@@ -585,16 +611,29 @@ fun PriceAnalyticsSheetContent(
                                 icon = Icons.AutoMirrored.Filled.TrendingDown,
                                 title = emptyTitle,
                                 subtitle = emptySubtitle,
+                                centerVertically = !isEmbedded,
                                 topPadding = 28.dp
                             )
-                            Spacer(modifier = Modifier.height(32.dp))
+                            Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                         }
                     } else {
-                        MutateEmptyStatePlaceholder(
-                            icon = Icons.AutoMirrored.Filled.TrendingDown,
-                            title = emptyTitle,
-                            subtitle = emptySubtitle
-                        )
+                        Box(
+                            modifier = if (isEmbedded) {
+                                Modifier.fillMaxSize()
+                            } else {
+                                Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = minBodyHeight)
+                            },
+                            contentAlignment = if (isEmbedded) Alignment.TopStart else Alignment.Center
+                        ) {
+                            MutateEmptyStatePlaceholder(
+                                icon = Icons.AutoMirrored.Filled.TrendingDown,
+                                title = emptyTitle,
+                                subtitle = emptySubtitle,
+                                centerVertically = !isEmbedded
+                            )
+                        }
                     }
                 }
             }

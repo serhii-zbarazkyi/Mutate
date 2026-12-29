@@ -1,5 +1,7 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -99,7 +101,8 @@ fun SiteParametersSheetContent(
     ruleHealth: PageChecker.RuleMissInfo? = null,
     onOpenMenu: () -> Unit,
     bottomPadding: Dp? = null,
-    surfaceBackgroundColor: Color? = null
+    surfaceBackgroundColor: Color? = null,
+    isEmbedded: Boolean = false
 ) {
     val resources = LocalResources.current
     val currentLocale = LocalLocale.current.platformLocale
@@ -379,11 +382,23 @@ fun SiteParametersSheetContent(
     val navBarPadding = rememberStableNavBarBottomPadding()
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
 
-    ProvideMutateTextToolbar(modifier = Modifier.fillMaxSize()) {
+    val scrollState = rememberScrollState()
+    val showBottomFade by remember(scrollState) {
+        derivedStateOf { scrollState.canScrollForward }
+    }
+    val bottomFadeLength by animateDpAsState(
+        targetValue = if (showBottomFade) 48.dp else 0.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "parametersBottomFadeLength"
+    )
+
+    ProvideMutateTextToolbar(
+        modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+    ) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight()
+                .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
         ) {
             val isCompactHeight = maxHeight < 520.dp
 
@@ -398,7 +413,9 @@ fun SiteParametersSheetContent(
                 )
             }
 
-            Column(modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+            ) {
                 if (!isCompactHeight) {
                     Column(
                         modifier = Modifier
@@ -412,21 +429,24 @@ fun SiteParametersSheetContent(
 
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .weight(1f, fill = isEmbedded)
                         .fillMaxWidth()
                         .padding(bottom = effectiveBottomPadding)
-                        .bottomFadingEdge(
-                            bottomFadeLength = 64.dp,
-                            backgroundColor = sheetBgColor
-                        )
                 ) {
-                    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                    BoxWithConstraints(
+                        modifier = if (isEmbedded) Modifier.fillMaxSize() else Modifier.fillMaxWidth()
+                    ) {
                         val rowAvailableWidth = (maxWidth - 76.dp).coerceAtLeast(120.dp)
 
                         Column(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .verticalScroll(rememberScrollState())
+                                .fillMaxWidth()
+                                .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
+                                .bottomFadingEdge(
+                                    bottomFadeLength = bottomFadeLength,
+                                    backgroundColor = sheetBgColor
+                                )
+                                .verticalScroll(scrollState)
                                 .padding(horizontal = 20.dp),
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
@@ -652,7 +672,7 @@ fun SiteParametersSheetContent(
                                 )
                             }
 
-                            Spacer(modifier = Modifier.height(28.dp))
+                            Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                         }
                     }
                 }
