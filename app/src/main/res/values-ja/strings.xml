@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">保護されたページ用のリクエストヘッダーとCookie設定</string>
     <string name="label_proxy_server">プロキシ</string>
     <string name="filter_track_sheet_hint">監視するページ領域の設定</string>
-    <string name="track_empty_title">監視領域が選択されていません</string>
-    <string name="track_empty_desc">上で追加またはサイト上で選択したブロックがカードとして表示されます。ルール未設定時はページ全体を監視します</string>
     <string name="track_full_page_card_title">ページ全体（セレクター未設定）</string>
     <string name="filter_ignore_sheet_hint">スキップするページ領域または語句の設定</string>
     <string name="action_pick_on_site">サイト上で選択</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">スキップする領域または語句が必要です</string>
     <string name="ignore_check_summary">%2$d件中%1$d件一致</string>
     <string name="ignore_rules_header">ルール • %1$d</string>
-    <string name="ignore_empty_title">除外ルールはまだありません</string>
-    <string name="ignore_empty_desc">上で追加またはサイト上で選択したブロックや語句がカードとして表示されます</string>
     <string name="ignore_rule_not_found">見つかりません</string>
     <string name="ignore_rule_phrase_too_short">2文字以上必要です</string>
     <string name="error_webview_proxy_socks_auth">ユーザー名とパスワード付きのSOCKS5プロキシはブラウザモードでサポートされていません</string>

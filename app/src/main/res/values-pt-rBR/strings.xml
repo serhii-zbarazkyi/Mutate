@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">Configuração de cabeçalhos e cookies para páginas protegidas</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">Configuração de áreas da página para monitorar</string>
-    <string name="track_empty_title">Nenhuma área de monitoramento selecionada</string>
-    <string name="track_empty_desc">Blocos adicionados acima ou escolhidos no site aparecerão aqui como cartões. Sem regras, a página inteira é monitorada</string>
     <string name="track_full_page_card_title">Página inteira (sem seletor definido)</string>
     <string name="filter_ignore_sheet_hint">Configuração de áreas ou palavras a ignorar</string>
     <string name="action_pick_on_site">Seleção no site</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">Área ou palavra para pular é obrigatória</string>
     <string name="ignore_check_summary">Correspondeu a %1$d de %2$d</string>
     <string name="ignore_rules_header">Regras • %1$d</string>
-    <string name="ignore_empty_title">Nenhuma regra de exclusão</string>
-    <string name="ignore_empty_desc">Blocos ou palavras adicionados acima ou escolhidos no site aparecerão aqui como cartões</string>
     <string name="ignore_rule_not_found">Não encontrado</string>
     <string name="ignore_rule_phrase_too_short">Mínimo 2 caracteres</string>
     <string name="error_webview_proxy_socks_auth">Proxies SOCKS5 com usuário e senha não são suportados no modo navegador</string>

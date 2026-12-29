@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">Thiết lập tiêu đề yêu cầu và cookie cho trang được bảo vệ</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">Thiết lập vùng trên trang để theo dõi</string>
-    <string name="track_empty_title">Chưa chọn vùng theo dõi</string>
-    <string name="track_empty_desc">Các khối được thêm ở trên hoặc chọn trên trang sẽ xuất hiện tại đây dưới dạng thẻ. Nếu không có quy tắc, toàn bộ trang sẽ được theo dõi</string>
     <string name="track_full_page_card_title">Toàn trang (chưa đặt bộ chọn)</string>
     <string name="filter_ignore_sheet_hint">Thiết lập vùng trang hoặc từ cần bỏ qua</string>
     <string name="action_pick_on_site">Chọn trên trang</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">Cần nhập vùng hoặc từ cần bỏ qua</string>
     <string name="ignore_check_summary">Khớp %1$d trên %2$d</string>
     <string name="ignore_rules_header">Quy tắc • %1$d</string>
-    <string name="ignore_empty_title">Chưa có quy tắc bỏ qua</string>
-    <string name="ignore_empty_desc">Các khối hoặc từ được thêm ở trên hoặc chọn trên trang sẽ xuất hiện tại đây dưới dạng thẻ</string>
     <string name="ignore_rule_not_found">Không tìm thấy</string>
     <string name="ignore_rule_phrase_too_short">Tối thiểu 2 ký tự</string>
     <string name="error_webview_proxy_socks_auth">Proxy SOCKS5 có tên đăng nhập và mật khẩu không được hỗ trợ ở chế độ trình duyệt</string>

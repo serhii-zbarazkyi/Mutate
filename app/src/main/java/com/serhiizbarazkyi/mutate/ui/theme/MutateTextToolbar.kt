@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -105,6 +104,7 @@ private class ActiveContextMenuRequest(
 
 @Composable
 fun ProvideMutateTextToolbar(
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     val focusManager = LocalFocusManager.current
@@ -191,8 +191,7 @@ fun ProvideMutateTextToolbar(
         LocalTextToolbar provides customTextToolbar
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
+            modifier = modifier
                 .onGloballyPositioned { containerCoordinates = it }
                 .nestedScroll(scrollDismissConnection)
                 .pointerInput(hasActiveSelection) {

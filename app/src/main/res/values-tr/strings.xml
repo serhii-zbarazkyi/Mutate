@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">Korumalı sayfalar için istek başlıkları ve çerez kurulumu</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">İzlenecek sayfa alanları kurulumu</string>
-    <string name="track_empty_title">İzleme alanı seçilmedi</string>
-    <string name="track_empty_desc">Yukarıda eklenen veya sitede seçilen bloklar burada kart olarak görünür. Kural yoksa sayfanın tamamı izlenir</string>
     <string name="track_full_page_card_title">Tüm sayfa (seçici ayarlanmadı)</string>
     <string name="filter_ignore_sheet_hint">Atlanacak sayfa alanları veya kelimeler kurulumu</string>
     <string name="action_pick_on_site">Sitede seç</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">Atlanacak alan veya kelime gereklidir</string>
     <string name="ignore_check_summary">%2$d kuraldan %1$d tanesi eşleşti</string>
     <string name="ignore_rules_header">Kurallar • %1$d</string>
-    <string name="ignore_empty_title">Henüz yoksayma kuralı yok</string>
-    <string name="ignore_empty_desc">Yukarıda eklenen veya sitede seçilen bloklar ve kelimeler burada kart olarak görünür</string>
     <string name="ignore_rule_not_found">Bulunamadı</string>
     <string name="ignore_rule_phrase_too_short">En az 2 karakter</string>
     <string name="error_webview_proxy_socks_auth">Kullanıcı adı ve parolalı SOCKS5 proxy\'ler tarayıcı modunda desteklenmiyor</string>

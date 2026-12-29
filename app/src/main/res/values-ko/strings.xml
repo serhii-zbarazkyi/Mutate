@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">보호된 페이지를 위한 요청 헤더 및 쿠키 설정</string>
     <string name="label_proxy_server">프록시</string>
     <string name="filter_track_sheet_hint">모니터링할 페이지 영역 설정</string>
-    <string name="track_empty_title">선택된 추적 영역이 없습니다</string>
-    <string name="track_empty_desc">위에서 추가하거나 사이트에서 선택한 블록이 카드로 표시됩니다. 규칙이 없으면 전체 페이지를 추적합니다</string>
     <string name="track_full_page_card_title">전체 페이지 (선택자 미지정)</string>
     <string name="filter_ignore_sheet_hint">건너뛸 페이지 영역 또는 단어 설정</string>
     <string name="action_pick_on_site">사이트에서 선택</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">건너뛸 영역 또는 단어가 필요합니다</string>
     <string name="ignore_check_summary">%2$d개 중 %1$d개 일치</string>
     <string name="ignore_rules_header">규칙 • %1$d</string>
-    <string name="ignore_empty_title">아직 무시 규칙이 없습니다</string>
-    <string name="ignore_empty_desc">위에서 추가하거나 사이트에서 선택한 블록 또는 단어가 카드로 표시됩니다</string>
     <string name="ignore_rule_not_found">찾을 수 없음</string>
     <string name="ignore_rule_phrase_too_short">최소 2자</string>
     <string name="error_webview_proxy_socks_auth">사용자 이름과 비밀번호가 있는 SOCKS5 프록시는 브라우저 모드에서 지원되지 않습니다</string>

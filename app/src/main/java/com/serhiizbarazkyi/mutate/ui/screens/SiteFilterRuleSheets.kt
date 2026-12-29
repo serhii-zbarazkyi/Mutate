@@ -6,6 +6,8 @@ import android.content.Context
 import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -20,8 +22,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
@@ -39,7 +39,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.TouchApp
@@ -99,7 +98,6 @@ import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import com.serhiizbarazkyi.mutate.data.NetworkError
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
-import com.serhiizbarazkyi.mutate.ui.theme.MutateEmptyStatePlaceholder
 import com.serhiizbarazkyi.mutate.ui.theme.MutateJumpNavigatorPill
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
@@ -192,6 +190,19 @@ fun SiteTrackFilterSheet(
         rulesList.count { (inspectionResultsByRule[it]?.matchCount ?: 0) > 0 }
     }
     val hasActiveCheckResults = allRulesTested || (rulesList.isEmpty() && fullPagePreview != null)
+    val hasListContent = rulesList.isNotEmpty() || fullPagePreview != null || inlineTestErrorText != null
+    val canScrollList by remember(listState) {
+        derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
+    }
+    val showBottomFade by remember(listState) {
+        derivedStateOf { listState.canScrollForward }
+    }
+    val bottomFadeLength by animateDpAsState(
+        targetValue = if (showBottomFade) 64.dp else 0.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "trackSheetBottomFadeLength"
+    )
+    val showJumpPill = rulesList.size > 1 && canScrollList
 
     MutateModalBottomSheet(
         onDismissRequest = {
@@ -200,9 +211,7 @@ fun SiteTrackFilterSheet(
         }
     ) {
         BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
+            modifier = Modifier.fillMaxWidth()
         ) {
             // Measure full sheet height before IME padding so keyboard opening never flips isCompactHeight
             val sheetMaxWidth = maxWidth
@@ -334,18 +343,11 @@ fun SiteTrackFilterSheet(
             }
 
             val rulesBodyContent: @Composable () -> Unit = {
-                val showEmptyState = rulesList.isEmpty() && fullPagePreview == null && inlineTestErrorText == null
-                if (!isCompactHeight && showEmptyState) {
-                    MutateEmptyStatePlaceholder(
-                        icon = Icons.Outlined.TouchApp,
-                        title = stringResource(R.string.track_empty_title),
-                        subtitle = stringResource(R.string.track_empty_desc)
-                    )
-                } else {
+                Box(modifier = Modifier.fillMaxWidth()) {
                     LazyColumn(
                         state = listState,
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
                             .padding(horizontal = 20.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -353,16 +355,6 @@ fun SiteTrackFilterSheet(
                             item(key = "compact_top_controls") {
                                 Box(modifier = Modifier.padding(top = 2.dp)) {
                                     controlsBlock()
-                                }
-                            }
-                            if (showEmptyState) {
-                                item(key = "compact_empty_state") {
-                                    MutateEmptyStatePlaceholder(
-                                        icon = Icons.Outlined.TouchApp,
-                                        title = stringResource(R.string.track_empty_title),
-                                        subtitle = stringResource(R.string.track_empty_desc),
-                                        topPadding = 24.dp
-                                    )
                                 }
                             }
                         }
@@ -493,14 +485,15 @@ fun SiteTrackFilterSheet(
                         }
 
                         item(key = "bottom_spacer") {
-                            Spacer(modifier = Modifier.height(72.dp))
+                            Spacer(
+                                modifier = Modifier.height(
+                                    if (showJumpPill) 72.dp else MutateSheetDefaults.bottomPadding
+                                )
+                            )
                         }
                     }
 
-                    val canScrollList by remember(listState) {
-                        derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
-                    }
-                    if (rulesList.size > 1 && canScrollList) {
+                    if (showJumpPill) {
                         val firstRuleItemOffset = headerOffset + (if (inlineTestErrorText != null) 1 else 0) + 1
                         val currentRuleIndex by remember(listState, rulesList, firstRuleItemOffset) {
                             derivedStateOf {
@@ -535,13 +528,19 @@ fun SiteTrackFilterSheet(
 
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .imePadding()
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = if (isCompactHeight) 6.dp else 10.dp)
+                        .padding(
+                            bottom = when {
+                                isCompactHeight -> 6.dp
+                                hasListContent -> 10.dp
+                                else -> 0.dp
+                            }
+                        )
                 ) {
                     MutateSheetHeader(
                         title = stringResource(R.string.label_filter_track),
@@ -558,18 +557,23 @@ fun SiteTrackFilterSheet(
 
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .fillMaxWidth()
                         .padding(bottom = effectiveBottomPadding)
+                        .animateContentSize(
+                            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                        )
                         .bottomFadingEdge(
-                            bottomFadeLength = 64.dp,
+                            bottomFadeLength = bottomFadeLength,
                             backgroundColor = sheetBgColor
                         )
                 ) {
-                    if (isCompactHeight) {
+                    if (!isCompactHeight && !hasListContent) {
+                        Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
+                    } else if (isCompactHeight) {
                         rulesBodyContent()
                     } else {
-                        ProvideMutateTextToolbar {
+                        ProvideMutateTextToolbar(modifier = Modifier.fillMaxWidth()) {
                             rulesBodyContent()
                         }
                     }
@@ -660,6 +664,19 @@ fun SiteIgnoreFilterSheet(
     val matchedRulesCount = remember(rulesList, inspectionResultsByRule) {
         rulesList.count { (inspectionResultsByRule[it]?.matchCount ?: 0) > 0 }
     }
+    val hasListContent = rulesList.isNotEmpty() || inlineTestErrorText != null
+    val canScrollList by remember(listState) {
+        derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
+    }
+    val showBottomFade by remember(listState) {
+        derivedStateOf { listState.canScrollForward }
+    }
+    val bottomFadeLength by animateDpAsState(
+        targetValue = if (showBottomFade) 64.dp else 0.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "ignoreSheetBottomFadeLength"
+    )
+    val showJumpPill = rulesList.size > 1 && canScrollList
 
     MutateModalBottomSheet(
         onDismissRequest = {
@@ -668,9 +685,7 @@ fun SiteIgnoreFilterSheet(
         }
     ) {
         BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
+            modifier = Modifier.fillMaxWidth()
         ) {
             // Measure full sheet height before IME padding so keyboard opening never flips isCompactHeight
             val sheetMaxWidth = maxWidth
@@ -801,17 +816,11 @@ fun SiteIgnoreFilterSheet(
             }
 
             val rulesBodyContent: @Composable () -> Unit = {
-                if (!isCompactHeight && rulesList.isEmpty() && inlineTestErrorText == null) {
-                    MutateEmptyStatePlaceholder(
-                        icon = Icons.Outlined.Block,
-                        title = stringResource(R.string.ignore_empty_title),
-                        subtitle = stringResource(R.string.ignore_empty_desc)
-                    )
-                } else {
+                Box(modifier = Modifier.fillMaxWidth()) {
                     LazyColumn(
                         state = listState,
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
                             .padding(horizontal = 20.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -819,16 +828,6 @@ fun SiteIgnoreFilterSheet(
                             item(key = "compact_top_controls") {
                                 Box(modifier = Modifier.padding(top = 2.dp)) {
                                     controlsBlock()
-                                }
-                            }
-                            if (rulesList.isEmpty() && inlineTestErrorText == null) {
-                                item(key = "compact_empty_state") {
-                                    MutateEmptyStatePlaceholder(
-                                        icon = Icons.Outlined.Block,
-                                        title = stringResource(R.string.ignore_empty_title),
-                                        subtitle = stringResource(R.string.ignore_empty_desc),
-                                        topPadding = 24.dp
-                                    )
                                 }
                             }
                         }
@@ -910,14 +909,15 @@ fun SiteIgnoreFilterSheet(
                         }
 
                         item(key = "bottom_spacer") {
-                            Spacer(modifier = Modifier.height(72.dp))
+                            Spacer(
+                                modifier = Modifier.height(
+                                    if (showJumpPill) 72.dp else MutateSheetDefaults.bottomPadding
+                                )
+                            )
                         }
                     }
 
-                    val canScrollList by remember(listState) {
-                        derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
-                    }
-                    if (rulesList.size > 1 && canScrollList) {
+                    if (showJumpPill) {
                         val firstRuleItemOffset = headerOffset + (if (inlineTestErrorText != null) 1 else 0) + 1
                         val currentRuleIndex by remember(listState, rulesList, firstRuleItemOffset) {
                             derivedStateOf {
@@ -952,13 +952,19 @@ fun SiteIgnoreFilterSheet(
 
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .imePadding()
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = if (isCompactHeight) 6.dp else 10.dp)
+                        .padding(
+                            bottom = when {
+                                isCompactHeight -> 6.dp
+                                hasListContent -> 10.dp
+                                else -> 0.dp
+                            }
+                        )
                 ) {
                     MutateSheetHeader(
                         title = stringResource(R.string.label_filter_ignore),
@@ -975,18 +981,23 @@ fun SiteIgnoreFilterSheet(
 
                 Box(
                     modifier = Modifier
-                        .weight(1f)
+                        .weight(1f, fill = false)
                         .fillMaxWidth()
                         .padding(bottom = effectiveBottomPadding)
+                        .animateContentSize(
+                            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                        )
                         .bottomFadingEdge(
-                            bottomFadeLength = 64.dp,
+                            bottomFadeLength = bottomFadeLength,
                             backgroundColor = sheetBgColor
                         )
                 ) {
-                    if (isCompactHeight) {
+                    if (!isCompactHeight && !hasListContent) {
+                        Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
+                    } else if (isCompactHeight) {
                         rulesBodyContent()
                     } else {
-                        ProvideMutateTextToolbar {
+                        ProvideMutateTextToolbar(modifier = Modifier.fillMaxWidth()) {
                             rulesBodyContent()
                         }
                     }

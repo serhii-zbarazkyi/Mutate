@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">為受保護頁面設定請求標頭與 Cookie</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">設定需要監視的頁面區域</string>
-    <string name="track_empty_title">未選取追蹤區域</string>
-    <string name="track_empty_desc">上方新增或在網頁上選取的區塊會以卡片形式顯示於此。若無規則，將追蹤整個頁面</string>
     <string name="track_full_page_card_title">整個頁面（未設定選擇器）</string>
     <string name="filter_ignore_sheet_hint">設定要略過的頁面區域或詞語</string>
     <string name="action_pick_on_site">在網頁上選取</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">請輸入要略過的區域或詞語</string>
     <string name="ignore_check_summary">符合 %1$d / %2$d</string>
     <string name="ignore_rules_header">規則 • %1$d</string>
-    <string name="ignore_empty_title">尚無忽略規則</string>
-    <string name="ignore_empty_desc">上方新增或在網頁上選取的區塊與詞語會以卡片形式顯示於此</string>
     <string name="ignore_rule_not_found">未找到</string>
     <string name="ignore_rule_phrase_too_short">至少 2 個字元</string>
     <string name="error_webview_proxy_socks_auth">瀏覽器模式下不支援含使用者名稱與密碼的 SOCKS5 Proxy</string>

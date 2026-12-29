@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">为受保护页面配置请求头和 Cookie</string>
     <string name="label_proxy_server">代理</string>
     <string name="filter_track_sheet_hint">配置需要监视的页面区域</string>
-    <string name="track_empty_title">未选择追踪区域</string>
-    <string name="track_empty_desc">上方添加或在网页中点选的区块会以卡片形式显示在此处。若无规则，将追踪整个页面</string>
     <string name="track_full_page_card_title">整个页面（未设置选择器）</string>
     <string name="filter_ignore_sheet_hint">配置要跳过的页面区域或词语</string>
     <string name="action_pick_on_site">在网页上选择</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">请输入要跳过的区域或词语</string>
     <string name="ignore_check_summary">匹配 %1$d / %2$d</string>
     <string name="ignore_rules_header">规则 • %1$d</string>
-    <string name="ignore_empty_title">暂无忽略规则</string>
-    <string name="ignore_empty_desc">上方添加或在网页中选择的区块与词语会以卡片形式显示在此处</string>
     <string name="ignore_rule_not_found">未找到</string>
     <string name="ignore_rule_phrase_too_short">至少 2 个字符</string>
     <string name="error_webview_proxy_socks_auth">浏览器模式下不支持带用户名和密码的 SOCKS5 代理</string>

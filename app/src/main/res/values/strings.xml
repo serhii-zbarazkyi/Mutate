@@ -163,8 +163,6 @@
     <string name="http_headers_sheet_hint">Request headers and cookie setup for protected pages</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">Page areas setup for monitoring</string>
-    <string name="track_empty_title">No tracking areas selected</string>
-    <string name="track_empty_desc">Blocks added above or picked on the site will appear here as cards. Without rules, the full page is tracked</string>
     <string name="track_full_page_card_title">Full page (no selector set)</string>
     <string name="filter_ignore_sheet_hint">Page areas or words setup to skip</string>
     <string name="action_pick_on_site">Selection on site</string>
@@ -208,8 +206,6 @@
     <string name="error_ignore_rule_required">Area or word to skip is required</string>
     <string name="ignore_check_summary">Matched %1$d of %2$d</string>
     <string name="ignore_rules_header">Rules • %1$d</string>
-    <string name="ignore_empty_title">No ignore rules yet</string>
-    <string name="ignore_empty_desc">Blocks or words added above or picked on the site will appear here as cards</string>
     <string name="ignore_rule_not_found">Not found</string>
     <string name="ignore_rule_phrase_too_short">Minimum 2 characters</string>
     <string name="error_webview_proxy_socks_auth">SOCKS5 proxies with username and password are not supported in browser mode</string>

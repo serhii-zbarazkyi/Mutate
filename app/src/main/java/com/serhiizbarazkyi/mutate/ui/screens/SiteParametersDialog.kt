@@ -379,7 +379,7 @@ fun SiteParametersSheetContent(
     val navBarPadding = rememberStableNavBarBottomPadding()
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
 
-    ProvideMutateTextToolbar {
+    ProvideMutateTextToolbar(modifier = Modifier.fillMaxSize()) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()

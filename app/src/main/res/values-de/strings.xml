@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">Anfrage-Header und Cookies für geschützte Seiten einrichten</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">Seitenbereiche für die Überwachung einrichten</string>
-    <string name="track_empty_title">Keine Überwachungsbereiche ausgewählt</string>
-    <string name="track_empty_desc">Oben hinzugefügte oder auf der Website ausgewählte Blöcke erscheinen hier als Karten. Ohne Regeln wird die gesamte Seite überwacht</string>
     <string name="track_full_page_card_title">Gesamte Seite (kein Selektor festgelegt)</string>
     <string name="filter_ignore_sheet_hint">Seitenbereiche oder Wörter zum Überspringen einrichten</string>
     <string name="action_pick_on_site">Auf Website auswählen</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">Bereich oder Wort zum Überspringen erforderlich</string>
     <string name="ignore_check_summary">%1$d von %2$d gefunden</string>
     <string name="ignore_rules_header">Regeln • %1$d</string>
-    <string name="ignore_empty_title">Noch keine Ignorierregeln</string>
-    <string name="ignore_empty_desc">Oben hinzugefügte oder auf der Website ausgewählte Blöcke und Wörter erscheinen hier als Karten</string>
     <string name="ignore_rule_not_found">Nicht gefunden</string>
     <string name="ignore_rule_phrase_too_short">Mindestens 2 Zeichen</string>
     <string name="error_webview_proxy_socks_auth">SOCKS5-Proxys mit Benutzername und Passwort werden im Browser-Modus nicht unterstützt</string>

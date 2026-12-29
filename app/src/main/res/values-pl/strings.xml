@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">Konfiguracja nagłówków żądania i plików cookie dla chronionych stron</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">Konfiguracja obszarów strony do monitorowania</string>
-    <string name="track_empty_title">Nie wybrano obszarów śledzenia</string>
-    <string name="track_empty_desc">Bloki dodane powyżej lub wybrane na stronie pojawią się tutaj jako karty. Bez reguł śledzona jest cała strona</string>
     <string name="track_full_page_card_title">Cała strona (brak selektora)</string>
     <string name="filter_ignore_sheet_hint">Konfiguracja obszarów strony lub słów do pominięcia</string>
     <string name="action_pick_on_site">Wybór na stronie</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">Wymagany jest obszar lub słowo do pominięcia</string>
     <string name="ignore_check_summary">Dopasowano %1$d z %2$d</string>
     <string name="ignore_rules_header">Reguły • %1$d</string>
-    <string name="ignore_empty_title">Brak reguł ignorowania</string>
-    <string name="ignore_empty_desc">Bloki lub słowa dodane powyżej albo wybrane na stronie pojawią się tutaj jako karty</string>
     <string name="ignore_rule_not_found">Nie znaleziono</string>
     <string name="ignore_rule_phrase_too_short">Minimum 2 znaki</string>
     <string name="error_webview_proxy_socks_auth">Proxy SOCKS5 z loginem i hasłem nie są obsługiwane w trybie przeglądarki</string>

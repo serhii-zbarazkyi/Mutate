@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">Налаштування заголовків запиту або cookie для доступу</string>
     <string name="label_proxy_server">Проксі</string>
     <string name="filter_track_sheet_hint">Налаштування ділянок сторінки для перевірки змін</string>
-    <string name="track_empty_title">Області відстеження не обрано</string>
-    <string name="track_empty_desc">Додані вище або обрані на сайті блоки з’являться тут у вигляді карток. Без правил перевіряється вся сторінка</string>
     <string name="track_full_page_card_title">Вся сторінка (селектор не задано)</string>
     <string name="filter_ignore_sheet_hint">Налаштування ділянок сайту або слів для пропуску</string>
     <string name="action_pick_on_site">Вибір на сайті</string>
@@ -207,8 +205,6 @@
     <string name="error_ignore_rule_required">Потрібен блок або слово для пропуску</string>
     <string name="ignore_check_summary">Спрацювало %1$d з %2$d</string>
     <string name="ignore_rules_header">Правила • %1$d</string>
-    <string name="ignore_empty_title">Правил ігнорування ще немає</string>
-    <string name="ignore_empty_desc">Додані вище або обрані на сайті блоки та слова з’являться тут у вигляді карток</string>
     <string name="ignore_rule_not_found">Не знайдено</string>
     <string name="ignore_rule_phrase_too_short">Мінімум 2 символи</string>
     <string name="error_webview_proxy_socks_auth">Проксі SOCKS5 із логіном і паролем не підтримуються в режимі браузера</string>

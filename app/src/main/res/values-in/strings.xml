@@ -162,8 +162,6 @@
     <string name="http_headers_sheet_hint">Pengaturan header permintaan dan cookie untuk halaman terlindungi</string>
     <string name="label_proxy_server">Proxy</string>
     <string name="filter_track_sheet_hint">Pengaturan area halaman untuk dipantau</string>
-    <string name="track_empty_title">Belum ada area pantauan yang dipilih</string>
-    <string name="track_empty_desc">Blok yang ditambahkan di atas atau dipilih di situs akan muncul di sini sebagai kartu. Tanpa aturan, seluruh halaman dipantau</string>
     <string name="track_full_page_card_title">Halaman penuh (selektor belum diatur)</string>
     <string name="filter_ignore_sheet_hint">Pengaturan area halaman atau kata untuk dilewati</string>
     <string name="action_pick_on_site">Pilih di situs</string>
@@ -206,8 +204,6 @@
     <string name="error_ignore_rule_required">Area atau kata untuk dilewati wajib diisi</string>
     <string name="ignore_check_summary">Cocok %1$d dari %2$d</string>
     <string name="ignore_rules_header">Aturan • %1$d</string>
-    <string name="ignore_empty_title">Belum ada aturan abaikan</string>
-    <string name="ignore_empty_desc">Blok atau kata yang ditambahkan di atas atau dipilih di situs akan muncul di sini sebagai kartu</string>
     <string name="ignore_rule_not_found">Tidak ditemukan</string>
     <string name="ignore_rule_phrase_too_short">Minimal 2 karakter</string>
     <string name="error_webview_proxy_socks_auth">Proxy SOCKS5 dengan nama pengguna dan kata sandi tidak didukung di mode peramban</string>

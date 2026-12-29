@@ -396,7 +396,7 @@ fun PageDiffSheetContent(
     val effectiveBottomPadding = bottomPadding ?: navBarPadding
     val sheetBgColor = surfaceBackgroundColor ?: MutateSheetDefaults.containerColor()
 
-    ProvideMutateTextToolbar {
+    ProvideMutateTextToolbar(modifier = Modifier.fillMaxSize()) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
