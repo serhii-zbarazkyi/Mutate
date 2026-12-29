@@ -50,7 +50,9 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -206,6 +208,31 @@ internal fun shareDiffReport(
     }
 }
 
+private data class ComputedPageDiff(
+    val isReady: Boolean,
+    val diffResult: DiffResult,
+    val structuredDiff: StructuredDiff
+)
+
+private fun filterDiffByIgnoredPhrases(
+    raw: DiffResult,
+    ignoredPhrases: Set<String>
+): DiffResult {
+    if (ignoredPhrases.isEmpty()) return raw
+    val filteredAdded = raw.added.filterNot { item ->
+        ignoredPhrases.any { phrase -> item.contains(phrase, ignoreCase = true) }
+    }
+    val filteredRemoved = raw.removed.filterNot { item ->
+        ignoredPhrases.any { phrase -> item.contains(phrase, ignoreCase = true) }
+    }
+    return raw.copy(
+        added = filteredAdded,
+        removed = filteredRemoved,
+        isUnchanged = filteredAdded.isEmpty() && filteredRemoved.isEmpty()
+    )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun PageDiffSheetContent(
     page: WebPage,
@@ -230,53 +257,44 @@ fun PageDiffSheetContent(
     var localIgnoredPhrases by remember(page.id, page.ignoreSelector) { mutableStateOf(emptySet<String>()) }
 
     val totalContentLen = (content?.oldContent?.length ?: 0) + (content?.lastContent?.length ?: 0)
-    val rawDiffResult by produceState(
+    val computedDiff by produceState(
         initialValue = if (totalContentLen <= 12_000) {
-            generateDiff(page, content)
+            val initialRaw = generateDiff(page, content)
+            val initialFiltered = filterDiffByIgnoredPhrases(initialRaw, localIgnoredPhrases)
+            ComputedPageDiff(
+                isReady = true,
+                diffResult = initialFiltered,
+                structuredDiff = buildStructuredDiff(initialFiltered)
+            )
         } else {
-            DiffResult(emptyList(), emptyList(), isUnchanged = false, isFirstRun = false)
+            ComputedPageDiff(
+                isReady = false,
+                diffResult = DiffResult(emptyList(), emptyList(), isUnchanged = false, isFirstRun = false),
+                structuredDiff = StructuredDiff(
+                    modified = emptyList(),
+                    addedOnly = emptyList(),
+                    removedOnly = emptyList(),
+                    addedHighlightsByIndex = emptyMap(),
+                    removedHighlightsByIndex = emptyMap()
+                )
+            )
         },
         key1 = page,
-        key2 = content
+        key2 = content,
+        key3 = localIgnoredPhrases
     ) {
-        value = if (totalContentLen > 12_000) {
-            withContext(Dispatchers.Default) { generateDiff(page, content) }
-        } else {
-            generateDiff(page, content)
-        }
-    }
-
-    val diffResult = remember(rawDiffResult, localIgnoredPhrases) {
-        if (localIgnoredPhrases.isEmpty()) {
-            rawDiffResult
-        } else {
-            val filteredAdded = rawDiffResult.added.filterNot { item ->
-                localIgnoredPhrases.any { phrase -> item.contains(phrase, ignoreCase = true) }
-            }
-            val filteredRemoved = rawDiffResult.removed.filterNot { item ->
-                localIgnoredPhrases.any { phrase -> item.contains(phrase, ignoreCase = true) }
-            }
-            rawDiffResult.copy(
-                added = filteredAdded,
-                removed = filteredRemoved,
-                isUnchanged = filteredAdded.isEmpty() && filteredRemoved.isEmpty()
+        value = withContext(Dispatchers.Default) {
+            val raw = generateDiff(page, content)
+            val filtered = filterDiffByIgnoredPhrases(raw, localIgnoredPhrases)
+            ComputedPageDiff(
+                isReady = true,
+                diffResult = filtered,
+                structuredDiff = buildStructuredDiff(filtered)
             )
         }
     }
-    val structuredDiff by produceState(
-        initialValue = StructuredDiff(
-            modified = emptyList(),
-            addedOnly = diffResult.added,
-            removedOnly = diffResult.removed,
-            addedHighlightsByIndex = emptyMap(),
-            removedHighlightsByIndex = emptyMap()
-        ),
-        key1 = diffResult
-    ) {
-        value = withContext(Dispatchers.Default) {
-            buildStructuredDiff(diffResult)
-        }
-    }
+    val diffResult = computedDiff.diffResult
+    val structuredDiff = computedDiff.structuredDiff
     var fragmentToIgnoreConfirm by rememberSaveable { mutableStateOf<String?>(null) }
 
     var selectedInspectorTab by rememberSaveable { mutableIntStateOf(0) }
@@ -510,6 +528,16 @@ fun PageDiffSheetContent(
                                             title = emptyCopy.first,
                                             subtitle = emptyCopy.second
                                         )
+                                    } else if (!computedDiff.isReady) {
+                                        Box(
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            LoadingIndicator(
+                                                modifier = Modifier.size(40.dp),
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                        }
                                     } else if (diffResult.isFirstRun) {
                                         CompactOrPinnedEmptyState(
                                             icon = Icons.Outlined.Layers,
@@ -527,7 +555,7 @@ fun PageDiffSheetContent(
                                             }
                                         )
                                     } else {
-                                        val (addedSpanStyle, removedSpanStyle) = rememberInlineDiffStyles()
+                                        val [addedSpanStyle, removedSpanStyle] = rememberInlineDiffStyles()
                                         val copyLabel = stringResource(R.string.action_copy)
                                         val cardScrollIndices = remember(headerOffset, structuredDiff) {
                                             buildList {
@@ -572,7 +600,7 @@ fun PageDiffSheetContent(
                                                         style = MaterialTheme.typography.bodyMedium,
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.SemiBold,
-                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                        color = MutateStatusColors.modified(),
                                                         modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
                                                     )
                                                 }
@@ -668,7 +696,7 @@ fun PageDiffSheetContent(
                                                         style = MaterialTheme.typography.bodyMedium,
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.SemiBold,
-                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                        color = activeColor,
                                                         modifier = Modifier.padding(
                                                             top = if (structuredDiff.modified.isNotEmpty()) 10.dp else 6.dp,
                                                             bottom = 2.dp
@@ -727,7 +755,7 @@ fun PageDiffSheetContent(
                                                         style = MaterialTheme.typography.bodyMedium,
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.SemiBold,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        color = MaterialTheme.colorScheme.error,
                                                         modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)
                                                     )
                                                 }
@@ -799,6 +827,16 @@ fun PageDiffSheetContent(
                                             title = emptyCopy.first,
                                             subtitle = emptyCopy.second
                                         )
+                                    } else if (!computedDiff.isReady) {
+                                        Box(
+                                            modifier = Modifier.fillMaxSize(),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            LoadingIndicator(
+                                                modifier = Modifier.size(40.dp),
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                        }
                                     } else if (diffResult.added.isEmpty()) {
                                         CompactOrPinnedEmptyState(
                                             icon = Icons.Outlined.AddCircleOutline,
@@ -806,177 +844,186 @@ fun PageDiffSheetContent(
                                             subtitle = stringResource(R.string.diff_empty_new_desc)
                                         )
                                     } else {
-                                        LazyColumn(
-                                            state = newOnlyListState,
-                                            modifier = Modifier
-                                                .fillMaxSize()
-                                                .padding(horizontal = 20.dp),
-                                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                                        ) {
-                                            if (isCompactHeight) {
-                                                item(key = "compact_top_controls") {
-                                                    Box(modifier = Modifier.padding(top = 2.dp)) {
-                                                        topControlsBlock()
+                                        val addedSpanStyle = rememberInlineDiffStyles().first
+                                        val keywordTagLabel = stringResource(R.string.tag_keyword)
+                                        val priceTagLabel = stringResource(R.string.tag_price)
+                                        val ignoreActionLabel = stringResource(R.string.action_do_not_track)
+
+                                        Box(modifier = Modifier.fillMaxSize()) {
+                                            LazyColumn(
+                                                state = newOnlyListState,
+                                                modifier = Modifier
+                                                    .fillMaxSize()
+                                                    .padding(horizontal = 20.dp),
+                                                contentPadding = PaddingValues(bottom = 84.dp),
+                                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                                            ) {
+                                                if (isCompactHeight) {
+                                                    item(key = "compact_top_controls") {
+                                                        Box(modifier = Modifier.padding(top = 2.dp)) {
+                                                            topControlsBlock()
+                                                        }
                                                     }
                                                 }
-                                            }
-                                            itemsIndexed(diffResult.added, key = { index, _ -> "new_$index" }) { index, itemText ->
-                                                val matchedKw = keywordsList.firstOrNull { itemText.contains(it, ignoreCase = true) }
-                                                val hasPrice = isPriceTracking && WebPageContentFetcher.extractPrice(itemText) != null
+                                                itemsIndexed(
+                                                    items = diffResult.added,
+                                                    key = { index, _ -> "new_$index" }
+                                                ) { index, itemText ->
+                                                    val matchedKw = keywordsList.firstOrNull { itemText.contains(it, ignoreCase = true) }
+                                                    val hasPrice = isPriceTracking && WebPageContentFetcher.extractPrice(itemText) != null
 
-                                                Surface(
-                                                    shape = MutateShapes.large,
-                                                    color = MaterialTheme.colorScheme.surface,
-                                                    border = null,
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .clip(MutateShapes.large)
-                                                        .clickable(
-                                                            interactionSource = remember { MutableInteractionSource() },
-                                                            indication = ripple(color = MaterialTheme.colorScheme.primary)
-                                                        ) {
-                                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                            focusManager.clearFocus(force = true)
-                                                            openTextFragmentInBrowser(context, page.url, itemText) {
-                                                                snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
-                                                            }
-                                                        }
-                                                ) {
-                                        Column(modifier = Modifier.padding(18.dp)) {
-                                            if (matchedKw != null || hasPrice) {
-                                                Row(
-                                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    modifier = Modifier.padding(bottom = 10.dp)
-                                                ) {
-                                                    if (matchedKw != null) {
-                                                        Surface(
-                                                            shape = MutateShapes.pill,
-                                                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                                                            modifier = Modifier.height(24.dp)
-                                                        ) {
-                                                            Box(
-                                                                modifier = Modifier.padding(horizontal = 9.dp),
-                                                                contentAlignment = Alignment.Center
+                                                    Surface(
+                                                        shape = MutateShapes.large,
+                                                        color = MaterialTheme.colorScheme.surface,
+                                                        border = null,
+                                                        modifier = Modifier
+                                                            .fillMaxWidth()
+                                                            .clip(MutateShapes.large)
+                                                            .clickable(
+                                                                interactionSource = remember { MutableInteractionSource() },
+                                                                indication = ripple(color = MaterialTheme.colorScheme.primary)
                                                             ) {
-                                                                Text(
-                                                                    text = "${stringResource(R.string.tag_keyword)} $matchedKw",
-                                                                    fontSize = 11.5.sp,
-                                                                    fontWeight = FontWeight.Bold,
-                                                                    color = MaterialTheme.colorScheme.primary
-                                                                )
+                                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                                focusManager.clearFocus(force = true)
+                                                                openTextFragmentInBrowser(context, page.url, itemText) {
+                                                                    snackbarState?.showMessage(couldNotOpenLinkMsg, tone = MutateSnackbarTone.ERROR)
+                                                                }
                                                             }
-                                                        }
-                                                    }
-                                                    if (hasPrice) {
-                                                        Surface(
-                                                            shape = MutateShapes.pill,
-                                                            color = activeColor.copy(alpha = 0.14f),
-                                                            modifier = Modifier.height(24.dp)
-                                                        ) {
-                                                            Box(
-                                                                modifier = Modifier.padding(horizontal = 9.dp),
-                                                                contentAlignment = Alignment.Center
-                                                            ) {
-                                                                Text(
-                                                                    text = stringResource(R.string.tag_price),
-                                                                    fontSize = 11.5.sp,
-                                                                    fontWeight = FontWeight.Bold,
-                                                                    color = activeColor
-                                                                )
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-
-                                            val addedSpanStyle = rememberInlineDiffStyles().first
-                                            val highlightSegments = structuredDiff.addedHighlightsByIndex[index]
-
-                                            SelectionContainer {
-                                                if (highlightSegments != null) {
-                                                    val annotatedNew = remember(highlightSegments, addedSpanStyle) {
-                                                        buildAddedOnlyAnnotatedString(
-                                                            segments = highlightSegments,
-                                                            addedStyle = addedSpanStyle
-                                                        )
-                                                    }
-                                                    Text(
-                                                        text = annotatedNew,
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        style = MaterialTheme.typography.bodyMedium,
-                                                        fontSize = 14.5.sp,
-                                                        lineHeight = 21.sp,
-                                                        fontWeight = if (matchedKw != null) FontWeight.SemiBold else FontWeight.Normal
-                                                    )
-                                                } else {
-                                                    Text(
-                                                        text = itemText,
-                                                        color = MaterialTheme.colorScheme.onSurface,
-                                                        style = MaterialTheme.typography.bodyMedium,
-                                                        fontSize = 14.5.sp,
-                                                        lineHeight = 21.sp,
-                                                        fontWeight = if (matchedKw != null) FontWeight.SemiBold else FontWeight.Normal
-                                                    )
-                                                }
-                                            }
-
-                                            if (onIgnoreFragment != null) {
-                                                Spacer(modifier = Modifier.height(10.dp))
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.End
-                                                ) {
-                                                    FilledTonalButton(
-                                                        onClick = {
-                                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                            fragmentToIgnoreConfirm = itemText
-                                                        },
-                                                        shapes = ButtonDefaults.shapes(),
-                                                        colors = ButtonDefaults.filledTonalButtonColors(
-                                                            containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.10f),
-                                                            contentColor = MaterialTheme.colorScheme.error
-                                                        ),
-                                                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                                                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
-                                                        modifier = Modifier.height(32.dp)
                                                     ) {
-                                                        Text(
-                                                            text = stringResource(R.string.action_do_not_track),
-                                                            fontSize = 12.sp,
-                                                            fontWeight = FontWeight.Bold
-                                                        )
+                                                        Column(modifier = Modifier.padding(18.dp)) {
+                                                            if (matchedKw != null || hasPrice) {
+                                                                Row(
+                                                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                                    verticalAlignment = Alignment.CenterVertically,
+                                                                    modifier = Modifier.padding(bottom = 10.dp)
+                                                                ) {
+                                                                    if (matchedKw != null) {
+                                                                        Surface(
+                                                                            shape = MutateShapes.pill,
+                                                                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                                                                            modifier = Modifier.height(24.dp)
+                                                                        ) {
+                                                                            Box(
+                                                                                modifier = Modifier.padding(horizontal = 9.dp),
+                                                                                contentAlignment = Alignment.Center
+                                                                            ) {
+                                                                                Text(
+                                                                                    text = "$keywordTagLabel $matchedKw",
+                                                                                    fontSize = 11.5.sp,
+                                                                                    fontWeight = FontWeight.Bold,
+                                                                                    color = MaterialTheme.colorScheme.primary
+                                                                                )
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    if (hasPrice) {
+                                                                        Surface(
+                                                                            shape = MutateShapes.pill,
+                                                                            color = activeColor.copy(alpha = 0.14f),
+                                                                            modifier = Modifier.height(24.dp)
+                                                                        ) {
+                                                                            Box(
+                                                                                modifier = Modifier.padding(horizontal = 9.dp),
+                                                                                contentAlignment = Alignment.Center
+                                                                            ) {
+                                                                                Text(
+                                                                                    text = priceTagLabel,
+                                                                                    fontSize = 11.5.sp,
+                                                                                    fontWeight = FontWeight.Bold,
+                                                                                    color = activeColor
+                                                                                )
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+
+                                                            val highlightSegments = structuredDiff.addedHighlightsByIndex[index]
+                                                            val textStyle = MaterialTheme.typography.bodyMedium.copy(
+                                                                fontSize = 14.5.sp,
+                                                                lineHeight = 21.sp,
+                                                                fontWeight = if (matchedKw != null) FontWeight.SemiBold else FontWeight.Normal
+                                                            )
+
+                                                            SelectionContainer {
+                                                                if (highlightSegments != null) {
+                                                                    val annotatedNew = remember(highlightSegments, addedSpanStyle) {
+                                                                        buildAddedOnlyAnnotatedString(
+                                                                            segments = highlightSegments,
+                                                                            addedStyle = addedSpanStyle
+                                                                        )
+                                                                    }
+                                                                    Text(
+                                                                        text = annotatedNew,
+                                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                                        style = textStyle
+                                                                    )
+                                                                } else {
+                                                                    Text(
+                                                                        text = itemText,
+                                                                        color = MaterialTheme.colorScheme.onSurface,
+                                                                        style = textStyle
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            if (onIgnoreFragment != null) {
+                                                                Spacer(modifier = Modifier.height(10.dp))
+                                                                Row(
+                                                                    modifier = Modifier.fillMaxWidth(),
+                                                                    horizontalArrangement = Arrangement.End
+                                                                ) {
+                                                                    FilledTonalButton(
+                                                                        onClick = {
+                                                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                                            fragmentToIgnoreConfirm = itemText
+                                                                        },
+                                                                        shapes = ButtonDefaults.shapes(),
+                                                                        colors = ButtonDefaults.filledTonalButtonColors(
+                                                                            containerColor = MaterialTheme.colorScheme.error.copy(alpha = 0.10f),
+                                                                            contentColor = MaterialTheme.colorScheme.error
+                                                                        ),
+                                                                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                                                                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                                                                        modifier = Modifier.height(32.dp)
+                                                                    ) {
+                                                                        Text(
+                                                                            text = ignoreActionLabel,
+                                                                            fontSize = 12.sp,
+                                                                            fontWeight = FontWeight.Bold
+                                                                        )
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
                                                     }
                                                 }
                                             }
+
+                                            MutateJumpNavigatorPill(
+                                                currentIndex = currentNewIndex,
+                                                totalCount = totalNewCount,
+                                                onPrevious = {
+                                                    coroutineScope.launch {
+                                                        newOnlyListState.animateScrollToItem(
+                                                            (currentNewIndex - 1 + headerOffset).coerceAtLeast(headerOffset)
+                                                        )
+                                                    }
+                                                },
+                                                onNext = {
+                                                    coroutineScope.launch {
+                                                        newOnlyListState.animateScrollToItem(
+                                                            (currentNewIndex + 1 + headerOffset).coerceAtMost(totalNewCount - 1 + headerOffset)
+                                                        )
+                                                    }
+                                                },
+                                                modifier = Modifier
+                                                    .align(Alignment.BottomEnd)
+                                                    .padding(end = 18.dp, bottom = 24.dp)
+                                            )
                                         }
                                     }
                                 }
-
-                                item {
-                                    Spacer(modifier = Modifier.height(72.dp))
-                                }
-                            }
-
-                                        MutateJumpNavigatorPill(
-                                            currentIndex = currentNewIndex,
-                                            totalCount = totalNewCount,
-                                            onPrevious = {
-                                                coroutineScope.launch {
-                                                    newOnlyListState.animateScrollToItem((currentNewIndex - 1 + headerOffset).coerceAtLeast(headerOffset))
-                                                }
-                                            },
-                                            onNext = {
-                                                coroutineScope.launch {
-                                                    newOnlyListState.animateScrollToItem((currentNewIndex + 1 + headerOffset).coerceAtMost(totalNewCount - 1 + headerOffset))
-                                                }
-                                            },
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(end = 18.dp, bottom = 24.dp)
-                            )
-                        }
-                    }
 
                                 2 -> {
                                     if (currentText.isBlank()) {

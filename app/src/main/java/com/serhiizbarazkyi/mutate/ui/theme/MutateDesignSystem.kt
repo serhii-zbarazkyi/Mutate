@@ -162,6 +162,9 @@ object MutateStatusColors {
     val warningLight = Color(0xFFD84315)
     val warningDark = Color(0xFFFFB74D)
 
+    val modifiedLight = Color(0xFF8A5A00)
+    val modifiedDark = Color(0xFFF0C667)
+
     val sleepLight = Color(0xFF3F51B5)
     val sleepDark = Color(0xFFAEC6FF)
 
@@ -175,6 +178,10 @@ object MutateStatusColors {
     @Composable
     fun warning(): Color =
         if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) warningDark else warningLight
+
+    @Composable
+    fun modified(): Color =
+        if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) modifiedDark else modifiedLight
 
     @Composable
     fun sleep(): Color =

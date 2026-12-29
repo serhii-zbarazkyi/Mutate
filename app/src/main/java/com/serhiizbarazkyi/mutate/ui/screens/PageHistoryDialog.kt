@@ -1,5 +1,6 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
@@ -582,7 +583,7 @@ private fun SnapshotItemCard(
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    color = MutateStatusColors.active()
                                 )
 
                                 SelectionContainer {
@@ -631,7 +632,7 @@ private fun SnapshotItemCard(
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.error
                                 )
 
                                 SelectionContainer {
