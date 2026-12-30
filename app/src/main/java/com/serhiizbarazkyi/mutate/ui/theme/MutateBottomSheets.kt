@@ -232,7 +232,10 @@ fun MutateModalBottomSheet(
     val minSheetDragPx = with(density) { 4.dp.toPx() }
     val scrollFlingGuardDragPx = with(density) { 64.dp.toPx() }
 
+    var isPointerDownOnSheet by remember { mutableStateOf(false) }
     var dragStartOffset by remember { mutableFloatStateOf(0f) }
+    var lastGestureDragDistance by remember { mutableFloatStateOf(0f) }
+    var lastSheetTouchReleaseMs by remember { mutableLongStateOf(0L) }
     var innerScrollConsumed by remember { mutableStateOf(false) }
 
     var pointerVelocityY by remember { mutableFloatStateOf(0f) }
@@ -253,21 +256,34 @@ fun MutateModalBottomSheet(
     val stableConfirmValueChange = remember<(SheetValue) -> Boolean> {
         { targetValue ->
             if (targetValue == SheetValue.Hidden) {
+                val nowMs = System.currentTimeMillis()
                 val activeState = internalStateRef.get()
                 val currentOffset = try { activeState?.requireOffset() ?: 0f } catch (_: Exception) { 0f }
-                val dragDistance = (currentOffset - dragStartOffset).coerceAtLeast(0f)
+                val isFreshSheetGesture = isPointerDownOnSheet || (nowMs - lastSheetTouchReleaseMs) < 250L
+                val dragDistance = when {
+                    isPointerDownOnSheet -> (currentOffset - dragStartOffset).coerceAtLeast(0f)
+                    isFreshSheetGesture -> lastGestureDragDistance
+                    else -> 0f
+                }
 
-                val isFreshNestedFling = (System.currentTimeMillis() - lastFlingTimestamp) < 150L
+                val isFreshNestedFling = (nowMs - lastFlingTimestamp) < 150L
                 val activeNestedVel = if (isFreshNestedFling) nestedFlingVelocityY else 0f
-                val maxVel = maxOf(pointerVelocityY, activeNestedVel)
+                val effectivePointerVel = if (isFreshSheetGesture) pointerVelocityY else 0f
+                val maxVel = maxOf(effectivePointerVel, activeNestedVel)
+
+                // Clear cached gesture metrics once consumed so a subsequent scrim tap is never vetoed
+                // after an internal layout resize shifts the sheet anchor offset.
+                if (!isPointerDownOnSheet) {
+                    lastGestureDragDistance = 0f
+                    pointerVelocityY = 0f
+                }
+                nestedFlingVelocityY = 0f
 
                 // Only treat this as a vertical sheet drag/fling if the sheet actually translated downward
                 // or a fresh vertical scroll fling was just dispatched; never veto predictive back or scrim taps.
                 val isVerticalDragOrFling = dragDistance >= currentMinSheetDragPx || activeNestedVel > 125f
 
                 if (!isVerticalDragOrFling) {
-                    pointerVelocityY = 0f
-                    nestedFlingVelocityY = 0f
                     if (!currentCanDismissImmediately) {
                         currentOnAttemptDismiss?.invoke()
                         false
@@ -278,8 +294,6 @@ fun MutateModalBottomSheet(
                     }
                 } else if (innerScrollConsumed && dragDistance < currentScrollFlingGuardDragPx) {
                     // Guard against accidental dismissal when fast-scrolling an inner list back to the top
-                    pointerVelocityY = 0f
-                    nestedFlingVelocityY = 0f
                     false
                 } else {
                     val dismissThreshold = if (sheetHeightPx > 0f) {
@@ -290,9 +304,6 @@ fun MutateModalBottomSheet(
 
                     val isFastFlick = maxVel > 450f && (dragDistance >= currentMinFlingTravelPx || !innerScrollConsumed)
                     val isDeepDrag = dragDistance >= dismissThreshold
-
-                    pointerVelocityY = 0f
-                    nestedFlingVelocityY = 0f
 
                     when {
                         !(isFastFlick || isDeepDrag) -> false
@@ -353,7 +364,9 @@ fun MutateModalBottomSheet(
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                 val startOffset = try { internalStateRef.get()?.requireOffset() ?: 0f } catch (_: Exception) { 0f }
+                isPointerDownOnSheet = true
                 dragStartOffset = startOffset
+                lastGestureDragDistance = 0f
                 innerScrollConsumed = false
                 pointerVelocityY = 0f
                 nestedFlingVelocityY = 0f
@@ -362,21 +375,27 @@ fun MutateModalBottomSheet(
                 // Add the sheet's translation offset so velocity is computed in stationary container space
                 velocityTracker.addPosition(down.uptimeMillis, Offset(down.position.x, down.position.y + startOffset))
 
-                while (true) {
-                    val event = awaitPointerEvent(pass = PointerEventPass.Initial)
-                    val change = event.changes.firstOrNull { it.id == down.id }
-                    val currentSheetOffset = try { internalStateRef.get()?.requireOffset() ?: startOffset } catch (_: Exception) { startOffset }
+                try {
+                    while (true) {
+                        val event = awaitPointerEvent(pass = PointerEventPass.Initial)
+                        val change = event.changes.firstOrNull { it.id == down.id }
+                        val currentSheetOffset = try { internalStateRef.get()?.requireOffset() ?: startOffset } catch (_: Exception) { startOffset }
 
-                    if (change == null || !change.pressed) {
-                        val calculated = velocityTracker.calculateVelocity()
-                        pointerVelocityY = calculated.y.coerceAtLeast(0f)
-                        break
+                        if (change == null || !change.pressed) {
+                            val calculated = velocityTracker.calculateVelocity()
+                            pointerVelocityY = calculated.y.coerceAtLeast(0f)
+                            lastGestureDragDistance = (currentSheetOffset - startOffset).coerceAtLeast(0f)
+                            lastSheetTouchReleaseMs = System.currentTimeMillis()
+                            break
+                        }
+
+                        velocityTracker.addPosition(
+                            change.uptimeMillis,
+                            Offset(change.position.x, change.position.y + currentSheetOffset)
+                        )
                     }
-
-                    velocityTracker.addPosition(
-                        change.uptimeMillis,
-                        Offset(change.position.x, change.position.y + currentSheetOffset)
-                    )
+                } finally {
+                    isPointerDownOnSheet = false
                 }
             }
         }
