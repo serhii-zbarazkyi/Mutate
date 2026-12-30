@@ -69,6 +69,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateSwitchRow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTopActionIsland
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTwoLinePickerRow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTwoLineSwitchRow
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberScrollAutoHideState
 import com.serhiizbarazkyi.mutate.ui.theme.shouldShowMonitoringStatusIcon
 import com.serhiizbarazkyi.mutate.util.BatteryOptimizationHelper
@@ -296,9 +297,9 @@ fun SettingsScreenContent(
                 actionsReservedWidth = topActionsReservedWidth
             )
 
-            // ==========================================
-            // 1. SERVICE
-            // ==========================================
+// ==========================================
+// 1. SERVICE
+// ==========================================
             val isMasterEnabled = userPreferences.masterMonitoringEnabled
 
             MutateCardSection(
@@ -307,12 +308,15 @@ fun SettingsScreenContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "service" in expandedSections,
-                onToggleExpand = { toggleSection("service") }
+                onToggleExpand = { toggleSection("service") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateSwitchRow(
                     label = stringResource(R.string.settings_bg_monitoring),
                     checked = isMasterEnabled,
                     description = stringResource(R.string.settings_bg_monitoring_desc),
+                    cardShape = mutateSegmentedCardShape(1, 4),
                     onCheckedChange = { isChecked -> onUpdateMasterEnabled(isChecked) }
                 )
 
@@ -330,6 +334,7 @@ fun SettingsScreenContent(
                     subtitleColor = MaterialTheme.colorScheme.primary,
                     checked = userPreferences.quietHoursEnabled,
                     enabled = isMasterEnabled,
+                    cardShape = mutateSegmentedCardShape(2, 4),
                     onCheckedChange = { isChecked ->
                         if (isMasterEnabled) {
                             onUpdateQuietEnabled(isChecked)
@@ -343,6 +348,7 @@ fun SettingsScreenContent(
                     checked = userPreferences.onlyWifiEnabled,
                     enabled = isMasterEnabled,
                     description = stringResource(R.string.settings_wifi_only_desc),
+                    cardShape = mutateSegmentedCardShape(3, 4),
                     onCheckedChange = { isChecked ->
                         if (isMasterEnabled) {
                             onUpdateOnlyWifi(isChecked)
@@ -351,16 +357,18 @@ fun SettingsScreenContent(
                 )
             }
 
-            // ==========================================
-            // 2. NOTIFICATIONS
-            // ==========================================
+// ==========================================
+// 2. NOTIFICATIONS
+// ==========================================
             MutateCardSection(
                 title = stringResource(R.string.section_notifications_title),
                 icon = Icons.Outlined.Notifications,
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "notifications" in expandedSections,
-                onToggleExpand = { toggleSection("notifications") }
+                onToggleExpand = { toggleSection("notifications") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateTwoLineSwitchRow(
                     title = stringResource(R.string.settings_device_notifications_title),
@@ -368,6 +376,7 @@ fun SettingsScreenContent(
                     description = stringResource(R.string.settings_device_notifications_desc),
                     subtitleColor = MaterialTheme.colorScheme.primary,
                     checked = userPreferences.deviceNotificationsEnabled && isSystemPermissionGranted,
+                    cardShape = mutateSegmentedCardShape(1, 4),
                     onCheckedChange = { isChecked ->
                         if (isChecked) {
                             val areEnabled = NotificationManagerCompat.from(context).areNotificationsEnabled()
@@ -419,6 +428,7 @@ fun SettingsScreenContent(
                         MaterialTheme.colorScheme.primary
                     },
                     checked = userPreferences.telegramEnabled && hasTelegramConfig,
+                    cardShape = mutateSegmentedCardShape(2, 4),
                     onCheckedChange = { isChecked ->
                         if (isChecked) {
                             onUpdateTelegramEnabled(true)
@@ -442,6 +452,7 @@ fun SettingsScreenContent(
                         MaterialTheme.colorScheme.primary
                     },
                     checked = userPreferences.webhookEnabled && hasWebhookConfig,
+                    cardShape = mutateSegmentedCardShape(3, 4),
                     onCheckedChange = { isChecked ->
                         if (isChecked) {
                             onUpdateWebhookEnabled(true)
@@ -456,16 +467,18 @@ fun SettingsScreenContent(
                 )
             }
 
-            // ==========================================
-            // 3. INTERFACE
-            // ==========================================
+// ==========================================
+// 3. INTERFACE
+// ==========================================
             MutateCardSection(
                 title = stringResource(R.string.section_interface),
                 icon = Icons.Outlined.Palette,
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "interface" in expandedSections,
-                onToggleExpand = { toggleSection("interface") }
+                onToggleExpand = { toggleSection("interface") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 val currentThemeDisplayText = when (userPreferences.appThemeMode) {
                     1 -> stringResource(R.string.theme_light)
@@ -478,6 +491,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_theme),
                     valueText = currentThemeDisplayText,
                     description = stringResource(R.string.settings_theme_desc),
+                    cardShape = mutateSegmentedCardShape(1, 6),
                     onClick = { showThemeBottomSheet = true }
                 )
 
@@ -490,6 +504,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_language),
                     valueText = currentLangDisplayText,
                     description = stringResource(R.string.settings_language_desc),
+                    cardShape = mutateSegmentedCardShape(2, 6),
                     onClick = { showLanguageBottomSheet = true }
                 )
 
@@ -503,6 +518,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_sort),
                     valueText = currentSortDisplayText,
                     description = stringResource(R.string.settings_sort_desc),
+                    cardShape = mutateSegmentedCardShape(3, 6),
                     onClick = { showSortBottomSheet = true }
                 )
 
@@ -516,6 +532,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_blocks),
                     valueText = currentBlocksModeText,
                     description = stringResource(R.string.settings_blocks_desc),
+                    cardShape = mutateSegmentedCardShape(4, 6),
                     onClick = { showBlocksModeBottomSheet = true }
                 )
 
@@ -529,25 +546,29 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_widget_background),
                     valueText = currentWidgetBgText,
                     description = stringResource(R.string.settings_widget_bg_desc),
+                    cardShape = mutateSegmentedCardShape(5, 6),
                     onClick = { showWidgetBgBottomSheet = true }
                 )
             }
 
-            // ==========================================
-            // 4. BATTERY
-            // ==========================================
+// ==========================================
+// 4. BATTERY
+// ==========================================
             MutateCardSection(
                 title = stringResource(R.string.section_power),
                 icon = Icons.Outlined.BatteryChargingFull,
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "power" in expandedSections,
-                onToggleExpand = { toggleSection("power") }
+                onToggleExpand = { toggleSection("power") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateSwitchRow(
                     label = stringResource(R.string.settings_battery_low),
                     checked = userPreferences.batteryNotLowEnabled,
                     description = stringResource(R.string.settings_battery_low_desc),
+                    cardShape = mutateSegmentedCardShape(1, 3),
                     onCheckedChange = { isChecked -> onUpdateBatteryNotLow(isChecked) }
                 )
 
@@ -555,6 +576,7 @@ fun SettingsScreenContent(
                     label = stringResource(id = R.string.settings_battery_unrestricted),
                     checked = isIgnoringBatteryOptimizations,
                     description = stringResource(R.string.settings_battery_unrestricted_desc),
+                    cardShape = mutateSegmentedCardShape(2, 3),
                     onCheckedChange = { isChecked ->
                         if (isChecked) {
                             if (BatteryOptimizationHelper.canLaunchDirectBatteryDialog(context)) {
@@ -571,9 +593,9 @@ fun SettingsScreenContent(
                 )
             }
 
-            // ==========================================
-            // 5. SECURITY
-            // ==========================================
+// ==========================================
+// 5. SECURITY
+// ==========================================
             val isBiometricEnabled = userPreferences.biometricLockEnabled
 
             MutateCardSection(
@@ -582,12 +604,15 @@ fun SettingsScreenContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "security" in expandedSections,
-                onToggleExpand = { toggleSection("security") }
+                onToggleExpand = { toggleSection("security") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateSwitchRow(
                     label = stringResource(R.string.settings_biometric),
                     checked = isBiometricEnabled,
                     description = stringResource(R.string.settings_biometric_desc),
+                    cardShape = mutateSegmentedCardShape(1, 3),
                     onCheckedChange = { isChecked ->
                         if (isChecked) {
                             if (!BiometricAuthHelper.canAuthenticate(context)) {
@@ -623,6 +648,7 @@ fun SettingsScreenContent(
                     checked = userPreferences.screenProtectionEnabled,
                     enabled = isBiometricEnabled,
                     description = stringResource(R.string.settings_screen_protection_desc),
+                    cardShape = mutateSegmentedCardShape(2, 3),
                     onCheckedChange = { isChecked ->
                         if (isBiometricEnabled) {
                             onUpdateScreenProtection(isChecked)
@@ -631,16 +657,18 @@ fun SettingsScreenContent(
                 )
             }
 
-            // ==========================================
-            // 6. STORAGE
-            // ==========================================
+// ==========================================
+// 6. STORAGE
+// ==========================================
             MutateCardSection(
                 title = stringResource(R.string.section_storage),
                 icon = Icons.Outlined.Folder,
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "storage" in expandedSections,
-                onToggleExpand = { toggleSection("storage") }
+                onToggleExpand = { toggleSection("storage") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 val currentRetentionDisplayText = when (userPreferences.historyRetentionDays) {
                     UserPreferences.RETENTION_UNLIMITED -> stringResource(R.string.retention_unlimited)
@@ -656,6 +684,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_history_retention),
                     valueText = currentRetentionDisplayText,
                     description = stringResource(R.string.settings_history_retention_desc),
+                    cardShape = mutateSegmentedCardShape(1, 5),
                     onClick = { showRetentionBottomSheet = true }
                 )
 
@@ -674,6 +703,7 @@ fun SettingsScreenContent(
                     description = stringResource(R.string.settings_auto_backup_desc),
                     subtitleColor = MaterialTheme.colorScheme.primary,
                     checked = isAutoBackupOn,
+                    cardShape = mutateSegmentedCardShape(2, 5),
                     onCheckedChange = { isChecked ->
                         onUpdateAutoBackupEnabled(isChecked)
                     },
@@ -686,6 +716,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_export_action),
                     valueText = stringResource(R.string.action_save),
                     description = stringResource(R.string.settings_export_action_sub),
+                    cardShape = mutateSegmentedCardShape(3, 5),
                     onClick = { showExportConfigSheet = true }
                 )
 
@@ -693,13 +724,14 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.settings_import_action),
                     valueText = stringResource(R.string.action_restore),
                     description = stringResource(R.string.settings_import_action_sub),
+                    cardShape = mutateSegmentedCardShape(4, 5),
                     onClick = { onImportRequested() }
                 )
             }
 
-            // ==========================================
-            // 7. ABOUT & FEEDBACK
-            // ==========================================
+// ==========================================
+// 7. ABOUT & FEEDBACK
+// ==========================================
             val appVersionName = remember {
                 val raw = BuildConfig.VERSION_NAME
                 if (raw.startsWith("v")) raw else "v$raw"
@@ -711,13 +743,16 @@ fun SettingsScreenContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "about" in expandedSections,
-                onToggleExpand = { toggleSection("about") }
+                onToggleExpand = { toggleSection("about") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateTwoLinePickerRow(
                     title = stringResource(R.string.about_version),
                     valueText = appVersionName,
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.about_version_desc),
+                    cardShape = mutateSegmentedCardShape(1, 7),
                     onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         showChangelogSheet = true
@@ -728,6 +763,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.about_author_manifest_title),
                     valueText = stringResource(R.string.about_author_manifest_action),
                     description = stringResource(R.string.about_author_manifest_sub),
+                    cardShape = mutateSegmentedCardShape(2, 7),
                     onClick = { showAuthorManifestSheet = true }
                 )
 
@@ -735,6 +771,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.about_how_it_works),
                     valueText = stringResource(R.string.about_action_overview),
                     description = stringResource(R.string.about_how_it_works_desc),
+                    cardShape = mutateSegmentedCardShape(3, 7),
                     onClick = { showHowItWorksSheet = true }
                 )
 
@@ -742,6 +779,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.about_send_report),
                     valueText = stringResource(R.string.about_action_report),
                     description = stringResource(R.string.about_send_report_desc),
+                    cardShape = mutateSegmentedCardShape(4, 7),
                     onClick = {
                         sendFeedbackEmail(
                             context = context,
@@ -756,6 +794,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.about_contact_dev),
                     valueText = stringResource(R.string.about_action_contact),
                     description = stringResource(R.string.about_contact_dev_desc),
+                    cardShape = mutateSegmentedCardShape(5, 7),
                     onClick = { showContactBottomSheet = true }
                 )
 
@@ -763,6 +802,7 @@ fun SettingsScreenContent(
                     title = stringResource(R.string.about_privacy_policy),
                     valueText = stringResource(R.string.about_action_view),
                     description = stringResource(R.string.about_privacy_policy_desc),
+                    cardShape = mutateSegmentedCardShape(6, 7),
                     onClick = {
                         try {
                             val intent = Intent(Intent.ACTION_VIEW, AppConfig.PRIVACY_POLICY_URL.toUri()).apply {

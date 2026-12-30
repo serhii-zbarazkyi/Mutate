@@ -380,6 +380,8 @@ fun MutateCardSection(
     isExpanded: Boolean = true,
     expandedHeaderBottomPadding: Dp = 8.dp,
     collapsedBadgeCount: Int = 0,
+    isSegmented: Boolean = false,
+    wrapContentInCard: Boolean = true,
     onToggleExpand: (() -> Unit)? = null,
     initialExplanationExpanded: Boolean = LocalInitialExplanationExpanded.current,
     content: @Composable ColumnScope.() -> Unit
@@ -394,6 +396,197 @@ fun MutateCardSection(
         if (isCollapsible && !expandTransition.currentState && !expandTransition.targetState) {
             isExplanationExpanded = initialExplanationExpanded
         }
+    }
+
+    val headerInner: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .defaultMinSize(minHeight = 28.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(10.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        val showCollapsedBadge = isCollapsible && !isExpanded && collapsedBadgeCount > 0
+        var lastVisibleBadgeCount by remember { mutableIntStateOf(collapsedBadgeCount) }
+        if (collapsedBadgeCount > 0) {
+            lastVisibleBadgeCount = collapsedBadgeCount
+        }
+
+        if (hasExplanation || isCollapsible) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                AnimatedVisibility(
+                    visible = showCollapsedBadge,
+                    enter = fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                    exit = fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
+                ) {
+                    Text(
+                        text = "$lastVisibleBadgeCount",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Normal,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                    )
+                }
+
+                if (hasExplanation) {
+                    IconButton(
+                        shapes = IconButtonDefaults.shapes(),
+                        onClick = {
+                            if (!isExpanded && isCollapsible && onToggleExpand != null) {
+                                onToggleExpand()
+                                isExplanationExpanded = true
+                            } else {
+                                isExplanationExpanded = !isExplanationExpanded
+                            }
+                        },
+                        modifier = Modifier.size(28.dp)
+                    ) {
+                        val isHelpActive = isExplanationExpanded && (!isCollapsible || isExpanded)
+                        Icon(
+                            imageVector = Icons.Outlined.Info,
+                            contentDescription = stringResource(
+                                if (isHelpActive) R.string.action_hide_help else R.string.action_show_help
+                            ),
+                            tint = if (isHelpActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (isSegmented) {
+        val segmentedBottomCorner by animateDpAsState(
+            targetValue = if (!isCollapsible || isExpanded) 8.dp else 28.dp,
+            animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+            label = "segmentedSectionBottomCorner"
+        )
+        val segmentedHeaderShape = RoundedCornerShape(
+            topStart = 28.dp,
+            topEnd = 28.dp,
+            bottomStart = segmentedBottomCorner,
+            bottomEnd = segmentedBottomCorner
+        )
+        val segmentedBodyShape = RoundedCornerShape(
+            topStart = 8.dp,
+            topEnd = 8.dp,
+            bottomStart = 28.dp,
+            bottomEnd = 28.dp
+        )
+
+        val renderSegmentedBody: @Composable () -> Unit = {
+            CompositionLocalProvider(
+                LocalSectionExplanationExpanded provides isExplanationExpanded
+            ) {
+                if (wrapContentInCard) {
+                    Surface(
+                        shape = segmentedBodyShape,
+                        color = containerColor,
+                        border = null,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = MutateDimens.segmentedCardGap)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(
+                                    horizontal = MutateDimens.cardPaddingHorizontal,
+                                    vertical = 16.dp
+                                ),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            content = content
+                        )
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = MutateDimens.segmentedCardGap),
+                        verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap),
+                        content = content
+                    )
+                }
+            }
+        }
+
+        Column(modifier = modifier.fillMaxWidth()) {
+            Surface(
+                shape = segmentedHeaderShape,
+                color = containerColor,
+                border = null,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                val headerModifier = if (isCollapsible && onToggleExpand != null) {
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(segmentedHeaderShape)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = ripple(color = MaterialTheme.colorScheme.primary),
+                            onClick = onToggleExpand
+                        )
+                        .padding(
+                            horizontal = MutateDimens.cardPaddingHorizontal,
+                            vertical = MutateDimens.cardPaddingVertical
+                        )
+                } else {
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            horizontal = MutateDimens.cardPaddingHorizontal,
+                            vertical = MutateDimens.cardPaddingVertical
+                        )
+                }
+
+                Row(
+                    modifier = headerModifier,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    headerInner()
+                }
+            }
+
+            if (isCollapsible) {
+                expandTransition.AnimatedVisibility(
+                    visible = { it },
+                    enter = expandVertically(
+                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                    ) + fadeIn(
+                        initialAlpha = 0.25f,
+                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
+                    ),
+                    exit = shrinkVertically(
+                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                    ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
+                ) {
+                    renderSegmentedBody()
+                }
+            } else {
+                renderSegmentedBody()
+            }
+        }
+        return
     }
 
     Surface(
@@ -449,79 +642,7 @@ fun MutateCardSection(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .defaultMinSize(minHeight = 28.dp)
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                val showCollapsedBadge = isCollapsible && !isExpanded && collapsedBadgeCount > 0
-                var lastVisibleBadgeCount by remember { mutableIntStateOf(collapsedBadgeCount) }
-                if (collapsedBadgeCount > 0) {
-                    lastVisibleBadgeCount = collapsedBadgeCount
-                }
-
-                if (hasExplanation || isCollapsible) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AnimatedVisibility(
-                            visible = showCollapsedBadge,
-                            enter = fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
-                            exit = fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
-                        ) {
-                            Text(
-                                text = "$lastVisibleBadgeCount",
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Normal,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                            )
-                        }
-
-                        if (hasExplanation) {
-                            IconButton(
-                                shapes = IconButtonDefaults.shapes(),
-                                onClick = {
-                                    if (!isExpanded && isCollapsible && onToggleExpand != null) {
-                                        onToggleExpand()
-                                        isExplanationExpanded = true
-                                    } else {
-                                        isExplanationExpanded = !isExplanationExpanded
-                                    }
-                                },
-                                modifier = Modifier.size(28.dp)
-                            ) {
-                                val isHelpActive = isExplanationExpanded && (!isCollapsible || isExpanded)
-                                Icon(
-                                    imageVector = Icons.Outlined.Info,
-                                    contentDescription = stringResource(
-                                        if (isHelpActive) R.string.action_hide_help else R.string.action_show_help
-                                    ),
-                                    tint = if (isHelpActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    }
-                }
+                headerInner()
             }
 
             if (isCollapsible) {
@@ -621,7 +742,8 @@ fun MutateSwitchRow(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     description: String? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    cardShape: Shape? = null
 ) {
     val isExplanationVisible = LocalSectionExplanationExpanded.current && !description.isNullOrBlank()
     val motionScheme = MaterialTheme.motionScheme
@@ -644,56 +766,83 @@ fun MutateSwitchRow(
         label = "switchRowDescriptionColor"
     )
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(
-                enabled = enabled,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = MaterialTheme.colorScheme.primary)
-            ) { onCheckedChange(!checked) }
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 12.dp)
+    val rowContent: @Composable (Modifier) -> Unit = { rowModifier ->
+        Row(
+            modifier = rowModifier,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                color = titleColor
-            )
-
-            AnimatedVisibility(
-                visible = isExplanationVisible,
-                enter = expandVertically(
-                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-                    expandFrom = Alignment.Top
-                ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
-                exit = shrinkVertically(
-                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                    shrinkTowards = Alignment.Top
-                ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 12.dp)
             ) {
                 Text(
-                    text = description.orEmpty(),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontSize = 12.5.sp,
-                    lineHeight = 17.sp,
-                    color = descriptionColor,
-                    modifier = Modifier.padding(top = 4.dp)
+                    text = label,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = titleColor
                 )
-            }
-        }
 
-        MutateSwitch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            enabled = enabled
+                AnimatedVisibility(
+                    visible = isExplanationVisible,
+                    enter = expandVertically(
+                        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                        expandFrom = Alignment.Top
+                    ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                    exit = shrinkVertically(
+                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                        shrinkTowards = Alignment.Top
+                    ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
+                ) {
+                    Text(
+                        text = description.orEmpty(),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontSize = 12.5.sp,
+                        lineHeight = 17.sp,
+                        color = descriptionColor,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+
+            MutateSwitch(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                enabled = enabled
+            )
+        }
+    }
+
+    if (cardShape != null) {
+        Surface(
+            shape = cardShape,
+            color = MaterialTheme.colorScheme.surface,
+            border = null,
+            modifier = modifier.fillMaxWidth()
+        ) {
+            rowContent(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(cardShape)
+                    .clickable(
+                        enabled = enabled,
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = ripple(color = MaterialTheme.colorScheme.primary)
+                    ) { onCheckedChange(!checked) }
+                    .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 10.dp)
+            )
+        }
+    } else {
+        rowContent(
+            modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(
+                    enabled = enabled,
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = ripple(color = MaterialTheme.colorScheme.primary)
+                ) { onCheckedChange(!checked) }
+                .padding(horizontal = 8.dp, vertical = 6.dp)
         )
     }
 }
@@ -708,7 +857,8 @@ fun MutateTwoLineSwitchRow(
     description: String? = null,
     subtitleColor: Color = MutateStatusColors.neutral(),
     onTextClick: (() -> Unit)? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    cardShape: Shape? = null
 ) {
     val isExplanationVisible = LocalSectionExplanationExpanded.current && !description.isNullOrBlank()
     val motionScheme = MaterialTheme.motionScheme
@@ -739,6 +889,127 @@ fun MutateTwoLineSwitchRow(
         animationSpec = motionScheme.fastEffectsSpec(),
         label = "twoLineSwitchDescriptionColor"
     )
+
+    val textContent: @Composable (Modifier) -> Unit = { columnModifier ->
+        Column(modifier = columnModifier) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = resolvedTitleColor,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium,
+                color = resolvedSubtitleColor,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            AnimatedVisibility(
+                visible = isExplanationVisible,
+                enter = expandVertically(
+                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                    expandFrom = Alignment.Top
+                ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                exit = shrinkVertically(
+                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                    shrinkTowards = Alignment.Top
+                ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
+            ) {
+                Text(
+                    text = description.orEmpty(),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontSize = 12.5.sp,
+                    lineHeight = 17.sp,
+                    color = resolvedDescriptionColor,
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+        }
+    }
+
+    if (cardShape != null) {
+        Surface(
+            shape = cardShape,
+            color = MaterialTheme.colorScheme.surface,
+            border = null,
+            modifier = modifier.fillMaxWidth()
+        ) {
+            if (onTextClick != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(cardShape),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    textContent(
+                        Modifier
+                            .weight(1f)
+                            .clickable(
+                                enabled = enabled,
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = ripple(color = MaterialTheme.colorScheme.primary),
+                                onClick = onTextClick
+                            )
+                            .padding(
+                                start = MutateDimens.cardPaddingHorizontal,
+                                end = 12.dp,
+                                top = 12.dp,
+                                bottom = 12.dp
+                            )
+                    )
+
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .height(28.dp)
+                            .background(
+                                MaterialTheme.colorScheme.outlineVariant.copy(
+                                    alpha = if (enabled) 0.55f else 0.25f
+                                )
+                            )
+                    )
+
+                    Spacer(modifier = Modifier.width(12.dp))
+
+                    MutateSwitch(
+                        checked = checked,
+                        onCheckedChange = onCheckedChange,
+                        enabled = enabled
+                    )
+
+                    Spacer(modifier = Modifier.width(MutateDimens.cardPaddingHorizontal))
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(cardShape)
+                        .clickable(
+                            enabled = enabled,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = ripple(color = MaterialTheme.colorScheme.primary)
+                        ) { onCheckedChange(!checked) }
+                        .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    textContent(Modifier.weight(1f).padding(end = 12.dp))
+
+                    MutateSwitch(
+                        checked = checked,
+                        onCheckedChange = onCheckedChange,
+                        enabled = enabled
+                    )
+                }
+            }
+        }
+        return
+    }
 
     val rowModifier = if (onTextClick != null) {
         modifier
@@ -778,47 +1049,7 @@ fun MutateTwoLineSwitchRow(
                 .padding(bottom = 2.dp, end = 12.dp)
         }
 
-        Column(
-            modifier = columnModifier
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = resolvedTitleColor,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-                color = resolvedSubtitleColor,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            AnimatedVisibility(
-                visible = isExplanationVisible,
-                enter = expandVertically(
-                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-                    expandFrom = Alignment.Top
-                ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
-                exit = shrinkVertically(
-                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                    shrinkTowards = Alignment.Top
-                ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
-            ) {
-                Text(
-                    text = description.orEmpty(),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontSize = 12.5.sp,
-                    lineHeight = 17.sp,
-                    color = resolvedDescriptionColor,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-            }
-        }
+        textContent(columnModifier)
 
         MutateSwitch(
             checked = checked,
@@ -836,44 +1067,48 @@ fun MutateTwoLinePickerRow(
     modifier: Modifier = Modifier,
     description: String? = null,
     valueColor: Color = MaterialTheme.colorScheme.primary,
-    leadingValueContent: (@Composable () -> Unit)? = null
+    leadingValueContent: (@Composable () -> Unit)? = null,
+    cardShape: Shape? = null
 ) {
     val isExplanationVisible = LocalSectionExplanationExpanded.current && !description.isNullOrBlank()
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = MaterialTheme.colorScheme.primary),
-                onClick = onClick
-            )
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(end = 8.dp)
+    val rowContent: @Composable (Modifier) -> Unit = { rowModifier ->
+        Row(
+            modifier = rowModifier,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(end = 8.dp)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
 
-            Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
-            if (leadingValueContent != null) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    leadingValueContent()
+                if (leadingValueContent != null) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        leadingValueContent()
+                        Text(
+                            text = valueText,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = valueColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                } else {
                     Text(
                         text = valueText,
                         style = MaterialTheme.typography.bodyMedium,
@@ -883,38 +1118,62 @@ fun MutateTwoLinePickerRow(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-            } else {
-                Text(
-                    text = valueText,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    color = valueColor,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
 
-            AnimatedVisibility(
-                visible = isExplanationVisible,
-                enter = expandVertically(
-                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-                    expandFrom = Alignment.Top
-                ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
-                exit = shrinkVertically(
-                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                    shrinkTowards = Alignment.Top
-                ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
-            ) {
-                Text(
-                    text = description.orEmpty(),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontSize = 12.5.sp,
-                    lineHeight = 17.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
+                AnimatedVisibility(
+                    visible = isExplanationVisible,
+                    enter = expandVertically(
+                        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                        expandFrom = Alignment.Top
+                    ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                    exit = shrinkVertically(
+                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                        shrinkTowards = Alignment.Top
+                    ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
+                ) {
+                    Text(
+                        text = description.orEmpty(),
+                        style = MaterialTheme.typography.bodySmall,
+                        fontSize = 12.5.sp,
+                        lineHeight = 17.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
             }
         }
+    }
+
+    if (cardShape != null) {
+        Surface(
+            shape = cardShape,
+            color = MaterialTheme.colorScheme.surface,
+            border = null,
+            modifier = modifier.fillMaxWidth()
+        ) {
+            rowContent(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(cardShape)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = ripple(color = MaterialTheme.colorScheme.primary),
+                        onClick = onClick
+                    )
+                    .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 12.dp)
+            )
+        }
+    } else {
+        rowContent(
+            modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = ripple(color = MaterialTheme.colorScheme.primary),
+                    onClick = onClick
+                )
+                .padding(horizontal = 8.dp, vertical = 6.dp)
+        )
     }
 }
 

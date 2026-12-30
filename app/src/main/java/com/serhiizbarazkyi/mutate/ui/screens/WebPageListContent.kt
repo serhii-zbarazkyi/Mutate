@@ -595,7 +595,7 @@ fun WebPageListContent(
                         hasExplanation = false,
                         isCollapsible = true,
                         isExpanded = "site" in searchExpandedSections,
-                        expandedHeaderBottomPadding = 14.dp,
+                        isSegmented = true,
                         collapsedBadgeCount = siteSelectedCount,
                         onToggleExpand = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -629,74 +629,102 @@ fun WebPageListContent(
                         hasExplanation = false,
                         isCollapsible = true,
                         isExpanded = "organization" in searchExpandedSections,
-                        expandedHeaderBottomPadding = 14.dp,
+                        isSegmented = true,
+                        wrapContentInCard = false,
                         collapsedBadgeCount = organizationSelectedCount,
                         onToggleExpand = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onToggleSearchSection("organization")
                         }
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        Surface(
+                            shape = mutateSegmentedCardShape(1, 3),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = null,
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(
-                                text = stringResource(R.string.label_group),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(start = 2.dp)
-                            )
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        horizontal = MutateDimens.cardPaddingHorizontal,
+                                        vertical = 14.dp
+                                    ),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.label_group),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(start = 2.dp)
+                                )
 
-                            val groupChipItems = sortedDatabaseCategoriesWithCounts.map { [catName, _] ->
-                                val displayCat = if (catName.equals("General", ignoreCase = true)) {
-                                    stringResource(R.string.general_category)
-                                } else {
-                                    catName
+                                val groupChipItems = sortedDatabaseCategoriesWithCounts.map { [catName, _] ->
+                                    val displayCat = if (catName.equals("General", ignoreCase = true)) {
+                                        stringResource(R.string.general_category)
+                                    } else {
+                                        catName
+                                    }
+                                    MutateChipItem(
+                                        key = "cat_$catName",
+                                        label = displayCat,
+                                        selected = catName in selectedCategoryFilters,
+                                        onClick = { onToggleCategoryFilter(catName) }
+                                    )
                                 }
-                                MutateChipItem(
-                                    key = "cat_$catName",
-                                    label = displayCat,
-                                    selected = catName in selectedCategoryFilters,
-                                    onClick = { onToggleCategoryFilter(catName) }
+                                MutateExpressiveChipFlow(
+                                    items = groupChipItems,
+                                    unselectedContainerColor = searchChipContainerColor
                                 )
                             }
-                            MutateExpressiveChipFlow(
-                                items = groupChipItems,
-                                unselectedContainerColor = searchChipContainerColor
-                            )
+                        }
 
-                            Spacer(modifier = Modifier.height(4.dp))
+                        Surface(
+                            shape = mutateSegmentedCardShape(2, 3),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = null,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(
+                                        horizontal = MutateDimens.cardPaddingHorizontal,
+                                        vertical = 14.dp
+                                    ),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.label_tag),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(start = 2.dp)
+                                )
 
-                            Text(
-                                text = stringResource(R.string.label_tag),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(start = 2.dp)
-                            )
-
-                            val tagChipItems = listOf(
-                                SearchFilterType.NO_TAG,
-                                SearchFilterType.RED_TAG,
-                                SearchFilterType.YELLOW_TAG,
-                                SearchFilterType.BLUE_TAG,
-                                SearchFilterType.GREEN_TAG,
-                                SearchFilterType.PURPLE_TAG
-                            ).map { filterType ->
-                                MutateChipItem(
-                                    key = filterType,
-                                    label = stringResource(filterType.labelRes),
-                                    selected = filterType in selectedSearchFilters,
-                                    dotColor = filterType.dotColor,
-                                    hasOutlineDot = filterType.hasOutlineDot,
-                                    onClick = { onToggleSearchFilter(filterType) }
+                                val tagChipItems = listOf(
+                                    SearchFilterType.NO_TAG,
+                                    SearchFilterType.RED_TAG,
+                                    SearchFilterType.YELLOW_TAG,
+                                    SearchFilterType.BLUE_TAG,
+                                    SearchFilterType.GREEN_TAG,
+                                    SearchFilterType.PURPLE_TAG
+                                ).map { filterType ->
+                                    MutateChipItem(
+                                        key = filterType,
+                                        label = stringResource(filterType.labelRes),
+                                        selected = filterType in selectedSearchFilters,
+                                        dotColor = filterType.dotColor,
+                                        hasOutlineDot = filterType.hasOutlineDot,
+                                        onClick = { onToggleSearchFilter(filterType) }
+                                    )
+                                }
+                                MutateExpressiveChipFlow(
+                                    items = tagChipItems,
+                                    unselectedContainerColor = searchChipContainerColor
                                 )
                             }
-                            MutateExpressiveChipFlow(
-                                items = tagChipItems,
-                                unselectedContainerColor = searchChipContainerColor
-                            )
                         }
                     }
 
@@ -706,7 +734,7 @@ fun WebPageListContent(
                         hasExplanation = false,
                         isCollapsible = true,
                         isExpanded = "schedule" in searchExpandedSections,
-                        expandedHeaderBottomPadding = 14.dp,
+                        isSegmented = true,
                         collapsedBadgeCount = scheduleSelectedCount,
                         onToggleExpand = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -736,7 +764,7 @@ fun WebPageListContent(
                         hasExplanation = false,
                         isCollapsible = true,
                         isExpanded = "filters" in searchExpandedSections,
-                        expandedHeaderBottomPadding = 14.dp,
+                        isSegmented = true,
                         collapsedBadgeCount = rulesSelectedCount,
                         onToggleExpand = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -767,7 +795,7 @@ fun WebPageListContent(
                         hasExplanation = false,
                         isCollapsible = true,
                         isExpanded = "condition" in searchExpandedSections,
-                        expandedHeaderBottomPadding = 14.dp,
+                        isSegmented = true,
                         collapsedBadgeCount = conditionSelectedCount,
                         onToggleExpand = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -801,7 +829,7 @@ fun WebPageListContent(
                             hasExplanation = false,
                             isCollapsible = true,
                             isExpanded = "advanced" in searchExpandedSections,
-                            expandedHeaderBottomPadding = 14.dp,
+                            isSegmented = true,
                             collapsedBadgeCount = advancedSelectedCount,
                             onToggleExpand = {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)

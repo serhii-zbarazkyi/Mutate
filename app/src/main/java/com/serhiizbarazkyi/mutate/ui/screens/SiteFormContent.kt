@@ -98,6 +98,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTopActionIsland
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTwoLinePickerRow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTwoLineSwitchRow
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberScrollAutoHideState
 import com.serhiizbarazkyi.mutate.ui.theme.shouldShowMonitoringStatusIcon
 import com.serhiizbarazkyi.mutate.util.LocalNetworkHelper
@@ -985,7 +986,8 @@ fun SiteFormContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "site" in expandedSections,
-                onToggleExpand = { toggleSection("site") }
+                onToggleExpand = { toggleSection("site") },
+                isSegmented = true
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Column(modifier = Modifier.fillMaxWidth()) {
@@ -1113,12 +1115,15 @@ fun SiteFormContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "organization" in expandedSections,
-                onToggleExpand = { toggleSection("organization") }
+                onToggleExpand = { toggleSection("organization") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateTwoLinePickerRow(
                     title = stringResource(R.string.label_group),
                     valueText = currentGroupDisplayText,
                     description = stringResource(R.string.form_group_desc),
+                    cardShape = mutateSegmentedCardShape(1, 3),
                     onClick = { showGroupBottomSheet = true }
                 )
 
@@ -1127,6 +1132,7 @@ fun SiteFormContent(
                     valueText = currentTagDisplayText,
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_tag_desc),
+                    cardShape = mutateSegmentedCardShape(2, 3),
                     leadingValueContent = {
                         if (selectedTag.id != 0) {
                             Box(
@@ -1164,12 +1170,15 @@ fun SiteFormContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "schedule" in expandedSections,
-                onToggleExpand = { toggleSection("schedule") }
+                onToggleExpand = { toggleSection("schedule") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateTwoLinePickerRow(
                     title = stringResource(R.string.label_interval_short),
                     valueText = currentIntervalDisplayText,
                     description = stringResource(R.string.form_interval_desc),
+                    cardShape = mutateSegmentedCardShape(1, 4),
                     onClick = { showIntervalBottomSheet = true }
                 )
 
@@ -1178,6 +1187,7 @@ fun SiteFormContent(
                     checked = canUseAdaptivePolling && isAdaptivePollingInput,
                     enabled = canUseAdaptivePolling,
                     description = stringResource(R.string.form_adaptive_desc),
+                    cardShape = mutateSegmentedCardShape(2, 4),
                     onCheckedChange = { isChecked ->
                         if (canUseAdaptivePolling) {
                             isAdaptivePollingInput = isChecked
@@ -1191,6 +1201,7 @@ fun SiteFormContent(
                     subtitleColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_custom_schedule_desc),
                     checked = isCustomScheduleInput,
+                    cardShape = mutateSegmentedCardShape(3, 4),
                     onCheckedChange = { isChecked -> isCustomScheduleInput = isChecked },
                     onTextClick = { showCustomScheduleBottomSheet = true }
                 )
@@ -1205,13 +1216,16 @@ fun SiteFormContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "filters" in expandedSections,
-                onToggleExpand = { toggleSection("filters") }
+                onToggleExpand = { toggleSection("filters") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateTwoLinePickerRow(
                     title = stringResource(R.string.label_filter_track),
                     valueText = cssInput.ifBlank { notSelectedText },
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_filter_track_desc),
+                    cardShape = mutateSegmentedCardShape(1, 4),
                     onClick = {
                         trackSheetDraft = cssInput
                         showTrackBottomSheet = true
@@ -1223,6 +1237,7 @@ fun SiteFormContent(
                     valueText = ignoreCssInput.ifBlank { notSelectedText },
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_filter_ignore_desc),
+                    cardShape = mutateSegmentedCardShape(2, 4),
                     onClick = {
                         ignoreSheetDraft = ignoreCssInput
                         showIgnoreBottomSheet = true
@@ -1234,6 +1249,7 @@ fun SiteFormContent(
                     valueText = regexInput.ifBlank { notSelectedText },
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_filter_regex_desc),
+                    cardShape = mutateSegmentedCardShape(3, 4),
                     onClick = { showRegexBottomSheet = true }
                 )
             }
@@ -1335,13 +1351,16 @@ fun SiteFormContent(
                 hasExplanation = true,
                 isCollapsible = true,
                 isExpanded = "condition" in expandedSections,
-                onToggleExpand = { toggleSection("condition") }
+                onToggleExpand = { toggleSection("condition") },
+                isSegmented = true,
+                wrapContentInCard = false
             ) {
                 MutateTwoLinePickerRow(
                     title = stringResource(R.string.condition_group_base),
                     valueText = baseText,
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_cond_base_desc),
+                    cardShape = mutateSegmentedCardShape(1, 6),
                     onClick = { showBaseChangesSheet = true }
                 )
 
@@ -1350,6 +1369,7 @@ fun SiteFormContent(
                     valueText = goodsText,
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_cond_goods_desc),
+                    cardShape = mutateSegmentedCardShape(2, 6),
                     onClick = { showGoodsPricesSheet = true }
                 )
 
@@ -1358,6 +1378,7 @@ fun SiteFormContent(
                     valueText = keywordsText,
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_cond_keywords_desc),
+                    cardShape = mutateSegmentedCardShape(3, 6),
                     onClick = { showKeywordsSheet = true }
                 )
 
@@ -1366,6 +1387,7 @@ fun SiteFormContent(
                     valueText = numericText,
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_cond_numeric_desc),
+                    cardShape = mutateSegmentedCardShape(4, 6),
                     onClick = { showNumericSheet = true }
                 )
 
@@ -1374,6 +1396,7 @@ fun SiteFormContent(
                     valueText = elementsText,
                     valueColor = MaterialTheme.colorScheme.primary,
                     description = stringResource(R.string.form_cond_elements_desc),
+                    cardShape = mutateSegmentedCardShape(5, 6),
                     onClick = { showElementsFilesSheet = true }
                 )
             }
@@ -1408,12 +1431,15 @@ fun SiteFormContent(
                     hasExplanation = true,
                     isCollapsible = true,
                     isExpanded = "advanced" in expandedSections,
-                    onToggleExpand = { toggleSection("advanced") }
+                    onToggleExpand = { toggleSection("advanced") },
+                    isSegmented = true,
+                    wrapContentInCard = false
                 ) {
                     MutateSwitchRow(
                         label = stringResource(R.string.label_notify_failures),
                         checked = notifyOnErrorsInput,
                         description = stringResource(R.string.form_notify_errors_desc),
+                        cardShape = mutateSegmentedCardShape(1, 7),
                         onCheckedChange = { notifyOnErrorsInput = it }
                     )
 
@@ -1423,6 +1449,7 @@ fun SiteFormContent(
                         subtitleColor = MaterialTheme.colorScheme.primary,
                         description = stringResource(R.string.form_js_render_desc),
                         checked = useJsRenderInput,
+                        cardShape = mutateSegmentedCardShape(2, 7),
                         onCheckedChange = { isChecked -> useJsRenderInput = isChecked },
                         onTextClick = { showJsDelayBottomSheet = true }
                     )
@@ -1431,6 +1458,7 @@ fun SiteFormContent(
                         label = stringResource(R.string.label_desktop_mode_short),
                         checked = isDesktopModeInput,
                         description = stringResource(R.string.form_desktop_desc),
+                        cardShape = mutateSegmentedCardShape(3, 7),
                         onCheckedChange = { isDesktopModeInput = it }
                     )
 
@@ -1438,6 +1466,7 @@ fun SiteFormContent(
                         label = stringResource(R.string.label_wayback_machine),
                         checked = autoArchiveInput,
                         description = stringResource(R.string.form_wayback_desc),
+                        cardShape = mutateSegmentedCardShape(4, 7),
                         onCheckedChange = { autoArchiveInput = it }
                     )
 
@@ -1447,6 +1476,7 @@ fun SiteFormContent(
                         subtitleColor = MaterialTheme.colorScheme.primary,
                         description = stringResource(R.string.form_headers_desc),
                         checked = isCustomHeadersEnabled,
+                        cardShape = mutateSegmentedCardShape(5, 7),
                         onCheckedChange = { isChecked ->
                             isCustomHeadersEnabled = isChecked
                             if (isChecked && customHeadersInput.isBlank()) {
@@ -1462,6 +1492,7 @@ fun SiteFormContent(
                         subtitleColor = MaterialTheme.colorScheme.primary,
                         description = stringResource(R.string.form_proxy_desc),
                         checked = isProxyEnabled,
+                        cardShape = mutateSegmentedCardShape(6, 7),
                         onCheckedChange = { isChecked ->
                             isProxyEnabled = isChecked
                             val parsedPort = proxyPortInput.trim().toIntOrNull()
