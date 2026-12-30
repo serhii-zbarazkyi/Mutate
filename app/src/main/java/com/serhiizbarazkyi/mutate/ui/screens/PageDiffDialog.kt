@@ -1220,6 +1220,7 @@ fun PageDiffSheetContent(
                                         ) {
                                             val wordsText = pluralStringResource(R.plurals.plurals_words_count, wordCount, wordCount)
                                             val charsText = pluralStringResource(R.plurals.plurals_chars_count, currentText.length, currentText.length)
+                                            val copyLabel = stringResource(R.string.action_copy)
                                             Text(
                                                 text = "$wordsText • $charsText",
                                                 fontSize = 13.sp,
@@ -1232,31 +1233,27 @@ fun PageDiffSheetContent(
                                                     .padding(end = 8.dp)
                                             )
 
-                                            FilledTonalButton(
-                                                onClick = {
-                                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                                    @Suppress("UsePropertyAccessSyntax")
-                                                    clipboard?.setPrimaryClip(ClipData.newPlainText("Extracted Content", currentText))
-                                                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                                                        snackbarState?.showMessage(textCopiedMsg)
-                                                    }
-                                                },
-                                                shapes = ButtonDefaults.shapes(),
-                                                colors = ButtonDefaults.filledTonalButtonColors(
-                                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                                ),
-                                                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
-                                                modifier = Modifier.height(32.dp)
-                                            ) {
-                                                Text(
-                                                    text = stringResource(R.string.action_copy),
-                                                    style = MaterialTheme.typography.labelMedium,
-                                                    fontSize = 12.5.sp,
-                                                    fontWeight = FontWeight.Bold
-                                                )
+                                            MutateTooltipWrapper(tooltipText = copyLabel) {
+                                                IconButton(
+                                                    shapes = IconButtonDefaults.shapes(),
+                                                    onClick = {
+                                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                                        @Suppress("UsePropertyAccessSyntax")
+                                                        clipboard?.setPrimaryClip(ClipData.newPlainText("Extracted Content", currentText))
+                                                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                                            snackbarState?.showMessage(textCopiedMsg)
+                                                        }
+                                                    },
+                                                    modifier = Modifier.size(32.dp)
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Default.ContentCopy,
+                                                        contentDescription = copyLabel,
+                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                                        modifier = Modifier.size(16.dp)
+                                                    )
+                                                }
                                             }
                                         }
 
