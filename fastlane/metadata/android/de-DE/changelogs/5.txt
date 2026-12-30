@@ -1,0 +1,5 @@
+Neu in v2026.12.30:
+• Wortgenaue Inline-Diffs mit Verlauf-Highlights, neuem Kontextmenü und Parameter-Tab
+• Erweiterte Statistik (Room v24): 14-Tage-Diagramm, Stabilität, Ø-Latenz, 304-Cache & Blocker-Status
+• Segmentierte Material-3-Karten, größere Favicons, In-App-Changelog & besseres TalkBack
+• Maskiertes Proxy-Passwort, Streaming-CSV, Hintergrund-Diffs, [Mutate]-Berichte & viele Stabilitätsfixes

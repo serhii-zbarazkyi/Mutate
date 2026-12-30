@@ -54,8 +54,8 @@ android {
         applicationId = "com.serhiizbarazkyi.mutate"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "2026.12.26"
+        versionCode = 5
+        versionName = "2026.12.30"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["appLabel"] = "@string/app_name"

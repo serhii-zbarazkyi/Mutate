@@ -1,0 +1,5 @@
+What's new in v2026.12.30:
+• Word-level inline diffs with history highlights, cleaner Copy button, and new site menu + Parameters tab
+• Richer statistics (Room v24): 14-day chart, uptime, avg latency, 304 cache, and exact next-check blocker
+• Segmented Material 3 cards app-wide, larger favicons, in-app changelogs, and TalkBack improvements
+• Masked proxy password, streaming CSV, background diffs, [Mutate] reports, and sheet/snackbar fixes

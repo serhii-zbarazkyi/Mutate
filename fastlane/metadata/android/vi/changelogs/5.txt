@@ -1,0 +1,5 @@
+Điểm mới ở v2026.12.30:
+• So sánh diff theo từng từ kèm tô sáng lịch sử, menu ngữ cảnh mới và thẻ Thông số
+• Thống kê nâng cao (Room v24): biểu đồ 14 ngày, độ ổn định, độ trễ TB, cache 304 và lý do chặn
+• Thẻ phân đoạn Material 3, favicon lớn hơn, nhật ký thay đổi trong ứng dụng và cải thiện TalkBack
+• Ẩn mật khẩu proxy, xuất CSV theo luồng, tính diff chạy nền, báo cáo [Mutate] và sửa lỗi UI

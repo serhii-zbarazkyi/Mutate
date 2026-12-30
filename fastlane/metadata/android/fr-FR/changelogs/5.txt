@@ -1,0 +1,5 @@
+Nouveautés de la v2026.12.30 :
+• Diffs mot à mot avec surbrillance de l'historique, nouveau menu contextuel et onglet Paramètres
+• Statistiques enrichies (Room v24) : graphe 14j, stabilité, latence moy., cache 304 et blocages
+• Cartes segmentées Material 3, favicons agrandis, journal des versions intégré et meilleur TalkBack
+• Mot de passe proxy masqué, export CSV en flux, diffs en arrière-plan, rapports [Mutate] et correctifs

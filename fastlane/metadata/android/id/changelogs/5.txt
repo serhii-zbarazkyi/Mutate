@@ -1,0 +1,5 @@
+Yang baru di v2026.12.30:
+• Diff sebaris per kata dengan sorotan riwayat, menu konteks baru, dan tab Parameter
+• Statistik lebih lengkap (Room v24): grafik 14 hari, stabilitas, latensi rata-rata, 304 & pemblokir
+• Kartu tersegmentasi Material 3, favicon lebih besar, catatan rilis dalam aplikasi & perbaikan TalkBack
+• Sandi proxy disembunyikan, ekspor CSV streaming, diff latar belakang, laporan [Mutate] & perbaikan UI

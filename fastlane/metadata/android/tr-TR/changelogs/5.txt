@@ -1,0 +1,5 @@
+v2026.12.30 yenilikleri:
+• Kelime bazlı satır içi fark ve geçmiş vurgusu, yeni bağlam menüsü ve Parametreler sekmesi
+• Gelişmiş istatistik (Room v24): 14 günlük grafik, kararlılık, ort. yanıt, 304 önbellek ve engeller
+• Material 3 parçalı kartlar, büyük faviconlar, uygulama içi sürüm notları ve TalkBack iyileştirmeleri
+• Gizli proxy şifresi, akış CSV, arka plan farkları, [Mutate] raporları ve arayüz düzeltmeleri

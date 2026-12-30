@@ -1,0 +1,5 @@
+Novedades en v2026.12.30:
+• Diferencias en línea por palabra, historial resaltado, nuevo menú y pestaña Parámetros
+• Estadísticas mejoradas (Room v24): gráfico 14d, estabilidad, latencia media, caché 304 y bloqueos
+• Tarjetas segmentadas Material 3, favicons más grandes, historial de versiones y mejor TalkBack
+• Contraseña proxy oculta, CSV en streaming, diffs en segundo plano, informes [Mutate] y correcciones

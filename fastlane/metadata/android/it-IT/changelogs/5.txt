@@ -1,0 +1,5 @@
+Novità nella v2026.12.30:
+• Diff inline parola per parola con cronologia evidenziata, nuovo menu e scheda Parametri
+• Statistiche avanzate (Room v24): grafico 14g, stabilità, latenza media, cache 304 e blocchi
+• Schede segmentate Material 3, favicon più grandi, changelog in-app e TalkBack migliorato
+• Password proxy mascherata, CSV in streaming, diff in background, report [Mutate] e correzioni UI

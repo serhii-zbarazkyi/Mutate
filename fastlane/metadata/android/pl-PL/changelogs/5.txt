@@ -1,0 +1,5 @@
+Nowości w v2026.12.30:
+• Różnice inline dla słów z podświetleniem historii, nowym menu i zakładką Parametry
+• Bogatsze statystyki (Room v24): wykres 14 dni, stabilność, śr. czas, cache 304 i powody blokad
+• Segmentowane karty Material 3, większe favikony, dziennik zmian w aplikacji i lepszy TalkBack
+• Maskowanie hasła proxy, strumieniowy CSV, diffy w tle, raporty [Mutate] i poprawki UI
