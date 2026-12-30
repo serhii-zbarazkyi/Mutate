@@ -42,14 +42,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -101,7 +98,6 @@ internal fun AutoBackupSettingsBottomSheet(
         mutableStateOf(userPreferences.autoBackupPassword)
     }
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
-    val focusRequester = remember { FocusRequester() }
 
     fun saveAndDismiss() {
         val intervalChanged = selectedInterval != userPreferences.autoBackupIntervalDays
@@ -132,15 +128,6 @@ internal fun AutoBackupSettingsBottomSheet(
             onUpdateAutoBackupEnabled(true)
         }
         onDismiss()
-    }
-
-    LaunchedEffect(isPasswordProtected) {
-        if (isPasswordProtected && autoBackupPassword.isBlank()) {
-            delay(150.milliseconds)
-            try {
-                focusRequester.requestFocus()
-            } catch (_: Exception) {}
-        }
     }
 
     val navBarPadding = rememberStableNavBarBottomPadding()
@@ -327,9 +314,7 @@ internal fun AutoBackupSettingsBottomSheet(
                                             }
                                         }
                                     },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .focusRequester(focusRequester)
+                                    modifier = Modifier.fillMaxWidth()
                                 )
                             }
                         }
@@ -357,7 +342,6 @@ internal fun ExportConfigBottomSheet(
         mutableStateOf(userPreferences.exportPassword)
     }
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
-    val focusRequester = remember { FocusRequester() }
     var exportPasswordError by rememberSaveable { mutableStateOf(false) }
 
     fun saveAndDismiss() {
@@ -374,15 +358,6 @@ internal fun ExportConfigBottomSheet(
             onUpdateExportSecurity(effectiveProtected, effectivePassword)
         }
         onDismiss()
-    }
-
-    LaunchedEffect(isPasswordProtected) {
-        if (isPasswordProtected && exportPassword.isBlank()) {
-            delay(150.milliseconds)
-            try {
-                focusRequester.requestFocus()
-            } catch (_: Exception) {}
-        }
     }
 
     val navBarPadding = rememberStableNavBarBottomPadding()
@@ -509,9 +484,7 @@ internal fun ExportConfigBottomSheet(
                                             }
                                         }
                                     },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .focusRequester(focusRequester)
+                                    modifier = Modifier.fillMaxWidth()
                                 )
                             }
                         }

@@ -35,7 +35,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -321,15 +320,6 @@ private fun MutateSnackbarBanner(
                 MutateSnackbarTone.ERROR -> Icons.Outlined.ErrorOutline
             }
 
-            val bannerShape = remember {
-                RoundedCornerShape(
-                    topStart = 24.dp,
-                    topEnd = 10.dp,
-                    bottomStart = 10.dp,
-                    bottomEnd = 24.dp
-                )
-            }
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -338,7 +328,7 @@ private fun MutateSnackbarBanner(
             ) {
                 Surface(
                     onClick = { data.dismiss() },
-                    shape = bannerShape,
+                    shape = MutateShapes.large,
                     color = toneColors.container,
                     contentColor = toneColors.content,
                     shadowElevation = if (!showShadow) 0.dp else if (isDark) 12.dp else 10.dp,
