@@ -831,4 +831,15 @@
     <string name="site_analytics_local_network_blocked">Autorisation réseau local requise</string>
     <string name="site_analytics_schedule_zero_window">Plage horaire vide</string>
     <string name="site_analytics_next_schedule_at">Selon horaire (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Afficher l\'aide</string>
+    <string name="action_hide_help">Masquer l\'aide</string>
+    <string name="action_previous">Précédent</string>
+    <string name="action_next">Suivant</string>
+    <string name="sheet_drag_handle">Poignée de glissement</string>
+    <string name="action_show_password">Afficher le mot de passe</string>
+    <string name="action_hide_password">Masquer le mot de passe</string>
+    <string name="action_expand_panel">Développer le panneau</string>
+    <string name="action_collapse_panel">Réduire le panneau</string>
 </resources>

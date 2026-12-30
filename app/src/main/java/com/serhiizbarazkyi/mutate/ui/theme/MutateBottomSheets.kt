@@ -2,6 +2,9 @@
 
 package com.serhiizbarazkyi.mutate.ui.theme
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import com.serhiizbarazkyi.mutate.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ScrollState
@@ -440,8 +443,11 @@ fun MutateModalBottomSheet(
         scrimColor = MutateSheetDefaults.scrimColor,
         contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
         dragHandle = {
+            val dragHandleLabel = stringResource(R.string.sheet_drag_handle)
             Surface(
-                modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
+                modifier = Modifier
+                    .padding(top = 12.dp, bottom = 8.dp)
+                    .semantics { contentDescription = dragHandleLabel },
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
                 shape = CircleShape
             ) {

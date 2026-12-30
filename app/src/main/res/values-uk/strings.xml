@@ -864,4 +864,15 @@
     <string name="site_analytics_local_network_blocked">Немає дозволу локальної мережі</string>
     <string name="site_analytics_schedule_zero_window">Порожнє вікно графіка</string>
     <string name="site_analytics_next_schedule_at">За графіком (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Показати довідку</string>
+    <string name="action_hide_help">Сховати довідку</string>
+    <string name="action_previous">Попередній</string>
+    <string name="action_next">Наступний</string>
+    <string name="sheet_drag_handle">Маркер перетягування</string>
+    <string name="action_show_password">Показати пароль</string>
+    <string name="action_hide_password">Сховати пароль</string>
+    <string name="action_expand_panel">Розгорнути панель</string>
+    <string name="action_collapse_panel">Згорнути панель</string>
 </resources>

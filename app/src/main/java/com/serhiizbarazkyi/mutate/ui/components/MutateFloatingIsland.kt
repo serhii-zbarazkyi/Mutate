@@ -165,7 +165,7 @@ fun MutateFloatingIsland(
                     ) {
                         Icon(
                             painter = painterResource(item.iconResId),
-                            contentDescription = item.label,
+                            contentDescription = null,
                             modifier = Modifier.size(23.dp)
                         )
                     }
@@ -281,7 +281,7 @@ fun MutateVerticalFloatingIsland(
                     ) {
                         Icon(
                             painter = painterResource(item.iconResId),
-                            contentDescription = item.label,
+                            contentDescription = null,
                             modifier = Modifier.size(23.dp)
                         )
                     }

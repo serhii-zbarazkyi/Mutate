@@ -815,4 +815,15 @@
     <string name="site_analytics_local_network_blocked">로컬 네트워크 권한 필요</string>
     <string name="site_analytics_schedule_zero_window">일정 시간이 비어 있음</string>
     <string name="site_analytics_next_schedule_at">일정에 따라 (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">도움말 표시</string>
+    <string name="action_hide_help">도움말 숨기기</string>
+    <string name="action_previous">이전</string>
+    <string name="action_next">다음</string>
+    <string name="sheet_drag_handle">드래그 핸들</string>
+    <string name="action_show_password">비밀번호 표시</string>
+    <string name="action_hide_password">비밀번호 숨기기</string>
+    <string name="action_expand_panel">패널 펼치기</string>
+    <string name="action_collapse_panel">패널 접기</string>
 </resources>

@@ -831,4 +831,15 @@
     <string name="site_analytics_local_network_blocked">Yerel ağ izni gerekiyor</string>
     <string name="site_analytics_schedule_zero_window">Boş zamanlama aralığı</string>
     <string name="site_analytics_next_schedule_at">Zamanlamaya göre (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Yardımı göster</string>
+    <string name="action_hide_help">Yardımı gizle</string>
+    <string name="action_previous">Önceki</string>
+    <string name="action_next">Sonraki</string>
+    <string name="sheet_drag_handle">Sürükleme tutamacı</string>
+    <string name="action_show_password">Şifreyi göster</string>
+    <string name="action_hide_password">Şifreyi gizle</string>
+    <string name="action_expand_panel">Paneli genişlet</string>
+    <string name="action_collapse_panel">Paneli daralt</string>
 </resources>

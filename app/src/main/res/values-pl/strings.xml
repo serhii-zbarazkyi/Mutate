@@ -863,4 +863,15 @@
     <string name="site_analytics_local_network_blocked">Wymagane uprawnienie sieci lokalnej</string>
     <string name="site_analytics_schedule_zero_window">Puste okno harmonogramu</string>
     <string name="site_analytics_next_schedule_at">Według harmonogramu (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Pokaż pomoc</string>
+    <string name="action_hide_help">Ukryj pomoc</string>
+    <string name="action_previous">Poprzedni</string>
+    <string name="action_next">Następny</string>
+    <string name="sheet_drag_handle">Uchwyt przeciągania</string>
+    <string name="action_show_password">Pokaż hasło</string>
+    <string name="action_hide_password">Ukryj hasło</string>
+    <string name="action_expand_panel">Rozwiń panel</string>
+    <string name="action_collapse_panel">Zwiń panel</string>
 </resources>

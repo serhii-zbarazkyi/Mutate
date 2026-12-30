@@ -353,7 +353,9 @@ fun EncryptedBackupPasswordDialog(
                             ) {
                                 Icon(
                                     imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                    contentDescription = null,
+                                    contentDescription = stringResource(
+                                        if (passwordVisible) R.string.action_hide_password else R.string.action_show_password
+                                    ),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }

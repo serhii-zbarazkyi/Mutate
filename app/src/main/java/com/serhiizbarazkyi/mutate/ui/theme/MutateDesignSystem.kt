@@ -484,10 +484,13 @@ fun MutateCardSection(
                                 },
                                 modifier = Modifier.size(28.dp)
                             ) {
+                                val isHelpActive = isExplanationExpanded && (!isCollapsible || isExpanded)
                                 Icon(
                                     imageVector = Icons.Outlined.Info,
-                                    contentDescription = null,
-                                    tint = if (isExplanationExpanded && (!isCollapsible || isExpanded)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                    contentDescription = stringResource(
+                                        if (isHelpActive) R.string.action_hide_help else R.string.action_show_help
+                                    ),
+                                    tint = if (isHelpActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -1155,7 +1158,7 @@ fun MutateJumpNavigatorPill(
             ) {
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowUp,
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.action_previous),
                     tint = prevTint,
                     modifier = Modifier.size(19.dp)
                 )
@@ -1184,7 +1187,7 @@ fun MutateJumpNavigatorPill(
             ) {
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowDown,
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.action_next),
                     tint = nextTint,
                     modifier = Modifier.size(19.dp)
                 )

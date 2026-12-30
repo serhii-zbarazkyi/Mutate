@@ -815,4 +815,15 @@
     <string name="site_analytics_local_network_blocked">需要本地网络权限</string>
     <string name="site_analytics_schedule_zero_window">计划时间段为空</string>
     <string name="site_analytics_next_schedule_at">按计划（%1$s）</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">显示帮助</string>
+    <string name="action_hide_help">隐藏帮助</string>
+    <string name="action_previous">上一项</string>
+    <string name="action_next">下一项</string>
+    <string name="sheet_drag_handle">拖动手柄</string>
+    <string name="action_show_password">显示密码</string>
+    <string name="action_hide_password">隐藏密码</string>
+    <string name="action_expand_panel">展开面板</string>
+    <string name="action_collapse_panel">收起面板</string>
 </resources>

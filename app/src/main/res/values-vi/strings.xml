@@ -815,4 +815,15 @@
     <string name="site_analytics_local_network_blocked">Cần quyền mạng cục bộ</string>
     <string name="site_analytics_schedule_zero_window">Khung lịch trống</string>
     <string name="site_analytics_next_schedule_at">Theo lịch (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Hiện trợ giúp</string>
+    <string name="action_hide_help">Ẩn trợ giúp</string>
+    <string name="action_previous">Trước</string>
+    <string name="action_next">Tiếp</string>
+    <string name="sheet_drag_handle">Tay cầm kéo</string>
+    <string name="action_show_password">Hiện mật khẩu</string>
+    <string name="action_hide_password">Ẩn mật khẩu</string>
+    <string name="action_expand_panel">Mở rộng bảng</string>
+    <string name="action_collapse_panel">Thu gọn bảng</string>
 </resources>

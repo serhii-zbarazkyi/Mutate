@@ -850,4 +850,15 @@
     <string name="site_analytics_local_network_blocked">Needs local network permission</string>
     <string name="site_analytics_schedule_zero_window">Empty schedule window</string>
     <string name="site_analytics_next_schedule_at">By schedule (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Show help</string>
+    <string name="action_hide_help">Hide help</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+    <string name="sheet_drag_handle">Drag handle</string>
+    <string name="action_show_password">Show password</string>
+    <string name="action_hide_password">Hide password</string>
+    <string name="action_expand_panel">Expand panel</string>
+    <string name="action_collapse_panel">Collapse panel</string>
 </resources>

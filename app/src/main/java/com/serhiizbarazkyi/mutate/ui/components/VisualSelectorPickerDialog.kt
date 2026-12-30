@@ -1063,7 +1063,9 @@ fun VisualSelectorPickerDialog(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.KeyboardArrowDown,
-                                    contentDescription = null,
+                                    contentDescription = stringResource(
+                                        if (isPanelCollapsed) R.string.action_expand_panel else R.string.action_collapse_panel
+                                    ),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier
                                         .size(20.dp)

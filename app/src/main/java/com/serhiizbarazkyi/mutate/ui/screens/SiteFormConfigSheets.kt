@@ -1012,7 +1012,9 @@ fun SiteProxySheet(
                                             } else {
                                                 Icons.Outlined.Visibility
                                             },
-                                            contentDescription = null,
+                                            contentDescription = stringResource(
+                                                if (proxyPasswordVisible) R.string.action_hide_password else R.string.action_show_password
+                                            ),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }

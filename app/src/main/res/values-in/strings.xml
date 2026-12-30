@@ -816,4 +816,15 @@
     <string name="site_analytics_local_network_blocked">Perlu izin jaringan lokal</string>
     <string name="site_analytics_schedule_zero_window">Jendela jadwal kosong</string>
     <string name="site_analytics_next_schedule_at">Sesuai jadwal (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Tampilkan bantuan</string>
+    <string name="action_hide_help">Sembunyikan bantuan</string>
+    <string name="action_previous">Sebelumnya</string>
+    <string name="action_next">Berikutnya</string>
+    <string name="sheet_drag_handle">Gagang seret</string>
+    <string name="action_show_password">Tampilkan kata sandi</string>
+    <string name="action_hide_password">Sembunyikan kata sandi</string>
+    <string name="action_expand_panel">Luaskan panel</string>
+    <string name="action_collapse_panel">Ciutkan panel</string>
 </resources>

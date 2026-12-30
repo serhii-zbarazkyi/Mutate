@@ -831,4 +831,15 @@
     <string name="site_analytics_local_network_blocked">Falta permiso de red local</string>
     <string name="site_analytics_schedule_zero_window">Ventana de horario vacía</string>
     <string name="site_analytics_next_schedule_at">Según horario (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Mostrar ayuda</string>
+    <string name="action_hide_help">Ocultar ayuda</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_next">Siguiente</string>
+    <string name="sheet_drag_handle">Controlador de arrastre</string>
+    <string name="action_show_password">Mostrar contraseña</string>
+    <string name="action_hide_password">Ocultar contraseña</string>
+    <string name="action_expand_panel">Expandir panel</string>
+    <string name="action_collapse_panel">Contraer panel</string>
 </resources>

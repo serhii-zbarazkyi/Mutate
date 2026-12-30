@@ -815,4 +815,15 @@
     <string name="site_analytics_local_network_blocked">ローカルネットワーク許可が必要</string>
     <string name="site_analytics_schedule_zero_window">スケジュール範囲が空です</string>
     <string name="site_analytics_next_schedule_at">スケジュール（%1$s）</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">ヘルプを表示</string>
+    <string name="action_hide_help">ヘルプを非表示</string>
+    <string name="action_previous">前へ</string>
+    <string name="action_next">次へ</string>
+    <string name="sheet_drag_handle">ドラッグハンドル</string>
+    <string name="action_show_password">パスワードを表示</string>
+    <string name="action_hide_password">パスワードを非表示</string>
+    <string name="action_expand_panel">パネルを展開</string>
+    <string name="action_collapse_panel">パネルを折りたたむ</string>
 </resources>

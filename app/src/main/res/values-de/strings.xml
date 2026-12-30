@@ -831,4 +831,15 @@
     <string name="site_analytics_local_network_blocked">Lokales Netzwerk nicht erlaubt</string>
     <string name="site_analytics_schedule_zero_window">Leeres Zeitfenster</string>
     <string name="site_analytics_next_schedule_at">Laut Zeitplan (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Hilfe anzeigen</string>
+    <string name="action_hide_help">Hilfe ausblenden</string>
+    <string name="action_previous">Zurück</string>
+    <string name="action_next">Weiter</string>
+    <string name="sheet_drag_handle">Ziehpunkt</string>
+    <string name="action_show_password">Passwort anzeigen</string>
+    <string name="action_hide_password">Passwort ausblenden</string>
+    <string name="action_expand_panel">Leiste ausklappen</string>
+    <string name="action_collapse_panel">Leiste einklappen</string>
 </resources>

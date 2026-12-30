@@ -831,4 +831,15 @@
     <string name="site_analytics_local_network_blocked">Requer permissão de rede local</string>
     <string name="site_analytics_schedule_zero_window">Janela de horário vazia</string>
     <string name="site_analytics_next_schedule_at">Conforme agenda (%1$s)</string>
+
+    <!-- Accessibility Labels -->
+    <string name="action_show_help">Mostrar ajuda</string>
+    <string name="action_hide_help">Ocultar ajuda</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_next">Próximo</string>
+    <string name="sheet_drag_handle">Alça de arrastar</string>
+    <string name="action_show_password">Mostrar senha</string>
+    <string name="action_hide_password">Ocultar senha</string>
+    <string name="action_expand_panel">Expandir painel</string>
+    <string name="action_collapse_panel">Recolher painel</string>
 </resources>
