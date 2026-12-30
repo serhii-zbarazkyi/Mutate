@@ -50,7 +50,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -850,9 +849,9 @@ fun WebPageListContent(
                                 expandFrom = Alignment.Top
                             ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
                             exit = shrinkVertically(
-                                animationSpec = tween(durationMillis = 160),
+                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
                                 shrinkTowards = Alignment.Top
-                            ) + fadeOut(animationSpec = tween(durationMillis = 80))
+                            ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
                         ) {
                             Column(
                                 modifier = Modifier.fillMaxWidth()
@@ -934,7 +933,7 @@ fun WebPageListContent(
                 if (!isSearching) {
                     AnimatedVisibility(
                         visible = !isInitialLoading,
-                        enter = fadeIn(animationSpec = tween(durationMillis = 180)),
+                        enter = fadeIn(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()),
                         exit = ExitTransition.None
                     ) {
                         Column(
@@ -1230,7 +1229,7 @@ fun WebPageListContent(
                     }
                 }
 
-                val capsuleShape = RoundedCornerShape(16.dp)
+                val capsuleShape = CircleShape
                 Surface(
                     shape = capsuleShape,
                     color = expandedCapsuleColor,

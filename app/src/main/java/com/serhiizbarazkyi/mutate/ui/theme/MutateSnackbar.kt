@@ -67,8 +67,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -353,13 +351,6 @@ private fun MutateSnackbarBanner(
                             translationX = swipeOffsetX.value
                             translationY = swipeOffsetY.value
                             alpha = (1f - (abs(swipeOffsetX.value) / horizontalFlyOutPx)).coerceIn(0f, 1f)
-                        }
-                        .drawBehind {
-                            val radiusPx = minOf(28.dp.toPx(), size.height / 2f)
-                            drawRoundRect(
-                                color = toneColors.container,
-                                cornerRadius = CornerRadius(radiusPx, radiusPx)
-                            )
                         }
                         .pointerInput(data) {
                             val velocityTracker = VelocityTracker()

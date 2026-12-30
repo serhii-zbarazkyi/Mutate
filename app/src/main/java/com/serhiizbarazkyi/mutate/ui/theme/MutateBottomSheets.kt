@@ -3,6 +3,7 @@
 package com.serhiizbarazkyi.mutate.ui.theme
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -46,6 +47,7 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -478,6 +480,15 @@ fun <T> MutatePickerBottomSheetContent(
 ) {
     val haptic = LocalHapticFeedback.current
     val scrollState = rememberScrollState()
+    val showBottomFade by remember(scrollState) {
+        derivedStateOf { scrollState.canScrollForward }
+    }
+    val bottomFadeLength by animateDpAsState(
+        targetValue = if (showBottomFade) 48.dp else 0.dp,
+        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "pickerSheetBottomFadeLength"
+    )
+    val sheetBgColor = MutateSheetDefaults.containerColor()
 
     Column(
         modifier = modifier
@@ -497,6 +508,10 @@ fun <T> MutatePickerBottomSheetContent(
                 .fillMaxWidth()
                 .weight(1f, fill = false)
                 .then(if (fillMaxHeight) Modifier else Modifier.heightIn(max = 440.dp))
+                .bottomFadingEdge(
+                    bottomFadeLength = bottomFadeLength,
+                    backgroundColor = sheetBgColor
+                )
                 .verticalScroll(scrollState)
                 .padding(horizontal = 24.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
