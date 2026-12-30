@@ -57,11 +57,14 @@ import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.BuildConfig
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
+import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetHeader
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSnackbarTone
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.ChangelogLoader
 
@@ -114,36 +117,44 @@ internal fun ChangelogBottomSheet(onDismiss: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(sheetScrollState)
-                        .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                        .padding(horizontal = 20.dp)
                 ) {
-                    changelogEntries.forEach { entry ->
-                        Surface(
-                            shape = MutateShapes.large,
-                            color = MaterialTheme.colorScheme.surface,
-                            border = null,
-                            modifier = Modifier.fillMaxWidth()
+                    if (changelogEntries.isNotEmpty()) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                         ) {
-                            Column(
-                                modifier = Modifier.padding(20.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = entry.title,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 15.5.sp,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = entry.body,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontSize = 14.sp,
-                                    lineHeight = 21.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                            changelogEntries.forEachIndexed { index, entry ->
+                                Surface(
+                                    shape = mutateSegmentedCardShape(index, changelogEntries.size),
+                                    color = MaterialTheme.colorScheme.surface,
+                                    border = null,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(20.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Text(
+                                            text = entry.title,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 15.5.sp,
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = entry.body,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontSize = 14.sp,
+                                            lineHeight = 21.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
                             }
                         }
+
+                        Spacer(modifier = Modifier.height(12.dp))
                     }
 
                     Surface(
@@ -205,7 +216,7 @@ internal fun ChangelogBottomSheet(onDismiss: () -> Unit) {
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                 }
             }
         }

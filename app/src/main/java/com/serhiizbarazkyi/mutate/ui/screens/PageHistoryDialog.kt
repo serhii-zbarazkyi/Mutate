@@ -64,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -96,6 +97,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
 import com.serhiizbarazkyi.mutate.ui.theme.buildRemovedOnlyAnnotatedString
 import com.serhiizbarazkyi.mutate.ui.theme.mutateCardExpandTransition
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.StructuredDiff
@@ -398,21 +400,23 @@ fun PageHistorySheetContent(
                                             backgroundColor = sheetBgColor
                                         )
                                         .padding(horizontal = 20.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                    verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                                 ) {
                                     if (isCompactHeight) {
                                         item(key = "compact_top_controls") {
-                                            Box(modifier = Modifier.padding(top = 2.dp)) {
+                                            Column(modifier = Modifier.padding(top = 2.dp)) {
                                                 topControlsBlock()
+                                                Spacer(modifier = Modifier.height(7.dp))
                                             }
                                         }
                                     }
-                                    itemsIndexed(displaySnapshots, key = { _, snap -> snap.id }) { _, snap ->
+                                    itemsIndexed(displaySnapshots, key = { _, snap -> snap.id }) { index, snap ->
                                         val isExpanded = expandedSnapshotId == snap.id
                                         SnapshotItemCard(
                                             snap = snap,
                                             pageUrl = page.url,
                                             isExpanded = isExpanded,
+                                            shape = mutateSegmentedCardShape(index, displaySnapshots.size),
                                             onToggleExpand = {
                                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 expandedSnapshotId = if (isExpanded) null else snap.id
@@ -461,7 +465,8 @@ private fun SnapshotItemCard(
     snap: PageSnapshot,
     pageUrl: String,
     isExpanded: Boolean,
-    onToggleExpand: () -> Unit
+    onToggleExpand: () -> Unit,
+    shape: Shape = MutateShapes.large
 ) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
@@ -476,12 +481,12 @@ private fun SnapshotItemCard(
     )
 
     Surface(
-        shape = MutateShapes.large,
+        shape = shape,
         color = MaterialTheme.colorScheme.surface,
         border = null,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(MutateShapes.large)
+            .clip(shape)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = ripple(color = MaterialTheme.colorScheme.primary),

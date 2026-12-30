@@ -143,6 +143,7 @@ object MutateDimens {
     val cardPaddingVertical = 16.dp
     val cardExpandedBottomPadding = 20.dp
     val sectionSpacing = 12.dp
+    val segmentedCardGap = 3.dp
     val iconSize = 20.dp
     val controlHeight = 38.dp
 }
@@ -153,6 +154,30 @@ object MutateShapes {
     val small = RoundedCornerShape(12.dp)
     val extraSmall = RoundedCornerShape(8.dp)
     val pill = CircleShape
+}
+
+fun mutateSegmentedCardShape(
+    index: Int,
+    count: Int,
+    outerRadius: Dp = 28.dp,
+    innerRadius: Dp = 8.dp
+): Shape {
+    if (count <= 1) return RoundedCornerShape(outerRadius)
+    return when (index) {
+        0 -> RoundedCornerShape(
+            topStart = outerRadius,
+            topEnd = outerRadius,
+            bottomStart = innerRadius,
+            bottomEnd = innerRadius
+        )
+        count - 1 -> RoundedCornerShape(
+            topStart = innerRadius,
+            topEnd = innerRadius,
+            bottomStart = outerRadius,
+            bottomEnd = outerRadius
+        )
+        else -> RoundedCornerShape(innerRadius)
+    }
 }
 
 object MutateStatusColors {

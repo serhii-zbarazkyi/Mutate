@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -59,11 +59,13 @@ import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContent
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateEmptyStatePlaceholder
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.formatAbsoluteTimestamp
 import com.serhiizbarazkyi.mutate.util.formatReadableTimestamp
@@ -384,6 +386,7 @@ fun PriceAnalyticsSheetContent(
             ) {
                 if (currentPrice != null && currentPrice > 0.0) {
                     val isPriceStatic = (minPrice == maxPrice) && (currentPrice == initialPrice)
+                    val reversedRecords = remember(priceRecords) { priceRecords.reversed() }
 
                     LazyColumn(
                         state = listState,
@@ -395,12 +398,13 @@ fun PriceAnalyticsSheetContent(
                                 backgroundColor = sheetBgColor
                             )
                             .padding(horizontal = 20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                     ) {
                         if (isCompactHeight) {
                             item(key = "compact_top_controls") {
-                                Box(modifier = Modifier.padding(top = 2.dp)) {
+                                Column(modifier = Modifier.padding(top = 2.dp)) {
                                     topControlsBlock()
+                                    Spacer(modifier = Modifier.height(9.dp))
                                 }
                             }
                         }
@@ -409,7 +413,9 @@ fun PriceAnalyticsSheetContent(
                                 shape = MutateShapes.large,
                                 color = MaterialTheme.colorScheme.surface,
                                 border = null,
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(bottom = 9.dp)
                             ) {
                                 Column(modifier = Modifier.padding(20.dp)) {
                                     Row(
@@ -550,13 +556,13 @@ fun PriceAnalyticsSheetContent(
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
+                                modifier = Modifier.padding(top = 6.dp, bottom = 5.dp)
                             )
                         }
 
-                        items(priceRecords.reversed()) { record ->
+                        itemsIndexed(reversedRecords) { index, record ->
                             Surface(
-                                shape = MutateShapes.large,
+                                shape = mutateSegmentedCardShape(index, reversedRecords.size),
                                 color = MaterialTheme.colorScheme.surface,
                                 border = null,
                                 modifier = Modifier.fillMaxWidth()
