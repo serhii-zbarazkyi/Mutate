@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
@@ -40,7 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -51,6 +50,7 @@ import com.serhiizbarazkyi.mutate.PageChecker
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.ui.theme.LocalRelativeTimeTick
+import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.util.PageStatusTone
 import com.serhiizbarazkyi.mutate.util.buildPageStatusDisplay
@@ -64,6 +64,7 @@ fun WebPageItem(
     isSelected: Boolean = false,
     isActiveDetail: Boolean = false,
     ruleHealth: PageChecker.RuleMissInfo? = null,
+    shape: Shape = MutateShapes.large,
     onClick: () -> Unit,
     onLongClick: () -> Unit = {},
     onMenuClick: () -> Unit
@@ -102,14 +103,9 @@ fun WebPageItem(
         buildPageStatusDisplay(page, resources)
     }
 
-    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val targetBgColor = when {
-        isSelectionMode && isSelected -> MaterialTheme.colorScheme.primary.copy(
-            alpha = if (isDark) 0.18f else 0.08f
-        )
-        !isSelectionMode && isActiveDetail -> MaterialTheme.colorScheme.primary.copy(
-            alpha = if (isDark) 0.14f else 0.07f
-        )
+        isSelectionMode && isSelected -> MaterialTheme.colorScheme.primaryContainer
+        !isSelectionMode && isActiveDetail -> MaterialTheme.colorScheme.primaryContainer
         else -> MaterialTheme.colorScheme.surface
     }
 
@@ -130,21 +126,18 @@ fun WebPageItem(
         label = "itemTitleColor"
     )
 
-    val rowShape = RoundedCornerShape(16.dp)
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 2.dp) // Padding from card edges
-            .clip(rowShape) // Rounded clickable container
+            .clip(shape)
             .background(itemBgColor)
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
-                indication = ripple(color = MaterialTheme.colorScheme.primary), // Branded primary ripple
+                indication = ripple(color = MaterialTheme.colorScheme.primary),
                 onClick = onClick,
                 onLongClick = onLongClick
             )
-            .padding(horizontal = 10.dp, vertical = 9.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         com.serhiizbarazkyi.mutate.ui.theme.MutateBadgedFavicon(

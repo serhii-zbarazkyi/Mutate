@@ -74,7 +74,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -106,6 +105,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -147,11 +147,13 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateMonitoringStatusIcon
 import com.serhiizbarazkyi.mutate.ui.theme.MutatePullToRefreshLayout
 import com.serhiizbarazkyi.mutate.ui.theme.MutateScreenHeader
 import com.serhiizbarazkyi.mutate.ui.theme.MutateScrollableBody
+import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusBarProtection
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipPlacement
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTopActionIsland
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberScrollAutoHideState
 import com.serhiizbarazkyi.mutate.ui.theme.shouldShowMonitoringStatusIcon
 import kotlinx.coroutines.CoroutineStart
@@ -1385,6 +1387,10 @@ private fun CategoryGroupCard(
                     isSelected = selectedPageIds.contains(page.id),
                     isActiveDetail = activeDetailPageId == page.id,
                     ruleHealth = ruleHealthByPageId[page.id],
+                    shape = mutateSegmentedCardShape(
+                        index = index + 1,
+                        count = pagesInGroup.size + 1
+                    ),
                     onRefreshPage = onRefreshPage,
                     onTogglePageActive = onTogglePageActive,
                     onClick = {
@@ -1401,13 +1407,6 @@ private fun CategoryGroupCard(
                     onLongClick = { onToggleSelectPage(page.id) },
                     onMenuClick = { onOpenMenu(page) }
                 )
-                if (index < pagesInGroup.lastIndex) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(start = 64.dp, end = 16.dp),
-                        thickness = 0.75.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f)
-                    )
-                }
             }
         }
     }
@@ -1421,6 +1420,7 @@ private fun SwipeableWebPageRow(
     isSelected: Boolean,
     isActiveDetail: Boolean = false,
     ruleHealth: PageChecker.RuleMissInfo? = null,
+    shape: Shape = MutateShapes.large,
     onRefreshPage: (WebPage) -> Unit,
     onTogglePageActive: (WebPage) -> Unit,
     onClick: () -> Unit,
@@ -1724,6 +1724,7 @@ private fun SwipeableWebPageRow(
                 isSelected = isSelected,
                 isActiveDetail = isActiveDetail,
                 ruleHealth = ruleHealth,
+                shape = shape,
                 onClick = {
                     if (!isDragging && !isConfirmingAction && offsetX.targetValue == 0f && offsetX.value == 0f) {
                         onClick()

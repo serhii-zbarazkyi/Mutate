@@ -1333,22 +1333,26 @@ fun MutateGroupCard(
 ) {
     val haptic = LocalHapticFeedback.current
 
-    Surface(
-        shape = MutateShapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = null,
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(MutateShapes.large)
-    ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            val headerShape = RoundedCornerShape(
-                topStart = 28.dp,
-                topEnd = 28.dp,
-                bottomStart = if (canCollapse && isCollapsed) 28.dp else 0.dp,
-                bottomEnd = if (canCollapse && isCollapsed) 28.dp else 0.dp
-            )
+    val hasVisibleChildren = (!canCollapse || !isCollapsed) && badgeCount > 0
+    val headerBottomCorner by animateDpAsState(
+        targetValue = if (hasVisibleChildren) 8.dp else 28.dp,
+        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "groupHeaderBottomCorner"
+    )
+    val headerShape = RoundedCornerShape(
+        topStart = 28.dp,
+        topEnd = 28.dp,
+        bottomStart = headerBottomCorner,
+        bottomEnd = headerBottomCorner
+    )
 
+    Column(modifier = modifier.fillMaxWidth()) {
+        Surface(
+            shape = headerShape,
+            color = MaterialTheme.colorScheme.surface,
+            border = null,
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1472,31 +1476,37 @@ fun MutateGroupCard(
                     }
                 }
             }
+        }
 
-            if (canCollapse) {
-                AnimatedVisibility(
-                    visible = !isCollapsed,
-                    enter = expandVertically(
-                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
-                    ) + fadeIn(
-                        initialAlpha = 0.25f,
-                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                    ),
-                    exit = shrinkVertically(
-                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
-                    ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        content = content
-                    )
-                }
-            } else {
+        if (canCollapse) {
+            AnimatedVisibility(
+                visible = !isCollapsed,
+                enter = expandVertically(
+                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                ) + fadeIn(
+                    initialAlpha = 0.25f,
+                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
+                ),
+                exit = shrinkVertically(
+                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
+                ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
+            ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = MutateDimens.segmentedCardGap),
+                    verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap),
                     content = content
                 )
             }
+        } else if (badgeCount > 0) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = MutateDimens.segmentedCardGap),
+                verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap),
+                content = content
+            )
         }
     }
 }
