@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -103,6 +102,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.ProvideMutateTextToolbar
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
 import com.serhiizbarazkyi.mutate.ui.theme.buildAddedOnlyAnnotatedString
 import com.serhiizbarazkyi.mutate.ui.theme.buildInlineDiffAnnotatedString
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberInlineDiffStyles
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import com.serhiizbarazkyi.mutate.util.DiffResult
@@ -647,12 +647,13 @@ fun PageDiffSheetContent(
                                                     backgroundColor = sheetBgColor
                                                 )
                                                 .padding(horizontal = 20.dp),
-                                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                                            verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                                         ) {
                                             if (isCompactHeight) {
                                                 item(key = "compact_top_controls") {
-                                                    Box(modifier = Modifier.padding(top = 2.dp)) {
+                                                    Column(modifier = Modifier.padding(top = 2.dp)) {
                                                         topControlsBlock()
+                                                        Spacer(modifier = Modifier.height(7.dp))
                                                     }
                                                 }
                                             }
@@ -668,14 +669,18 @@ fun PageDiffSheetContent(
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = MutateStatusColors.modified(),
-                                                        modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
+                                                        modifier = Modifier.padding(top = 6.dp, bottom = 5.dp)
                                                     )
                                                 }
 
                                                 itemsIndexed(
                                                     structuredDiff.modified,
                                                     key = { index, _ -> "modified_$index" }
-                                                ) { _, pair ->
+                                                ) { index, pair ->
+                                                    val cardShape = mutateSegmentedCardShape(
+                                                        index = index,
+                                                        count = structuredDiff.modified.size
+                                                    )
                                                     val annotatedText = remember(
                                                         pair.segments,
                                                         addedSpanStyle,
@@ -689,12 +694,12 @@ fun PageDiffSheetContent(
                                                     }
 
                                                     Surface(
-                                                        shape = MutateShapes.large,
+                                                        shape = cardShape,
                                                         color = MaterialTheme.colorScheme.surface,
                                                         border = null,
                                                         modifier = Modifier
                                                             .fillMaxWidth()
-                                                            .clip(MutateShapes.large)
+                                                            .clip(cardShape)
                                                             .clickable(
                                                                 interactionSource = remember { MutableInteractionSource() },
                                                                 indication = ripple(color = MaterialTheme.colorScheme.primary)
@@ -706,46 +711,49 @@ fun PageDiffSheetContent(
                                                                 }
                                                             }
                                                     ) {
-                                                        Row(
+                                                        Column(
                                                             modifier = Modifier
                                                                 .fillMaxWidth()
-                                                                .padding(start = 18.dp, end = 8.dp, top = 14.dp, bottom = 14.dp),
-                                                            verticalAlignment = Alignment.Top
+                                                                .padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 10.dp),
+                                                            verticalArrangement = Arrangement.spacedBy(6.dp)
                                                         ) {
-                                                            Box(modifier = Modifier.weight(1f)) {
-                                                                SelectionContainer {
-                                                                    Text(
-                                                                        text = annotatedText,
-                                                                        style = MaterialTheme.typography.bodyMedium,
-                                                                        fontSize = 14.5.sp,
-                                                                        lineHeight = 21.sp,
-                                                                        color = MaterialTheme.colorScheme.onSurface
-                                                                    )
-                                                                }
+                                                            SelectionContainer {
+                                                                Text(
+                                                                    text = annotatedText,
+                                                                    style = MaterialTheme.typography.bodyMedium,
+                                                                    fontSize = 14.5.sp,
+                                                                    lineHeight = 21.sp,
+                                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                                    modifier = Modifier.fillMaxWidth()
+                                                                )
                                                             }
 
-                                                            Spacer(modifier = Modifier.width(4.dp))
-
-                                                            MutateTooltipWrapper(tooltipText = copyLabel) {
-                                                                IconButton(
-                                                                    shapes = IconButtonDefaults.shapes(),
-                                                                    onClick = {
-                                                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                                                        @Suppress("UsePropertyAccessSyntax")
-                                                                        clipboard?.setPrimaryClip(ClipData.newPlainText("Updated Text", pair.addedText))
-                                                                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                                                                            snackbarState?.showMessage(textCopiedMsg)
-                                                                        }
-                                                                    },
-                                                                    modifier = Modifier.size(30.dp)
-                                                                ) {
-                                                                    Icon(
-                                                                        imageVector = Icons.Default.ContentCopy,
-                                                                        contentDescription = copyLabel,
-                                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
-                                                                        modifier = Modifier.size(16.dp)
-                                                                    )
+                                                            Row(
+                                                                modifier = Modifier.fillMaxWidth(),
+                                                                horizontalArrangement = Arrangement.End,
+                                                                verticalAlignment = Alignment.CenterVertically
+                                                            ) {
+                                                                MutateTooltipWrapper(tooltipText = copyLabel) {
+                                                                    IconButton(
+                                                                        shapes = IconButtonDefaults.shapes(),
+                                                                        onClick = {
+                                                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                                                            @Suppress("UsePropertyAccessSyntax")
+                                                                            clipboard?.setPrimaryClip(ClipData.newPlainText("Updated Text", pair.addedText))
+                                                                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                                                                snackbarState?.showMessage(textCopiedMsg)
+                                                                            }
+                                                                        },
+                                                                        modifier = Modifier.size(32.dp)
+                                                                    ) {
+                                                                        Icon(
+                                                                            imageVector = Icons.Default.ContentCopy,
+                                                                            contentDescription = copyLabel,
+                                                                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                                                            modifier = Modifier.size(16.dp)
+                                                                        )
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -765,8 +773,8 @@ fun PageDiffSheetContent(
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = activeColor,
                                                         modifier = Modifier.padding(
-                                                            top = if (structuredDiff.modified.isNotEmpty()) 10.dp else 6.dp,
-                                                            bottom = 2.dp
+                                                            top = if (structuredDiff.modified.isNotEmpty()) 14.dp else 6.dp,
+                                                            bottom = 5.dp
                                                         )
                                                     )
                                                 }
@@ -774,14 +782,18 @@ fun PageDiffSheetContent(
                                                 itemsIndexed(
                                                     structuredDiff.addedOnly,
                                                     key = { index, _ -> "added_$index" }
-                                                ) { _, itemText ->
+                                                ) { index, itemText ->
+                                                    val cardShape = mutateSegmentedCardShape(
+                                                        index = index,
+                                                        count = structuredDiff.addedOnly.size
+                                                    )
                                                     Surface(
-                                                        shape = MutateShapes.large,
+                                                        shape = cardShape,
                                                         color = MaterialTheme.colorScheme.surface,
                                                         border = null,
                                                         modifier = Modifier
                                                             .fillMaxWidth()
-                                                            .clip(MutateShapes.large)
+                                                            .clip(cardShape)
                                                             .clickable(
                                                                 interactionSource = remember { MutableInteractionSource() },
                                                                 indication = ripple(color = MaterialTheme.colorScheme.primary)
@@ -823,16 +835,20 @@ fun PageDiffSheetContent(
                                                         fontSize = 14.sp,
                                                         fontWeight = FontWeight.SemiBold,
                                                         color = MaterialTheme.colorScheme.error,
-                                                        modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)
+                                                        modifier = Modifier.padding(top = 14.dp, bottom = 5.dp)
                                                     )
                                                 }
 
                                                 itemsIndexed(
                                                     structuredDiff.removedOnly,
                                                     key = { index, _ -> "removed_$index" }
-                                                ) { _, itemText ->
+                                                ) { index, itemText ->
+                                                    val cardShape = mutateSegmentedCardShape(
+                                                        index = index,
+                                                        count = structuredDiff.removedOnly.size
+                                                    )
                                                     Surface(
-                                                        shape = MutateShapes.large,
+                                                        shape = cardShape,
                                                         color = MaterialTheme.colorScheme.surface,
                                                         border = null,
                                                         modifier = Modifier.fillMaxWidth()
@@ -927,6 +943,7 @@ fun PageDiffSheetContent(
                                         val keywordTagLabel = stringResource(R.string.tag_keyword)
                                         val priceTagLabel = stringResource(R.string.tag_price)
                                         val ignoreActionLabel = stringResource(R.string.action_do_not_track)
+                                        val copyLabel = stringResource(R.string.action_copy)
 
                                         Box(
                                             modifier = if (isEmbedded) {
@@ -950,12 +967,13 @@ fun PageDiffSheetContent(
                                                 contentPadding = PaddingValues(
                                                     bottom = if (showNewJumpPill) 84.dp else MutateSheetDefaults.bottomPadding
                                                 ),
-                                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                                                verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                                             ) {
                                                 if (isCompactHeight) {
                                                     item(key = "compact_top_controls") {
-                                                        Box(modifier = Modifier.padding(top = 2.dp)) {
+                                                        Column(modifier = Modifier.padding(top = 2.dp)) {
                                                             topControlsBlock()
+                                                            Spacer(modifier = Modifier.height(7.dp))
                                                         }
                                                     }
                                                 }
@@ -963,16 +981,20 @@ fun PageDiffSheetContent(
                                                     items = diffResult.added,
                                                     key = { index, _ -> "new_$index" }
                                                 ) { index, itemText ->
+                                                    val cardShape = mutateSegmentedCardShape(
+                                                        index = index,
+                                                        count = diffResult.added.size
+                                                    )
                                                     val matchedKw = keywordsList.firstOrNull { itemText.contains(it, ignoreCase = true) }
                                                     val hasPrice = isPriceTracking && WebPageContentFetcher.extractPrice(itemText) != null
 
                                                     Surface(
-                                                        shape = MutateShapes.large,
+                                                        shape = cardShape,
                                                         color = MaterialTheme.colorScheme.surface,
                                                         border = null,
                                                         modifier = Modifier
                                                             .fillMaxWidth()
-                                                            .clip(MutateShapes.large)
+                                                            .clip(cardShape)
                                                             .clickable(
                                                                 interactionSource = remember { MutableInteractionSource() },
                                                                 indication = ripple(color = MaterialTheme.colorScheme.primary)
@@ -984,7 +1006,14 @@ fun PageDiffSheetContent(
                                                                 }
                                                             }
                                                     ) {
-                                                        Column(modifier = Modifier.padding(18.dp)) {
+                                                        Column(
+                                                            modifier = Modifier.padding(
+                                                                start = 18.dp,
+                                                                end = 18.dp,
+                                                                top = 16.dp,
+                                                                bottom = 10.dp
+                                                            )
+                                                        ) {
                                                             if (matchedKw != null || hasPrice) {
                                                                 Row(
                                                                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1061,12 +1090,13 @@ fun PageDiffSheetContent(
                                                                 }
                                                             }
 
-                                                            if (onIgnoreFragment != null) {
-                                                                Spacer(modifier = Modifier.height(10.dp))
-                                                                Row(
-                                                                    modifier = Modifier.fillMaxWidth(),
-                                                                    horizontalArrangement = Arrangement.End
-                                                                ) {
+                                                            Spacer(modifier = Modifier.height(8.dp))
+                                                            Row(
+                                                                modifier = Modifier.fillMaxWidth(),
+                                                                horizontalArrangement = if (onIgnoreFragment != null) Arrangement.SpaceBetween else Arrangement.End,
+                                                                verticalAlignment = Alignment.CenterVertically
+                                                            ) {
+                                                                if (onIgnoreFragment != null) {
                                                                     FilledTonalButton(
                                                                         onClick = {
                                                                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -1085,6 +1115,29 @@ fun PageDiffSheetContent(
                                                                             text = ignoreActionLabel,
                                                                             fontSize = 12.sp,
                                                                             fontWeight = FontWeight.Bold
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                MutateTooltipWrapper(tooltipText = copyLabel) {
+                                                                    IconButton(
+                                                                        shapes = IconButtonDefaults.shapes(),
+                                                                        onClick = {
+                                                                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                                                                            @Suppress("UsePropertyAccessSyntax")
+                                                                            clipboard?.setPrimaryClip(ClipData.newPlainText("New Text", itemText))
+                                                                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                                                                snackbarState?.showMessage(textCopiedMsg)
+                                                                            }
+                                                                        },
+                                                                        modifier = Modifier.size(32.dp)
+                                                                    ) {
+                                                                        Icon(
+                                                                            imageVector = Icons.Default.ContentCopy,
+                                                                            contentDescription = copyLabel,
+                                                                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                                                            modifier = Modifier.size(16.dp)
                                                                         )
                                                                     }
                                                                 }
