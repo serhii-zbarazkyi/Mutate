@@ -398,6 +398,7 @@ fun SiteKeywordsConditionsSheet(
                 value = tempKeywordAppeared,
                 onValueChange = { tempKeywordAppeared = it },
                 label = stringResource(R.string.trigger_name_keyword_appeared),
+                showLabelAbove = true,
                 trailingIcon = mutateClearTrailingIcon(tempKeywordAppeared.isNotEmpty()) {
                     tempKeywordAppeared = ""
                     inlineTestResult = null
@@ -413,6 +414,7 @@ fun SiteKeywordsConditionsSheet(
                 value = tempKeywordDisappeared,
                 onValueChange = { tempKeywordDisappeared = it },
                 label = stringResource(R.string.trigger_name_keyword_disappeared),
+                showLabelAbove = true,
                 trailingIcon = mutateClearTrailingIcon(tempKeywordDisappeared.isNotEmpty()) {
                     tempKeywordDisappeared = ""
                     inlineTestResult = null

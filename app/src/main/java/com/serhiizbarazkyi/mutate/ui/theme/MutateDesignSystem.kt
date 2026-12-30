@@ -75,8 +75,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -146,6 +151,8 @@ object MutateDimens {
     val segmentedCardGap = 3.dp
     val iconSize = 20.dp
     val controlHeight = 38.dp
+    val actionButtonHeight = 48.dp
+    val textFieldMinHeight = 52.dp
 }
 
 object MutateShapes {
@@ -154,6 +161,7 @@ object MutateShapes {
     val small = RoundedCornerShape(12.dp)
     val extraSmall = RoundedCornerShape(8.dp)
     val pill = CircleShape
+    val textFieldMultiline = RoundedCornerShape(20.dp)
 }
 
 fun mutateSegmentedCardShape(
@@ -1184,7 +1192,7 @@ fun MutateTextField(
     modifier: Modifier = Modifier,
     label: String? = null,
     placeholder: String? = null,
-    placeholderContent: (@Composable () -> Unit)? = placeholder?.let { { Text(it) } },
+    placeholderContent: (@Composable () -> Unit)? = placeholder?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
     supportingText: String? = null,
     isError: Boolean = false,
     enabled: Boolean = true,
@@ -1195,12 +1203,15 @@ fun MutateTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     isPasswordMasked: Boolean = false,
+    showLabelAbove: Boolean = false,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
+    focusRequester: FocusRequester? = null,
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
-    shape: Shape = MutateShapes.medium
+    shape: Shape? = null
 ) {
     val density = LocalDensity.current
-    val unfocusedBorder = MaterialTheme.colorScheme.outlineVariant
+    val motionScheme = MaterialTheme.motionScheme
     val textFieldState = rememberTextFieldState(initialText = value)
     val horizontalScrollState = rememberScrollState()
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
@@ -1208,7 +1219,7 @@ fun MutateTextField(
     var fieldSize by remember { mutableStateOf(IntSize.Zero) }
     val imeBottomPx = WindowInsets.ime.getBottom(density)
 
-    LaunchedEffect(isFieldFocused, imeBottomPx) {
+    LaunchedEffect(isFieldFocused, imeBottomPx, supportingText) {
         if (isFieldFocused && imeBottomPx > 0 && fieldSize.width > 0 && fieldSize.height > 0) {
             val extraBottomPx = with(density) { 16.dp.toPx() }
             val targetRect = Rect(
@@ -1222,6 +1233,7 @@ fun MutateTextField(
             bringIntoViewRequester.bringIntoView(targetRect)
         }
     }
+
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val effectiveKeyboardOptions = remember(keyboardOptions, singleLine) {
@@ -1334,53 +1346,165 @@ fun MutateTextField(
         }
     }
 
-    OutlinedTextField(
-        state = textFieldState,
+    val effectiveShape = shape ?: if (singleLine) MutateShapes.pill else MutateShapes.textFieldMultiline
+    val effectiveShowLabelAbove = !label.isNullOrBlank() && (
+            showLabelAbove || !placeholder.isNullOrBlank() || placeholderContent != null
+            )
+    val effectivePlaceholderContent: (@Composable () -> Unit)? = when {
+        placeholderContent != null -> placeholderContent
+        !effectiveShowLabelAbove && !label.isNullOrBlank() -> {
+            { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        }
+        else -> null
+    }
+
+    val borderWidth by animateDpAsState(
+        targetValue = if (isFieldFocused) 2.dp else 1.dp,
+        animationSpec = motionScheme.fastEffectsSpec(),
+        label = "textFieldBorderWidth"
+    )
+    val borderColor by animateColorAsState(
+        targetValue = when {
+            isError -> MaterialTheme.colorScheme.error
+            !enabled -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.40f)
+            isFieldFocused -> MaterialTheme.colorScheme.primary
+            else -> MaterialTheme.colorScheme.outlineVariant
+        },
+        animationSpec = motionScheme.fastEffectsSpec(),
+        label = "textFieldBorderColor"
+    )
+    val labelColor by animateColorAsState(
+        targetValue = when {
+            isError -> MaterialTheme.colorScheme.error
+            !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            isFieldFocused -> MaterialTheme.colorScheme.primary
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        },
+        animationSpec = motionScheme.fastEffectsSpec(),
+        label = "textFieldLabelColor"
+    )
+
+    val resolvedContainerColor = if (enabled) containerColor else containerColor.copy(alpha = 0.50f)
+    val textColor = if (enabled) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    }
+    val placeholderColor = if (enabled) {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.60f)
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+    }
+    val cursorColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val textStyle = MaterialTheme.typography.bodyLarge.copy(color = textColor)
+
+    val startPadding = if (leadingIcon != null) 4.dp else if (singleLine) 20.dp else 18.dp
+    val endPadding = if (trailingIcon != null) 2.dp else if (singleLine) 20.dp else 18.dp
+
+    Column(
         modifier = modifier
             .bringIntoViewRequester(bringIntoViewRequester)
             .onSizeChanged { fieldSize = it }
-            .onFocusChanged { isFieldFocused = it.isFocused },
-        enabled = enabled,
-        readOnly = readOnly,
-        lineLimits = if (singleLine) {
-            TextFieldLineLimits.SingleLine
-        } else {
-            val safeMin = minLines.coerceAtLeast(1)
-            TextFieldLineLimits.MultiLine(
-                minHeightInLines = safeMin,
-                maxHeightInLines = maxLines.coerceAtLeast(safeMin)
+    ) {
+        if (effectiveShowLabelAbove) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = labelColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 6.dp)
             )
-        },
-        scrollState = horizontalScrollState,
-        isError = isError,
-        keyboardOptions = effectiveKeyboardOptions,
-        onKeyboardAction = keyboardActionHandler,
-        outputTransformation = passwordOutputTransformation,
-        leadingIcon = leadingIcon,
-        trailingIcon = trailingIcon,
-        label = label?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
-        placeholder = placeholderContent,
-        supportingText = supportingText?.let { { Text(it) } },
-        shape = shape,
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = MaterialTheme.colorScheme.surface,
-            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-            disabledContainerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.50f),
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = unfocusedBorder,
-            disabledBorderColor = unfocusedBorder.copy(alpha = 0.40f),
-            errorBorderColor = MaterialTheme.colorScheme.error,
-            cursorColor = MaterialTheme.colorScheme.primary,
-            focusedTextColor = MaterialTheme.colorScheme.onSurface,
-            unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-            disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-            focusedLabelColor = MaterialTheme.colorScheme.primary,
-            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.60f),
-            unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.60f),
-            disabledPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-        )
-    )
+        }
+
+        Surface(
+            shape = effectiveShape,
+            color = resolvedContainerColor,
+            border = BorderStroke(width = borderWidth, color = borderColor),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = MutateDimens.textFieldMinHeight)
+        ) {
+            BasicTextField(
+                state = textFieldState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
+                    .onFocusChanged { isFieldFocused = it.isFocused },
+                enabled = enabled,
+                readOnly = readOnly,
+                textStyle = textStyle,
+                lineLimits = if (singleLine) {
+                    TextFieldLineLimits.SingleLine
+                } else {
+                    val safeMin = minLines.coerceAtLeast(1)
+                    TextFieldLineLimits.MultiLine(
+                        minHeightInLines = safeMin,
+                        maxHeightInLines = maxLines.coerceAtLeast(safeMin)
+                    )
+                },
+                scrollState = horizontalScrollState,
+                keyboardOptions = effectiveKeyboardOptions,
+                onKeyboardAction = keyboardActionHandler,
+                outputTransformation = passwordOutputTransformation,
+                cursorBrush = SolidColor(cursorColor),
+                decorator = TextFieldDecorator { innerTextField ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = MutateDimens.textFieldMinHeight)
+                            .padding(start = startPadding, end = endPadding),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (leadingIcon != null) {
+                            CompositionLocalProvider(
+                                LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
+                            ) {
+                                leadingIcon()
+                            }
+                            Spacer(modifier = Modifier.width(4.dp))
+                        }
+
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(vertical = if (singleLine) 12.dp else 14.dp),
+                            contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart
+                        ) {
+                            if (textFieldState.text.isEmpty() && effectivePlaceholderContent != null) {
+                                CompositionLocalProvider(
+                                    LocalContentColor provides placeholderColor,
+                                    LocalTextStyle provides textStyle
+                                ) {
+                                    effectivePlaceholderContent()
+                                }
+                            }
+                            innerTextField()
+                        }
+
+                        if (trailingIcon != null) {
+                            Spacer(modifier = Modifier.width(4.dp))
+                            CompositionLocalProvider(
+                                LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant
+                            ) {
+                                trailingIcon()
+                            }
+                        }
+                    }
+                }
+            )
+        }
+
+        if (!supportingText.isNullOrBlank()) {
+            Text(
+                text = supportingText,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp)
+            )
+        }
+    }
 }
 
 @Composable

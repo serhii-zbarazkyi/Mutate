@@ -56,7 +56,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -995,6 +994,8 @@ fun SiteFormContent(
                             value = nameInput,
                             onValueChange = { nameInput = it },
                             label = stringResource(R.string.label_site_name),
+                            showLabelAbove = true,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             trailingIcon = if (nameInput.isNotEmpty()) {
                                 {
                                     IconButton(
@@ -1047,6 +1048,9 @@ fun SiteFormContent(
                                 }
                             },
                             label = stringResource(R.string.label_url),
+                            showLabelAbove = true,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            focusRequester = urlFocusRequester,
                             isError = urlErrorResId != null,
                             supportingText = urlErrorResId?.let { stringResource(it) },
                             trailingIcon = if (urlInput.isNotEmpty()) {
@@ -1068,9 +1072,7 @@ fun SiteFormContent(
                                     }
                                 }
                             } else null,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .focusRequester(urlFocusRequester)
+                            modifier = Modifier.fillMaxWidth()
                         )
                         AnimatedVisibility(
                             visible = LocalSectionExplanationExpanded.current,

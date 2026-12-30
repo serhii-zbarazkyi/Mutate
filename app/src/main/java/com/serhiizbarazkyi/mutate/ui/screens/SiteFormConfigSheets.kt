@@ -946,6 +946,7 @@ fun SiteProxySheet(
                         inlineTestErrorText = null
                     },
                     label = stringResource(R.string.label_proxy_host),
+                    showLabelAbove = true,
                     isError = isHostError,
                     supportingText = if (isHostError) stringResource(R.string.error_proxy_host_required) else null,
                     trailingIcon = mutateClearTrailingIcon(tempProxyHost.isNotEmpty()) {
@@ -964,6 +965,7 @@ fun SiteProxySheet(
                         inlineTestErrorText = null
                     },
                     label = stringResource(R.string.label_proxy_port),
+                    showLabelAbove = true,
                     isError = isPortError,
                     supportingText = if (isPortError) stringResource(R.string.error_proxy_port_invalid) else null,
                     trailingIcon = mutateClearTrailingIcon(tempProxyPort.isNotEmpty()) {
@@ -983,6 +985,7 @@ fun SiteProxySheet(
                         inlineTestErrorText = null
                     },
                     label = stringResource(R.string.label_proxy_username),
+                    showLabelAbove = true,
                     trailingIcon = mutateClearTrailingIcon(tempProxyUsername.isNotEmpty()) {
                         tempProxyUsername = ""
                         inlineTestStatusCode = null
@@ -999,6 +1002,7 @@ fun SiteProxySheet(
                                 inlineTestErrorText = null
                             },
                             label = stringResource(R.string.label_proxy_password),
+                            showLabelAbove = true,
                             isPasswordMasked = !proxyPasswordVisible,
                             trailingIcon = if (tempProxyPassword.isNotEmpty()) {
                                 {

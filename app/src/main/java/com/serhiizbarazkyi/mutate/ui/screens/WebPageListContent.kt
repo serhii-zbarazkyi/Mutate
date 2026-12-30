@@ -1268,7 +1268,7 @@ fun WebPageListContent(
                     border = BorderStroke(width = animatedBorderWidth, color = animatedBorderColor),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
+                        .height(MutateDimens.textFieldMinHeight)
                         .clip(capsuleShape)
                 ) {
                     TextField(

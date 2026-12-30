@@ -129,6 +129,7 @@ internal fun TelegramConfigBottomSheetContent(
                             value = tokenInput,
                             onValueChange = onTokenChange,
                             label = stringResource(R.string.settings_telegram_token),
+                            showLabelAbove = true,
                             isError = isTokenError,
                             supportingText = if (isTokenError) stringResource(R.string.settings_telegram_empty) else null,
                             trailingIcon = if (tokenInput.isNotEmpty()) {
@@ -190,6 +191,7 @@ internal fun TelegramConfigBottomSheetContent(
                             value = chatIdInput,
                             onValueChange = onChatIdChange,
                             label = stringResource(R.string.settings_telegram_chat_id),
+                            showLabelAbove = true,
                             isError = isChatIdError,
                             supportingText = if (isChatIdError) stringResource(R.string.settings_telegram_empty) else null,
                             trailingIcon = if (chatIdInput.isNotEmpty()) {

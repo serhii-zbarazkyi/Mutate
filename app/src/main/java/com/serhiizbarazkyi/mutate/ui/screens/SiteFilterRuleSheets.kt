@@ -73,7 +73,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -98,6 +97,7 @@ import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import com.serhiizbarazkyi.mutate.data.NetworkError
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateJumpNavigatorPill
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
@@ -269,9 +269,8 @@ fun SiteTrackFilterSheet(
                                 focusManager.clearFocus()
                             }
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .focusRequester(inputFocusRequester)
+                        focusRequester = inputFocusRequester,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     FilterRuleActionRow(
@@ -743,9 +742,8 @@ fun SiteIgnoreFilterSheet(
                                 focusManager.clearFocus()
                             }
                         ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .focusRequester(inputFocusRequester)
+                        focusRequester = inputFocusRequester,
+                        modifier = Modifier.fillMaxWidth()
                     )
 
                     FilterRuleActionRow(
@@ -1027,7 +1025,7 @@ private fun FilterRuleActionRow(
     val checkLabel = stringResource(R.string.action_refresh)
     val pickInteraction = remember { MutableInteractionSource() }
     val checkInteraction = remember { MutableInteractionSource() }
-    val actionHeight = if (isCompactHeight) 38.dp else 42.dp
+    val actionHeight = if (isCompactHeight) 40.dp else MutateDimens.actionButtonHeight
 
     val pickContainerColor by animateColorAsState(
         targetValue = if (isPickPrimary) {
