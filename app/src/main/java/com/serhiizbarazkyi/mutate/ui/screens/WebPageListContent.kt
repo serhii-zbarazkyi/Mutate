@@ -1,5 +1,8 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
@@ -403,15 +406,15 @@ fun WebPageListContent(
             .background(backgroundColor)
     ) {
         val isCompactEmptyState = maxHeight < 520.dp
-        val isCompactSearchEmptyState = isCompactEmptyState || (isSearching && isImeVisible)
         val emptyStateTopPadding = if (isCompactEmptyState) {
             4.dp
         } else {
             (maxHeight * 0.16f).coerceIn(48.dp, 140.dp)
         }
-        val searchEmptyTopPadding = when {
-            isCompactSearchEmptyState -> 16.dp
-            else -> (maxHeight * 0.10f).coerceIn(32.dp, 88.dp)
+        val searchEmptyTopPadding = if (isCompactEmptyState) {
+            4.dp
+        } else {
+            (maxHeight * 0.06f).coerceIn(32.dp, 56.dp)
         }
         MutatePullToRefreshLayout(
             isRefreshing = isRefreshingAll,
@@ -476,6 +479,30 @@ fun WebPageListContent(
                     val sortedActiveCategories = remember(selectedCategoryFilters) {
                         selectedCategoryFilters.sortedWith(String.CASE_INSENSITIVE_ORDER)
                     }
+                    val activeSheetFilterCount = activeNonQuickFilters.size + sortedActiveCategories.size
+                    var prevActiveSheetFilterCount by remember { mutableIntStateOf(activeSheetFilterCount) }
+                    LaunchedEffect(activeSheetFilterCount) {
+                        if (activeSheetFilterCount > prevActiveSheetFilterCount) {
+                            quickFilterScrollState.animateScrollTo(0)
+                        }
+                        prevActiveSheetFilterCount = activeSheetFilterCount
+                    }
+                    val showLeftChipFade by remember(quickFilterScrollState) {
+                        derivedStateOf { quickFilterScrollState.canScrollBackward }
+                    }
+                    val showRightChipFade by remember(quickFilterScrollState) {
+                        derivedStateOf { quickFilterScrollState.canScrollForward }
+                    }
+                    val leftChipFadeLength by animateDpAsState(
+                        targetValue = if (showLeftChipFade) 14.dp else 0.dp,
+                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                        label = "quickChipLeftFade"
+                    )
+                    val rightChipFadeLength by animateDpAsState(
+                        targetValue = if (showRightChipFade) 18.dp else 0.dp,
+                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                        label = "quickChipRightFade"
+                    )
 
                     val filtersLabel = stringResource(R.string.search_filters_button)
                     val filtersA11yLabel = if (totalActiveFilterCount > 0) {
@@ -555,6 +582,35 @@ fun WebPageListContent(
                         Row(
                             modifier = Modifier
                                 .weight(1f)
+                                .drawWithContent {
+                                    drawContent()
+                                    val leftPx = leftChipFadeLength.toPx()
+                                    if (leftPx > 0f) {
+                                        drawRect(
+                                            brush = Brush.horizontalGradient(
+                                                0f to backgroundColor,
+                                                1f to backgroundColor.copy(alpha = 0f),
+                                                startX = 0f,
+                                                endX = leftPx
+                                            ),
+                                            topLeft = Offset.Zero,
+                                            size = Size(leftPx, size.height)
+                                        )
+                                    }
+                                    val rightPx = rightChipFadeLength.toPx()
+                                    if (rightPx > 0f) {
+                                        drawRect(
+                                            brush = Brush.horizontalGradient(
+                                                0f to backgroundColor.copy(alpha = 0f),
+                                                1f to backgroundColor,
+                                                startX = size.width - rightPx,
+                                                endX = size.width
+                                            ),
+                                            topLeft = Offset(size.width - rightPx, 0f),
+                                            size = Size(rightPx, size.height)
+                                        )
+                                    }
+                                }
                                 .horizontalScroll(quickFilterScrollState),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -619,7 +675,7 @@ fun WebPageListContent(
                                     title = stringResource(R.string.search_idle_title),
                                     subtitle = stringResource(R.string.search_idle_desc),
                                     topPadding = searchEmptyTopPadding,
-                                    compact = isCompactSearchEmptyState
+                                    compact = isCompactEmptyState
                                 )
                             }
                             processedPages.isEmpty() -> {
@@ -628,7 +684,7 @@ fun WebPageListContent(
                                     title = stringResource(R.string.search_no_results),
                                     subtitle = stringResource(R.string.search_no_results_desc),
                                     topPadding = searchEmptyTopPadding,
-                                    compact = isCompactSearchEmptyState,
+                                    compact = isCompactEmptyState,
                                     actionContent = {
                                         FilledTonalButton(
                                             onClick = {
