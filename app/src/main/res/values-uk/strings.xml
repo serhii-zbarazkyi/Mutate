@@ -178,8 +178,6 @@
     <string name="condition_hint_keywords">Налаштування слів для пошуку (кілька — через кому)</string>
     <string name="condition_hint_numeric">Налаштування умов для чисел на сторінці</string>
     <string name="condition_hint_elements">Вибір умов для списків і нових файлів</string>
-    <string name="threshold_less_placeholder">Менше за (наприклад, 25)</string>
-    <string name="threshold_greater_placeholder">Більше за (наприклад, 100)</string>
     <string name="condition_group_base">Зміна тексту</string>
     <string name="condition_group_goods">Товар і ціна</string>
     <string name="condition_group_keywords">Ключове слово</string>

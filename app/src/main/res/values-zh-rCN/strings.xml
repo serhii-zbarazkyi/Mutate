@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">设置要监视的关键词（用逗号分隔）</string>
     <string name="condition_hint_numeric">设置页面的数值条件</string>
     <string name="condition_hint_elements">列表条目与新文件条件选择</string>
-    <string name="threshold_less_placeholder">小于 (例如 25)</string>
-    <string name="threshold_greater_placeholder">大于 (例如 100)</string>
     <string name="condition_group_base">文本变更</string>
     <string name="condition_group_goods">价格与库存</string>
     <string name="condition_group_keywords">关键词</string>

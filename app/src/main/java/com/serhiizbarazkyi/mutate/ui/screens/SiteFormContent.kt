@@ -995,7 +995,6 @@ fun SiteFormContent(
                             onValueChange = { nameInput = it },
                             label = stringResource(R.string.label_site_name),
                             showLabelAbove = true,
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             trailingIcon = if (nameInput.isNotEmpty()) {
                                 {
                                     IconButton(
@@ -1049,7 +1048,6 @@ fun SiteFormContent(
                             },
                             label = stringResource(R.string.label_url),
                             showLabelAbove = true,
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             focusRequester = urlFocusRequester,
                             isError = urlErrorResId != null,
                             supportingText = urlErrorResId?.let { stringResource(it) },

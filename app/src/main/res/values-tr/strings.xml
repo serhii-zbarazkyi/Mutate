@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">İzlenecek anahtar kelimeler kurulumu (virgülle ayrılmış)</string>
     <string name="condition_hint_numeric">Sayfa için sayısal koşul kurulumu</string>
     <string name="condition_hint_elements">Liste öğeleri ve yeni dosya koşulu seçimi</string>
-    <string name="threshold_less_placeholder">Küçüktür (ör. 25)</string>
-    <string name="threshold_greater_placeholder">Büyüktür (ör. 100)</string>
     <string name="condition_group_base">Metin değişimi</string>
     <string name="condition_group_goods">Fiyat ve stok</string>
     <string name="condition_group_keywords">Anahtar kelime</string>

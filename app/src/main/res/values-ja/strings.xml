@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">監視するキーワード設定（カンマ区切り）</string>
     <string name="condition_hint_numeric">ページ上の数値条件の設定</string>
     <string name="condition_hint_elements">一覧項目と新規ファイルの条件選択</string>
-    <string name="threshold_less_placeholder">指定値未満 (例: 25)</string>
-    <string name="threshold_greater_placeholder">指定値超 (例: 100)</string>
     <string name="condition_group_base">テキスト変更</string>
     <string name="condition_group_goods">価格と在庫</string>
     <string name="condition_group_keywords">キーワード</string>

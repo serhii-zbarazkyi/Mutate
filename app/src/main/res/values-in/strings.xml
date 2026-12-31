@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">Pengaturan kata kunci untuk dipantau (dipisah koma)</string>
     <string name="condition_hint_numeric">Pengaturan kondisi angka untuk halaman</string>
     <string name="condition_hint_elements">Pilihan kondisi item daftar dan file baru</string>
-    <string name="threshold_less_placeholder">Kurang dari (cth. 25)</string>
-    <string name="threshold_greater_placeholder">Lebih dari (cth. 100)</string>
     <string name="condition_group_base">Perubahan teks</string>
     <string name="condition_group_goods">Harga &amp; stok</string>
     <string name="condition_group_keywords">Kata kunci</string>

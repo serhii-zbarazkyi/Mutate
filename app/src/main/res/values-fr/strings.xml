@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">Configuration des mots-clés à surveiller (séparés par des virgules)</string>
     <string name="condition_hint_numeric">Configuration de condition numérique pour la page</string>
     <string name="condition_hint_elements">Sélection des conditions d\'éléments de liste et de nouveaux fichiers</string>
-    <string name="threshold_less_placeholder">Inférieur à (ex. 25)</string>
-    <string name="threshold_greater_placeholder">Supérieur à (ex. 100)</string>
     <string name="condition_group_base">Changement de texte</string>
     <string name="condition_group_goods">Prix et stock</string>
     <string name="condition_group_keywords">Mot-clé</string>

@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">Thiết lập từ khóa cần theo dõi (phân tách bằng dấu phẩy)</string>
     <string name="condition_hint_numeric">Thiết lập điều kiện số cho trang</string>
     <string name="condition_hint_elements">Chọn điều kiện mục danh sách và tệp mới</string>
-    <string name="threshold_less_placeholder">Nhỏ hơn (vd. 25)</string>
-    <string name="threshold_greater_placeholder">Lớn hơn (vd. 100)</string>
     <string name="condition_group_base">Thay đổi văn bản</string>
     <string name="condition_group_goods">Giá &amp; tồn kho</string>
     <string name="condition_group_keywords">Từ khóa</string>

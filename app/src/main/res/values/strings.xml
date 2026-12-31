@@ -179,8 +179,6 @@
     <string name="condition_hint_keywords">Keywords setup to watch for (comma-separated)</string>
     <string name="condition_hint_numeric">Numeric condition setup for the page</string>
     <string name="condition_hint_elements">List items and new file condition selection</string>
-    <string name="threshold_less_placeholder">Less than (e.g. 25)</string>
-    <string name="threshold_greater_placeholder">Greater than (e.g. 100)</string>
     <string name="condition_group_base">Text change</string>
     <string name="condition_group_goods">Price &amp; stock</string>
     <string name="condition_group_keywords">Keyword</string>

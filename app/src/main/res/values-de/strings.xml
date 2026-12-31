@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">Zu überwachende Schlüsselwörter einrichten (kommagetrennt)</string>
     <string name="condition_hint_numeric">Numerische Bedingung für die Seite einrichten</string>
     <string name="condition_hint_elements">Auswahl der Bedingungen für Listeneinträge und neue Dateien</string>
-    <string name="threshold_less_placeholder">Kleiner als (z. B. 25)</string>
-    <string name="threshold_greater_placeholder">Größer als (z. B. 100)</string>
     <string name="condition_group_base">Textänderung</string>
     <string name="condition_group_goods">Preis &amp; Bestand</string>
     <string name="condition_group_keywords">Schlüsselwort</string>

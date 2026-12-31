@@ -161,7 +161,7 @@ object MutateShapes {
     val small = RoundedCornerShape(12.dp)
     val extraSmall = RoundedCornerShape(8.dp)
     val pill = CircleShape
-    val textFieldMultiline = RoundedCornerShape(20.dp)
+    val textFieldMultiline = RoundedCornerShape(26.dp)
 }
 
 fun mutateSegmentedCardShape(
@@ -1347,9 +1347,7 @@ fun MutateTextField(
     }
 
     val effectiveShape = shape ?: if (singleLine) MutateShapes.pill else MutateShapes.textFieldMultiline
-    val effectiveShowLabelAbove = !label.isNullOrBlank() && (
-            showLabelAbove || !placeholder.isNullOrBlank() || placeholderContent != null
-            )
+    val effectiveShowLabelAbove = !label.isNullOrBlank() && showLabelAbove
     val effectivePlaceholderContent: (@Composable () -> Unit)? = when {
         placeholderContent != null -> placeholderContent
         !effectiveShowLabelAbove && !label.isNullOrBlank() -> {
@@ -1398,8 +1396,8 @@ fun MutateTextField(
     val cursorColor = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
     val textStyle = MaterialTheme.typography.bodyLarge.copy(color = textColor)
 
-    val startPadding = if (leadingIcon != null) 4.dp else if (singleLine) 20.dp else 18.dp
-    val endPadding = if (trailingIcon != null) 2.dp else if (singleLine) 20.dp else 18.dp
+    val startPadding = if (leadingIcon != null) 4.dp else 20.dp
+    val endPadding = if (trailingIcon != null) 2.dp else 20.dp
 
     Column(
         modifier = modifier

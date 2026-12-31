@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">Configuración de palabras clave a vigilar (separadas por comas)</string>
     <string name="condition_hint_numeric">Configuración de condición numérica para la página</string>
     <string name="condition_hint_elements">Selección de condiciones para listas y nuevos archivos</string>
-    <string name="threshold_less_placeholder">Menor que (ej. 25)</string>
-    <string name="threshold_greater_placeholder">Mayor que (ej. 100)</string>
     <string name="condition_group_base">Cambio de texto</string>
     <string name="condition_group_goods">Precio y stock</string>
     <string name="condition_group_keywords">Palabra clave</string>

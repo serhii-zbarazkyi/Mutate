@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">감시할 키워드 설정 (쉼표로 구분)</string>
     <string name="condition_hint_numeric">페이지의 숫자 조건 설정</string>
     <string name="condition_hint_elements">목록 항목 및 새 파일 조건 선택</string>
-    <string name="threshold_less_placeholder">다음 값 미만 (예: 25)</string>
-    <string name="threshold_greater_placeholder">다음 값 초과 (예: 100)</string>
     <string name="condition_group_base">텍스트 변경</string>
     <string name="condition_group_goods">가격 및 재고</string>
     <string name="condition_group_keywords">키워드</string>

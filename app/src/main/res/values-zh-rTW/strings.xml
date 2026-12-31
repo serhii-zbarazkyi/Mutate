@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">設定要監視的關鍵字（以逗號分隔）</string>
     <string name="condition_hint_numeric">設定頁面的數值條件</string>
     <string name="condition_hint_elements">清單項目與新檔案條件選擇</string>
-    <string name="threshold_less_placeholder">小於 (例如 25)</string>
-    <string name="threshold_greater_placeholder">大於 (例如 100)</string>
     <string name="condition_group_base">文字變更</string>
     <string name="condition_group_goods">價格與庫存</string>
     <string name="condition_group_keywords">關鍵字</string>

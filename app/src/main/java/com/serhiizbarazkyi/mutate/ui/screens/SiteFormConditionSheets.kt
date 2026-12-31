@@ -556,7 +556,7 @@ fun SiteNumericConditionsSheet(
                 value = tempNumericLessThan,
                 onValueChange = { tempNumericLessThan = it.replace(',', '.') },
                 label = stringResource(R.string.trigger_name_numeric_less),
-                placeholder = stringResource(R.string.threshold_less_placeholder),
+                showLabelAbove = true,
                 trailingIcon = mutateClearTrailingIcon(tempNumericLessThan.isNotEmpty()) {
                     tempNumericLessThan = ""
                     inlineTestResult = null
@@ -573,7 +573,7 @@ fun SiteNumericConditionsSheet(
                 value = tempNumericGreaterThan,
                 onValueChange = { tempNumericGreaterThan = it.replace(',', '.') },
                 label = stringResource(R.string.trigger_name_numeric_greater),
-                placeholder = stringResource(R.string.threshold_greater_placeholder),
+                showLabelAbove = true,
                 trailingIcon = mutateClearTrailingIcon(tempNumericGreaterThan.isNotEmpty()) {
                     tempNumericGreaterThan = ""
                     inlineTestResult = null

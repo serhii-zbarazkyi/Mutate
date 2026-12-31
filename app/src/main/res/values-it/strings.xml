@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">Configurazione parole chiave da cercare (separate da virgola)</string>
     <string name="condition_hint_numeric">Configurazione condizione numerica per la pagina</string>
     <string name="condition_hint_elements">Selezione condizioni per liste e nuovi file</string>
-    <string name="threshold_less_placeholder">Minore di (es. 25)</string>
-    <string name="threshold_greater_placeholder">Maggiore di (es. 100)</string>
     <string name="condition_group_base">Cambio testo</string>
     <string name="condition_group_goods">Prezzo e stock</string>
     <string name="condition_group_keywords">Parola chiave</string>

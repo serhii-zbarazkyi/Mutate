@@ -177,8 +177,6 @@
     <string name="condition_hint_keywords">Konfiguracja słów kluczowych do śledzenia (oddzielone przecinkiem)</string>
     <string name="condition_hint_numeric">Konfiguracja warunków liczbowych dla strony</string>
     <string name="condition_hint_elements">Wybór warunków dla list i nowych plików</string>
-    <string name="threshold_less_placeholder">Mniej niż (np. 25)</string>
-    <string name="threshold_greater_placeholder">Więcej niż (np. 100)</string>
     <string name="condition_group_base">Zmiana tekstu</string>
     <string name="condition_group_goods">Cena i dostępność</string>
     <string name="condition_group_keywords">Słowo kluczowe</string>
