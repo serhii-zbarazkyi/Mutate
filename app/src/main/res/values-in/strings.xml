@@ -69,7 +69,7 @@
     <string name="label_adaptive_short">Cek cerdas</string>
     <string name="label_custom_schedule_short">Jadwal khusus</string>
     <string name="interval_picker_hint">Pemilihan interval pemeriksaan</string>
-    <string name="interval_custom_minutes_hint">15 mnt atau lebih</string>
+    <string name="interval_custom_minutes_hint">Interval (15+ mnt)</string>
     <string name="custom_schedule_picker_hint">Pemilihan hari dan jam untuk memeriksa situs</string>
     <string name="custom_schedule_zero_window_warning">Jam mulai dan selesai yang sama membuat jendela pemeriksaan nol</string>
     <string name="retention_7_days">7 hari</string>
@@ -820,4 +820,10 @@
     <string name="action_hide_password">Sembunyikan kata sandi</string>
     <string name="action_expand_panel">Luaskan panel</string>
     <string name="action_collapse_panel">Ciutkan panel</string>
+    <string name="label_track_field">Selektor CSS</string>
+    <string name="label_ignore_field">Selektor CSS atau kata</string>
+    <string name="label_regex_field">Pola Regex</string>
+    <string name="label_headers_field">Header (Nama: Nilai)</string>
+    <string name="label_webhook_field">URL Webhook</string>
+
 </resources>

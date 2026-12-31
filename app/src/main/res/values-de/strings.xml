@@ -69,7 +69,7 @@
     <string name="label_adaptive_short">Smarte Prüfung</string>
     <string name="label_custom_schedule_short">Eigener Zeitplan</string>
     <string name="interval_picker_hint">Auswahl des Prüfintervalls</string>
-    <string name="interval_custom_minutes_hint">Ab 15 Min.</string>
+    <string name="interval_custom_minutes_hint">Intervall (15+ Min.)</string>
     <string name="custom_schedule_picker_hint">Auswahl von Tagen und Stunden für Website-Prüfungen</string>
     <string name="custom_schedule_zero_window_warning">Gleiche Start- und Endstunde ergibt ein Zeitfenster der Länge null</string>
     <string name="retention_7_days">7 Tage</string>
@@ -835,4 +835,10 @@
     <string name="action_hide_password">Passwort ausblenden</string>
     <string name="action_expand_panel">Leiste ausklappen</string>
     <string name="action_collapse_panel">Leiste einklappen</string>
+    <string name="label_track_field">CSS-Selektor</string>
+    <string name="label_ignore_field">CSS-Selektor oder Wort</string>
+    <string name="label_regex_field">Regex-Muster</string>
+    <string name="label_headers_field">Header (Name: Wert)</string>
+    <string name="label_webhook_field">Webhook-URL</string>
+
 </resources>

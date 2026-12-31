@@ -69,7 +69,7 @@
     <string name="label_adaptive_short">스마트 확인</string>
     <string name="label_custom_schedule_short">맞춤 일정</string>
     <string name="interval_picker_hint">확인 간격 선택</string>
-    <string name="interval_custom_minutes_hint">15분 이상</string>
+    <string name="interval_custom_minutes_hint">간격 (15분+)</string>
     <string name="custom_schedule_picker_hint">사이트 확인을 실행할 요일 및 시간 선택</string>
     <string name="custom_schedule_zero_window_warning">시작 시간과 종료 시간이 같으면 확인 시간이 0이 됩니다</string>
     <string name="retention_7_days">7일</string>
@@ -819,4 +819,10 @@
     <string name="action_hide_password">비밀번호 숨기기</string>
     <string name="action_expand_panel">패널 펼치기</string>
     <string name="action_collapse_panel">패널 접기</string>
+    <string name="label_track_field">CSS 선택자</string>
+    <string name="label_ignore_field">CSS 선택자 또는 단어</string>
+    <string name="label_regex_field">Regex 패턴</string>
+    <string name="label_headers_field">헤더 (이름: 값)</string>
+    <string name="label_webhook_field">Webhook URL</string>
+
 </resources>

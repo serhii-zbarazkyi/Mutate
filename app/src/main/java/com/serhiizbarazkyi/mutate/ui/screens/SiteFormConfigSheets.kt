@@ -224,6 +224,7 @@ fun SiteGroupPickerSheet(
                             value = tempGroupInput,
                             onValueChange = { tempGroupInput = it },
                             label = stringResource(R.string.label_group_name),
+                            showLabelAbove = true,
                             trailingIcon = mutateClearTrailingIcon(tempGroupInput.isNotEmpty()) {
                                 tempGroupInput = ""
                             },
@@ -483,6 +484,8 @@ fun SiteRegexFilterSheet(
             MutateTextField(
                 value = tempRegexInput,
                 onValueChange = { tempRegexInput = it },
+                label = stringResource(R.string.label_regex_field),
+                showLabelAbove = true,
                 trailingIcon = mutateClearTrailingIcon(tempRegexInput.isNotEmpty()) {
                     tempRegexInput = ""
                     inlineTestResult = null
@@ -668,6 +671,8 @@ fun SiteHeadersSheet(
                     showHeadersValidationError = false
                     inlineTestResult = null
                 },
+                label = stringResource(R.string.label_headers_field),
+                showLabelAbove = true,
                 isError = isBlankHeadersError || isInvalidHeadersFormatError,
                 supportingText = when {
                     isBlankHeadersError -> stringResource(R.string.error_headers_required)

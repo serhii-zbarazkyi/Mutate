@@ -901,6 +901,7 @@ fun MutateIntervalSelectionBlock(
                         }
                     },
                     label = stringResource(R.string.interval_custom_minutes_hint),
+                    showLabelAbove = true,
                     trailingIcon = if (customMinutesInput.isNotEmpty()) {
                         {
                             IconButton(

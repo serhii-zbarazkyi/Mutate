@@ -343,6 +343,7 @@ fun EncryptedBackupPasswordDialog(
                     value = inputPassword,
                     onValueChange = { inputPassword = it },
                     label = stringResource(R.string.backup_password_placeholder),
+                    showLabelAbove = true,
                     isPasswordMasked = !passwordVisible,
                     trailingIcon = {
                         if (inputPassword.isNotEmpty()) {

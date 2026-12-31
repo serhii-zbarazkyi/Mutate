@@ -69,7 +69,7 @@
     <string name="label_adaptive_short">Revisión inteligente</string>
     <string name="label_custom_schedule_short">Horario propio</string>
     <string name="interval_picker_hint">Selección del intervalo de revisión</string>
-    <string name="interval_custom_minutes_hint">15 min o más</string>
+    <string name="interval_custom_minutes_hint">Intervalo (15+ min)</string>
     <string name="custom_schedule_picker_hint">Selección de días y horas para revisar el sitio</string>
     <string name="custom_schedule_zero_window_warning">La misma hora de inicio y fin crea una ventana de revisión nula</string>
     <string name="retention_7_days">7 días</string>
@@ -835,4 +835,10 @@
     <string name="action_hide_password">Ocultar contraseña</string>
     <string name="action_expand_panel">Expandir panel</string>
     <string name="action_collapse_panel">Contraer panel</string>
+    <string name="label_track_field">Selector CSS</string>
+    <string name="label_ignore_field">Selector CSS o palabra</string>
+    <string name="label_regex_field">Patrón Regex</string>
+    <string name="label_headers_field">Cabeceras (Nombre: Valor)</string>
+    <string name="label_webhook_field">URL del webhook</string>
+
 </resources>

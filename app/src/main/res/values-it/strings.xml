@@ -69,7 +69,7 @@
     <string name="label_adaptive_short">Controllo smart</string>
     <string name="label_custom_schedule_short">Orario personalizzato</string>
     <string name="interval_picker_hint">Selezione dell\'intervallo di controllo</string>
-    <string name="interval_custom_minutes_hint">15 min o più</string>
+    <string name="interval_custom_minutes_hint">Intervallo (15+ min)</string>
     <string name="custom_schedule_picker_hint">Selezione di giorni e orari per i controlli</string>
     <string name="custom_schedule_zero_window_warning">La stessa ora di inizio e fine crea una finestra di controllo nulla</string>
     <string name="retention_7_days">7 giorni</string>
@@ -835,4 +835,10 @@
     <string name="action_hide_password">Nascondi password</string>
     <string name="action_expand_panel">Espandi pannello</string>
     <string name="action_collapse_panel">Riduci pannello</string>
+    <string name="label_track_field">Selettore CSS</string>
+    <string name="label_ignore_field">Selettore CSS o parola</string>
+    <string name="label_regex_field">Pattern Regex</string>
+    <string name="label_headers_field">Header (Nome: Valore)</string>
+    <string name="label_webhook_field">URL Webhook</string>
+
 </resources>

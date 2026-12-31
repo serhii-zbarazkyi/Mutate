@@ -391,6 +391,7 @@ internal fun BulkSiteEditBottomSheet(
                                         }
                                     },
                                     label = stringResource(R.string.label_group_name),
+                                    showLabelAbove = true,
                                     trailingIcon = mutateClearTrailingIcon(newCategoryInput.isNotEmpty()) {
                                         newCategoryInput = ""
                                         if (!isGroupMode) {

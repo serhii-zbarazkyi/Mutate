@@ -69,7 +69,7 @@
     <string name="label_adaptive_short">Розумна перевірка</string>
     <string name="label_custom_schedule_short">Власний графік</string>
     <string name="interval_picker_hint">Вибір часу між перевірками сайту</string>
-    <string name="interval_custom_minutes_hint">Від 15 хв</string>
+    <string name="interval_custom_minutes_hint">Інтервал (15+ хв)</string>
     <string name="custom_schedule_picker_hint">Вибір днів і годин для перевірки сайту</string>
     <string name="custom_schedule_zero_window_warning">Однакові години початку й кінця утворюють нульове вікно перевірок</string>
     <string name="retention_7_days">7 днів</string>
@@ -868,4 +868,10 @@
     <string name="action_hide_password">Сховати пароль</string>
     <string name="action_expand_panel">Розгорнути панель</string>
     <string name="action_collapse_panel">Згорнути панель</string>
+    <string name="label_track_field">CSS-селектор</string>
+    <string name="label_ignore_field">CSS-селектор або слово</string>
+    <string name="label_regex_field">Вираз Regex</string>
+    <string name="label_headers_field">Заголовки (Назва: Значення)</string>
+    <string name="label_webhook_field">Адреса вебхука</string>
+
 </resources>

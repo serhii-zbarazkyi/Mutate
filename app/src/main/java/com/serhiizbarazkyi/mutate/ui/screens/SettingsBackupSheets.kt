@@ -296,6 +296,7 @@ internal fun AutoBackupSettingsBottomSheet(
                                     value = autoBackupPassword,
                                     onValueChange = { autoBackupPassword = it },
                                     label = stringResource(R.string.backup_password_placeholder),
+                                    showLabelAbove = true,
                                     enabled = isPasswordProtected,
                                     isPasswordMasked = !passwordVisible,
                                     trailingIcon = {
@@ -464,6 +465,7 @@ internal fun ExportConfigBottomSheet(
                                         if (exportPasswordError) exportPasswordError = false
                                     },
                                     label = stringResource(R.string.backup_password_placeholder),
+                                    showLabelAbove = true,
                                     isError = exportPasswordError,
                                     supportingText = if (exportPasswordError) {
                                         stringResource(R.string.backup_error_empty_password)
