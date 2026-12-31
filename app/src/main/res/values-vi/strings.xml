@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Tên trang web</string>
-    <string name="label_group_name">Tên thư mục</string>
+    <string name="label_group_name">Thư mục mới</string>
     <string name="label_url">Địa chỉ trang</string>
     <string name="label_filter_track">Theo dõi</string>
     <string name="label_filter_ignore">Bỏ qua</string>
     <string name="label_filter_regex">Mẫu</string>
     <string name="filter_not_selected">Chưa chọn</string>
     <string name="filter_regex_sheet_hint">Thiết lập mẫu để trích xuất văn bản chính xác (Regex)</string>
-    <string name="label_regex_placeholder">vd. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Cảnh báo lỗi</string>
     <string name="label_js_render">Chế độ trình duyệt</string>
     <string name="label_wayback_machine">Tự động lưu trữ</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Không tìm thấy văn bản nào trong vùng đã chọn</string>
     <string name="regex_no_matches">Không tìm thấy kết quả khớp với mẫu này</string>
     <string name="regex_invalid_pattern">Cú pháp mẫu Regex không hợp lệ</string>
-    <string name="label_css_track">Nội dung cần theo dõi</string>
-    <string name="label_css_ignore">Vùng hoặc từ cần bỏ qua</string>
     <string name="condition_hint_base">Điều kiện văn bản, tiêu đề và khả năng truy cập trang</string>
     <string name="condition_hint_goods">Chọn điều kiện giá và tồn kho</string>
     <string name="condition_hint_keywords">Thiết lập từ khóa cần theo dõi (phân tách bằng dấu phẩy)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Số mục trong danh sách</string>
     <string name="trigger_name_new_file">Tệp mới</string>
     <string name="label_desktop_mode_short">Bản máy tính</string>
-    <string name="label_custom_headers_placeholder">vd. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Cần nhập vùng hoặc từ cần bỏ qua</string>
     <string name="ignore_check_summary">Khớp %1$d trên %2$d</string>
     <string name="ignore_rules_header">Quy tắc • %1$d</string>
@@ -340,7 +336,6 @@
     <string name="error_proxy_port_invalid">Cổng hợp lệ: 1–65535</string>
     <string name="error_headers_required">Cần nhập tiêu đề HTTP</string>
     <string name="error_headers_format">Định dạng: Tên: Giá trị</string>
-    <string name="label_webhook_url_placeholder">URL Webhook</string>
     <string name="settings_webhook_http_warning">Kết nối HTTP không được mã hóa. Chỉ khuyến nghị cho mạng cục bộ (LAN); hãy dùng HTTPS qua internet.</string>
 
     <!-- Site Items & Card Actions -->

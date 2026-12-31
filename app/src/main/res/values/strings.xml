@@ -148,14 +148,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Site name</string>
-    <string name="label_group_name">Folder name</string>
+    <string name="label_group_name">New folder</string>
     <string name="label_url">Site address</string>
     <string name="label_filter_track">Tracking</string>
     <string name="label_filter_ignore">Ignoring</string>
     <string name="label_filter_regex">Pattern</string>
     <string name="filter_not_selected">Not selected</string>
     <string name="filter_regex_sheet_hint">Pattern setup for exact text extraction (Regex)</string>
-    <string name="label_regex_placeholder">e.g. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Failure alerts</string>
     <string name="label_js_render">Browser mode</string>
     <string name="label_wayback_machine">Auto-archive</string>
@@ -172,8 +171,6 @@
     <string name="extraction_full_page_empty">No readable text found on the page — try Browser mode (3–5 sec delay) or check Filter</string>
     <string name="regex_no_matches">No matches found for this pattern</string>
     <string name="regex_invalid_pattern">Invalid Regex pattern syntax</string>
-    <string name="label_css_track">What to track</string>
-    <string name="label_css_ignore">Area or word to skip</string>
     <string name="condition_hint_base">Text, title, and site availability conditions</string>
     <string name="condition_hint_goods">Price and stock condition selection</string>
     <string name="condition_hint_keywords">Keywords setup to watch for (comma-separated)</string>
@@ -200,7 +197,6 @@
     <string name="trigger_name_item_count">List item count</string>
     <string name="trigger_name_new_file">New file</string>
     <string name="label_desktop_mode_short">Desktop version</string>
-    <string name="label_custom_headers_placeholder">e.g. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Area or word to skip is required</string>
     <string name="ignore_check_summary">Matched %1$d of %2$d</string>
     <string name="ignore_rules_header">Rules • %1$d</string>
@@ -343,7 +339,6 @@
     <string name="error_proxy_port_invalid">Valid port: 1–65535</string>
     <string name="error_headers_required">HTTP headers are required</string>
     <string name="error_headers_format">Format: Name: Value</string>
-    <string name="label_webhook_url_placeholder">Webhook URL</string>
     <string name="settings_webhook_http_warning">Unencrypted HTTP connection. Recommended only for local network (LAN); use HTTPS over the internet.</string>
 
     <!-- Site Items & Card Actions -->

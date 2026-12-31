@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Nome sito</string>
-    <string name="label_group_name">Nome cartella</string>
+    <string name="label_group_name">Nuova cartella</string>
     <string name="label_url">Indirizzo sito</string>
     <string name="label_filter_track">Monitoraggio</string>
     <string name="label_filter_ignore">Ignora</string>
     <string name="label_filter_regex">Modello</string>
     <string name="filter_not_selected">Non selezionato</string>
     <string name="filter_regex_sheet_hint">Configurazione modello per estrazione precisa del testo (Regex)</string>
-    <string name="label_regex_placeholder">es. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Avvisi di errore</string>
     <string name="label_js_render">Modalità browser</string>
     <string name="label_wayback_machine">Auto-archivio</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Nessun testo trovato nell\'area selezionata</string>
     <string name="regex_no_matches">Nessuna corrispondenza trovata per questo modello</string>
     <string name="regex_invalid_pattern">Sintassi modello Regex non valida</string>
-    <string name="label_css_track">Cosa monitorare</string>
-    <string name="label_css_ignore">Area o parola da ignorare</string>
     <string name="condition_hint_base">Condizioni di testo, titolo e disponibilità del sito</string>
     <string name="condition_hint_goods">Selezione condizioni per prezzo e disponibilità</string>
     <string name="condition_hint_keywords">Configurazione parole chiave da cercare (separate da virgola)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Elementi nella lista</string>
     <string name="trigger_name_new_file">Nuovo file</string>
     <string name="label_desktop_mode_short">Versione desktop</string>
-    <string name="label_custom_headers_placeholder">es. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">È richiesta un\'area o parola da ignorare</string>
     <string name="ignore_check_summary">Trovati %1$d di %2$d</string>
     <string name="ignore_rules_header">Regole • %1$d</string>
@@ -341,7 +337,6 @@
     <string name="error_proxy_port_invalid">Porta valida: 1–65535</string>
     <string name="error_headers_required">Gli header HTTP sono obbligatori</string>
     <string name="error_headers_format">Formato: Nome: Valore</string>
-    <string name="label_webhook_url_placeholder">URL del Webhook</string>
     <string name="settings_webhook_http_warning">Connessione HTTP non cifrata. Consigliata solo per rete locale (LAN); usa HTTPS su Internet.</string>
 
     <!-- Site Items & Card Actions -->

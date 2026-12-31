@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Nama situs</string>
-    <string name="label_group_name">Nama folder</string>
+    <string name="label_group_name">Folder baru</string>
     <string name="label_url">Alamat situs</string>
     <string name="label_filter_track">Pantau</string>
     <string name="label_filter_ignore">Abaikan</string>
     <string name="label_filter_regex">Pola</string>
     <string name="filter_not_selected">Belum dipilih</string>
     <string name="filter_regex_sheet_hint">Pengaturan pola untuk ekstraksi teks yang tepat (Regex)</string>
-    <string name="label_regex_placeholder">cth. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Peringatan gagal</string>
     <string name="label_js_render">Mode peramban</string>
     <string name="label_wayback_machine">Arsip otomatis</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Tidak ada teks ditemukan di area yang dipilih</string>
     <string name="regex_no_matches">Tidak ada kecocokan untuk pola ini</string>
     <string name="regex_invalid_pattern">Sintaks pola Regex tidak valid</string>
-    <string name="label_css_track">Apa yang dipantau</string>
-    <string name="label_css_ignore">Area atau kata untuk dilewati</string>
     <string name="condition_hint_base">Kondisi teks, judul, dan ketersediaan situs</string>
     <string name="condition_hint_goods">Pilihan kondisi harga dan stok</string>
     <string name="condition_hint_keywords">Pengaturan kata kunci untuk dipantau (dipisah koma)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Jumlah item daftar</string>
     <string name="trigger_name_new_file">File baru</string>
     <string name="label_desktop_mode_short">Versi desktop</string>
-    <string name="label_custom_headers_placeholder">cth. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Area atau kata untuk dilewati wajib diisi</string>
     <string name="ignore_check_summary">Cocok %1$d dari %2$d</string>
     <string name="ignore_rules_header">Aturan • %1$d</string>
@@ -341,7 +337,6 @@
     <string name="error_proxy_port_invalid">Port valid: 1–65535</string>
     <string name="error_headers_required">Header HTTP wajib diisi</string>
     <string name="error_headers_format">Format: Nama: Nilai</string>
-    <string name="label_webhook_url_placeholder">URL Webhook</string>
     <string name="settings_webhook_http_warning">Koneksi HTTP tidak terenkripsi. Hanya disarankan untuk jaringan lokal (LAN); gunakan HTTPS melalui internet.</string>
 
     <!-- Site Items & Card Actions -->

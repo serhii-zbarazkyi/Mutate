@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Nombre del sitio</string>
-    <string name="label_group_name">Nombre de carpeta</string>
+    <string name="label_group_name">Nueva carpeta</string>
     <string name="label_url">Dirección del sitio</string>
     <string name="label_filter_track">Seguimiento</string>
     <string name="label_filter_ignore">Ignorar</string>
     <string name="label_filter_regex">Patrón</string>
     <string name="filter_not_selected">No seleccionado</string>
     <string name="filter_regex_sheet_hint">Configuración de patrón para extracción exacta de texto (Regex)</string>
-    <string name="label_regex_placeholder">ej. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Alertas de fallo</string>
     <string name="label_js_render">Modo navegador</string>
     <string name="label_wayback_machine">Autoarchivo</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">No se encontró texto en el área seleccionada</string>
     <string name="regex_no_matches">No se encontraron coincidencias para este patrón</string>
     <string name="regex_invalid_pattern">Sintaxis de patrón Regex no válida</string>
-    <string name="label_css_track">Qué vigilar</string>
-    <string name="label_css_ignore">Área o palabra a omitir</string>
     <string name="condition_hint_base">Condiciones de texto, título y disponibilidad del sitio</string>
     <string name="condition_hint_goods">Selección de condiciones de precio y stock</string>
     <string name="condition_hint_keywords">Configuración de palabras clave a vigilar (separadas por comas)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Elementos en lista</string>
     <string name="trigger_name_new_file">Nuevo archivo</string>
     <string name="label_desktop_mode_short">Versión de escritorio</string>
-    <string name="label_custom_headers_placeholder">ej. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Se requiere un área o palabra a omitir</string>
     <string name="ignore_check_summary">Coinciden %1$d de %2$d</string>
     <string name="ignore_rules_header">Reglas • %1$d</string>
@@ -341,7 +337,6 @@
     <string name="error_proxy_port_invalid">Puerto válido: 1–65535</string>
     <string name="error_headers_required">Las cabeceras HTTP son obligatorias</string>
     <string name="error_headers_format">Formato: Nombre: Valor</string>
-    <string name="label_webhook_url_placeholder">URL del Webhook</string>
     <string name="settings_webhook_http_warning">Conexión HTTP sin cifrar. Recomendado solo para red local (LAN); usa HTTPS por internet.</string>
 
     <!-- Site Items & Card Actions -->

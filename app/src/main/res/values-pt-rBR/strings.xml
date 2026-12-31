@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Nome do site</string>
-    <string name="label_group_name">Nome da pasta</string>
+    <string name="label_group_name">Nova pasta</string>
     <string name="label_url">Endereço do site</string>
     <string name="label_filter_track">Monitoramento</string>
     <string name="label_filter_ignore">Ignorar</string>
     <string name="label_filter_regex">Padrão</string>
     <string name="filter_not_selected">Não selecionado</string>
     <string name="filter_regex_sheet_hint">Configuração de padrão para extração exata de texto (Regex)</string>
-    <string name="label_regex_placeholder">ex. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Alertas de falha</string>
     <string name="label_js_render">Modo navegador</string>
     <string name="label_wayback_machine">Autoarquivamento</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Nenhum texto encontrado na área selecionada</string>
     <string name="regex_no_matches">Nenhuma correspondência encontrada para este padrão</string>
     <string name="regex_invalid_pattern">Sintaxe de padrão Regex inválida</string>
-    <string name="label_css_track">O que monitorar</string>
-    <string name="label_css_ignore">Área ou palavra para pular</string>
     <string name="condition_hint_base">Condições de texto, título e disponibilidade do site</string>
     <string name="condition_hint_goods">Seleção de condições de preço e estoque</string>
     <string name="condition_hint_keywords">Configuração de palavras-chave a observar (separadas por vírgula)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Itens na lista</string>
     <string name="trigger_name_new_file">Novo arquivo</string>
     <string name="label_desktop_mode_short">Versão para computador</string>
-    <string name="label_custom_headers_placeholder">ex. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Área ou palavra para pular é obrigatória</string>
     <string name="ignore_check_summary">Correspondeu a %1$d de %2$d</string>
     <string name="ignore_rules_header">Regras • %1$d</string>
@@ -341,7 +337,6 @@
     <string name="error_proxy_port_invalid">Porta válida: 1–65535</string>
     <string name="error_headers_required">Cabeçalhos HTTP são obrigatórios</string>
     <string name="error_headers_format">Formato: Nome: Valor</string>
-    <string name="label_webhook_url_placeholder">URL do Webhook</string>
     <string name="settings_webhook_http_warning">Conexão HTTP sem criptografia. Recomendada apenas para rede local (LAN); use HTTPS na internet.</string>
 
     <!-- Site Items & Card Actions -->

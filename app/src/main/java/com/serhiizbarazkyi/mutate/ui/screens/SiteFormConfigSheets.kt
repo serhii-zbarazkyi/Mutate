@@ -483,8 +483,6 @@ fun SiteRegexFilterSheet(
             MutateTextField(
                 value = tempRegexInput,
                 onValueChange = { tempRegexInput = it },
-                label = stringResource(R.string.label_filter_regex),
-                placeholder = stringResource(R.string.label_regex_placeholder),
                 trailingIcon = mutateClearTrailingIcon(tempRegexInput.isNotEmpty()) {
                     tempRegexInput = ""
                     inlineTestResult = null
@@ -670,8 +668,6 @@ fun SiteHeadersSheet(
                     showHeadersValidationError = false
                     inlineTestResult = null
                 },
-                label = stringResource(R.string.label_http_headers),
-                placeholder = stringResource(R.string.label_custom_headers_placeholder),
                 isError = isBlankHeadersError || isInvalidHeadersFormatError,
                 supportingText = when {
                     isBlankHeadersError -> stringResource(R.string.error_headers_required)

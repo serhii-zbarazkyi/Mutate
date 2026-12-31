@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Назва сайту</string>
-    <string name="label_group_name">Назва теки</string>
+    <string name="label_group_name">Нова тека</string>
     <string name="label_url">Адреса сайту</string>
     <string name="label_filter_track">Відстеження</string>
     <string name="label_filter_ignore">Ігнорування</string>
     <string name="label_filter_regex">Шаблон</string>
     <string name="filter_not_selected">Не обрано</string>
     <string name="filter_regex_sheet_hint">Налаштування точного пошуку за шаблоном (Regex)</string>
-    <string name="label_regex_placeholder">напр. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Повідомлення про збої</string>
     <string name="label_js_render">Режим браузера</string>
     <string name="label_wayback_machine">Архівування</string>
@@ -171,8 +170,6 @@
     <string name="extraction_full_page_empty">Текст на сторінці не знайдено — спробуйте «Режим браузера» (затримку 3–5 сек) або перевірте «Фільтр»</string>
     <string name="regex_no_matches">За цим шаблоном збігів не знайдено</string>
     <string name="regex_invalid_pattern">Некоректний синтаксис шаблону Regex</string>
-    <string name="label_css_track">Що відстежувати</string>
-    <string name="label_css_ignore">Блок або слово для пропуску</string>
     <string name="condition_hint_base">Вибір умов зміни тексту й доступності сайту</string>
     <string name="condition_hint_goods">Вибір умов для ціни та наявності товару</string>
     <string name="condition_hint_keywords">Налаштування слів для пошуку (кілька — через кому)</string>
@@ -199,7 +196,6 @@
     <string name="trigger_name_item_count">Кількість у списку</string>
     <string name="trigger_name_new_file">Новий файл</string>
     <string name="label_desktop_mode_short">Версія для ПК</string>
-    <string name="label_custom_headers_placeholder">напр. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Потрібен блок або слово для пропуску</string>
     <string name="ignore_check_summary">Спрацювало %1$d з %2$d</string>
     <string name="ignore_rules_header">Правила • %1$d</string>
@@ -344,7 +340,6 @@
     <string name="error_proxy_port_invalid">Допустимий порт: 1–65535</string>
     <string name="error_headers_required">Потрібні HTTP-заголовки</string>
     <string name="error_headers_format">Формат: Назва: Значення</string>
-    <string name="label_webhook_url_placeholder">Адреса вебхука</string>
     <string name="settings_webhook_http_warning">Незашифроване HTTP-з\'єднання. Рекомендовано лише для локальної мережі (LAN); у відкритому інтернеті використовуйте HTTPS.</string>
 
     <!-- Site Items & Card Actions -->

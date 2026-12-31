@@ -239,7 +239,6 @@ fun SiteTrackFilterSheet(
                                 newRuleInput = input
                             }
                         },
-                        label = stringResource(R.string.label_css_track),
                         trailingIcon = if (newRuleInput.isNotBlank()) {
                             {
                                 IconButton(
@@ -712,7 +711,6 @@ fun SiteIgnoreFilterSheet(
                                 newRuleInput = input
                             }
                         },
-                        label = stringResource(R.string.label_css_ignore),
                         trailingIcon = if (newRuleInput.isNotBlank()) {
                             {
                                 IconButton(

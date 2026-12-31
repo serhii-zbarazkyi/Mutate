@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Nazwa strony</string>
-    <string name="label_group_name">Nazwa folderu</string>
+    <string name="label_group_name">Nowy folder</string>
     <string name="label_url">Adres strony</string>
     <string name="label_filter_track">Śledzenie</string>
     <string name="label_filter_ignore">Ignorowanie</string>
     <string name="label_filter_regex">Wzorzec</string>
     <string name="filter_not_selected">Nie wybrano</string>
     <string name="filter_regex_sheet_hint">Konfiguracja wzorca do wyodrębniania tekstu (Regex)</string>
-    <string name="label_regex_placeholder">np. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Powiadomienia o awariach</string>
     <string name="label_js_render">Tryb przeglądarki</string>
     <string name="label_wayback_machine">Archiwizacja</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Nie znaleziono tekstu w wybranym obszarze</string>
     <string name="regex_no_matches">Nie znaleziono dopasowań dla tego wzorca</string>
     <string name="regex_invalid_pattern">Nieprawidłowa składnia wzorca Regex</string>
-    <string name="label_css_track">Co śledzić</string>
-    <string name="label_css_ignore">Obszar lub słowo do pominięcia</string>
     <string name="condition_hint_base">Warunki zmiany tekstu, tytułu i dostępności strony</string>
     <string name="condition_hint_goods">Wybór warunków dla ceny i dostępności towaru</string>
     <string name="condition_hint_keywords">Konfiguracja słów kluczowych do śledzenia (oddzielone przecinkiem)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Liczba na liście</string>
     <string name="trigger_name_new_file">Nowy plik</string>
     <string name="label_desktop_mode_short">Wersja na komputer</string>
-    <string name="label_custom_headers_placeholder">np. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Wymagany jest obszar lub słowo do pominięcia</string>
     <string name="ignore_check_summary">Dopasowano %1$d z %2$d</string>
     <string name="ignore_rules_header">Reguły • %1$d</string>
@@ -343,7 +339,6 @@
     <string name="error_proxy_port_invalid">Prawidłowy port: 1–65535</string>
     <string name="error_headers_required">Wymagane są nagłówki HTTP</string>
     <string name="error_headers_format">Format: Nazwa: Wartość</string>
-    <string name="label_webhook_url_placeholder">Adres URL webhooka</string>
     <string name="settings_webhook_http_warning">Nieszyfrowane połączenie HTTP. Zalecane tylko dla sieci lokalnej (LAN); w internecie używaj HTTPS.</string>
 
     <!-- Site Items & Card Actions -->

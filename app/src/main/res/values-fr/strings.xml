@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Nom du site</string>
-    <string name="label_group_name">Nom du dossier</string>
+    <string name="label_group_name">Nouveau dossier</string>
     <string name="label_url">Adresse du site</string>
     <string name="label_filter_track">Suivi</string>
     <string name="label_filter_ignore">Ignorer</string>
     <string name="label_filter_regex">Modèle</string>
     <string name="filter_not_selected">Non sélectionné</string>
     <string name="filter_regex_sheet_hint">Configuration de modèle pour l\'extraction exacte de texte (Regex)</string>
-    <string name="label_regex_placeholder">ex. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Alertes d\'échec</string>
     <string name="label_js_render">Mode navigateur</string>
     <string name="label_wayback_machine">Archivage auto</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Aucun texte trouvé dans la zone sélectionnée</string>
     <string name="regex_no_matches">Aucune correspondance trouvée pour ce modèle</string>
     <string name="regex_invalid_pattern">Syntaxe de modèle Regex invalide</string>
-    <string name="label_css_track">À surveiller</string>
-    <string name="label_css_ignore">Zone ou mot à ignorer</string>
     <string name="condition_hint_base">Conditions de texte, de titre et de disponibilité du site</string>
     <string name="condition_hint_goods">Sélection des conditions de prix et de stock</string>
     <string name="condition_hint_keywords">Configuration des mots-clés à surveiller (séparés par des virgules)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Éléments de la liste</string>
     <string name="trigger_name_new_file">Nouveau fichier</string>
     <string name="label_desktop_mode_short">Version bureau</string>
-    <string name="label_custom_headers_placeholder">ex. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Une zone ou un mot à ignorer est requis</string>
     <string name="ignore_check_summary">%1$d sur %2$d trouvés</string>
     <string name="ignore_rules_header">Règles • %1$d</string>
@@ -341,7 +337,6 @@
     <string name="error_proxy_port_invalid">Port valide : 1–65535</string>
     <string name="error_headers_required">Les en-têtes HTTP sont requis</string>
     <string name="error_headers_format">Format : Nom : Valeur</string>
-    <string name="label_webhook_url_placeholder">URL du Webhook</string>
     <string name="settings_webhook_http_warning">Connexion HTTP non chiffrée. Recommandée uniquement sur réseau local (LAN) ; utilisez HTTPS sur Internet.</string>
 
     <!-- Site Items & Card Actions -->

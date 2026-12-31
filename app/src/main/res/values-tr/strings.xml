@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Site adı</string>
-    <string name="label_group_name">Klasör adı</string>
+    <string name="label_group_name">Yeni klasör</string>
     <string name="label_url">Site adresi</string>
     <string name="label_filter_track">İzleme</string>
     <string name="label_filter_ignore">Yoksayma</string>
     <string name="label_filter_regex">Kalıp</string>
     <string name="filter_not_selected">Seçilmedi</string>
     <string name="filter_regex_sheet_hint">Tam metin ayıklama için kalıp kurulumu (Regex)</string>
-    <string name="label_regex_placeholder">ör. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Hata uyarıları</string>
     <string name="label_js_render">Tarayıcı modu</string>
     <string name="label_wayback_machine">Otomatik arşiv</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Seçilen alanda metin bulunamadı</string>
     <string name="regex_no_matches">Bu kalıp için eşleşme bulunamadı</string>
     <string name="regex_invalid_pattern">Geçersiz Regex kalıp sözdizimi</string>
-    <string name="label_css_track">Ne izlenecek</string>
-    <string name="label_css_ignore">Atlanacak alan veya kelime</string>
     <string name="condition_hint_base">Metin, başlık ve site erişilebilirlik koşulları</string>
     <string name="condition_hint_goods">Fiyat ve stok koşulu seçimi</string>
     <string name="condition_hint_keywords">İzlenecek anahtar kelimeler kurulumu (virgülle ayrılmış)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Liste öğe sayısı</string>
     <string name="trigger_name_new_file">Yeni dosya</string>
     <string name="label_desktop_mode_short">Masaüstü sürüm</string>
-    <string name="label_custom_headers_placeholder">ör. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Atlanacak alan veya kelime gereklidir</string>
     <string name="ignore_check_summary">%2$d kuraldan %1$d tanesi eşleşti</string>
     <string name="ignore_rules_header">Kurallar • %1$d</string>
@@ -341,7 +337,6 @@
     <string name="error_proxy_port_invalid">Geçerli bağlantı noktası: 1–65535</string>
     <string name="error_headers_required">HTTP başlıkları gereklidir</string>
     <string name="error_headers_format">Biçim: Ad: Değer</string>
-    <string name="label_webhook_url_placeholder">Webhook URL</string>
     <string name="settings_webhook_http_warning">Şifrelenmemiş HTTP bağlantısı. Yalnızca yerel ağ (LAN) için önerilir; internette HTTPS kullanın.</string>
 
     <!-- Site Items & Card Actions -->

@@ -344,7 +344,6 @@ internal fun WebhookConfigBottomSheetContent(
                     MutateTextField(
                         value = urlInput,
                         onValueChange = onUrlChange,
-                        label = stringResource(R.string.label_webhook_url_placeholder),
                         isError = isBlankError || isInvalidUrlError,
                         supportingText = when {
                             isBlankError -> stringResource(R.string.settings_webhook_empty)

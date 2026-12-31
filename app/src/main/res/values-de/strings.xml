@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">Websitename</string>
-    <string name="label_group_name">Ordnername</string>
+    <string name="label_group_name">Neuer Ordner</string>
     <string name="label_url">Website-Adresse</string>
     <string name="label_filter_track">Verfolgen</string>
     <string name="label_filter_ignore">Ignorieren</string>
     <string name="label_filter_regex">Muster</string>
     <string name="filter_not_selected">Nicht ausgewählt</string>
     <string name="filter_regex_sheet_hint">Muster für präzise Textextraktion einrichten (Regex)</string>
-    <string name="label_regex_placeholder">z. B. v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">Fehlerbenachrichtigungen</string>
     <string name="label_js_render">Browser-Modus</string>
     <string name="label_wayback_machine">Auto-Archiv</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">Kein Text im ausgewählten Bereich gefunden</string>
     <string name="regex_no_matches">Keine Treffer für dieses Muster gefunden</string>
     <string name="regex_invalid_pattern">Ungültige Regex-Mustersyntax</string>
-    <string name="label_css_track">Was verfolgt werden soll</string>
-    <string name="label_css_ignore">Bereich oder Wort zum Überspringen</string>
     <string name="condition_hint_base">Bedingungen für Text, Titel und Erreichbarkeit der Website</string>
     <string name="condition_hint_goods">Auswahl der Bedingungen für Preis und Verfügbarkeit</string>
     <string name="condition_hint_keywords">Zu überwachende Schlüsselwörter einrichten (kommagetrennt)</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">Anzahl in der Liste</string>
     <string name="trigger_name_new_file">Neue Datei</string>
     <string name="label_desktop_mode_short">Desktop-Version</string>
-    <string name="label_custom_headers_placeholder">z. B. Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">Bereich oder Wort zum Überspringen erforderlich</string>
     <string name="ignore_check_summary">%1$d von %2$d gefunden</string>
     <string name="ignore_rules_header">Regeln • %1$d</string>
@@ -341,7 +337,6 @@
     <string name="error_proxy_port_invalid">Gültiger Port: 1–65535</string>
     <string name="error_headers_required">HTTP-Header sind erforderlich</string>
     <string name="error_headers_format">Format: Name: Wert</string>
-    <string name="label_webhook_url_placeholder">Webhook-URL</string>
     <string name="settings_webhook_http_warning">Unverschlüsselte HTTP-Verbindung. Nur für lokales Netzwerk (LAN) empfohlen; über das Internet HTTPS verwenden.</string>
 
     <!-- Site Items & Card Actions -->

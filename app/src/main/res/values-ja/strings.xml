@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">サイト名</string>
-    <string name="label_group_name">フォルダー名</string>
+    <string name="label_group_name">新しいフォルダ</string>
     <string name="label_url">サイトアドレス</string>
     <string name="label_filter_track">監視</string>
     <string name="label_filter_ignore">除外</string>
     <string name="label_filter_regex">パターン</string>
     <string name="filter_not_selected">未選択</string>
     <string name="filter_regex_sheet_hint">正確なテキスト抽出用パターンの設定 (Regex)</string>
-    <string name="label_regex_placeholder">例: v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">エラー通知</string>
     <string name="label_js_render">ブラウザモード</string>
     <string name="label_wayback_machine">自動アーカイブ</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">選択した領域にテキストが見つかりません</string>
     <string name="regex_no_matches">このパターンに一致する箇所はありません</string>
     <string name="regex_invalid_pattern">Regexパターンの構文が無効です</string>
-    <string name="label_css_track">監視対象</string>
-    <string name="label_css_ignore">スキップする領域または語句</string>
     <string name="condition_hint_base">テキスト、タイトル、サイト稼働状況の条件</string>
     <string name="condition_hint_goods">価格と在庫状況の条件選択</string>
     <string name="condition_hint_keywords">監視するキーワード設定（カンマ区切り）</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">一覧項目数</string>
     <string name="trigger_name_new_file">新規ファイル</string>
     <string name="label_desktop_mode_short">デスクトップ版</string>
-    <string name="label_custom_headers_placeholder">例: Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">スキップする領域または語句が必要です</string>
     <string name="ignore_check_summary">%2$d件中%1$d件一致</string>
     <string name="ignore_rules_header">ルール • %1$d</string>
@@ -340,7 +336,6 @@
     <string name="error_proxy_port_invalid">有効なポート: 1–65535</string>
     <string name="error_headers_required">HTTPヘッダーが必要です</string>
     <string name="error_headers_format">形式: 名前: 値</string>
-    <string name="label_webhook_url_placeholder">Webhook URL</string>
     <string name="settings_webhook_http_warning">暗号化されていないHTTP接続です。ローカルネットワーク（LAN）のみ推奨、インターネット経由ではHTTPSを使用してください。</string>
 
     <!-- Site Items & Card Actions -->

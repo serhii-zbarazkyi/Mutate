@@ -147,14 +147,13 @@
 
     <!-- Form & Inspector Labels -->
     <string name="label_site_name">网站名称</string>
-    <string name="label_group_name">文件夹名称</string>
+    <string name="label_group_name">新建文件夹</string>
     <string name="label_url">网站地址</string>
     <string name="label_filter_track">追踪</string>
     <string name="label_filter_ignore">忽略</string>
     <string name="label_filter_regex">模式</string>
     <string name="filter_not_selected">未选择</string>
     <string name="filter_regex_sheet_hint">配置用于精确提取文本的模式 (Regex)</string>
-    <string name="label_regex_placeholder">例如 v\\d+\\.\\d+\\.\\d+</string>
     <string name="label_notify_failures">失败提醒</string>
     <string name="label_js_render">浏览器模式</string>
     <string name="label_wayback_machine">自动归档</string>
@@ -170,8 +169,6 @@
     <string name="extraction_result_empty">在所选区域未找到文本</string>
     <string name="regex_no_matches">未找到匹配此模式的内容</string>
     <string name="regex_invalid_pattern">Regex 模式语法无效</string>
-    <string name="label_css_track">追踪内容</string>
-    <string name="label_css_ignore">要跳过的区域或词语</string>
     <string name="condition_hint_base">文本、标题与网站可用性条件</string>
     <string name="condition_hint_goods">价格与库存条件选择</string>
     <string name="condition_hint_keywords">设置要监视的关键词（用逗号分隔）</string>
@@ -198,7 +195,6 @@
     <string name="trigger_name_item_count">列表条目数</string>
     <string name="trigger_name_new_file">新文件</string>
     <string name="label_desktop_mode_short">桌面版</string>
-    <string name="label_custom_headers_placeholder">例如 Cookie: session_id=abc</string>
     <string name="error_ignore_rule_required">请输入要跳过的区域或词语</string>
     <string name="ignore_check_summary">匹配 %1$d / %2$d</string>
     <string name="ignore_rules_header">规则 • %1$d</string>
@@ -340,7 +336,6 @@
     <string name="error_proxy_port_invalid">有效端口: 1–65535</string>
     <string name="error_headers_required">需要填写 HTTP 请求头</string>
     <string name="error_headers_format">格式: 名称: 值</string>
-    <string name="label_webhook_url_placeholder">Webhook URL</string>
     <string name="settings_webhook_http_warning">未加密的 HTTP 连接。仅建议用于局域网 (LAN)；在互联网上请使用 HTTPS。</string>
 
     <!-- Site Items & Card Actions -->
