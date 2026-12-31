@@ -873,5 +873,11 @@
     <string name="label_regex_field">Вираз Regex</string>
     <string name="label_headers_field">Заголовки (Назва: Значення)</string>
     <string name="label_webhook_field">Адреса вебхука</string>
+    <string name="search_filters_button">Фільтри</string>
+    <string name="search_filters_sheet_hint">Фільтрація сайтів за станом, текою, міткою чи параметрами</string>
+    <string name="search_idle_title">Пошук по сайтах</string>
+    <string name="search_idle_desc">Оберіть фільтр угорі або натисніть текстовий пошук за назвою, адресою чи текою</string>
+    <string name="search_no_results_desc">Спробуйте інший запит або очистіть фільтри</string>
+
 
 </resources>

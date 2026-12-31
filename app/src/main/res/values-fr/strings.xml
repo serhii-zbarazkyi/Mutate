@@ -840,5 +840,11 @@
     <string name="label_regex_field">Motif Regex</string>
     <string name="label_headers_field">En-têtes (Nom: Valeur)</string>
     <string name="label_webhook_field">URL du webhook</string>
+    <string name="search_filters_button">Filtres</string>
+    <string name="search_filters_sheet_hint">Filtrer les sites par état, dossier, étiquette ou paramètres</string>
+    <string name="search_idle_title">Rechercher des sites</string>
+    <string name="search_idle_desc">Choisissez un filtre ci-dessus ou lancez la recherche par nom, adresse ou dossier</string>
+    <string name="search_no_results_desc">Essayez une autre recherche ou effacez les filtres</string>
+
 
 </resources>

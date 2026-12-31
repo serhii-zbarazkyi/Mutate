@@ -840,5 +840,11 @@
     <string name="label_regex_field">Regex-Muster</string>
     <string name="label_headers_field">Header (Name: Wert)</string>
     <string name="label_webhook_field">Webhook-URL</string>
+    <string name="search_filters_button">Filter</string>
+    <string name="search_filters_sheet_hint">Websites nach Status, Ordner, Tag oder Parametern filtern</string>
+    <string name="search_idle_title">Websites durchsuchen</string>
+    <string name="search_idle_desc">Filter oben wählen oder Textsuche für Name, Adresse oder Ordner starten</string>
+    <string name="search_no_results_desc">Anderen Suchbegriff testen oder Filter löschen</string>
+
 
 </resources>

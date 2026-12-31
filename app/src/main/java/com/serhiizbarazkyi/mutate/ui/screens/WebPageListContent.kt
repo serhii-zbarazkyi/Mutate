@@ -10,12 +10,10 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
@@ -23,6 +21,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +29,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -45,7 +45,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -60,14 +59,10 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -80,6 +75,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -118,13 +114,12 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -136,12 +131,9 @@ import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.ui.SearchFilterType
 import com.serhiizbarazkyi.mutate.ui.components.WebPageItem
-import com.serhiizbarazkyi.mutate.ui.theme.MutateCardSection
-import com.serhiizbarazkyi.mutate.ui.theme.MutateChipItem
 import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateEmptyStatePlaceholder
 import com.serhiizbarazkyi.mutate.ui.theme.MutateExpandAllButton
-import com.serhiizbarazkyi.mutate.ui.theme.MutateExpressiveChipFlow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateGroupCard
 import com.serhiizbarazkyi.mutate.ui.theme.MutateMonitoringStatusIcon
 import com.serhiizbarazkyi.mutate.ui.theme.MutatePullToRefreshLayout
@@ -153,6 +145,7 @@ import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipPlacement
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTooltipWrapper
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTopActionIsland
+import com.serhiizbarazkyi.mutate.ui.theme.VectorFilterChip
 import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberScrollAutoHideState
 import com.serhiizbarazkyi.mutate.ui.theme.shouldShowMonitoringStatusIcon
@@ -162,45 +155,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-private val SEARCH_SITE_FILTERS = setOf(
+private val QUICK_SEARCH_FILTERS = listOf(
     SearchFilterType.UPDATED,
-    SearchFilterType.UNCHANGED,
-    SearchFilterType.ACTIVE,
-    SearchFilterType.PAUSED,
     SearchFilterType.OFFLINE,
-    SearchFilterType.PINNED
-)
-private val SEARCH_TAG_FILTERS = setOf(
-    SearchFilterType.NO_TAG,
-    SearchFilterType.RED_TAG,
-    SearchFilterType.YELLOW_TAG,
-    SearchFilterType.BLUE_TAG,
-    SearchFilterType.GREEN_TAG,
-    SearchFilterType.PURPLE_TAG
-)
-private val SEARCH_SCHEDULE_FILTERS = setOf(
-    SearchFilterType.ADAPTIVE,
-    SearchFilterType.CUSTOM_SCHEDULE
-)
-private val SEARCH_RULE_FILTERS = setOf(
-    SearchFilterType.SELECTOR,
-    SearchFilterType.IGNORE,
-    SearchFilterType.REGEX
-)
-private val SEARCH_CONDITION_FILTERS = setOf(
-    SearchFilterType.COND_BASE,
-    SearchFilterType.COND_GOODS,
-    SearchFilterType.COND_KEYWORDS,
-    SearchFilterType.COND_NUMERIC,
-    SearchFilterType.COND_ELEMENTS
-)
-private val SEARCH_ADVANCED_FILTERS = setOf(
-    SearchFilterType.JS_RENDER,
-    SearchFilterType.DESKTOP,
-    SearchFilterType.AUTO_ARCHIVE,
-    SearchFilterType.HEADERS,
-    SearchFilterType.PROXY,
-    SearchFilterType.NOTIFY_ERRORS
+    SearchFilterType.PAUSED,
+    SearchFilterType.PINNED,
+    SearchFilterType.UNCHANGED
 )
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -236,9 +196,6 @@ fun WebPageListContent(
     processedPages: List<WebPage>,
     groupedPages: Map<String, List<WebPage>>,
     sitesExpandedGroups: Set<String> = emptySet(),
-    searchExpandedSections: Set<String> = emptySet(),
-    onToggleSearchSection: (String) -> Unit = {},
-    onToggleAllSearchSections: (allKeys: Set<String>, expand: Boolean) -> Unit = { _, _ -> },
     refreshingPages: Map<Long, Boolean>,
     ruleHealthByPageId: Map<Long, PageChecker.RuleMissInfo> = emptyMap(),
     isRefreshingAll: Boolean = false,
@@ -259,8 +216,13 @@ fun WebPageListContent(
     val keyboardController = LocalSoftwareKeyboardController.current
     val coroutineScope = rememberCoroutineScope()
     val density = LocalDensity.current
-    val textMeasurer = rememberTextMeasurer()
     val isSelectionMode = selectedPageIds.isNotEmpty()
+    var showSearchFiltersSheet by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(isTabActive) {
+        if (!isTabActive) {
+            showSearchFiltersSheet = false
+        }
+    }
 
     val clearFiltersLabel = stringResource(R.string.search_filters_reset)
     val clearSearchLabel = stringResource(R.string.search_criteria_reset_all)
@@ -268,26 +230,6 @@ fun WebPageListContent(
         fontSize = 14.sp,
         fontWeight = FontWeight.Bold
     )
-    val sharedActionButtonWidth = remember(
-        clearFiltersLabel,
-        clearSearchLabel,
-        actionButtonTextStyle,
-        textMeasurer,
-        density
-    ) {
-        val filtersWidthPx = textMeasurer.measure(
-            text = clearFiltersLabel,
-            style = actionButtonTextStyle,
-            maxLines = 1
-        ).size.width
-        val searchWidthPx = textMeasurer.measure(
-            text = clearSearchLabel,
-            style = actionButtonTextStyle,
-            maxLines = 1
-        ).size.width
-        val maxTextWidthDp = with(density) { maxOf(filtersWidthPx, searchWidthPx).toDp() }
-        (maxTextWidthDp + 44.dp).coerceAtLeast(136.dp)
-    }
 
     val searchTextFieldState = rememberTextFieldState(initialText = searchQuery)
     val searchHorizontalScrollState = rememberScrollState()
@@ -363,7 +305,7 @@ fun WebPageListContent(
     val staticCapsuleBottomPadding = maxOf(staticCapsuleBaseBottomPadding, imeBottomDp + 12.dp)
 
     val targetSearchBottomPadding = when {
-        isSearchInputExpanded -> maxOf(bottomIslandPadding, (staticCapsuleBottomPadding + 64.dp) - imeBottomDp)
+        isSearchInputExpanded -> maxOf(bottomIslandPadding, (staticCapsuleBottomPadding + 72.dp) - imeBottomDp)
         else -> bottomIslandPadding
     }
     val searchBottomPadding by animateDpAsState(
@@ -408,52 +350,17 @@ fun WebPageListContent(
         else -> { category -> !sitesExpandedGroups.contains(category) }
     }
 
-    val allSearchKeys = remember {
-        setOf("site", "organization", "schedule", "filters", "condition", "advanced")
-    }
-
-    var wasSearchQueryActive by rememberSaveable { mutableStateOf(isSearching && searchQuery.isNotBlank()) }
-    var savedSectionsBeforeSearch by rememberSaveable { mutableStateOf(emptyList<String>()) }
-    val currentSearchExpandedSections by rememberUpdatedState(searchExpandedSections)
-    val currentOnToggleAllSearchSections by rememberUpdatedState(onToggleAllSearchSections)
-
-    LaunchedEffect(isSearching, searchQuery) {
-        if (!isSearching) {
-            wasSearchQueryActive = false
-            savedSectionsBeforeSearch = emptyList()
-        } else {
-            val isNowActive = searchQuery.isNotBlank()
-            if (isNowActive && !wasSearchQueryActive) {
-                wasSearchQueryActive = true
-                savedSectionsBeforeSearch = currentSearchExpandedSections.toList()
-                if (currentSearchExpandedSections.isNotEmpty()) {
-                    currentOnToggleAllSearchSections(allSearchKeys, false)
-                }
-            } else if (!isNowActive && wasSearchQueryActive) {
-                wasSearchQueryActive = false
-                if (savedSectionsBeforeSearch.isNotEmpty()) {
-                    currentOnToggleAllSearchSections(savedSectionsBeforeSearch.toSet(), true)
-                }
-                savedSectionsBeforeSearch = emptyList()
-            }
-        }
-    }
-
     val isSearchActive = hasActiveFilters || searchQuery.isNotBlank()
+    val totalActiveFilterCount = selectedSearchFilters.size + selectedCategoryFilters.size
     val hasAnyExpanded = remember(
         allGroupCategories,
         sitesExpandedGroups,
         searchCollapsedGroups,
-        searchExpandedSections,
         isSearching,
         isSearchActive
     ) {
         if (isSearching) {
-            if (isSearchActive) {
-                searchExpandedSections.isNotEmpty() || (allGroupCategories.isNotEmpty() && allGroupCategories.any { !isCategoryCollapsed(it) })
-            } else {
-                searchExpandedSections.isNotEmpty()
-            }
+            isSearchActive && allGroupCategories.isNotEmpty() && allGroupCategories.any { !isCategoryCollapsed(it) }
         } else {
             allGroupCategories.isNotEmpty() && allGroupCategories.any { !isCategoryCollapsed(it) }
         }
@@ -464,8 +371,8 @@ fun WebPageListContent(
         isSleepModeActiveNow = isSleepModeActiveNow,
         onlyWifiEnabled = onlyWifiEnabled
     )
-    val showExpandButton = isSearching || allGroupCategories.isNotEmpty()
-    val hasTopActions = showStatusIcon || showExpandButton
+    val showExpandButton = (!isSearching || isSearchActive) && allGroupCategories.isNotEmpty()
+    val hasTopActions = showStatusIcon || isSearching || showExpandButton
 
     val isTopActionsHidden = rememberScrollAutoHideState(
         scrollState = scrollState,
@@ -496,10 +403,15 @@ fun WebPageListContent(
             .background(backgroundColor)
     ) {
         val isCompactEmptyState = maxHeight < 520.dp
+        val isCompactSearchEmptyState = isCompactEmptyState || (isSearching && isImeVisible)
         val emptyStateTopPadding = if (isCompactEmptyState) {
             4.dp
         } else {
             (maxHeight * 0.16f).coerceIn(48.dp, 140.dp)
+        }
+        val searchEmptyTopPadding = when {
+            isCompactSearchEmptyState -> 16.dp
+            else -> (maxHeight * 0.10f).coerceIn(32.dp, 88.dp)
         }
         MutatePullToRefreshLayout(
             isRefreshing = isRefreshingAll,
@@ -556,347 +468,176 @@ fun WebPageListContent(
                 )
 
                 if (isSearching) {
-                    val searchChipContainerColor = MaterialTheme.colorScheme.surfaceContainer
-
-                    val siteSelectedCount = remember(selectedSearchFilters) {
-                        selectedSearchFilters.count { it in SEARCH_SITE_FILTERS }
+                    val quickFilterScrollState = rememberScrollState()
+                    val generalCategoryText = stringResource(R.string.general_category)
+                    val activeNonQuickFilters = remember(selectedSearchFilters) {
+                        selectedSearchFilters.filterNot { it in QUICK_SEARCH_FILTERS }
                     }
-                    val organizationSelectedCount = remember(selectedSearchFilters, selectedCategoryFilters) {
-                        selectedCategoryFilters.size + selectedSearchFilters.count { it in SEARCH_TAG_FILTERS }
-                    }
-                    val scheduleSelectedCount = remember(selectedSearchFilters) {
-                        selectedSearchFilters.count { it in SEARCH_SCHEDULE_FILTERS }
-                    }
-                    val rulesSelectedCount = remember(selectedSearchFilters) {
-                        selectedSearchFilters.count { it in SEARCH_RULE_FILTERS }
-                    }
-                    val conditionSelectedCount = remember(selectedSearchFilters) {
-                        selectedSearchFilters.count { it in SEARCH_CONDITION_FILTERS }
-                    }
-                    val advancedSelectedCount = remember(selectedSearchFilters) {
-                        selectedSearchFilters.count { it in SEARCH_ADVANCED_FILTERS }
+                    val sortedActiveCategories = remember(selectedCategoryFilters) {
+                        selectedCategoryFilters.sortedWith(String.CASE_INSENSITIVE_ORDER)
                     }
 
-                    val sortedDatabaseCategoriesWithCounts = remember(webPageList) {
-                        val groups = webPageList.groupBy { it.category.trim().ifBlank { "General" } }
-                        val generalEntry = groups.entries.find { it.key.equals("General", ignoreCase = true) }
-                        val otherEntries = groups.entries
-                            .filterNot { it.key.equals("General", ignoreCase = true) }
-                            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.key })
-                        buildList {
-                            if (generalEntry != null) add(generalEntry)
-                            addAll(otherEntries)
-                        }
+                    val filtersLabel = stringResource(R.string.search_filters_button)
+                    val filtersA11yLabel = if (totalActiveFilterCount > 0) {
+                        "$filtersLabel • $totalActiveFilterCount"
+                    } else {
+                        filtersLabel
                     }
 
-                    MutateCardSection(
-                        title = stringResource(R.string.section_site),
-                        icon = Icons.Outlined.Language,
-                        hasExplanation = false,
-                        isCollapsible = true,
-                        isExpanded = "site" in searchExpandedSections,
-                        isSegmented = true,
-                        collapsedBadgeCount = siteSelectedCount,
-                        onToggleExpand = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onToggleSearchSection("site")
-                        }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        val siteChipItems = listOf(
-                            SearchFilterType.UPDATED,
-                            SearchFilterType.UNCHANGED,
-                            SearchFilterType.ACTIVE,
-                            SearchFilterType.PAUSED,
-                            SearchFilterType.OFFLINE,
-                            SearchFilterType.PINNED
-                        ).map { filterType ->
-                            MutateChipItem(
-                                key = filterType,
-                                label = stringResource(filterType.labelRes),
-                                selected = filterType in selectedSearchFilters,
-                                onClick = { onToggleSearchFilter(filterType) }
-                            )
-                        }
-                        MutateExpressiveChipFlow(
-                            items = siteChipItems,
-                            unselectedContainerColor = searchChipContainerColor
-                        )
-                    }
-
-                    MutateCardSection(
-                        title = stringResource(R.string.section_organization),
-                        icon = Icons.Outlined.Folder,
-                        hasExplanation = false,
-                        isCollapsible = true,
-                        isExpanded = "organization" in searchExpandedSections,
-                        isSegmented = true,
-                        wrapContentInCard = false,
-                        collapsedBadgeCount = organizationSelectedCount,
-                        onToggleExpand = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onToggleSearchSection("organization")
-                        }
-                    ) {
-                        Surface(
-                            shape = mutateSegmentedCardShape(1, 3),
-                            color = MaterialTheme.colorScheme.surface,
-                            border = null,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(
-                                        horizontal = MutateDimens.cardPaddingHorizontal,
-                                        vertical = 14.dp
-                                    ),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                        Box(modifier = Modifier.size(MutateDimens.controlHeight)) {
+                            MutateTooltipWrapper(
+                                tooltipText = filtersA11yLabel,
+                                placement = MutateTooltipPlacement.BELOW
                             ) {
-                                Text(
-                                    text = stringResource(R.string.label_group),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.padding(start = 2.dp)
-                                )
-
-                                val groupChipItems = sortedDatabaseCategoriesWithCounts.map { [catName, _] ->
-                                    val displayCat = if (catName.equals("General", ignoreCase = true)) {
-                                        stringResource(R.string.general_category)
+                                Surface(
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        focusManager.clearFocus()
+                                        showSearchFiltersSheet = true
+                                    },
+                                    shape = CircleShape,
+                                    color = if (totalActiveFilterCount > 0) {
+                                        MaterialTheme.colorScheme.primaryContainer
                                     } else {
-                                        catName
+                                        MaterialTheme.colorScheme.surface
+                                    },
+                                    border = null,
+                                    modifier = Modifier
+                                        .size(MutateDimens.controlHeight)
+                                        .semantics { contentDescription = filtersA11yLabel }
+                                ) {
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.Tune,
+                                            contentDescription = null,
+                                            tint = if (totalActiveFilterCount > 0) {
+                                                MaterialTheme.colorScheme.onPrimaryContainer
+                                            } else {
+                                                MaterialTheme.colorScheme.primary
+                                            },
+                                            modifier = Modifier.size(19.dp)
+                                        )
                                     }
-                                    MutateChipItem(
-                                        key = "cat_$catName",
-                                        label = displayCat,
-                                        selected = catName in selectedCategoryFilters,
-                                        onClick = { onToggleCategoryFilter(catName) }
+                                }
+                            }
+
+                            if (totalActiveFilterCount > 0) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .offset(x = 2.dp, y = (-3).dp)
+                                        .height(17.dp)
+                                        .widthIn(min = 17.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary)
+                                        .padding(horizontal = 4.dp)
+                                        .clearAndSetSemantics {},
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = "$totalActiveFilterCount",
+                                        color = MaterialTheme.colorScheme.onPrimary,
+                                        fontSize = 10.sp,
+                                        lineHeight = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        softWrap = false
                                     )
                                 }
-                                MutateExpressiveChipFlow(
-                                    items = groupChipItems,
-                                    unselectedContainerColor = searchChipContainerColor
-                                )
                             }
                         }
 
-                        Surface(
-                            shape = mutateSegmentedCardShape(2, 3),
-                            color = MaterialTheme.colorScheme.surface,
-                            border = null,
-                            modifier = Modifier.fillMaxWidth()
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .horizontalScroll(quickFilterScrollState),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(
-                                        horizontal = MutateDimens.cardPaddingHorizontal,
-                                        vertical = 14.dp
-                                    ),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.label_tag),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.padding(start = 2.dp)
-                                )
+                            sortedActiveCategories.forEach { catName ->
+                                key("active_cat_$catName") {
+                                    val displayCat = if (catName.equals("General", ignoreCase = true)) {
+                                        generalCategoryText
+                                    } else {
+                                        catName
+                                    }
+                                    VectorFilterChip(
+                                        label = displayCat,
+                                        selected = true,
+                                        onClick = { onToggleCategoryFilter(catName) }
+                                    )
+                                }
+                            }
 
-                                val tagChipItems = listOf(
-                                    SearchFilterType.NO_TAG,
-                                    SearchFilterType.RED_TAG,
-                                    SearchFilterType.YELLOW_TAG,
-                                    SearchFilterType.BLUE_TAG,
-                                    SearchFilterType.GREEN_TAG,
-                                    SearchFilterType.PURPLE_TAG
-                                ).map { filterType ->
-                                    MutateChipItem(
-                                        key = filterType,
+                            activeNonQuickFilters.forEach { filterType ->
+                                key("active_filter_$filterType") {
+                                    VectorFilterChip(
                                         label = stringResource(filterType.labelRes),
-                                        selected = filterType in selectedSearchFilters,
+                                        selected = true,
                                         dotColor = filterType.dotColor,
                                         hasOutlineDot = filterType.hasOutlineDot,
                                         onClick = { onToggleSearchFilter(filterType) }
                                     )
                                 }
-                                MutateExpressiveChipFlow(
-                                    items = tagChipItems,
-                                    unselectedContainerColor = searchChipContainerColor
+                            }
+
+                            QUICK_SEARCH_FILTERS.forEach { filterType ->
+                                key("quick_$filterType") {
+                                    VectorFilterChip(
+                                        label = stringResource(filterType.labelRes),
+                                        selected = filterType in selectedSearchFilters,
+                                        onClick = { onToggleSearchFilter(filterType) }
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    val clearAllSearchAction: () -> Unit = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onClearAllSearchFilters()
+                        searchTextFieldState.edit { replace(0, length, "") }
+                        onSearchQueryChange("")
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        onSearchInputExpandedChange(false)
+                        coroutineScope.launch {
+                            scrollState.animateScrollTo(0)
+                        }
+                    }
+
+                    if (!isInitialLoading) {
+                        when {
+                            !isSearchActive -> {
+                                MutateEmptyStatePlaceholder(
+                                    icon = Icons.Outlined.Search,
+                                    title = stringResource(R.string.search_idle_title),
+                                    subtitle = stringResource(R.string.search_idle_desc),
+                                    topPadding = searchEmptyTopPadding,
+                                    compact = isCompactSearchEmptyState
                                 )
                             }
-                        }
-                    }
-
-                    MutateCardSection(
-                        title = stringResource(R.string.section_schedule),
-                        icon = Icons.Outlined.Schedule,
-                        hasExplanation = false,
-                        isCollapsible = true,
-                        isExpanded = "schedule" in searchExpandedSections,
-                        isSegmented = true,
-                        collapsedBadgeCount = scheduleSelectedCount,
-                        onToggleExpand = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onToggleSearchSection("schedule")
-                        }
-                    ) {
-                        val scheduleChipItems = listOf(
-                            SearchFilterType.ADAPTIVE,
-                            SearchFilterType.CUSTOM_SCHEDULE
-                        ).map { filterType ->
-                            MutateChipItem(
-                                key = filterType,
-                                label = stringResource(filterType.labelRes),
-                                selected = filterType in selectedSearchFilters,
-                                onClick = { onToggleSearchFilter(filterType) }
-                            )
-                        }
-                        MutateExpressiveChipFlow(
-                            items = scheduleChipItems,
-                            unselectedContainerColor = searchChipContainerColor
-                        )
-                    }
-
-                    MutateCardSection(
-                        title = stringResource(R.string.section_filters),
-                        icon = Icons.Outlined.TouchApp,
-                        hasExplanation = false,
-                        isCollapsible = true,
-                        isExpanded = "filters" in searchExpandedSections,
-                        isSegmented = true,
-                        collapsedBadgeCount = rulesSelectedCount,
-                        onToggleExpand = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onToggleSearchSection("filters")
-                        }
-                    ) {
-                        val filterChipItems = listOf(
-                            SearchFilterType.SELECTOR,
-                            SearchFilterType.IGNORE,
-                            SearchFilterType.REGEX
-                        ).map { filterType ->
-                            MutateChipItem(
-                                key = filterType,
-                                label = stringResource(filterType.labelRes),
-                                selected = filterType in selectedSearchFilters,
-                                onClick = { onToggleSearchFilter(filterType) }
-                            )
-                        }
-                        MutateExpressiveChipFlow(
-                            items = filterChipItems,
-                            unselectedContainerColor = searchChipContainerColor
-                        )
-                    }
-
-                    MutateCardSection(
-                        title = stringResource(R.string.section_condition),
-                        icon = Icons.Outlined.Notifications,
-                        hasExplanation = false,
-                        isCollapsible = true,
-                        isExpanded = "condition" in searchExpandedSections,
-                        isSegmented = true,
-                        collapsedBadgeCount = conditionSelectedCount,
-                        onToggleExpand = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onToggleSearchSection("condition")
-                        }
-                    ) {
-                        val conditionChipItems = listOf(
-                            SearchFilterType.COND_BASE,
-                            SearchFilterType.COND_GOODS,
-                            SearchFilterType.COND_KEYWORDS,
-                            SearchFilterType.COND_NUMERIC,
-                            SearchFilterType.COND_ELEMENTS
-                        ).map { filterType ->
-                            MutateChipItem(
-                                key = filterType,
-                                label = stringResource(filterType.labelRes),
-                                selected = filterType in selectedSearchFilters,
-                                onClick = { onToggleSearchFilter(filterType) }
-                            )
-                        }
-                        MutateExpressiveChipFlow(
-                            items = conditionChipItems,
-                            unselectedContainerColor = searchChipContainerColor
-                        )
-                    }
-
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        MutateCardSection(
-                            title = stringResource(R.string.advanced),
-                            icon = Icons.Outlined.Tune,
-                            hasExplanation = false,
-                            isCollapsible = true,
-                            isExpanded = "advanced" in searchExpandedSections,
-                            isSegmented = true,
-                            collapsedBadgeCount = advancedSelectedCount,
-                            onToggleExpand = {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onToggleSearchSection("advanced")
-                            }
-                        ) {
-                            val advancedChipItems = listOf(
-                                SearchFilterType.JS_RENDER,
-                                SearchFilterType.DESKTOP,
-                                SearchFilterType.AUTO_ARCHIVE,
-                                SearchFilterType.HEADERS,
-                                SearchFilterType.PROXY,
-                                SearchFilterType.NOTIFY_ERRORS
-                            ).map { filterType ->
-                                MutateChipItem(
-                                    key = filterType,
-                                    label = stringResource(filterType.labelRes),
-                                    selected = filterType in selectedSearchFilters,
-                                    onClick = { onToggleSearchFilter(filterType) }
-                                )
-                            }
-                            MutateExpressiveChipFlow(
-                                items = advancedChipItems,
-                                unselectedContainerColor = searchChipContainerColor
-                            )
-                        }
-
-                        val currentFoundText = pluralStringResource(
-                            R.plurals.plurals_search_found_sites,
-                            processedPages.size,
-                            processedPages.size
-                        )
-
-                        var lastFoundText by remember { mutableStateOf(currentFoundText) }
-                        var lastNoResults by remember { mutableStateOf(false) }
-                        var lastHasActiveFilters by remember { mutableStateOf(false) }
-                        if (isSearchActive) {
-                            lastFoundText = currentFoundText
-                            lastNoResults = !isInitialLoading && processedPages.isEmpty()
-                            lastHasActiveFilters = hasActiveFilters
-                        }
-
-                        AnimatedVisibility(
-                            visible = isSearchActive && !isInitialLoading,
-                            enter = expandVertically(
-                                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
-                                expandFrom = Alignment.Top
-                            ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
-                            exit = shrinkVertically(
-                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-                                shrinkTowards = Alignment.Top
-                            ) + fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec())
-                        ) {
-                            Column(
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                if (lastHasActiveFilters) {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(top = 12.dp),
-                                        contentAlignment = Alignment.CenterEnd
-                                    ) {
+                            processedPages.isEmpty() -> {
+                                MutateEmptyStatePlaceholder(
+                                    icon = Icons.Outlined.Search,
+                                    title = stringResource(R.string.search_no_results),
+                                    subtitle = stringResource(R.string.search_no_results_desc),
+                                    topPadding = searchEmptyTopPadding,
+                                    compact = isCompactSearchEmptyState,
+                                    actionContent = {
                                         FilledTonalButton(
                                             onClick = {
-                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                                onClearAllSearchFilters()
+                                                if (hasActiveFilters) {
+                                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                    onClearAllSearchFilters()
+                                                } else {
+                                                    clearAllSearchAction()
+                                                }
                                             },
                                             shapes = ButtonDefaults.shapes(),
                                             colors = ButtonDefaults.filledTonalButtonColors(
@@ -904,56 +645,55 @@ fun WebPageListContent(
                                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                                             ),
                                             elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                                            modifier = Modifier
-                                                .width(sharedActionButtonWidth)
-                                                .height(40.dp)
+                                            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
+                                            modifier = Modifier.height(40.dp)
                                         ) {
                                             Text(
-                                                text = clearFiltersLabel,
+                                                text = if (hasActiveFilters) clearFiltersLabel else clearSearchLabel,
                                                 style = actionButtonTextStyle,
                                                 softWrap = false,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
+                                                maxLines = 1
                                             )
                                         }
                                     }
-                                }
-
-                                val statusTextStyle = MaterialTheme.typography.labelLarge.copy(
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.SemiBold
                                 )
-                                val statusColor = MaterialTheme.colorScheme.onSurface
-
-                                if (lastNoResults) {
+                            }
+                            else -> {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 6.dp, end = 2.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
                                     Text(
-                                        text = stringResource(R.string.search_no_results),
-                                        style = statusTextStyle,
-                                        color = statusColor,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(
-                                                top = 36.dp,
-                                                start = 18.dp,
-                                                end = 18.dp
-                                            )
+                                        text = pluralStringResource(
+                                            R.plurals.plurals_search_found_sites,
+                                            processedPages.size,
+                                            processedPages.size
+                                        ),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
-                                } else {
-                                    Text(
-                                        text = lastFoundText,
-                                        style = statusTextStyle,
-                                        color = statusColor,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(
-                                                top = if (lastHasActiveFilters) 20.dp else 16.dp,
-                                                start = 18.dp,
-                                                end = 18.dp,
-                                                bottom = 2.dp
-                                            )
-                                    )
+                                    TextButton(
+                                        onClick = clearAllSearchAction,
+                                        shapes = ButtonDefaults.shapes(),
+                                        colors = ButtonDefaults.textButtonColors(
+                                            contentColor = MaterialTheme.colorScheme.primary
+                                        ),
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+                                        modifier = Modifier.height(32.dp)
+                                    ) {
+                                        Text(
+                                            text = if (searchQuery.isNotBlank()) clearSearchLabel else clearFiltersLabel,
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.SemiBold,
+                                            softWrap = false,
+                                            maxLines = 1
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -1064,46 +804,6 @@ fun WebPageListContent(
                             )
                         }
                     }
-
-                    if (isSearchActive && processedPages.isNotEmpty()) {
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentAlignment = Alignment.CenterEnd
-                        ) {
-                            FilledTonalButton(
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    onClearAllSearchFilters()
-                                    searchTextFieldState.edit { replace(0, length, "") }
-                                    onSearchQueryChange("")
-                                    focusManager.clearFocus()
-                                    keyboardController?.hide()
-                                    onSearchInputExpandedChange(false)
-                                    coroutineScope.launch {
-                                        scrollState.animateScrollTo(0)
-                                    }
-                                },
-                                shapes = ButtonDefaults.shapes(),
-                                colors = ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                ),
-                                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                                modifier = Modifier
-                                    .width(sharedActionButtonWidth)
-                                    .height(40.dp)
-                            ) {
-                                Text(
-                                    text = clearSearchLabel,
-                                    style = actionButtonTextStyle,
-                                    softWrap = false,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-                    }
                 }
             }
         }
@@ -1185,12 +885,10 @@ fun WebPageListContent(
                                 isExpanded = hasAnyExpanded,
                                 onClick = {
                                     if (isSearching) {
-                                        if (hasAnyExpanded) {
-                                            onToggleAllSearchSections(allSearchKeys, false)
-                                            searchCollapsedGroups = allGroupCategories.toSet()
+                                        searchCollapsedGroups = if (hasAnyExpanded) {
+                                            allGroupCategories.toSet()
                                         } else {
-                                            onToggleAllSearchSections(allSearchKeys, true)
-                                            searchCollapsedGroups = emptySet()
+                                            emptySet()
                                         }
                                     } else {
                                         onToggleAllGroupsCollapsed(hasAnyExpanded)
@@ -1354,6 +1052,16 @@ fun WebPageListContent(
                 }
             }
         }
+    }
+    if (isSearching && showSearchFiltersSheet) {
+        SearchFiltersBottomSheet(
+            webPageList = webPageList,
+            selectedSearchFilters = selectedSearchFilters,
+            selectedCategoryFilters = selectedCategoryFilters,
+            onToggleSearchFilter = onToggleSearchFilter,
+            onToggleCategoryFilter = onToggleCategoryFilter,
+            onDismiss = { showSearchFiltersSheet = false }
+        )
     }
 }
 

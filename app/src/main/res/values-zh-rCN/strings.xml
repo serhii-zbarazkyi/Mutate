@@ -824,5 +824,11 @@
     <string name="label_regex_field">Regex 模式</string>
     <string name="label_headers_field">请求头 (名称: 值)</string>
     <string name="label_webhook_field">Webhook URL</string>
+    <string name="search_filters_button">筛选</string>
+    <string name="search_filters_sheet_hint">按状态、文件夹、标签或参数筛选网站</string>
+    <string name="search_idle_title">搜索网站</string>
+    <string name="search_idle_desc">选择上方筛选条件，或按名称、网址、文件夹进行文本搜索</string>
+    <string name="search_no_results_desc">请尝试其他关键词或清除筛选条件</string>
+
 
 </resources>

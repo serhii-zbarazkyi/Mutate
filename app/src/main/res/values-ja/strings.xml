@@ -824,5 +824,11 @@
     <string name="label_regex_field">Regex パターン</string>
     <string name="label_headers_field">ヘッダー (名前: 値)</string>
     <string name="label_webhook_field">Webhook URL</string>
+    <string name="search_filters_button">フィルター</string>
+    <string name="search_filters_sheet_hint">状態、フォルダ、タグ、設定でサイトを絞り込み</string>
+    <string name="search_idle_title">サイトを検索</string>
+    <string name="search_idle_desc">上のフィルターを選ぶか、テキスト検索で名前・URL・フォルダを探せます</string>
+    <string name="search_no_results_desc">別の語句を試すか、フィルターを解除してください</string>
+
 
 </resources>

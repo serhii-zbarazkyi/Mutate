@@ -859,5 +859,11 @@
     <string name="label_regex_field">Regex pattern</string>
     <string name="label_headers_field">Headers (Name: Value)</string>
     <string name="label_webhook_field">Webhook URL</string>
+    <string name="search_filters_button">Filters</string>
+    <string name="search_filters_sheet_hint">Filter sites by status, folder, tag, or parameters</string>
+    <string name="search_idle_title">Search your sites</string>
+    <string name="search_idle_desc">Pick a filter above or tap text search to find sites by name, address, or folder</string>
+    <string name="search_no_results_desc">Try another query or clear active filters</string>
+
 
 </resources>

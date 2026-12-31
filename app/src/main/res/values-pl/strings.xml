@@ -872,5 +872,11 @@
     <string name="label_regex_field">Wzorzec Regex</string>
     <string name="label_headers_field">Nagłówki (Nazwa: Wartość)</string>
     <string name="label_webhook_field">URL webhooka</string>
+    <string name="search_filters_button">Filtry</string>
+    <string name="search_filters_sheet_hint">Filtruj strony według stanu, folderu, tagu lub parametrów</string>
+    <string name="search_idle_title">Szukaj stron</string>
+    <string name="search_idle_desc">Wybierz filtr powyżej lub wyszukaj po nazwie, adresie albo folderze</string>
+    <string name="search_no_results_desc">Spróbuj innego zapytania lub wyczyść filtry</string>
+
 
 </resources>

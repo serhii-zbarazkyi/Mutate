@@ -840,5 +840,11 @@
     <string name="label_regex_field">Regex deseni</string>
     <string name="label_headers_field">Üstbilgiler (Ad: Değer)</string>
     <string name="label_webhook_field">Webhook URL</string>
+    <string name="search_filters_button">Filtreler</string>
+    <string name="search_filters_sheet_hint">Siteleri duruma, klasöre, etikete veya parametrelere göre filtrele</string>
+    <string name="search_idle_title">Sitelerde ara</string>
+    <string name="search_idle_desc">Yukarıdan bir filtre seçin veya ad, adres ya da klasörle metin araması yapın</string>
+    <string name="search_no_results_desc">Başka bir arama deneyin veya filtreleri temizleyin</string>
+
 
 </resources>

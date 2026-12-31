@@ -824,5 +824,11 @@
     <string name="label_regex_field">Regex 패턴</string>
     <string name="label_headers_field">헤더 (이름: 값)</string>
     <string name="label_webhook_field">Webhook URL</string>
+    <string name="search_filters_button">필터</string>
+    <string name="search_filters_sheet_hint">상태, 폴더, 태그 또는 매개변수로 사이트 필터링</string>
+    <string name="search_idle_title">사이트 검색</string>
+    <string name="search_idle_desc">위 필터를 선택하거나 텍스트 검색으로 이름, 주소, 폴더를 찾으세요</string>
+    <string name="search_no_results_desc">다른 검색어를 입력하거나 필터를 초기화하세요</string>
+
 
 </resources>

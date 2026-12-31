@@ -825,5 +825,11 @@
     <string name="label_regex_field">Pola Regex</string>
     <string name="label_headers_field">Header (Nama: Nilai)</string>
     <string name="label_webhook_field">URL Webhook</string>
+    <string name="search_filters_button">Filter</string>
+    <string name="search_filters_sheet_hint">Filter situs berdasarkan status, folder, tag, atau parameter</string>
+    <string name="search_idle_title">Cari situs</string>
+    <string name="search_idle_desc">Pilih filter di atas atau ketuk pencarian teks berdasarkan nama, alamat, atau folder</string>
+    <string name="search_no_results_desc">Coba kata kunci lain atau hapus filter</string>
+
 
 </resources>

@@ -840,5 +840,11 @@
     <string name="label_regex_field">Pattern Regex</string>
     <string name="label_headers_field">Header (Nome: Valore)</string>
     <string name="label_webhook_field">URL Webhook</string>
+    <string name="search_filters_button">Filtri</string>
+    <string name="search_filters_sheet_hint">Filtra i siti per stato, cartella, tag o parametri</string>
+    <string name="search_idle_title">Cerca siti</string>
+    <string name="search_idle_desc">Scegli un filtro in alto o usa la ricerca per nome, indirizzo o cartella</string>
+    <string name="search_no_results_desc">Prova un\'altra ricerca o rimuovi i filtri</string>
+
 
 </resources>

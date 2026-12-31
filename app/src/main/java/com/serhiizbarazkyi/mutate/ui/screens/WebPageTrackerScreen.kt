@@ -115,7 +115,6 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
 
 private val ALL_SETTINGS_SECTIONS = setOf("service", "notifications", "interface", "power", "security", "storage", "about")
-private val ALL_SEARCH_SECTIONS = setOf("site", "organization", "schedule", "filters", "condition", "advanced")
 
 @Stable
 class WebPageTrackerState(
@@ -123,7 +122,6 @@ class WebPageTrackerState(
     initialBackStack: List<AppScreen> = emptyList(),
     initialSettingsExpandedSections: Set<String> = emptySet(),
     initialAddSiteExpandedSections: Set<String> = emptySet(),
-    initialSearchExpandedSections: Set<String> = emptySet(),
     initialSitesGroupOverrides: Map<String, Boolean> = emptyMap()
 ) {
     var currentScreen by mutableStateOf(initialScreen)
@@ -134,7 +132,6 @@ class WebPageTrackerState(
 
     var settingsExpandedSections by mutableStateOf(initialSettingsExpandedSections)
     var addSiteExpandedSections by mutableStateOf(initialAddSiteExpandedSections)
-    var searchExpandedSections by mutableStateOf(initialSearchExpandedSections)
     var sitesGroupOverrides by mutableStateOf(initialSitesGroupOverrides)
 
     var showBatchDeleteDialog by mutableStateOf(false)
@@ -240,14 +237,6 @@ class WebPageTrackerState(
         addSiteExpandedSections = if (defaultExpanded) SITE_FORM_ALL_SECTIONS else emptySet()
     }
 
-    fun toggleSearchSection(sectionKey: String) {
-        searchExpandedSections = if (searchExpandedSections.contains(sectionKey)) {
-            searchExpandedSections - sectionKey
-        } else {
-            searchExpandedSections + sectionKey
-        }
-    }
-
     fun applyBlocksMode(mode: Int) {
         val expand = mode != 0
         settingsExpandedSections = if (expand) ALL_SETTINGS_SECTIONS else emptySet()
@@ -256,12 +245,7 @@ class WebPageTrackerState(
             sharedAddUrl != null -> setOf("site")
             else -> emptySet()
         }
-        searchExpandedSections = if (expand) ALL_SEARCH_SECTIONS else emptySet()
         sitesGroupOverrides = emptyMap()
-    }
-
-    fun toggleAllSearchSections(allKeys: Set<String>, expand: Boolean) {
-        searchExpandedSections = if (expand) allKeys else emptySet()
     }
 
     fun dismissAllDialogsAndSheets() {
@@ -304,7 +288,6 @@ class WebPageTrackerState(
         }
         private const val KEY_SETTINGS_SECTIONS = "key_settings_sections"
         private const val KEY_ADD_SITE_SECTIONS = "key_add_site_sections"
-        private const val KEY_SEARCH_SECTIONS = "key_search_sections"
         private const val KEY_SITES_EXPANDED_OVERRIDES = "key_sites_expanded_overrides"
         private const val KEY_SITES_COLLAPSED_OVERRIDES = "key_sites_collapsed_overrides"
         private const val KEY_DETAIL_PAGE_ID = "key_dialog_detail_id"
@@ -331,7 +314,6 @@ class WebPageTrackerState(
                     KEY_BACK_STACK to ArrayList(state.backStack.map(::screenToKey)),
                     KEY_SETTINGS_SECTIONS to ArrayList(state.settingsExpandedSections),
                     KEY_ADD_SITE_SECTIONS to ArrayList(state.addSiteExpandedSections),
-                    KEY_SEARCH_SECTIONS to ArrayList(state.searchExpandedSections),
                     KEY_SITES_EXPANDED_OVERRIDES to ArrayList(expandedOverrides),
                     KEY_SITES_COLLAPSED_OVERRIDES to ArrayList(collapsedOverrides),
                     KEY_DETAIL_PAGE_ID to state.activeSiteDetailPageId,
@@ -359,7 +341,6 @@ class WebPageTrackerState(
                     .orEmpty()
                 val settingsSections = (map[KEY_SETTINGS_SECTIONS] as? List<*>)?.filterIsInstance<String>()?.toSet() ?: emptySet()
                 val addSiteSections = (map[KEY_ADD_SITE_SECTIONS] as? List<*>)?.filterIsInstance<String>()?.toSet() ?: emptySet()
-                val searchSections = (map[KEY_SEARCH_SECTIONS] as? List<*>)?.filterIsInstance<String>()?.toSet() ?: emptySet()
                 val expandedOverrides = (map[KEY_SITES_EXPANDED_OVERRIDES] as? List<*>)?.filterIsInstance<String>().orEmpty()
                 val collapsedOverrides = (map[KEY_SITES_COLLAPSED_OVERRIDES] as? List<*>)?.filterIsInstance<String>().orEmpty()
                 val restoredOverrides = buildMap {
@@ -372,7 +353,6 @@ class WebPageTrackerState(
                     initialBackStack = backStack,
                     initialSettingsExpandedSections = settingsSections,
                     initialAddSiteExpandedSections = addSiteSections,
-                    initialSearchExpandedSections = searchSections,
                     initialSitesGroupOverrides = restoredOverrides
                 ).apply {
                     activeSiteDetailPageId = map[KEY_DETAIL_PAGE_ID] as? Long
@@ -416,8 +396,7 @@ fun rememberWebPageTrackerState(
         WebPageTrackerState(
             initialScreen = effectiveScreen,
             initialSettingsExpandedSections = if (isExpanded) ALL_SETTINGS_SECTIONS else emptySet(),
-            initialAddSiteExpandedSections = addSiteSections,
-            initialSearchExpandedSections = if (isExpanded) ALL_SEARCH_SECTIONS else emptySet()
+            initialAddSiteExpandedSections = addSiteSections
         ).apply {
             if (isShared) {
                 sharedAddUrl = initialSharedUrl
@@ -1181,9 +1160,6 @@ fun WebPageTrackerScreen(
                                                                     webPageList = uiState.pages,
                                                                     processedPages = uiState.processedPages,
                                                                     groupedPages = uiState.searchGroupedPages,
-                                                                    searchExpandedSections = state.searchExpandedSections,
-                                                                    onToggleSearchSection = { sectionKey -> state.toggleSearchSection(sectionKey) },
-                                                                    onToggleAllSearchSections = { allKeys, expand -> state.toggleAllSearchSections(allKeys, expand) },
                                                                     refreshingPages = uiState.refreshingPages,
                                                                     ruleHealthByPageId = uiState.ruleHealthByPageId,
                                                                     onEditGroupRequested = { categoryName -> state.activeEditCategoryName = categoryName },

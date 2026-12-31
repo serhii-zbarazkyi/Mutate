@@ -824,5 +824,11 @@
     <string name="label_regex_field">Mẫu Regex</string>
     <string name="label_headers_field">Tiêu đề (Tên: Giá trị)</string>
     <string name="label_webhook_field">URL Webhook</string>
+    <string name="search_filters_button">Bộ lọc</string>
+    <string name="search_filters_sheet_hint">Lọc trang theo trạng thái, thư mục, thẻ hoặc thông số</string>
+    <string name="search_idle_title">Tìm trang web</string>
+    <string name="search_idle_desc">Chọn bộ lọc phía trên hoặc tìm kiếm theo tên, địa chỉ hay thư mục</string>
+    <string name="search_no_results_desc">Thử từ khóa khác hoặc xóa bộ lọc</string>
+
 
 </resources>

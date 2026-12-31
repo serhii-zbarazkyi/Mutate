@@ -840,5 +840,11 @@
     <string name="label_regex_field">Patrón Regex</string>
     <string name="label_headers_field">Cabeceras (Nombre: Valor)</string>
     <string name="label_webhook_field">URL del webhook</string>
+    <string name="search_filters_button">Filtros</string>
+    <string name="search_filters_sheet_hint">Filtrar sitios por estado, carpeta, etiqueta o parámetros</string>
+    <string name="search_idle_title">Buscar sitios</string>
+    <string name="search_idle_desc">Elige un filtro arriba o pulsa búsqueda de texto por nombre, dirección o carpeta</string>
+    <string name="search_no_results_desc">Prueba otra búsqueda o borra los filtros</string>
+
 
 </resources>
