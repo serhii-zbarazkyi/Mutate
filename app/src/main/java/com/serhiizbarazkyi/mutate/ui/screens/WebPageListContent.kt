@@ -1,8 +1,5 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Brush
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExitTransition
@@ -78,11 +75,11 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -97,11 +94,13 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
@@ -127,6 +126,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.serhiizbarazkyi.mutate.PageChecker
@@ -411,11 +411,26 @@ fun WebPageListContent(
         } else {
             (maxHeight * 0.16f).coerceIn(48.dp, 140.dp)
         }
-        val searchEmptyTopPadding = if (isCompactEmptyState) {
+        val searchImeFraction = if (isSearching && isSearchInputExpanded) {
+            (imeBottomDp / 280.dp).coerceIn(0f, 1f)
+        } else {
+            0f
+        }
+        val openSearchEmptyTopPadding = if (isCompactEmptyState) {
             4.dp
         } else {
             (maxHeight * 0.06f).coerceIn(32.dp, 56.dp)
         }
+        val searchIdleTopPadding = lerp(
+            if (isCompactEmptyState) 4.dp else (maxHeight * 0.19f).coerceIn(56.dp, 168.dp),
+            openSearchEmptyTopPadding,
+            searchImeFraction
+        )
+        val searchNoResultsTopPadding = lerp(
+            emptyStateTopPadding,
+            openSearchEmptyTopPadding,
+            searchImeFraction
+        )
         MutatePullToRefreshLayout(
             isRefreshing = isRefreshingAll,
             onRefresh = onRefreshAll,
@@ -674,7 +689,7 @@ fun WebPageListContent(
                                     icon = Icons.Outlined.Search,
                                     title = stringResource(R.string.search_idle_title),
                                     subtitle = stringResource(R.string.search_idle_desc),
-                                    topPadding = searchEmptyTopPadding,
+                                    topPadding = searchIdleTopPadding,
                                     compact = isCompactEmptyState
                                 )
                             }
@@ -683,7 +698,7 @@ fun WebPageListContent(
                                     icon = Icons.Outlined.Search,
                                     title = stringResource(R.string.search_no_results),
                                     subtitle = stringResource(R.string.search_no_results_desc),
-                                    topPadding = searchEmptyTopPadding,
+                                    topPadding = searchNoResultsTopPadding,
                                     compact = isCompactEmptyState,
                                     actionContent = {
                                         FilledTonalButton(
@@ -718,7 +733,7 @@ fun WebPageListContent(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(start = 6.dp, end = 2.dp),
+                                        .padding(start = 6.dp, end = 0.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -733,19 +748,22 @@ fun WebPageListContent(
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
-                                    TextButton(
+                                    FilledTonalButton(
                                         onClick = clearAllSearchAction,
                                         shapes = ButtonDefaults.shapes(),
-                                        colors = ButtonDefaults.textButtonColors(
-                                            contentColor = MaterialTheme.colorScheme.primary
+                                        colors = ButtonDefaults.filledTonalButtonColors(
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                                         ),
-                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                                        modifier = Modifier.height(32.dp)
+                                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
+                                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                                        modifier = Modifier.height(34.dp)
                                     ) {
                                         Text(
                                             text = if (searchQuery.isNotBlank()) clearSearchLabel else clearFiltersLabel,
-                                            style = MaterialTheme.typography.labelLarge,
-                                            fontWeight = FontWeight.SemiBold,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
                                             softWrap = false,
                                             maxLines = 1
                                         )
