@@ -66,7 +66,9 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ContainedLoadingIndicator
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -594,7 +596,21 @@ fun WebPageListContent(
                             }
                         }
 
-                        Row(
+                        val chipInteractionSources = remember { mutableMapOf<Any, MutableInteractionSource>() }
+                        val activeChipKeys = remember(sortedActiveCategories, activeNonQuickFilters) {
+                            buildSet {
+                                sortedActiveCategories.forEach { add("active_cat_$it") }
+                                activeNonQuickFilters.forEach { add("active_filter_$it") }
+                                QUICK_SEARCH_FILTERS.forEach { add("quick_$it") }
+                            }
+                        }
+                        LaunchedEffect(activeChipKeys) {
+                            chipInteractionSources.keys.retainAll(activeChipKeys)
+                        }
+                        fun interactionSourceForChip(key: Any): MutableInteractionSource =
+                            chipInteractionSources.getOrPut(key) { MutableInteractionSource() }
+
+                        Box(
                             modifier = Modifier
                                 .weight(1f)
                                 .drawWithContent {
@@ -627,42 +643,98 @@ fun WebPageListContent(
                                     }
                                 }
                                 .horizontalScroll(quickFilterScrollState),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                            contentAlignment = Alignment.CenterStart
                         ) {
-                            sortedActiveCategories.forEach { catName ->
-                                key("active_cat_$catName") {
+                            ButtonGroup(
+                                overflowIndicator = {},
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                sortedActiveCategories.forEach { catName ->
+                                    val interactionSource = interactionSourceForChip("active_cat_$catName")
                                     val displayCat = if (catName.equals("General", ignoreCase = true)) {
                                         generalCategoryText
                                     } else {
                                         catName
                                     }
-                                    VectorFilterChip(
-                                        label = displayCat,
-                                        selected = true,
-                                        onClick = { onToggleCategoryFilter(catName) }
+                                    customItem(
+                                        buttonGroupContent = {
+                                            VectorFilterChip(
+                                                label = displayCat,
+                                                selected = true,
+                                                onClick = { onToggleCategoryFilter(catName) },
+                                                interactionSource = interactionSource,
+                                                modifier = Modifier.animateWidth(
+                                                    interactionSource = interactionSource,
+                                                    compressionLimit = 8.dp
+                                                )
+                                            )
+                                        },
+                                        menuContent = { menuState ->
+                                            DropdownMenuItem(
+                                                text = { Text(displayCat) },
+                                                onClick = {
+                                                    onToggleCategoryFilter(catName)
+                                                    menuState.dismiss()
+                                                }
+                                            )
+                                        }
                                     )
                                 }
-                            }
 
-                            activeNonQuickFilters.forEach { filterType ->
-                                key("active_filter_$filterType") {
-                                    VectorFilterChip(
-                                        label = stringResource(filterType.labelRes),
-                                        selected = true,
-                                        dotColor = filterType.dotColor,
-                                        hasOutlineDot = filterType.hasOutlineDot,
-                                        onClick = { onToggleSearchFilter(filterType) }
+                                activeNonQuickFilters.forEach { filterType ->
+                                    val interactionSource = interactionSourceForChip("active_filter_$filterType")
+                                    customItem(
+                                        buttonGroupContent = {
+                                            VectorFilterChip(
+                                                label = stringResource(filterType.labelRes),
+                                                selected = true,
+                                                dotColor = filterType.dotColor,
+                                                hasOutlineDot = filterType.hasOutlineDot,
+                                                onClick = { onToggleSearchFilter(filterType) },
+                                                interactionSource = interactionSource,
+                                                modifier = Modifier.animateWidth(
+                                                    interactionSource = interactionSource,
+                                                    compressionLimit = 8.dp
+                                                )
+                                            )
+                                        },
+                                        menuContent = { menuState ->
+                                            DropdownMenuItem(
+                                                text = { Text(stringResource(filterType.labelRes)) },
+                                                onClick = {
+                                                    onToggleSearchFilter(filterType)
+                                                    menuState.dismiss()
+                                                }
+                                            )
+                                        }
                                     )
                                 }
-                            }
 
-                            QUICK_SEARCH_FILTERS.forEach { filterType ->
-                                key("quick_$filterType") {
-                                    VectorFilterChip(
-                                        label = stringResource(filterType.labelRes),
-                                        selected = filterType in selectedSearchFilters,
-                                        onClick = { onToggleSearchFilter(filterType) }
+                                QUICK_SEARCH_FILTERS.forEach { filterType ->
+                                    val interactionSource = interactionSourceForChip("quick_$filterType")
+                                    customItem(
+                                        buttonGroupContent = {
+                                            VectorFilterChip(
+                                                label = stringResource(filterType.labelRes),
+                                                selected = filterType in selectedSearchFilters,
+                                                onClick = { onToggleSearchFilter(filterType) },
+                                                interactionSource = interactionSource,
+                                                modifier = Modifier.animateWidth(
+                                                    interactionSource = interactionSource,
+                                                    compressionLimit = 8.dp
+                                                )
+                                            )
+                                        },
+                                        menuContent = { menuState ->
+                                            DropdownMenuItem(
+                                                text = { Text(stringResource(filterType.labelRes)) },
+                                                onClick = {
+                                                    onToggleSearchFilter(filterType)
+                                                    menuState.dismiss()
+                                                }
+                                            )
+                                        }
                                     )
                                 }
                             }
