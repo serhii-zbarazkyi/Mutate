@@ -504,6 +504,12 @@ fun WebPageListContent(
                         }
                         prevActiveSheetFilterCount = activeSheetFilterCount
                     }
+                    LaunchedEffect(isTabActive) {
+                        if (!isTabActive) {
+                            delay(170.milliseconds)
+                            quickFilterScrollState.scrollTo(0)
+                        }
+                    }
                     val showLeftChipFade by remember(quickFilterScrollState) {
                         derivedStateOf { quickFilterScrollState.canScrollBackward }
                     }
