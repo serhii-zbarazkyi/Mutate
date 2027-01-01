@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Notifications
@@ -23,7 +24,6 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -193,65 +193,25 @@ fun SearchFiltersBottomSheet(
                         )
                     }
 
-                    FilterSheetCard(
-                        title = stringResource(R.string.section_organization),
-                        icon = Icons.Outlined.Folder
-                    ) {
-                        if (sortedCategories.isNotEmpty()) {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(
-                                    text = stringResource(R.string.label_group),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(start = 2.dp)
-                                )
-                                MutateExpressiveChipFlow(
-                                    items = sortedCategories.map { catName ->
-                                        val displayCat = if (catName.equals("General", ignoreCase = true)) {
-                                            generalCategoryText
-                                        } else {
-                                            catName
-                                        }
-                                        MutateChipItem(
-                                            key = "cat_$catName",
-                                            label = displayCat,
-                                            selected = selectedCategoryFilters.any {
-                                                it.equals(catName, ignoreCase = true)
-                                            },
-                                            onClick = { onToggleCategoryFilter(catName) }
-                                        )
-                                    },
-                                    verticalSpacing = 6.dp,
-                                    unselectedContainerColor = chipUnselectedColor,
-                                    unselectedBorder = chipUnselectedBorder
-                                )
-                            }
-
-                            HorizontalDivider(
-                                thickness = 1.dp,
-                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
-                                modifier = Modifier.padding(vertical = 2.dp)
-                            )
-                        }
-
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                text = stringResource(R.string.label_tag),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(start = 2.dp)
-                            )
+                    if (sortedCategories.isNotEmpty()) {
+                        FilterSheetCard(
+                            title = stringResource(R.string.label_group),
+                            icon = Icons.Outlined.Folder
+                        ) {
                             MutateExpressiveChipFlow(
-                                items = SHEET_TAG_FILTERS.map { filterType ->
+                                items = sortedCategories.map { catName ->
+                                    val displayCat = if (catName.equals("General", ignoreCase = true)) {
+                                        generalCategoryText
+                                    } else {
+                                        catName
+                                    }
                                     MutateChipItem(
-                                        key = filterType,
-                                        label = stringResource(filterType.labelRes),
-                                        selected = filterType in selectedSearchFilters,
-                                        dotColor = filterType.dotColor,
-                                        hasOutlineDot = filterType.hasOutlineDot,
-                                        onClick = { onToggleSearchFilter(filterType) }
+                                        key = "cat_$catName",
+                                        label = displayCat,
+                                        selected = selectedCategoryFilters.any {
+                                            it.equals(catName, ignoreCase = true)
+                                        },
+                                        onClick = { onToggleCategoryFilter(catName) }
                                     )
                                 },
                                 verticalSpacing = 6.dp,
@@ -259,6 +219,27 @@ fun SearchFiltersBottomSheet(
                                 unselectedBorder = chipUnselectedBorder
                             )
                         }
+                    }
+
+                    FilterSheetCard(
+                        title = stringResource(R.string.label_tag),
+                        icon = Icons.AutoMirrored.Outlined.Label
+                    ) {
+                        MutateExpressiveChipFlow(
+                            items = SHEET_TAG_FILTERS.map { filterType ->
+                                MutateChipItem(
+                                    key = filterType,
+                                    label = stringResource(filterType.labelRes),
+                                    selected = filterType in selectedSearchFilters,
+                                    dotColor = filterType.dotColor,
+                                    hasOutlineDot = filterType.hasOutlineDot,
+                                    onClick = { onToggleSearchFilter(filterType) }
+                                )
+                            },
+                            verticalSpacing = 6.dp,
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
+                        )
                     }
 
                     FilterSheetCard(
