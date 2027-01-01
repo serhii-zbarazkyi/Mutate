@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">浏览器模式下不支持带用户名和密码的 SOCKS5 代理</string>
     <string name="error_webview_proxy_unsupported">此设备的 WebView 不支持在浏览器模式下进行代理路由</string>
     <string name="label_select_element">区域选择</string>
-    <string name="title_group_editing">文件夹</string>
+    <string name="title_group_editing">已选文件夹</string>
     <string name="group_editing_sheet_hint">为此文件夹中的网站设置参数</string>
     <string name="label_sites_auto_check">网站自动检查</string>
     <string name="title_batch_mode">选择</string>

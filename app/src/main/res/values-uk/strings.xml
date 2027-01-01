@@ -204,7 +204,7 @@
     <string name="error_webview_proxy_socks_auth">Проксі SOCKS5 із логіном і паролем не підтримуються в режимі браузера</string>
     <string name="error_webview_proxy_unsupported">Робота проксі в режимі браузера не підтримується версією WebView на цьому пристрої</string>
     <string name="label_select_element">Вибір ділянки</string>
-    <string name="title_group_editing">Тека</string>
+    <string name="title_group_editing">Обрана тека</string>
     <string name="group_editing_sheet_hint">Налаштування параметрів для сайтів цієї теки</string>
     <string name="label_sites_auto_check">Автоперевірка сайтів</string>
     <string name="title_batch_mode">Вибір</string>

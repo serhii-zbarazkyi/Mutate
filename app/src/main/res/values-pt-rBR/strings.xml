@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">Proxies SOCKS5 com usuário e senha não são suportados no modo navegador</string>
     <string name="error_webview_proxy_unsupported">O roteamento via proxy no modo navegador não é suportado pelo WebView deste dispositivo</string>
     <string name="label_select_element">Seleção de área</string>
-    <string name="title_group_editing">Pasta</string>
+    <string name="title_group_editing">Pasta selecionada</string>
     <string name="group_editing_sheet_hint">Configuração de parâmetros para sites nesta pasta</string>
     <string name="label_sites_auto_check">Autoverificação de sites</string>
     <string name="title_batch_mode">Seleção</string>

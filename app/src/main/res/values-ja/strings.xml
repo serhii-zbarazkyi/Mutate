@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">ユーザー名とパスワード付きのSOCKS5プロキシはブラウザモードでサポートされていません</string>
     <string name="error_webview_proxy_unsupported">ブラウザモードでのプロキシ経路はこの端末のWebViewでサポートされていません</string>
     <string name="label_select_element">領域の選択</string>
-    <string name="title_group_editing">フォルダー</string>
+    <string name="title_group_editing">選択したフォルダ</string>
     <string name="group_editing_sheet_hint">このフォルダー内のサイトのパラメーター設定</string>
     <string name="label_sites_auto_check">サイト自動確認</string>
     <string name="title_batch_mode">選択</string>

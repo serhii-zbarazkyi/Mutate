@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">Los proxies SOCKS5 con usuario y contraseña no son compatibles en modo navegador</string>
     <string name="error_webview_proxy_unsupported">El enrutamiento por proxy en modo navegador no es compatible con el WebView de este dispositivo</string>
     <string name="label_select_element">Selección de área</string>
-    <string name="title_group_editing">Carpeta</string>
+    <string name="title_group_editing">Carpeta seleccionada</string>
     <string name="group_editing_sheet_hint">Configuración de parámetros para los sitios de esta carpeta</string>
     <string name="label_sites_auto_check">Autorevisión de sitios</string>
     <string name="title_batch_mode">Selección</string>

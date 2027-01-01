@@ -5,11 +5,14 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -19,14 +22,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +50,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -49,6 +61,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.R
@@ -244,6 +257,11 @@ internal fun BulkSiteEditBottomSheet(
     }
 
     val navBarPadding = rememberStableNavBarBottomPadding()
+    val chipUnselectedColor = Color.Transparent
+    val chipUnselectedBorder = BorderStroke(
+        width = 1.dp,
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
+    )
 
     MutateModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -251,16 +269,12 @@ internal fun BulkSiteEditBottomSheet(
         onAttemptDismiss = { showDiscardConfirmDialog = true }
     ) {
         Column(modifier = Modifier.fillMaxWidth().imePadding()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 10.dp)
-            ) {
-                MutateSheetHeader(
-                    title = title,
-                    subtitle = subtitle
-                )
-            }
+            MutateSheetHeader(
+                title = title,
+                subtitle = subtitle,
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp),
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
 
             val scrollState = rememberScrollState()
             val imeBottom = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
@@ -293,22 +307,68 @@ internal fun BulkSiteEditBottomSheet(
                         ) {
                             focusManager.clearFocus()
                         }
-                        .padding(
-                            start = 24.dp,
-                            end = 24.dp,
-                            bottom = MutateSheetDefaults.bottomPadding
-                        ),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                        .padding(horizontal = 16.dp)
+                        .padding(top = 6.dp, bottom = MutateSheetDefaults.bottomPadding),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = stringResource(R.string.label_group),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(start = 2.dp, bottom = 8.dp)
-                        )
+                    BulkEditCard(
+                        title = stringResource(R.string.label_interval_short),
+                        icon = Icons.Outlined.Schedule
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(MutateShapes.small)
+                                .clickable {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    focusManager.clearFocus()
+                                    hasUserChangedActive = true
+                                    isActiveState = !isActiveState
+                                }
+                                .padding(vertical = 2.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.label_sites_auto_check),
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(start = 2.dp)
+                            )
 
+                            MutateSwitch(
+                                checked = isActiveState,
+                                onCheckedChange = { isChecked ->
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    focusManager.clearFocus()
+                                    hasUserChangedActive = true
+                                    isActiveState = isChecked
+                                }
+                            )
+                        }
+
+                        MutateIntervalSelectionBlock(
+                            selectedInterval = selectedInterval,
+                            customMinutesInput = customMinutesInput,
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder,
+                            onIntervalSelected = {
+                                hasUserChangedInterval = true
+                                selectedInterval = it
+                            },
+                            onCustomMinutesChanged = {
+                                hasUserChangedInterval = true
+                                customMinutesInput = it
+                            },
+                            onCustomDone = { focusManager.clearFocus() }
+                        )
+                    }
+
+                    BulkEditCard(
+                        title = stringResource(R.string.label_group),
+                        icon = Icons.Outlined.Folder
+                    ) {
                         val categoryChipItems = allCategories.map { cat ->
                             val isGeneral = cat.equals("General", ignoreCase = true)
                             val displayName = if (isGeneral) generalCategoryText else cat
@@ -358,7 +418,12 @@ internal fun BulkSiteEditBottomSheet(
                                 }
                             }
                         )
-                        MutateExpressiveChipFlow(items = categoryChipItems)
+                        MutateExpressiveChipFlow(
+                            items = categoryChipItems,
+                            verticalSpacing = 6.dp,
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
+                        )
 
                         AnimatedVisibility(
                             visible = isNewGroupActive,
@@ -377,7 +442,7 @@ internal fun BulkSiteEditBottomSheet(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(top = 8.dp)
+                                    .padding(top = 4.dp)
                             ) {
                                 MutateTextField(
                                     value = newCategoryInput,
@@ -406,18 +471,10 @@ internal fun BulkSiteEditBottomSheet(
                         }
                     }
 
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    BulkEditCard(
+                        title = stringResource(R.string.label_tag),
+                        icon = Icons.AutoMirrored.Outlined.Label
                     ) {
-                        Text(
-                            text = stringResource(R.string.label_tag),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(start = 2.dp)
-                        )
-
                         val tagChipItems = SiteColorTag.entries.map { tag ->
                             MutateChipItem(
                                 key = tag.id,
@@ -434,77 +491,23 @@ internal fun BulkSiteEditBottomSheet(
                                 }
                             )
                         }
-                        MutateExpressiveChipFlow(items = tagChipItems)
-                    }
-
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.label_interval_short),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.padding(start = 2.dp)
-                        )
-
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(MutateShapes.small)
-                                .clickable {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    focusManager.clearFocus()
-                                    hasUserChangedActive = true
-                                    isActiveState = !isActiveState
-                                }
-                                .padding(vertical = 2.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = stringResource(R.string.label_sites_auto_check),
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(start = 2.dp)
-                            )
-
-                            MutateSwitch(
-                                checked = isActiveState,
-                                onCheckedChange = { isChecked ->
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    focusManager.clearFocus()
-                                    hasUserChangedActive = true
-                                    isActiveState = isChecked
-                                }
-                            )
-                        }
-
-                        MutateIntervalSelectionBlock(
-                            selectedInterval = selectedInterval,
-                            customMinutesInput = customMinutesInput,
-                            onIntervalSelected = {
-                                hasUserChangedInterval = true
-                                selectedInterval = it
-                            },
-                            onCustomMinutesChanged = {
-                                hasUserChangedInterval = true
-                                customMinutesInput = it
-                            },
-                            onCustomDone = { focusManager.clearFocus() }
+                        MutateExpressiveChipFlow(
+                            items = tagChipItems,
+                            verticalSpacing = 6.dp,
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     MutateDualActionPill(
                         dismissText = stringResource(R.string.action_cancel),
                         onDismiss = { requestDismiss() },
                         confirmText = stringResource(R.string.action_save),
                         onConfirm = { saveAndDismiss() },
-                        height = 48.dp,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                        height = 48.dp
                     )
                 }
             }
@@ -525,5 +528,49 @@ internal fun BulkSiteEditBottomSheet(
             },
             onDismiss = { showDiscardConfirmDialog = false }
         )
+    }
+}
+
+@Composable
+private fun BulkEditCard(
+    title: String,
+    icon: ImageVector,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Surface(
+        shape = MutateShapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        border = null,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(start = 2.dp)
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontSize = 14.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            content()
+        }
     }
 }

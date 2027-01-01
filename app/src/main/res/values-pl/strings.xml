@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">Proxy SOCKS5 z loginem i hasłem nie są obsługiwane w trybie przeglądarki</string>
     <string name="error_webview_proxy_unsupported">Obsługa proxy w trybie przeglądarki nie jest wspierana przez komponent WebView na tym urządzeniu</string>
     <string name="label_select_element">Wybór obszaru</string>
-    <string name="title_group_editing">Folder</string>
+    <string name="title_group_editing">Wybrany folder</string>
     <string name="group_editing_sheet_hint">Konfiguracja parametrów dla stron w tym folderze</string>
     <string name="label_sites_auto_check">Autosprawdzanie stron</string>
     <string name="title_batch_mode">Zaznaczenie</string>

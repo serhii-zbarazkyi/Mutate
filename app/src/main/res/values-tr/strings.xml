@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">Kullanıcı adı ve parolalı SOCKS5 proxy\'ler tarayıcı modunda desteklenmiyor</string>
     <string name="error_webview_proxy_unsupported">Tarayıcı modunda proxy yönlendirmesi bu cihazın WebView sürümünde desteklenmiyor</string>
     <string name="label_select_element">Alan seçimi</string>
-    <string name="title_group_editing">Klasör</string>
+    <string name="title_group_editing">Seçilen klasör</string>
     <string name="group_editing_sheet_hint">Bu klasördeki siteler için parametre kurulumu</string>
     <string name="label_sites_auto_check">Site oto denetimleri</string>
     <string name="title_batch_mode">Seçim</string>

@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">Proxy SOCKS5 có tên đăng nhập và mật khẩu không được hỗ trợ ở chế độ trình duyệt</string>
     <string name="error_webview_proxy_unsupported">Định tuyến proxy ở chế độ trình duyệt không được WebView trên thiết bị này hỗ trợ</string>
     <string name="label_select_element">Chọn vùng</string>
-    <string name="title_group_editing">Thư mục</string>
+    <string name="title_group_editing">Thư mục đã chọn</string>
     <string name="group_editing_sheet_hint">Thiết lập thông số cho các trang trong thư mục này</string>
     <string name="label_sites_auto_check">Tự kiểm tra trang</string>
     <string name="title_batch_mode">Đã chọn</string>

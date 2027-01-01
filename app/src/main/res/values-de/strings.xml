@@ -203,7 +203,7 @@
     <string name="error_webview_proxy_socks_auth">SOCKS5-Proxys mit Benutzername und Passwort werden im Browser-Modus nicht unterstützt</string>
     <string name="error_webview_proxy_unsupported">Proxy-Routing im Browser-Modus wird von der WebView dieses Geräts nicht unterstützt</string>
     <string name="label_select_element">Bereichsauswahl</string>
-    <string name="title_group_editing">Ordner</string>
+    <string name="title_group_editing">Ausgewählter Ordner</string>
     <string name="group_editing_sheet_hint">Parameter für Websites in diesem Ordner einrichten</string>
     <string name="label_sites_auto_check">Website-Auto-Prüfungen</string>
     <string name="title_batch_mode">Auswahl</string>

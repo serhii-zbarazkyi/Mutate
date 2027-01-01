@@ -481,25 +481,6 @@ fun SiteParametersSheetContent(
                             }
 
                             MutateCardSection(
-                                title = stringResource(R.string.section_organization),
-                                icon = Icons.Outlined.Folder
-                            ) {
-                                ParameterInfoRow(
-                                    label = stringResource(R.string.label_group),
-                                    value = folderDisplayText,
-                                    availableWidth = rowAvailableWidth
-                                )
-                                ParameterInfoRow(
-                                    label = stringResource(R.string.label_tag),
-                                    value = stringResource(colorTag.labelRes),
-                                    availableWidth = rowAvailableWidth,
-                                    valueColor = if (colorTag != SiteColorTag.NONE) activeValueColor else mutedColor,
-                                    isMuted = colorTag == SiteColorTag.NONE,
-                                    leadingDotColor = colorTag.color.takeIf { colorTag != SiteColorTag.NONE }
-                                )
-                            }
-
-                            MutateCardSection(
                                 title = stringResource(R.string.section_schedule),
                                 icon = Icons.Outlined.Schedule
                             ) {
@@ -531,6 +512,25 @@ fun SiteParametersSheetContent(
                                     valueColor = if (customScheduleText != null) activeValueColor else mutedColor,
                                     isMuted = customScheduleText == null,
                                     maxLines = 2
+                                )
+                            }
+
+                            MutateCardSection(
+                                title = stringResource(R.string.section_organization),
+                                icon = Icons.Outlined.Folder
+                            ) {
+                                ParameterInfoRow(
+                                    label = stringResource(R.string.label_group),
+                                    value = folderDisplayText,
+                                    availableWidth = rowAvailableWidth
+                                )
+                                ParameterInfoRow(
+                                    label = stringResource(R.string.label_tag),
+                                    value = stringResource(colorTag.labelRes),
+                                    availableWidth = rowAvailableWidth,
+                                    valueColor = if (colorTag != SiteColorTag.NONE) activeValueColor else mutedColor,
+                                    isMuted = colorTag == SiteColorTag.NONE,
+                                    leadingDotColor = colorTag.color.takeIf { colorTag != SiteColorTag.NONE }
                                 )
                             }
 

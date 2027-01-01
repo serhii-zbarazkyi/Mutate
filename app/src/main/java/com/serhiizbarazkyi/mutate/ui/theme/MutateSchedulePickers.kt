@@ -794,6 +794,8 @@ fun MutateIntervalSelectionBlock(
     onIntervalSelected: (Long?) -> Unit,
     onCustomMinutesChanged: (String) -> Unit,
     modifier: Modifier = Modifier,
+    unselectedContainerColor: Color = MaterialTheme.colorScheme.surface,
+    unselectedBorder: BorderStroke? = null,
     onPresetSelectedAndDismiss: (() -> Unit)? = null,
     onCustomDone: (() -> Unit)? = null
 ) {
@@ -826,6 +828,8 @@ fun MutateIntervalSelectionBlock(
         ) {
             IntervalButtonGroupRow(
                 items = row1,
+                unselectedContainerColor = unselectedContainerColor,
+                unselectedBorder = unselectedBorder,
                 isItemSelected = { minutes -> !isCustomActive && selectedInterval == minutes },
                 onItemClick = { minutes ->
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -842,6 +846,8 @@ fun MutateIntervalSelectionBlock(
 
             IntervalButtonGroupRow(
                 items = row2WithCustom,
+                unselectedContainerColor = unselectedContainerColor,
+                unselectedBorder = unselectedBorder,
                 isItemSelected = { minutes ->
                     if (minutes == -1L) isCustomActive else (!isCustomActive && selectedInterval == minutes)
                 },
@@ -940,8 +946,12 @@ fun MutateIntervalSelectionBlock(
 private fun IntervalButtonGroupRow(
     items: List<Pair<Long, String>>,
     isItemSelected: (Long) -> Boolean,
-    onItemClick: (Long) -> Unit
+    onItemClick: (Long) -> Unit,
+    unselectedContainerColor: Color = MaterialTheme.colorScheme.surface,
+    unselectedBorder: BorderStroke? = null
 ) {
+    val effectiveBorder = unselectedBorder
+        ?: BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
     val interactionSources = remember(items.size) { List(items.size) { MutableInteractionSource() } }
     val buttonShapes = items.indices.map { index ->
         when {
@@ -973,14 +983,14 @@ private fun IntervalButtonGroupRow(
                             containerColor = if (isCustomChip) {
                                 MaterialTheme.colorScheme.primaryContainer
                             } else {
-                                MaterialTheme.colorScheme.surface
+                                unselectedContainerColor
                             },
                             contentColor = MaterialTheme.colorScheme.onSurface,
                             checkedContainerColor = MaterialTheme.colorScheme.primary,
                             checkedContentColor = MaterialTheme.colorScheme.onPrimary
                         ),
                         border = if (!selected && !isCustomChip) {
-                            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                            effectiveBorder
                         } else null,
                         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
                         interactionSource = interactionSource,

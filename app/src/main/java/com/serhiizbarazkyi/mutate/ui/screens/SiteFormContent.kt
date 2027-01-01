@@ -1096,7 +1096,60 @@ fun SiteFormContent(
                 }
             }
 
-            // 2. ORGANIZATION
+            // 2. SCHEDULE
+            val effectiveIntervalMinutes = remember(selectedInterval, isCustomInterval, customIntervalInput) {
+                if (isCustomInterval && customIntervalInput.isNotBlank()) {
+                    (customIntervalInput.toLongOrNull() ?: 15L).coerceAtLeast(15L)
+                } else {
+                    selectedInterval.coerceAtLeast(15L)
+                }
+            }
+            val canUseAdaptivePolling = effectiveIntervalMinutes < 1440L
+
+            MutateCardSection(
+                title = stringResource(R.string.section_schedule),
+                icon = Icons.Outlined.Schedule,
+                hasExplanation = true,
+                isCollapsible = true,
+                isExpanded = "schedule" in expandedSections,
+                onToggleExpand = { toggleSection("schedule") },
+                isSegmented = true,
+                wrapContentInCard = false
+            ) {
+                MutateTwoLinePickerRow(
+                    title = stringResource(R.string.label_interval_short),
+                    valueText = currentIntervalDisplayText,
+                    description = stringResource(R.string.form_interval_desc),
+                    cardShape = mutateSegmentedCardShape(1, 4),
+                    onClick = { showIntervalBottomSheet = true }
+                )
+
+                MutateSwitchRow(
+                    label = stringResource(R.string.label_adaptive_short),
+                    checked = canUseAdaptivePolling && isAdaptivePollingInput,
+                    enabled = canUseAdaptivePolling,
+                    description = stringResource(R.string.form_adaptive_desc),
+                    cardShape = mutateSegmentedCardShape(2, 4),
+                    onCheckedChange = { isChecked ->
+                        if (canUseAdaptivePolling) {
+                            isAdaptivePollingInput = isChecked
+                        }
+                    }
+                )
+
+                MutateTwoLineSwitchRow(
+                    title = stringResource(R.string.label_custom_schedule_short),
+                    subtitle = customScheduleDisplayText,
+                    subtitleColor = MaterialTheme.colorScheme.primary,
+                    description = stringResource(R.string.form_custom_schedule_desc),
+                    checked = isCustomScheduleInput,
+                    cardShape = mutateSegmentedCardShape(3, 4),
+                    onCheckedChange = { isChecked -> isCustomScheduleInput = isChecked },
+                    onTextClick = { showCustomScheduleBottomSheet = true }
+                )
+            }
+
+            // 3. ORGANIZATION
             val generalCategoryText = stringResource(R.string.general_category)
             val currentGroupDisplayText = remember(categoryInput, generalCategoryText) {
                 if (categoryInput.isBlank() || categoryInput.equals("General", ignoreCase = true)) {
@@ -1151,59 +1204,6 @@ fun SiteFormContent(
                         }
                     },
                     onClick = { showTagBottomSheet = true }
-                )
-            }
-
-            // 3. SCHEDULE
-            val effectiveIntervalMinutes = remember(selectedInterval, isCustomInterval, customIntervalInput) {
-                if (isCustomInterval && customIntervalInput.isNotBlank()) {
-                    (customIntervalInput.toLongOrNull() ?: 15L).coerceAtLeast(15L)
-                } else {
-                    selectedInterval.coerceAtLeast(15L)
-                }
-            }
-            val canUseAdaptivePolling = effectiveIntervalMinutes < 1440L
-
-            MutateCardSection(
-                title = stringResource(R.string.section_schedule),
-                icon = Icons.Outlined.Schedule,
-                hasExplanation = true,
-                isCollapsible = true,
-                isExpanded = "schedule" in expandedSections,
-                onToggleExpand = { toggleSection("schedule") },
-                isSegmented = true,
-                wrapContentInCard = false
-            ) {
-                MutateTwoLinePickerRow(
-                    title = stringResource(R.string.label_interval_short),
-                    valueText = currentIntervalDisplayText,
-                    description = stringResource(R.string.form_interval_desc),
-                    cardShape = mutateSegmentedCardShape(1, 4),
-                    onClick = { showIntervalBottomSheet = true }
-                )
-
-                MutateSwitchRow(
-                    label = stringResource(R.string.label_adaptive_short),
-                    checked = canUseAdaptivePolling && isAdaptivePollingInput,
-                    enabled = canUseAdaptivePolling,
-                    description = stringResource(R.string.form_adaptive_desc),
-                    cardShape = mutateSegmentedCardShape(2, 4),
-                    onCheckedChange = { isChecked ->
-                        if (canUseAdaptivePolling) {
-                            isAdaptivePollingInput = isChecked
-                        }
-                    }
-                )
-
-                MutateTwoLineSwitchRow(
-                    title = stringResource(R.string.label_custom_schedule_short),
-                    subtitle = customScheduleDisplayText,
-                    subtitleColor = MaterialTheme.colorScheme.primary,
-                    description = stringResource(R.string.form_custom_schedule_desc),
-                    checked = isCustomScheduleInput,
-                    cardShape = mutateSegmentedCardShape(3, 4),
-                    onCheckedChange = { isChecked -> isCustomScheduleInput = isChecked },
-                    onTextClick = { showCustomScheduleBottomSheet = true }
                 )
             }
 

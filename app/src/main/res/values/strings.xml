@@ -205,7 +205,7 @@
     <string name="error_webview_proxy_socks_auth">SOCKS5 proxies with username and password are not supported in browser mode</string>
     <string name="error_webview_proxy_unsupported">Proxy routing in browser mode is not supported on this device\'s WebView</string>
     <string name="label_select_element">Area selection</string>
-    <string name="title_group_editing">Folder</string>
+    <string name="title_group_editing">Selected folder</string>
     <string name="group_editing_sheet_hint">Parameters setup for sites in this folder</string>
     <string name="label_sites_auto_check">Site auto-checks</string>
     <string name="title_batch_mode">Selection</string>
