@@ -1,11 +1,12 @@
 package com.serhiizbarazkyi.mutate.ui.screens
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -136,7 +138,11 @@ fun SearchFiltersBottomSheet(
     }
 
     val generalCategoryText = stringResource(R.string.general_category)
-    val chipUnselectedColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    val chipUnselectedColor = Color.Transparent
+    val chipUnselectedBorder = BorderStroke(
+        width = 1.dp,
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
+    )
 
     MutateModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -182,7 +188,8 @@ fun SearchFiltersBottomSheet(
                                 )
                             },
                             verticalSpacing = 6.dp,
-                            unselectedContainerColor = chipUnselectedColor
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
                         )
                     }
 
@@ -216,7 +223,8 @@ fun SearchFiltersBottomSheet(
                                         )
                                     },
                                     verticalSpacing = 6.dp,
-                                    unselectedContainerColor = chipUnselectedColor
+                                    unselectedContainerColor = chipUnselectedColor,
+                                    unselectedBorder = chipUnselectedBorder
                                 )
                             }
 
@@ -247,7 +255,8 @@ fun SearchFiltersBottomSheet(
                                     )
                                 },
                                 verticalSpacing = 6.dp,
-                                unselectedContainerColor = chipUnselectedColor
+                                unselectedContainerColor = chipUnselectedColor,
+                                unselectedBorder = chipUnselectedBorder
                             )
                         }
                     }
@@ -266,7 +275,8 @@ fun SearchFiltersBottomSheet(
                                 )
                             },
                             verticalSpacing = 6.dp,
-                            unselectedContainerColor = chipUnselectedColor
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
                         )
                     }
 
@@ -284,7 +294,8 @@ fun SearchFiltersBottomSheet(
                                 )
                             },
                             verticalSpacing = 6.dp,
-                            unselectedContainerColor = chipUnselectedColor
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
                         )
                     }
 
@@ -302,7 +313,8 @@ fun SearchFiltersBottomSheet(
                                 )
                             },
                             verticalSpacing = 6.dp,
-                            unselectedContainerColor = chipUnselectedColor
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
                         )
                     }
 
@@ -320,7 +332,8 @@ fun SearchFiltersBottomSheet(
                                 )
                             },
                             verticalSpacing = 6.dp,
-                            unselectedContainerColor = chipUnselectedColor
+                            unselectedContainerColor = chipUnselectedColor,
+                            unselectedBorder = chipUnselectedBorder
                         )
                     }
                 }

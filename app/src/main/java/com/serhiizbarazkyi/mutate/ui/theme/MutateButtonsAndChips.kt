@@ -392,7 +392,8 @@ fun MutateExpressiveChipFlow(
     modifier: Modifier = Modifier,
     horizontalSpacing: Dp = 8.dp,
     verticalSpacing: Dp = 8.dp,
-    unselectedContainerColor: Color = MaterialTheme.colorScheme.surface
+    unselectedContainerColor: Color = MaterialTheme.colorScheme.surface,
+    unselectedBorder: BorderStroke? = null
 ) {
     if (items.isEmpty()) return
 
@@ -504,6 +505,7 @@ fun MutateExpressiveChipFlow(
                                         dotColor = item.dotColor,
                                         hasOutlineDot = item.hasOutlineDot,
                                         unselectedContainerColor = unselectedContainerColor,
+                                        unselectedBorder = unselectedBorder,
                                         interactionSource = interactionSource,
                                         modifier = Modifier.animateWidth(
                                             interactionSource = interactionSource,
@@ -543,6 +545,7 @@ fun VectorFilterChip(
     dotColor: Color? = null,
     hasOutlineDot: Boolean = false,
     unselectedContainerColor: Color = MaterialTheme.colorScheme.surface,
+    unselectedBorder: BorderStroke? = null,
     interactionSource: MutableInteractionSource? = null
 ) {
     val haptic = LocalHapticFeedback.current
@@ -579,7 +582,7 @@ fun VectorFilterChip(
             checkedContainerColor = MaterialTheme.colorScheme.primary,
             checkedContentColor = MaterialTheme.colorScheme.onPrimary
         ),
-        border = null,
+        border = if (!selected && !isTonal) unselectedBorder else null,
         // Keep only minimal safety padding on ToggleButton so ButtonGroup compression
         // and spring undershoot are absorbed by elastic inner padding without ellipsizing text.
         contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
