@@ -41,6 +41,7 @@ import com.serhiizbarazkyi.mutate.TriggerType
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.WebPageContentFetcher
 import com.serhiizbarazkyi.mutate.ui.theme.MutateChipItem
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateExpressiveChipFlow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
@@ -148,7 +149,7 @@ fun SiteBaseConditionsSheet(
             )
             MutateExpressiveChipFlow(
                 items = baseChangeChipItems,
-                modifier = Modifier.padding(horizontal = 24.dp)
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             InlineConditionTestSection(
@@ -267,7 +268,7 @@ fun SiteGoodsConditionsSheet(
             }
             MutateExpressiveChipFlow(
                 items = goodsChipItems,
-                modifier = Modifier.padding(horizontal = 24.dp)
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             InlineConditionTestSection(
@@ -405,7 +406,7 @@ fun SiteKeywordsConditionsSheet(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -421,7 +422,7 @@ fun SiteKeywordsConditionsSheet(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             InlineConditionTestSection(
@@ -547,7 +548,7 @@ fun SiteNumericConditionsSheet(
             )
             MutateExpressiveChipFlow(
                 items = numericChipItems,
-                modifier = Modifier.padding(horizontal = 24.dp)
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -564,7 +565,7 @@ fun SiteNumericConditionsSheet(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -581,7 +582,7 @@ fun SiteNumericConditionsSheet(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             InlineConditionTestSection(
@@ -686,7 +687,7 @@ fun SiteElementsConditionsSheet(
             }
             MutateExpressiveChipFlow(
                 items = elementChipItems,
-                modifier = Modifier.padding(horizontal = 24.dp)
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             InlineConditionTestSection(
@@ -800,7 +801,7 @@ private fun InlineConditionTestSection(
         icon = Icons.Outlined.Visibility,
         isLoading = isTesting,
         fillMaxWidth = true,
-        modifier = Modifier.padding(horizontal = 24.dp),
+        modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal),
         onClick = onTestClick
     )
 
@@ -811,7 +812,7 @@ private fun InlineConditionTestSection(
             color = MaterialTheme.colorScheme.surfaceContainer,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 24.dp)
+                .padding(horizontal = MutateDimens.screenHorizontal)
         ) {
             Column(modifier = Modifier.padding(12.dp)) {
                 when (testResult) {

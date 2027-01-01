@@ -265,12 +265,13 @@ fun PageHistorySheetContent(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
                         .padding(bottom = if (isCompactHeight) 8.dp else 10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     if (!isCompactHeight) {
-                        topControlsBlock()
+                        Box(modifier = Modifier.padding(horizontal = 20.dp)) {
+                            topControlsBlock()
+                        }
                     }
 
                     // Unified 4-Segment Controller
@@ -284,7 +285,8 @@ fun PageHistorySheetContent(
                         items = historyTabs,
                         selectedItem = selectedHistoryFilter,
                         onItemSelected = { selectedHistoryFilter = it },
-                        height = if (isCompactHeight) 34.dp else MutateDimens.controlHeight
+                        height = if (isCompactHeight) 34.dp else MutateDimens.controlHeight,
+                        modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
                     )
                 }
 
@@ -367,10 +369,12 @@ fun PageHistorySheetContent(
                                             .fillMaxWidth()
                                             .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
                                             .verticalScroll(rememberScrollState())
-                                            .padding(horizontal = 20.dp)
+                                            .padding(horizontal = MutateDimens.screenHorizontal)
                                     ) {
                                         Spacer(modifier = Modifier.height(2.dp))
-                                        topControlsBlock()
+                                        Box(modifier = Modifier.padding(horizontal = 4.dp)) {
+                                            topControlsBlock()
+                                        }
                                         MutateEmptyStatePlaceholder(
                                             icon = Icons.Default.History,
                                             title = emptyTitle,
@@ -399,12 +403,12 @@ fun PageHistorySheetContent(
                                             bottomFadeLength = bottomFadeLength,
                                             backgroundColor = sheetBgColor
                                         )
-                                        .padding(horizontal = 20.dp),
+                                        .padding(horizontal = MutateDimens.screenHorizontal),
                                     verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                                 ) {
                                     if (isCompactHeight) {
                                         item(key = "compact_top_controls") {
-                                            Column(modifier = Modifier.padding(top = 2.dp)) {
+                                            Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp)) {
                                                 topControlsBlock()
                                                 Spacer(modifier = Modifier.height(7.dp))
                                             }
@@ -448,7 +452,7 @@ fun PageHistorySheetContent(
                                         },
                                         modifier = Modifier
                                             .align(Alignment.BottomEnd)
-                                            .padding(end = 18.dp, bottom = 24.dp)
+                                            .padding(end = MutateDimens.screenHorizontal, bottom = 24.dp)
                                     )
                                 }
                             }

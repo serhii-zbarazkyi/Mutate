@@ -448,7 +448,7 @@ fun SiteOptionsBottomSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(scrollState)
-                    .padding(horizontal = 20.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
                     .padding(bottom = MutateSheetDefaults.bottomPadding),
                 verticalArrangement = Arrangement.spacedBy(MutateDimens.sectionSpacing)
             ) {

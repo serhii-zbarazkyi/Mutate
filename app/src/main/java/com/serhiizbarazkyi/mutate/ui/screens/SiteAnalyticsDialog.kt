@@ -73,6 +73,7 @@ import com.serhiizbarazkyi.mutate.data.UserPreferences
 import com.serhiizbarazkyi.mutate.ui.components.SiteDetailTopControls
 import com.serhiizbarazkyi.mutate.ui.theme.LocalRelativeTimeTick
 import com.serhiizbarazkyi.mutate.ui.theme.MutateCardSection
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
@@ -928,12 +929,14 @@ fun SiteAnalyticsSheetContent(
                             backgroundColor = sheetBgColor
                         )
                         .verticalScroll(scrollState)
-                        .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal),
+                    verticalArrangement = Arrangement.spacedBy(MutateDimens.sectionSpacing)
                 ) {
                     if (isCompactHeight) {
                         Spacer(modifier = Modifier.height(2.dp))
-                        topControlsBlock()
+                        Box(modifier = Modifier.padding(horizontal = 4.dp)) {
+                            topControlsBlock()
+                        }
                     }
 
                     MutateCardSection(

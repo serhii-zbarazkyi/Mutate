@@ -72,6 +72,7 @@ import com.serhiizbarazkyi.mutate.data.NetworkClient
 import com.serhiizbarazkyi.mutate.data.NetworkError
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
 import com.serhiizbarazkyi.mutate.ui.theme.MutateChipItem
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateExpressiveChipFlow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateIntervalSelectionBlock
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
@@ -161,7 +162,7 @@ fun SiteGroupPickerSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             ) {
                 val groupChipItems = allGroups.map { cat ->
                     val isGeneral = cat.equals("General", ignoreCase = true)
@@ -270,7 +271,7 @@ fun SiteTagPickerSheet(
             }
             MutateExpressiveChipFlow(
                 items = tagChipItems,
-                modifier = Modifier.padding(horizontal = 24.dp)
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
             )
         }
     }
@@ -320,7 +321,7 @@ fun SiteIntervalPickerSheet(
                     }
                 },
                 onCustomDone = { applyCustomMinutesAndDismiss() },
-                modifier = Modifier.padding(horizontal = 24.dp)
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
             )
         }
     }
@@ -346,7 +347,7 @@ fun SiteCustomScheduleSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
+                    .padding(horizontal = MutateDimens.screenHorizontal),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Column(
@@ -431,7 +432,7 @@ fun SiteJsDelaySheet(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             ) {
                 MutateSegmentedControl(
                     items = delayOptions,
@@ -492,7 +493,7 @@ fun SiteRegexFilterSheet(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -502,7 +503,7 @@ fun SiteRegexFilterSheet(
                 icon = Icons.Outlined.Visibility,
                 isLoading = isInlineTesting,
                 fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal),
                 onClick = {
                     val formattedUrl = onRequireValidUrl()
                     if (formattedUrl != null && !isInlineTesting) {
@@ -529,7 +530,7 @@ fun SiteRegexFilterSheet(
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal)
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         when (val res = inlineTestResult) {
@@ -689,7 +690,7 @@ fun SiteHeadersSheet(
                 maxLines = 4,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal)
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -699,7 +700,7 @@ fun SiteHeadersSheet(
                 icon = Icons.Outlined.NetworkCheck,
                 isLoading = isInlineTesting,
                 fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal),
                 onClick = {
                     val hasValidFormat = nonBlankHeaderLines.isNotEmpty() && !hasMalformedHeaderLine
                     if (!hasValidFormat) {
@@ -740,7 +741,7 @@ fun SiteHeadersSheet(
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal)
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         when (val res = inlineTestResult) {
@@ -922,7 +923,7 @@ fun SiteProxySheet(
                     Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
+                    .padding(horizontal = MutateDimens.screenHorizontal),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 val proxyOptions = listOf(
@@ -1037,7 +1038,7 @@ fun SiteProxySheet(
                 icon = Icons.Outlined.NetworkCheck,
                 isLoading = isInlineTesting,
                 fillMaxWidth = true,
-                modifier = Modifier.padding(horizontal = 24.dp),
+                modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal),
                 onClick = {
                     val trimmedHost = tempProxyHost.trim()
                     val validPort = parsedTempPort != null && parsedTempPort in 1..65535
@@ -1119,7 +1120,7 @@ fun SiteProxySheet(
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal)
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         if (inlineTestErrorText == null && inlineTestStatusCode != null) {

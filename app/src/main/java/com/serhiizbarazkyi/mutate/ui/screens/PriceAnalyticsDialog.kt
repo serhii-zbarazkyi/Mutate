@@ -397,12 +397,12 @@ fun PriceAnalyticsSheetContent(
                                 bottomFadeLength = bottomFadeLength,
                                 backgroundColor = sheetBgColor
                             )
-                            .padding(horizontal = 20.dp),
+                            .padding(horizontal = MutateDimens.screenHorizontal),
                         verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                     ) {
                         if (isCompactHeight) {
                             item(key = "compact_top_controls") {
-                                Column(modifier = Modifier.padding(top = 2.dp)) {
+                                Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp)) {
                                     topControlsBlock()
                                     Spacer(modifier = Modifier.height(9.dp))
                                 }
@@ -570,7 +570,7 @@ fun PriceAnalyticsSheetContent(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = 20.dp, vertical = 16.dp),
+                                        .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 16.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
@@ -609,10 +609,12 @@ fun PriceAnalyticsSheetContent(
                                 .fillMaxWidth()
                                 .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
                                 .verticalScroll(rememberScrollState())
-                                .padding(horizontal = 20.dp)
+                                .padding(horizontal = MutateDimens.screenHorizontal)
                         ) {
                             Spacer(modifier = Modifier.height(2.dp))
-                            topControlsBlock()
+                            Box(modifier = Modifier.padding(horizontal = 4.dp)) {
+                                topControlsBlock()
+                            }
                             MutateEmptyStatePlaceholder(
                                 icon = Icons.AutoMirrored.Filled.TrendingDown,
                                 title = emptyTitle,

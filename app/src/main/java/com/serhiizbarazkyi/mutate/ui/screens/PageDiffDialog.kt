@@ -480,10 +480,12 @@ fun PageDiffSheetContent(
                             .fillMaxWidth()
                             .then(if (isEmbedded) Modifier.fillMaxHeight() else Modifier)
                             .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 20.dp)
+                            .padding(horizontal = MutateDimens.screenHorizontal)
                     ) {
                         Spacer(modifier = Modifier.height(2.dp))
-                        topControlsBlock()
+                        Box(modifier = Modifier.padding(horizontal = 4.dp)) {
+                            topControlsBlock()
+                        }
                         MutateEmptyStatePlaceholder(
                             icon = icon,
                             title = title,
@@ -512,12 +514,13 @@ fun PageDiffSheetContent(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
                         .padding(bottom = if (isCompactHeight) 8.dp else 10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     if (!isCompactHeight) {
-                        topControlsBlock()
+                        Box(modifier = Modifier.padding(horizontal = 20.dp)) {
+                            topControlsBlock()
+                        }
                     }
 
                     val inspectorTabs = listOf(
@@ -529,7 +532,8 @@ fun PageDiffSheetContent(
                         items = inspectorTabs,
                         selectedItem = selectedInspectorTab,
                         onItemSelected = { selectedInspectorTab = it },
-                        height = if (isCompactHeight) 34.dp else MutateDimens.controlHeight
+                        height = if (isCompactHeight) 34.dp else MutateDimens.controlHeight,
+                        modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)
                     )
                 }
 
@@ -646,12 +650,12 @@ fun PageDiffSheetContent(
                                                     bottomFadeLength = changesFadeLength,
                                                     backgroundColor = sheetBgColor
                                                 )
-                                                .padding(horizontal = 20.dp),
+                                                .padding(horizontal = MutateDimens.screenHorizontal),
                                             verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                                         ) {
                                             if (isCompactHeight) {
                                                 item(key = "compact_top_controls") {
-                                                    Column(modifier = Modifier.padding(top = 2.dp)) {
+                                                    Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp)) {
                                                         topControlsBlock()
                                                         Spacer(modifier = Modifier.height(7.dp))
                                                     }
@@ -902,11 +906,11 @@ fun PageDiffSheetContent(
                                                 },
                                                 modifier = Modifier
                                                     .align(Alignment.BottomEnd)
-                                                    .padding(end = 18.dp, bottom = 24.dp)
+                                                    .padding(end = MutateDimens.screenHorizontal, bottom = 24.dp)
                                             )
                                         }
-                        }
-                    }
+                                    }
+                                }
 
                                 1 -> {
                                     if (currentText.isBlank()) {
@@ -963,7 +967,7 @@ fun PageDiffSheetContent(
                                                         bottomFadeLength = newFadeLength,
                                                         backgroundColor = sheetBgColor
                                                     )
-                                                    .padding(horizontal = 20.dp),
+                                                    .padding(horizontal = MutateDimens.screenHorizontal),
                                                 contentPadding = PaddingValues(
                                                     bottom = if (showNewJumpPill) 84.dp else MutateSheetDefaults.bottomPadding
                                                 ),
@@ -971,7 +975,7 @@ fun PageDiffSheetContent(
                                             ) {
                                                 if (isCompactHeight) {
                                                     item(key = "compact_top_controls") {
-                                                        Column(modifier = Modifier.padding(top = 2.dp)) {
+                                                        Column(modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp)) {
                                                             topControlsBlock()
                                                             Spacer(modifier = Modifier.height(7.dp))
                                                         }
@@ -1167,7 +1171,7 @@ fun PageDiffSheetContent(
                                                     },
                                                     modifier = Modifier
                                                         .align(Alignment.BottomEnd)
-                                                        .padding(end = 18.dp, bottom = 24.dp)
+                                                        .padding(end = MutateDimens.screenHorizontal, bottom = 24.dp)
                                                 )
                                             }
                                         }
@@ -1196,12 +1200,14 @@ fun PageDiffSheetContent(
                                                     backgroundColor = sheetBgColor
                                                 )
                                                 .verticalScroll(fullPageScrollState)
-                                                .padding(horizontal = 20.dp)
+                                                .padding(horizontal = MutateDimens.screenHorizontal)
                                                 .padding(top = 4.dp, bottom = MutateSheetDefaults.bottomPadding),
                                             verticalArrangement = Arrangement.spacedBy(10.dp)
                                         ) {
                                             if (isCompactHeight) {
-                                                topControlsBlock()
+                                                Box(modifier = Modifier.padding(horizontal = 4.dp)) {
+                                                    topControlsBlock()
+                                                }
                                             }
                                             Surface(
                                     shape = MutateShapes.large,

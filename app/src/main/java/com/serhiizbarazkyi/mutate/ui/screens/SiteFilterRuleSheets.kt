@@ -348,7 +348,7 @@ fun SiteTrackFilterSheet(
                         state = listState,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp),
+                            .padding(horizontal = MutateDimens.screenHorizontal),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         if (isCompactHeight) {
@@ -520,7 +520,7 @@ fun SiteTrackFilterSheet(
                             },
                             modifier = Modifier
                                 .align(Alignment.BottomEnd)
-                                .padding(end = 18.dp, bottom = 24.dp)
+                                .padding(end = MutateDimens.screenHorizontal, bottom = 24.dp)
                         )
                     }
                 }
@@ -549,7 +549,7 @@ fun SiteTrackFilterSheet(
                     )
                     if (!isCompactHeight) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Box(modifier = Modifier.padding(horizontal = 20.dp)) {
+                        Box(modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)) {
                             controlsBlock()
                         }
                     }
@@ -821,7 +821,7 @@ fun SiteIgnoreFilterSheet(
                         state = listState,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp),
+                            .padding(horizontal = MutateDimens.screenHorizontal),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         if (isCompactHeight) {
@@ -944,7 +944,7 @@ fun SiteIgnoreFilterSheet(
                             },
                             modifier = Modifier
                                 .align(Alignment.BottomEnd)
-                                .padding(end = 18.dp, bottom = 24.dp)
+                                .padding(end = MutateDimens.screenHorizontal, bottom = 24.dp)
                         )
                     }
                 }
@@ -973,7 +973,7 @@ fun SiteIgnoreFilterSheet(
                     )
                     if (!isCompactHeight) {
                         Spacer(modifier = Modifier.height(6.dp))
-                        Box(modifier = Modifier.padding(horizontal = 20.dp)) {
+                        Box(modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal)) {
                             controlsBlock()
                         }
                     }
@@ -1087,7 +1087,7 @@ private fun FilterRuleActionRow(
     }
     val pickNaturalPx = buttonChromePx + pickTextWidthPx
     val checkNaturalPx = buttonChromePx + checkTextWidthPx
-    val availableControlsWidthPx = with(density) { (sheetMaxWidth - 40.dp).toPx() }
+    val availableControlsWidthPx = with(density) { (sheetMaxWidth - 32.dp).toPx() }
     val fitsInOneRow = (pickNaturalPx + checkNaturalPx + buttonGapPx) <= availableControlsWidthPx
     val extraEachPx = ((availableControlsWidthPx - pickNaturalPx - checkNaturalPx - buttonGapPx) / 2f)
         .coerceAtLeast(0f)
