@@ -188,7 +188,7 @@ internal fun ChangelogBottomSheet(onDismiss: () -> Unit) {
                             )
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+                            modifier = Modifier.padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
@@ -423,7 +423,7 @@ internal fun ContactDevBottomSheet(
                         )
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                        modifier = Modifier.padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
@@ -492,7 +492,7 @@ internal fun ContactDevBottomSheet(
                         )
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                        modifier = Modifier.padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(

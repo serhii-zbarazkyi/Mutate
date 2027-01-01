@@ -85,6 +85,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.abs
@@ -566,7 +567,7 @@ fun <T> MutatePickerBottomSheetContent(
                     contentPadding = PaddingValues(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
+                        .height(48.dp)
                         .semantics { role = Role.RadioButton }
                 ) {
                     Row(
@@ -577,7 +578,9 @@ fun <T> MutatePickerBottomSheetContent(
                         Text(
                             text = label,
                             style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                            fontSize = 15.sp,
+                            lineHeight = 20.sp,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
                         )
 
                         if (isSelected) {

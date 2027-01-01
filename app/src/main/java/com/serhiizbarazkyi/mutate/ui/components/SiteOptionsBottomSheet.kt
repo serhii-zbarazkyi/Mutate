@@ -623,7 +623,8 @@ private fun SiteOptionCardRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 13.dp),
+                .heightIn(min = 48.dp)
+                .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(

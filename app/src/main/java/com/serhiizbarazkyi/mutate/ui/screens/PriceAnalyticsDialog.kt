@@ -570,7 +570,8 @@ fun PriceAnalyticsSheetContent(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 16.dp),
+                                        .heightIn(min = 48.dp)
+                                        .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 12.dp),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {

@@ -176,7 +176,7 @@ internal fun AutoBackupSettingsBottomSheet(
                         .verticalScroll(scrollState)
                         .padding(bottom = MutateSheetDefaults.bottomPadding)
                 ) {
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     Column(
                         modifier = Modifier
@@ -217,7 +217,7 @@ internal fun AutoBackupSettingsBottomSheet(
                                     contentPadding = PaddingValues(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 0.dp),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(52.dp)
+                                        .height(48.dp)
                                         .semantics { role = Role.RadioButton }
                                 ) {
                                     Row(
@@ -228,8 +228,9 @@ internal fun AutoBackupSettingsBottomSheet(
                                         Text(
                                             text = label,
                                             style = MaterialTheme.typography.bodyLarge,
-                                            fontSize = 16.sp,
-                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                                            fontSize = 15.sp,
+                                            lineHeight = 20.sp,
+                                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
                                         )
 
                                         if (isSelected) {
