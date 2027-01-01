@@ -487,7 +487,7 @@ fun MutateSleepTimeRangeBottomSheet(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp),
+                            .padding(horizontal = MutateDimens.screenHorizontal),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Surface(
@@ -600,7 +600,7 @@ fun MutateSleepTimeRangeBottomSheet(
                     BoxWithConstraints(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp)
+                            .padding(horizontal = MutateDimens.screenHorizontal)
                     ) {
                         val trackWidth = this.maxWidth
                         val density = LocalDensity.current
@@ -768,7 +768,7 @@ fun MutateSleepTimeRangeBottomSheet(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 28.dp),
+                            .padding(horizontal = 20.dp),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         listOf("00:00", "06:00", "12:00", "18:00", "24:00").forEach { label ->

@@ -117,7 +117,7 @@ internal fun ChangelogBottomSheet(onDismiss: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(sheetScrollState)
-                        .padding(horizontal = 20.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal)
                 ) {
                     if (changelogEntries.isNotEmpty()) {
                         Column(
@@ -260,8 +260,8 @@ internal fun AuthorManifestBottomSheet(onDismiss: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(sheetScrollState)
-                        .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal),
+                    verticalArrangement = Arrangement.spacedBy(MutateDimens.sectionSpacing)
                 ) {
                     Surface(
                         shape = MutateShapes.large,
@@ -323,50 +323,32 @@ internal fun HowItWorksBottomSheet(onDismiss: () -> Unit) {
                         backgroundColor = MaterialTheme.colorScheme.background
                     )
             ) {
+                val guideItems = listOf(
+                    Triple(Icons.Outlined.Security, R.string.guide_privacy_title, R.string.guide_privacy_desc),
+                    Triple(Icons.Outlined.AutoMode, R.string.guide_adaptive_title, R.string.guide_adaptive_desc),
+                    Triple(Icons.Outlined.TouchApp, R.string.guide_selector_title, R.string.guide_selector_desc),
+                    Triple(Icons.Outlined.Block, R.string.guide_ignore_title, R.string.guide_ignore_desc),
+                    Triple(Icons.Outlined.Code, R.string.guide_js_title, R.string.guide_js_desc),
+                    Triple(Icons.Outlined.NotificationsActive, R.string.guide_triggers_title, R.string.guide_triggers_desc),
+                    Triple(Icons.Outlined.Dns, R.string.guide_cache_title, R.string.guide_cache_desc)
+                )
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(sheetScrollState)
-                        .padding(horizontal = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal),
+                    verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                 ) {
-                    AboutInfoCard(
-                        icon = Icons.Outlined.Security,
-                        title = stringResource(R.string.guide_privacy_title),
-                        description = stringResource(R.string.guide_privacy_desc)
-                    )
-                    AboutInfoCard(
-                        icon = Icons.Outlined.AutoMode,
-                        title = stringResource(R.string.guide_adaptive_title),
-                        description = stringResource(R.string.guide_adaptive_desc)
-                    )
-                    AboutInfoCard(
-                        icon = Icons.Outlined.TouchApp,
-                        title = stringResource(R.string.guide_selector_title),
-                        description = stringResource(R.string.guide_selector_desc)
-                    )
-                    AboutInfoCard(
-                        icon = Icons.Outlined.Block,
-                        title = stringResource(R.string.guide_ignore_title),
-                        description = stringResource(R.string.guide_ignore_desc)
-                    )
-                    AboutInfoCard(
-                        icon = Icons.Outlined.Code,
-                        title = stringResource(R.string.guide_js_title),
-                        description = stringResource(R.string.guide_js_desc)
-                    )
-                    AboutInfoCard(
-                        icon = Icons.Outlined.NotificationsActive,
-                        title = stringResource(R.string.guide_triggers_title),
-                        description = stringResource(R.string.guide_triggers_desc)
-                    )
-                    AboutInfoCard(
-                        icon = Icons.Outlined.Dns,
-                        title = stringResource(R.string.guide_cache_title),
-                        description = stringResource(R.string.guide_cache_desc)
-                    )
+                    guideItems.forEachIndexed { index, [icon, titleRes, descRes] ->
+                        AboutInfoCard(
+                            icon = icon,
+                            title = stringResource(titleRes),
+                            description = stringResource(descRes),
+                            shape = mutateSegmentedCardShape(index, guideItems.size)
+                        )
+                    }
 
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(MutateSheetDefaults.bottomPadding))
                 }
             }
         }
@@ -405,19 +387,21 @@ internal fun ContactDevBottomSheet(
                 )
             }
 
+            val telegramShape = mutateSegmentedCardShape(0, 2)
+            val emailShape = mutateSegmentedCardShape(1, 2)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                    .padding(horizontal = MutateDimens.screenHorizontal),
+                verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
             ) {
                 Surface(
-                    shape = MutateShapes.large,
+                    shape = telegramShape,
                     color = MaterialTheme.colorScheme.surface,
                     border = null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(MutateShapes.large)
+                        .clip(telegramShape)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = ripple(color = MaterialTheme.colorScheme.primary),
@@ -486,12 +470,12 @@ internal fun ContactDevBottomSheet(
                 }
 
                 Surface(
-                    shape = MutateShapes.large,
+                    shape = emailShape,
                     color = MaterialTheme.colorScheme.surface,
                     border = null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(MutateShapes.large)
+                        .clip(emailShape)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = ripple(color = MaterialTheme.colorScheme.primary),

@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -121,10 +122,11 @@ internal fun sendFeedbackEmail(
 internal fun AboutInfoCard(
     icon: ImageVector,
     title: String,
-    description: String
+    description: String,
+    shape: Shape = MutateShapes.large
 ) {
     Surface(
-        shape = MutateShapes.large,
+        shape = shape,
         color = MaterialTheme.colorScheme.surface,
         border = null,
         modifier = Modifier.fillMaxWidth()

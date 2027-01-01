@@ -34,9 +34,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,12 +61,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.data.UserPreferences
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
+import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetHeader
 import com.serhiizbarazkyi.mutate.ui.theme.MutateStatusColors
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSwitchRow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateTextField
+import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -177,14 +182,16 @@ internal fun AutoBackupSettingsBottomSheet(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp)
+                            .padding(horizontal = MutateDimens.screenHorizontal),
+                        verticalArrangement = Arrangement.spacedBy(MutateDimens.sectionSpacing)
                     ) {
                         Column(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                            verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
                         ) {
-                            backupOptions.forEach { [days, label] ->
+                            backupOptions.forEachIndexed { index, [days, label] ->
                                 val isSelected = selectedInterval == days
+                                val cardShape = mutateSegmentedCardShape(index, backupOptions.size)
 
                                 ToggleButton(
                                     checked = isSelected,
@@ -197,14 +204,18 @@ internal fun AutoBackupSettingsBottomSheet(
                                             onUpdateAutoBackupEnabled(true)
                                         }
                                     },
-                                    shapes = ToggleButtonDefaults.shapesFor(52.dp),
+                                    shapes = ToggleButtonShapes(
+                                        shape = cardShape,
+                                        pressedShape = cardShape,
+                                        checkedShape = cardShape
+                                    ),
                                     colors = ToggleButtonDefaults.colors(
-                                        containerColor = Color.Transparent,
+                                        containerColor = MaterialTheme.colorScheme.surface,
                                         contentColor = MaterialTheme.colorScheme.onSurface,
                                         checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                                         checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                                     ),
-                                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
+                                    contentPadding = PaddingValues(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 0.dp),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(52.dp)
@@ -243,82 +254,93 @@ internal fun AutoBackupSettingsBottomSheet(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(14.dp))
-
-                        MutateSwitchRow(
-                            label = stringResource(R.string.backup_protect_password),
-                            checked = isPasswordProtected,
-                            onCheckedChange = { newValue ->
-                                executeSecureAction { isPasswordProtected = newValue }
-                            }
-                        )
-
-                        AnimatedVisibility(
-                            visible = !isPasswordProtected,
-                            enter = expandVertically(
-                                animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                            ) + fadeIn(
-                                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                            ),
-                            exit = shrinkVertically(
-                                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                                shrinkTowards = Alignment.Top
-                            ) + fadeOut(
-                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                            )
+                        Surface(
+                            shape = MutateShapes.large,
+                            color = MaterialTheme.colorScheme.surface,
+                            border = null,
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text(
-                                text = stringResource(R.string.backup_unencrypted_warning),
-                                style = MaterialTheme.typography.bodySmall,
-                                fontSize = 12.5.sp,
-                                lineHeight = 17.sp,
-                                color = MutateStatusColors.warning(),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                            )
-                        }
-
-                        AnimatedVisibility(
-                            visible = isPasswordProtected,
-                            enter = expandVertically(
-                                animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                            ) + fadeIn(
-                                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                            ),
-                            exit = shrinkVertically(
-                                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                                shrinkTowards = Alignment.Top
-                            ) + fadeOut(
-                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                            )
-                        ) {
-                            Box(modifier = Modifier.padding(top = 8.dp)) {
-                                MutateTextField(
-                                    value = autoBackupPassword,
-                                    onValueChange = { autoBackupPassword = it },
-                                    label = stringResource(R.string.backup_password_placeholder),
-                                    showLabelAbove = true,
-                                    enabled = isPasswordProtected,
-                                    isPasswordMasked = !passwordVisible,
-                                    trailingIcon = {
-                                        if (autoBackupPassword.isNotEmpty() && isPasswordProtected) {
-                                            IconButton(
-                                                onClick = {
-                                                    togglePasswordVisibility(passwordVisible) { passwordVisible = it }
-                                                },
-                                                shapes = IconButtonDefaults.shapes()
-                                            ) {
-                                                Icon(
-                                                    imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                                    contentDescription = stringResource(
-                                                        if (passwordVisible) R.string.action_hide_password else R.string.action_show_password
-                                                    ),
-                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                                )
-                                            }
-                                        }
-                                    },
-                                    modifier = Modifier.fillMaxWidth()
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 10.dp, vertical = 10.dp)
+                            ) {
+                                MutateSwitchRow(
+                                    label = stringResource(R.string.backup_protect_password),
+                                    checked = isPasswordProtected,
+                                    onCheckedChange = { newValue ->
+                                        executeSecureAction { isPasswordProtected = newValue }
+                                    }
                                 )
+
+                                AnimatedVisibility(
+                                    visible = !isPasswordProtected,
+                                    enter = expandVertically(
+                                        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                                    ) + fadeIn(
+                                        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
+                                    ),
+                                    exit = shrinkVertically(
+                                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                                        shrinkTowards = Alignment.Top
+                                    ) + fadeOut(
+                                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
+                                    )
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.backup_unencrypted_warning),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontSize = 12.5.sp,
+                                        lineHeight = 17.sp,
+                                        color = MutateStatusColors.warning(),
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                                    )
+                                }
+
+                                AnimatedVisibility(
+                                    visible = isPasswordProtected,
+                                    enter = expandVertically(
+                                        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                                    ) + fadeIn(
+                                        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
+                                    ),
+                                    exit = shrinkVertically(
+                                        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                                        shrinkTowards = Alignment.Top
+                                    ) + fadeOut(
+                                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
+                                    )
+                                ) {
+                                    Box(modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 8.dp, bottom = 4.dp)) {
+                                        MutateTextField(
+                                            value = autoBackupPassword,
+                                            onValueChange = { autoBackupPassword = it },
+                                            label = stringResource(R.string.backup_password_placeholder),
+                                            showLabelAbove = true,
+                                            enabled = isPasswordProtected,
+                                            isPasswordMasked = !passwordVisible,
+                                            trailingIcon = {
+                                                if (autoBackupPassword.isNotEmpty() && isPasswordProtected) {
+                                                    IconButton(
+                                                        onClick = {
+                                                            togglePasswordVisibility(passwordVisible) { passwordVisible = it }
+                                                        },
+                                                        shapes = IconButtonDefaults.shapes()
+                                                    ) {
+                                                        Icon(
+                                                            imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                                            contentDescription = stringResource(
+                                                                if (passwordVisible) R.string.action_hide_password else R.string.action_show_password
+                                                            ),
+                                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                                        )
+                                                    }
+                                                }
+                                            },
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -406,97 +428,106 @@ internal fun ExportConfigBottomSheet(
                 ) {
                     Spacer(modifier = Modifier.height(10.dp))
 
-                    Column(
+                    Surface(
+                        shape = MutateShapes.large,
+                        color = MaterialTheme.colorScheme.surface,
+                        border = null,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp)
+                            .padding(horizontal = MutateDimens.screenHorizontal)
                     ) {
-                        MutateSwitchRow(
-                            label = stringResource(R.string.backup_protect_password),
-                            checked = isPasswordProtected,
-                            onCheckedChange = { newValue ->
-                                executeSecureAction { isPasswordProtected = newValue }
-                            }
-                        )
-
-                        AnimatedVisibility(
-                            visible = !isPasswordProtected,
-                            enter = expandVertically(
-                                animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                            ) + fadeIn(
-                                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                            ),
-                            exit = shrinkVertically(
-                                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                                shrinkTowards = Alignment.Top
-                            ) + fadeOut(
-                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                            )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 10.dp, vertical = 10.dp)
                         ) {
-                            Text(
-                                text = stringResource(R.string.backup_unencrypted_warning),
-                                style = MaterialTheme.typography.bodySmall,
-                                fontSize = 12.5.sp,
-                                lineHeight = 17.sp,
-                                color = MutateStatusColors.warning(),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            MutateSwitchRow(
+                                label = stringResource(R.string.backup_protect_password),
+                                checked = isPasswordProtected,
+                                onCheckedChange = { newValue ->
+                                    executeSecureAction { isPasswordProtected = newValue }
+                                }
                             )
-                        }
 
-                        AnimatedVisibility(
-                            visible = isPasswordProtected,
-                            enter = expandVertically(
-                                animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                            ) + fadeIn(
-                                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
-                            ),
-                            exit = shrinkVertically(
-                                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-                                shrinkTowards = Alignment.Top
-                            ) + fadeOut(
-                                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
-                            )
-                        ) {
-                            Box(modifier = Modifier.padding(top = 8.dp)) {
-                                MutateTextField(
-                                    value = exportPassword,
-                                    onValueChange = {
-                                        exportPassword = it
-                                        if (exportPasswordError) exportPasswordError = false
-                                    },
-                                    label = stringResource(R.string.backup_password_placeholder),
-                                    showLabelAbove = true,
-                                    isError = exportPasswordError,
-                                    supportingText = if (exportPasswordError) {
-                                        stringResource(R.string.backup_error_empty_password)
-                                    } else null,
-                                    enabled = isPasswordProtected,
-                                    isPasswordMasked = !passwordVisible,
-                                    trailingIcon = {
-                                        if (exportPassword.isNotEmpty() && isPasswordProtected) {
-                                            IconButton(
-                                                onClick = {
-                                                    togglePasswordVisibility(passwordVisible) { passwordVisible = it }
-                                                },
-                                                shapes = IconButtonDefaults.shapes()
-                                            ) {
-                                                Icon(
-                                                    imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                                    contentDescription = stringResource(
-                                                        if (passwordVisible) R.string.action_hide_password else R.string.action_show_password
-                                                    ),
-                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                                )
-                                            }
-                                        }
-                                    },
-                                    modifier = Modifier.fillMaxWidth()
+                            AnimatedVisibility(
+                                visible = !isPasswordProtected,
+                                enter = expandVertically(
+                                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                                ) + fadeIn(
+                                    animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
+                                ),
+                                exit = shrinkVertically(
+                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                                    shrinkTowards = Alignment.Top
+                                ) + fadeOut(
+                                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
                                 )
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.backup_unencrypted_warning),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontSize = 12.5.sp,
+                                    lineHeight = 17.sp,
+                                    color = MutateStatusColors.warning(),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)
+                                )
+                            }
+
+                            AnimatedVisibility(
+                                visible = isPasswordProtected,
+                                enter = expandVertically(
+                                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                                ) + fadeIn(
+                                    animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
+                                ),
+                                exit = shrinkVertically(
+                                    animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+                                    shrinkTowards = Alignment.Top
+                                ) + fadeOut(
+                                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()
+                                )
+                            ) {
+                                Box(modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 8.dp, bottom = 4.dp)) {
+                                    MutateTextField(
+                                        value = exportPassword,
+                                        onValueChange = {
+                                            exportPassword = it
+                                            if (exportPasswordError) exportPasswordError = false
+                                        },
+                                        label = stringResource(R.string.backup_password_placeholder),
+                                        showLabelAbove = true,
+                                        isError = exportPasswordError,
+                                        supportingText = if (exportPasswordError) {
+                                            stringResource(R.string.backup_error_empty_password)
+                                        } else null,
+                                        enabled = isPasswordProtected,
+                                        isPasswordMasked = !passwordVisible,
+                                        trailingIcon = {
+                                            if (exportPassword.isNotEmpty() && isPasswordProtected) {
+                                                IconButton(
+                                                    onClick = {
+                                                        togglePasswordVisibility(passwordVisible) { passwordVisible = it }
+                                                    },
+                                                    shapes = IconButtonDefaults.shapes()
+                                                ) {
+                                                    Icon(
+                                                        imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                                        contentDescription = stringResource(
+                                                            if (passwordVisible) R.string.action_hide_password else R.string.action_show_password
+                                                        ),
+                                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                                    )
+                                                }
+                                            }
+                                        },
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
                             }
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(18.dp))
+                    Spacer(modifier = Modifier.height(14.dp))
 
                     Button(
                         onClick = {
@@ -522,7 +553,7 @@ internal fun ExportConfigBottomSheet(
                         elevation = ButtonDefaults.buttonElevation(defaultElevation = 3.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 24.dp)
+                            .padding(horizontal = MutateDimens.screenHorizontal)
                             .height(48.dp)
                     ) {
                         Text(

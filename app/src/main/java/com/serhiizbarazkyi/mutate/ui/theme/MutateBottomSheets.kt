@@ -46,6 +46,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -93,7 +94,7 @@ fun MutateSheetHeader(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 24.dp, vertical = 6.dp)
+    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 6.dp)
 ) {
     Column(
         modifier = modifier
@@ -538,11 +539,12 @@ fun <T> MutatePickerBottomSheetContent(
                     backgroundColor = sheetBgColor
                 )
                 .verticalScroll(scrollState)
-                .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(horizontal = MutateDimens.screenHorizontal),
+            verticalArrangement = Arrangement.spacedBy(MutateDimens.segmentedCardGap)
         ) {
-            options.forEach { [value, label] ->
+            options.forEachIndexed { index, [value, label] ->
                 val isSelected = selected == value
+                val cardShape = mutateSegmentedCardShape(index, options.size)
 
                 ToggleButton(
                     checked = isSelected,
@@ -550,14 +552,18 @@ fun <T> MutatePickerBottomSheetContent(
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onSelect(value)
                     },
-                    shapes = ToggleButtonDefaults.shapesFor(52.dp),
+                    shapes = ToggleButtonShapes(
+                        shape = cardShape,
+                        pressedShape = cardShape,
+                        checkedShape = cardShape
+                    ),
                     colors = ToggleButtonDefaults.colors(
-                        containerColor = Color.Transparent,
+                        containerColor = MaterialTheme.colorScheme.surface,
                         contentColor = MaterialTheme.colorScheme.onSurface,
                         checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                         checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                     ),
-                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
+                    contentPadding = PaddingValues(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 0.dp),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp)

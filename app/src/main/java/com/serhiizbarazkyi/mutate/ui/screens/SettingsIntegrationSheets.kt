@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.ui.theme.LocalMutateSnackbarState
+import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetHeader
@@ -115,12 +117,20 @@ internal fun TelegramConfigBottomSheetContent(
             ) {
                 Spacer(modifier = Modifier.height(10.dp))
 
-                Column(
+                Surface(
+                    shape = MutateShapes.large,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal)
                 ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -244,6 +254,7 @@ internal fun TelegramConfigBottomSheetContent(
                             )
                         }
                     }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -254,7 +265,7 @@ internal fun TelegramConfigBottomSheetContent(
                     isLoading = isTesting,
                     fillMaxWidth = true,
                     height = 48.dp,
-                    modifier = Modifier.padding(horizontal = 24.dp),
+                    modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal),
                     onClick = {
                         if (tokenInput.isBlank() || chatIdInput.isBlank()) {
                             showValidationErrors = true
@@ -335,14 +346,22 @@ internal fun WebhookConfigBottomSheetContent(
             ) {
                 Spacer(modifier = Modifier.height(10.dp))
 
-                Column(
+                Surface(
+                    shape = MutateShapes.large,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                        .padding(horizontal = MutateDimens.screenHorizontal)
                 ) {
-                    MutateTextField(
-                        value = urlInput,
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        MutateTextField(
+                            value = urlInput,
                         onValueChange = onUrlChange,
                         label = stringResource(R.string.label_webhook_field),
                         showLabelAbove = true,
@@ -424,6 +443,7 @@ internal fun WebhookConfigBottomSheetContent(
                                 .padding(vertical = 2.dp, horizontal = 4.dp)
                         )
                     }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -434,7 +454,7 @@ internal fun WebhookConfigBottomSheetContent(
                     isLoading = isTesting,
                     fillMaxWidth = true,
                     height = 48.dp,
-                    modifier = Modifier.padding(horizontal = 24.dp),
+                    modifier = Modifier.padding(horizontal = MutateDimens.screenHorizontal),
                     onClick = {
                         if (trimmedUrl.isBlank() || !isValidUrl) {
                             showValidationError = true
