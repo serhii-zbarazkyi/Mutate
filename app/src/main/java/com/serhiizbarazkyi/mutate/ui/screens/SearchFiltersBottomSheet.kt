@@ -5,8 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -17,6 +22,8 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,23 +31,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.serhiizbarazkyi.mutate.R
 import com.serhiizbarazkyi.mutate.WebPage
 import com.serhiizbarazkyi.mutate.ui.SearchFilterType
-import com.serhiizbarazkyi.mutate.ui.theme.MutateCardSection
 import com.serhiizbarazkyi.mutate.ui.theme.MutateChipItem
-import com.serhiizbarazkyi.mutate.ui.theme.MutateDimens
 import com.serhiizbarazkyi.mutate.ui.theme.MutateExpressiveChipFlow
 import com.serhiizbarazkyi.mutate.ui.theme.MutateModalBottomSheet
+import com.serhiizbarazkyi.mutate.ui.theme.MutateShapes
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetDefaults
 import com.serhiizbarazkyi.mutate.ui.theme.MutateSheetHeader
 import com.serhiizbarazkyi.mutate.ui.theme.bottomFadingEdge
-import com.serhiizbarazkyi.mutate.ui.theme.mutateSegmentedCardShape
 import com.serhiizbarazkyi.mutate.ui.theme.rememberStableNavBarBottomPadding
 import java.util.Locale
 
@@ -156,14 +164,13 @@ fun SearchFiltersBottomSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(scrollState)
-                        .padding(horizontal = 20.dp)
+                        .padding(horizontal = 16.dp)
                         .padding(top = 6.dp, bottom = MutateSheetDefaults.bottomPadding),
-                    verticalArrangement = Arrangement.spacedBy(MutateDimens.sectionSpacing)
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    MutateCardSection(
+                    FilterSheetCard(
                         title = stringResource(R.string.section_site),
-                        icon = Icons.Outlined.Language,
-                        isSegmented = true
+                        icon = Icons.Outlined.Language
                     ) {
                         MutateExpressiveChipFlow(
                             items = SHEET_SITE_FILTERS.map { filterType ->
@@ -174,22 +181,24 @@ fun SearchFiltersBottomSheet(
                                     onClick = { onToggleSearchFilter(filterType) }
                                 )
                             },
+                            verticalSpacing = 6.dp,
                             unselectedContainerColor = chipUnselectedColor
                         )
                     }
 
-                    val orgCardCount = if (sortedCategories.isNotEmpty()) 3 else 2
-                    MutateCardSection(
+                    FilterSheetCard(
                         title = stringResource(R.string.section_organization),
-                        icon = Icons.Outlined.Folder,
-                        isSegmented = true,
-                        wrapContentInCard = false
+                        icon = Icons.Outlined.Folder
                     ) {
                         if (sortedCategories.isNotEmpty()) {
-                            FilterSheetSubCard(
-                                label = stringResource(R.string.label_group),
-                                shape = mutateSegmentedCardShape(index = 1, count = orgCardCount)
-                            ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    text = stringResource(R.string.label_group),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(start = 2.dp)
+                                )
                                 MutateExpressiveChipFlow(
                                     items = sortedCategories.map { catName ->
                                         val displayCat = if (catName.equals("General", ignoreCase = true)) {
@@ -206,18 +215,26 @@ fun SearchFiltersBottomSheet(
                                             onClick = { onToggleCategoryFilter(catName) }
                                         )
                                     },
+                                    verticalSpacing = 6.dp,
                                     unselectedContainerColor = chipUnselectedColor
                                 )
                             }
+
+                            HorizontalDivider(
+                                thickness = 1.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+                                modifier = Modifier.padding(vertical = 2.dp)
+                            )
                         }
 
-                        FilterSheetSubCard(
-                            label = stringResource(R.string.label_tag),
-                            shape = mutateSegmentedCardShape(
-                                index = orgCardCount - 1,
-                                count = orgCardCount
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = stringResource(R.string.label_tag),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 2.dp)
                             )
-                        ) {
                             MutateExpressiveChipFlow(
                                 items = SHEET_TAG_FILTERS.map { filterType ->
                                     MutateChipItem(
@@ -229,15 +246,15 @@ fun SearchFiltersBottomSheet(
                                         onClick = { onToggleSearchFilter(filterType) }
                                     )
                                 },
+                                verticalSpacing = 6.dp,
                                 unselectedContainerColor = chipUnselectedColor
                             )
                         }
                     }
 
-                    MutateCardSection(
+                    FilterSheetCard(
                         title = stringResource(R.string.section_schedule),
-                        icon = Icons.Outlined.Schedule,
-                        isSegmented = true
+                        icon = Icons.Outlined.Schedule
                     ) {
                         MutateExpressiveChipFlow(
                             items = SHEET_SCHEDULE_FILTERS.map { filterType ->
@@ -248,14 +265,14 @@ fun SearchFiltersBottomSheet(
                                     onClick = { onToggleSearchFilter(filterType) }
                                 )
                             },
+                            verticalSpacing = 6.dp,
                             unselectedContainerColor = chipUnselectedColor
                         )
                     }
 
-                    MutateCardSection(
+                    FilterSheetCard(
                         title = stringResource(R.string.section_filters),
-                        icon = Icons.Outlined.TouchApp,
-                        isSegmented = true
+                        icon = Icons.Outlined.TouchApp
                     ) {
                         MutateExpressiveChipFlow(
                             items = SHEET_RULE_FILTERS.map { filterType ->
@@ -266,14 +283,14 @@ fun SearchFiltersBottomSheet(
                                     onClick = { onToggleSearchFilter(filterType) }
                                 )
                             },
+                            verticalSpacing = 6.dp,
                             unselectedContainerColor = chipUnselectedColor
                         )
                     }
 
-                    MutateCardSection(
+                    FilterSheetCard(
                         title = stringResource(R.string.section_condition),
-                        icon = Icons.Outlined.Notifications,
-                        isSegmented = true
+                        icon = Icons.Outlined.Notifications
                     ) {
                         MutateExpressiveChipFlow(
                             items = SHEET_CONDITION_FILTERS.map { filterType ->
@@ -284,14 +301,14 @@ fun SearchFiltersBottomSheet(
                                     onClick = { onToggleSearchFilter(filterType) }
                                 )
                             },
+                            verticalSpacing = 6.dp,
                             unselectedContainerColor = chipUnselectedColor
                         )
                     }
 
-                    MutateCardSection(
+                    FilterSheetCard(
                         title = stringResource(R.string.advanced),
-                        icon = Icons.Outlined.Tune,
-                        isSegmented = true
+                        icon = Icons.Outlined.Tune
                     ) {
                         MutateExpressiveChipFlow(
                             items = SHEET_ADVANCED_FILTERS.map { filterType ->
@@ -302,6 +319,7 @@ fun SearchFiltersBottomSheet(
                                     onClick = { onToggleSearchFilter(filterType) }
                                 )
                             },
+                            verticalSpacing = 6.dp,
                             unselectedContainerColor = chipUnselectedColor
                         )
                     }
@@ -312,13 +330,13 @@ fun SearchFiltersBottomSheet(
 }
 
 @Composable
-private fun FilterSheetSubCard(
-    label: String,
-    shape: Shape,
-    content: @Composable () -> Unit
+private fun FilterSheetCard(
+    title: String,
+    icon: ImageVector,
+    content: @Composable ColumnScope.() -> Unit
 ) {
     Surface(
-        shape = shape,
+        shape = MutateShapes.large,
         color = MaterialTheme.colorScheme.surface,
         border = null,
         modifier = Modifier.fillMaxWidth()
@@ -326,16 +344,30 @@ private fun FilterSheetSubCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = MutateDimens.cardPaddingHorizontal, vertical = 14.dp),
+                .padding(horizontal = 14.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 2.dp)
-            )
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontSize = 14.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             content()
         }
     }
